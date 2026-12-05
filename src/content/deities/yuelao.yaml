@@ -64,3 +64,9 @@ sources:
     supports: ["identity","recognition","roles","folk_prayers"]
 confidence: "high"
 open_questions: []
+features:
+  mount: []
+  attributes: [杖, 经书经盒或书卷, 红线]
+  head: []
+  face_body: []
+  hands: []

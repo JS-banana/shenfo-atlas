@@ -93,3 +93,9 @@ sources:
     supports: ["where_found","groups"]
 confidence: "high"
 open_questions: ["大同华严寺药师殿的两尊菩萨仍待可辨日月标记、像前题签或寺方逐尊指认。"]
+features:
+  mount: []
+  attributes: [莲花, 日月轮]
+  head: [宝冠]
+  face_body: []
+  hands: []

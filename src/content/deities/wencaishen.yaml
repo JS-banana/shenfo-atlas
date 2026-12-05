@@ -131,3 +131,9 @@ illustration:
   verified_features:
     - "戴官帽、留长髯"
     - "观者左侧握短云头如意，观者右侧托舟形元宝"
+features:
+  mount: []
+  attributes: [如意, 经书经盒或书卷, 元宝, 笏板]
+  head: [官帽]
+  face_body: []
+  hands: []

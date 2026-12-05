@@ -64,3 +64,9 @@ sources:
     supports: ["identity","where_found","folk_prayers"]
 confidence: "high"
 open_questions: []
+features:
+  mount: [马]
+  attributes: [笏板]
+  head: [官帽]
+  face_body: []
+  hands: []

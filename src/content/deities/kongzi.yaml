@@ -90,3 +90,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "悬空寺三教殿两侧主像的现场题签、孔子像的冠饰和持物仍待清晰近照。"
+features:
+  mount: []
+  attributes: [笏板]
+  head: [冕冠, 儒巾]
+  face_body: []
+  hands: [双手拱手]

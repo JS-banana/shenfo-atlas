@@ -21,6 +21,7 @@ const description = "从冠饰、持物与手势入手，在寺观里认出眼�
       <a class="enter" href="/deities/"
         >进入神像图鉴 <span aria-hidden="true">→</span></a
       >
+      <a class="find" href="/find/">认一尊</a>
     </div>
     {featured && visual && (
       <figure class={visual.kind}>
@@ -94,6 +95,10 @@ h1 {
 }
 .enter:hover {
   background: #743022;
+}
+.find {
+  display: inline-block;
+  padding: 0.7rem 1rem;
 }
 figure {
   border-bottom: 1px solid var(--rule);

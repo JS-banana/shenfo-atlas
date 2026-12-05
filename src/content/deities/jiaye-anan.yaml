@@ -116,3 +116,9 @@ illustration:
   verified_features:
     - "两位剃发僧人并立，各站矮莲座"
     - "观者左侧阿难合掌，观者右侧迦叶拢袖"
+features:
+  mount: []
+  attributes: [经书经盒或书卷]
+  head: [光头僧相]
+  face_body: [一老一少两僧]
+  hands: [双手合掌, 双手拱手]

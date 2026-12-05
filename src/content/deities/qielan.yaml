@@ -155,3 +155,9 @@ illustration:
   verified_features:
     - "赭红脸、长髯，披甲端坐"
     - "观者左侧抚髯，观者右侧扶腿，双手空"
+features:
+  mount: [马]
+  attributes: [偃月刀, 印章]
+  head: [武将盔]
+  face_body: [红脸]
+  hands: [抚胡须]

@@ -112,3 +112,9 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["广东陆丰清云山定光寺的现供像、具体殿名和题签需正面照确认。","台湾已核惠中寺一像两画，仍待有题签或正式图录的当代三尊造像整坛。"]
+features:
+  mount: []
+  attributes: []
+  head: [螺发肉髻]
+  face_body: []
+  hands: []

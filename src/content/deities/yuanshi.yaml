@@ -145,3 +145,9 @@ illustration:
   verified_features:
     - "戴道冠、着道袍的长髯长者端坐木椅"
     - "双手合托混元珠"
+features:
+  mount: []
+  attributes: [宝珠]
+  head: [道冠]
+  face_body: []
+  hands: []

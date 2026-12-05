@@ -81,3 +81,9 @@ confidence: "medium"
 open_questions:
   - "二王庙已有两王分殿记录；震后现供像的冠服、持物和附祀像需要本地文保或现场照片。"
   - "二郎神各地身份不可合并为同一历史人物。"
+features:
+  mount: []
+  attributes: []
+  head: [官帽]
+  face_body: []
+  hands: []

@@ -156,3 +156,9 @@ illustration:
   verified_features:
     - "螺发肉髻，着双肩袈裟，结跏趺坐低莲座"
     - "胸前结智拳印"
+features:
+  mount: []
+  attributes: []
+  head: [螺发肉髻, 宝冠, 五佛冠]
+  face_body: []
+  hands: [双手合放膝前, 一手握另一手食指]

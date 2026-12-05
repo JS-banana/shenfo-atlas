@@ -100,3 +100,9 @@ illustration:
   verified_features:
     - "戴文官帽的无须青年独坐"
     - "双手空手覆于腰前玉带"
+features:
+  mount: []
+  attributes: [如意, 善恶罐]
+  head: [官帽]
+  face_body: [红脸]
+  hands: []

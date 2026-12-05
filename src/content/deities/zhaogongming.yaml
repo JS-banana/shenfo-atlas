@@ -141,3 +141,9 @@ illustration:
   verified_features:
     - "黑褐脸、浓虬髯的武将骑黑虎"
     - "观者左侧握深铁节鞭，观者右侧托金元宝"
+features:
+  mount: [虎]
+  attributes: [鞭, 元宝]
+  head: [武将盔]
+  face_body: [黑脸, 额上第三眼]
+  hands: []

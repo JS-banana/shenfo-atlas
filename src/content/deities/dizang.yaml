@@ -110,3 +110,9 @@ illustration:
   verified_features:
     - "剃发立于莲座"
     - "观者左侧执环首锡杖，观者右侧托珠"
+features:
+  mount: [座旁瑞兽（谛听）]
+  attributes: [杖, 宝珠]
+  head: [宝冠, 五佛冠, 光头僧相, 僧帽]
+  face_body: []
+  hands: []

@@ -104,3 +104,9 @@ illustration:
   verified_features:
     - "戴宝冠的坐像"
     - "观者左侧握直剑，观者右侧握莲茎，莲瓣托住圆珠"
+features:
+  mount: []
+  attributes: [剑, 莲花, 宝珠, 拂尘]
+  head: [宝冠, 五佛冠]
+  face_body: []
+  hands: []

@@ -64,3 +64,9 @@ sources:
     supports: ["recognition","where_found"]
 confidence: "high"
 open_questions: []
+features:
+  mount: []
+  attributes: [扇子, 葫芦]
+  head: [破僧帽, 僧帽]
+  face_body: []
+  hands: []

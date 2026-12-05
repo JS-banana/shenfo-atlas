@@ -1,0 +1,251 @@
+---
+import { getCollection } from "astro:content";
+import DeityCard from "../components/DeityCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { groupDeities } from "../lib/catalog";
+import {
+  featureGroups,
+  featureHints,
+  featureLabels,
+  featureTerms,
+} from "../lib/feature-terms";
+
+const entries = groupDeities(await getCollection("deities")).flatMap(
+  (division) => division.entries,
+);
+const index = entries.map(({ id, data }) => ({ id, features: data.features }));
+const description =
+  "看到什么就点什么，动物也看脚下、身旁和手里。点开候选神像可核对识别口诀。";
+---
+
+<SiteLayout title="认一尊" description={description}>
+  <header class="heading">
+    <h1>认一尊</h1>
+    <p>{description}</p>
+  </header>
+  <noscript><p>启用 JavaScript 即可按特征筛选。下面列出全部神像。</p></noscript>
+  <div class="finder">
+    <section id="filters" aria-label="选择识别特征" hidden>
+      {featureGroups.map((group) => (
+        <details name="feature-group" open={group === "mount"}>
+          <summary>
+            <strong id={`label-${group}`}>{featureLabels[group]}</strong>
+            <span class="selection" id={`selected-${group}`}></span>
+          </summary>
+          <fieldset class="options" aria-labelledby={`label-${group}`}>
+            {featureTerms[group].map((value) => (
+              <button
+                type="button"
+                name={group}
+                value={value}
+                title={featureHints[value]}
+                aria-pressed="false"
+              >
+                {value} <small></small>
+              </button>
+            ))}
+          </fieldset>
+        </details>
+      ))}
+      <div class="actions">
+        <button type="button" id="clear-features">清空选择</button>
+        <a href="#results">查看结果 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results" aria-live="polite" aria-atomic="true" tabindex="-1">
+        符合 {entries.length} 尊
+      </h2>
+      <ul class="grid">
+        {entries.map((entry) => (
+          <li data-entry={entry.id}>
+            <DeityCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <script
+    is:inline
+    type="application/json"
+    id="feature-index"
+    set:html={JSON.stringify(index).replaceAll("<", "\\u003c")}
+  />
+</SiteLayout>
+
+<script>
+import { type FinderEntry, findDeities } from "../lib/feature-finder";
+import { type FeatureGroup, featureGroups } from "../lib/feature-terms";
+
+function requiredElement(selector: string, root: ParentNode = document) {
+  const element = root.querySelector<HTMLElement>(selector);
+  if (!element) throw new Error(`反查页缺少 ${selector}`);
+  return element;
+}
+
+const entries: FinderEntry[] = JSON.parse(
+  requiredElement("#feature-index").textContent,
+);
+const filters = requiredElement("#filters");
+const results = requiredElement("#results");
+const cards = document.querySelectorAll<HTMLElement>("[data-entry]");
+const choices = Array.from(
+  filters.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
+  (button) => ({
+    group: button.name as FeatureGroup,
+    value: button.value,
+    button,
+    count: requiredElement("small", button),
+  }),
+);
+
+function update() {
+  const selected = choices.filter(
+    ({ button }) => button.getAttribute("aria-pressed") === "true",
+  );
+  const { matches, counts } = findDeities(entries, selected);
+  const visible = new Set(matches.map(({ id }) => id));
+  for (const card of cards)
+    card.hidden = !visible.has(card.dataset.entry ?? "");
+  for (const { button, group, value, count } of choices) {
+    const remaining = counts[group][value];
+    count.textContent = String(remaining);
+    button.disabled =
+      remaining === 0 && button.getAttribute("aria-pressed") !== "true";
+  }
+  for (const group of featureGroups) {
+    requiredElement(`#selected-${group}`).textContent = selected
+      .filter((choice) => choice.group === group)
+      .map(({ value }) => value)
+      .join("、");
+  }
+  results.textContent = `符合 ${matches.length} 尊`;
+}
+
+for (const { button } of choices) {
+  button.addEventListener("click", () => {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.getAttribute("aria-pressed") !== "true"),
+    );
+    update();
+  });
+}
+requiredElement("#clear-features").addEventListener("click", () => {
+  for (const { button } of choices)
+    button.setAttribute("aria-pressed", "false");
+  update();
+});
+update();
+filters.hidden = false;
+</script>
+
+<style>
+.heading {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.heading p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+#filters {
+  border-top: 2px solid var(--ink);
+}
+details {
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  padding: 0.6rem 0.25rem;
+  cursor: pointer;
+}
+summary strong {
+  font: bold 1.12rem var(--serif);
+}
+.selection {
+  color: var(--cinnabar);
+  font-size: 0.85rem;
+  margin-inline-start: 0.5rem;
+}
+.options,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.options {
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem 0 0.85rem;
+  border: 0;
+}
+button {
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.actions button,
+.actions a {
+  background: none;
+  border: 0;
+  padding: 0.6rem 0.25rem;
+  color: var(--cinnabar);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.options button[aria-pressed="true"] {
+  background: var(--cinnabar);
+  color: var(--paper);
+  border-color: var(--cinnabar);
+}
+.options button:disabled {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: default;
+}
+.options button:enabled:hover {
+  border-color: var(--cinnabar);
+}
+small {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78em;
+}
+.actions {
+  justify-content: space-between;
+}
+#results {
+  scroll-margin-top: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--ink);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.4rem clamp(0.85rem, 2vw, 1.65rem);
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .finder:has(#filters:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.5fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>

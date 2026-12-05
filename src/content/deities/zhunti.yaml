@@ -114,3 +114,9 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["厦门翔安已见准提阁安装近照，现行题签与不同臂数的当代供像仍待比对。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]
+features:
+  mount: [龙]
+  attributes: [莲花]
+  head: [宝冠]
+  face_body: [额上第三眼, 多臂]
+  hands: []

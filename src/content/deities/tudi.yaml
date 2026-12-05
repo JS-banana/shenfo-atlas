@@ -95,3 +95,9 @@ illustration:
   verified_features:
     - "白须笑面，戴圆帽坐木椅"
     - "观者左侧抓龙首杖，观者右侧托舟形元宝"
+features:
+  mount: []
+  attributes: [杖, 如意, 元宝]
+  head: [员外帽]
+  face_body: [红脸]
+  hands: []

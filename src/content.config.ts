@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { featureTerms } from "./lib/feature-terms";
 import { sourceReferences } from "./lib/source-references";
 import { hasMarkdownLink } from "./lib/topic-links";
 
@@ -95,6 +96,13 @@ const deities = defineCollection({
         key_tells: strings.length(3, "识别口诀必须正好 3 条"),
       }),
       variants: z.array(z.object({ name: text, notes: linkText })).default([]),
+      features: z.strictObject({
+        mount: z.array(z.enum(featureTerms.mount)),
+        attributes: z.array(z.enum(featureTerms.attributes)),
+        head: z.array(z.enum(featureTerms.head)),
+        face_body: z.array(z.enum(featureTerms.face_body)),
+        hands: z.array(z.enum(featureTerms.hands)),
+      }),
       where_found: z.array(z.object({ hall: text, position: text })).min(1),
       groups: strings.default([]),
       roles: text.optional(),

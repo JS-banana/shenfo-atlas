@@ -76,3 +76,9 @@ sources:
     supports: ["identity","where_found","roles"]
 confidence: "high"
 open_questions: []
+features:
+  mount: []
+  attributes: [笏板]
+  head: [冕冠]
+  face_body: []
+  hands: []

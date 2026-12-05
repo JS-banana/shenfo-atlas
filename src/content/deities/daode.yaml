@@ -149,3 +149,9 @@ illustration:
   verified_features:
     - "白发长须，着宽袖道袍端坐木椅"
     - "双手握同一柄长柄宽扇"
+features:
+  mount: []
+  attributes: [扇子, 太极图, 拂尘]
+  head: [道冠]
+  face_body: []
+  hands: []

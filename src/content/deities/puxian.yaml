@@ -112,3 +112,9 @@ illustration:
   verified_features:
     - "骑六牙白象"
     - "观者左侧举空掌向外，观者右侧托长方经盒"
+features:
+  mount: [白象]
+  attributes: [莲花, 如意, 经书经盒或书卷]
+  head: [宝冠]
+  face_body: []
+  hands: []

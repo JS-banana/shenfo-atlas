@@ -79,3 +79,9 @@ sources:
     supports: ["variants","recognition.mount"]
 confidence: "high"
 open_questions: []
+features:
+  mount: [猪]
+  attributes: [杵, 日月轮]
+  head: [宝冠, 道冠]
+  face_body: [额上第三眼, 多面, 多臂]
+  hands: []

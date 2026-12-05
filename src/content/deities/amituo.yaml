@@ -147,3 +147,9 @@ illustration:
   verified_features:
     - "赤足立于浅绛莲座"
     - "观者左侧垂手向前开掌，观者右侧手托小莲台"
+features:
+  mount: []
+  attributes: [莲台]
+  head: [螺发肉髻]
+  face_body: []
+  hands: [双手合放膝前, 垂手向前摊掌]
