@@ -90,6 +90,31 @@ sources:
 confidence: "medium"
 open_questions:
   - "悬空寺三教殿两侧主像的现场题签、孔子像的冠饰和持物仍待清晰近照。"
+images:
+  main:
+    file: ../../assets/photos/kongzi/shanghang.jpg
+    page_url: https://www.shanghang.gov.cn/zjsh/rwls/201709/t20170908_872547.htm
+    image_url: https://www.shanghang.gov.cn/zjsh/rwls/201709/W020180530345098496811.jpg
+    credit: 上杭县人民政府（页面供图，摄影者未署）
+    source: 上杭县人民政府
+    license: 未标开放图像许可
+    location_or_object: 福建上杭孔庙孔子铜像
+    target_in_frame: 画面中央，从下向上仰摄
+    verified_features:
+    - 宽袍高束袖
+    - 须发及胸前拱手
+    - 照片只见上半身至衣裙，脚不入画
+    notes: 上杭县孔庙导览正文记有孔子铜像及胸前拱手。配图无独立图注，具体拍摄位置未核。图像授权未标明。
+  detail: []
+  history: []
+illustration:
+  file: "../../assets/illustrations/kongzi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "方折儒巾、深色宽袖、长须"
+    - "立姿，双手在胸前拱手，观者左侧的手覆在另一手上"
 features:
   mount: []
   attributes: [笏板]

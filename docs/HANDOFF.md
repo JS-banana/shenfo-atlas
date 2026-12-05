@@ -1,31 +1,35 @@
-# 交接（2026-12-05，第二次）
+# 交接（2026-12-06）
 
 新会话从这里开始。先读 `AGENTS.md`（会自动加载）、`docs/PLAN.md`（任务看板、决策记录）、`docs/agents/dispatch.md`（派活和验收方法），再按下面的"下一步"推进。
 
 ## 当前状态
 
-- 阶段：M0 完成；M1 只剩 F2（进行中）；M2 骨架和代码复审完成；M4 已入库 31 张 P0 识别插画并接入站点（`ff42465`），剩 18 个 P1；M3 拆成 A/B/C 三片，A 进行中。
+- 阶段：M0、M1、M2 完成。M4：49 张识别插画全部入库，31 个 P0 已接入站点，18 个 P1 正在接入（M4-C）。M3：A 认一尊已上线（`/find/`），B 进行中，C 待派。
 - 仓库：`main` 分支，本地提交，未推送。`pnpm dev` 即可本地预览。
-- 内容：49 个条目、8 篇专题，**以 `src/content/` 为准**。31 个 P0 都有实拍图和识别插画；18 个 P1 两样都没有。
-- 画风：**只用 A 白描淡彩识别插画**，神像页主图和列表卡片共用；Q 版封面图已取消（作者 2026-12-05 决定）。规范 `docs/design/art-style.md`。
+- 画风：只用 A 白描淡彩识别插画，神像页和列表卡片共用（作者 2026-12-05 决定取消 Q 版封面）。
+- 验收记录：`docs/research/review-m1.md`（含 F2）、`review-m2.md`、`review-m3.md`、`review-m4.md`。
 
 ## 进行中的任务
 
 | 任务 | 执行 | 位置 | 输出 |
 | --- | --- | --- | --- |
-| M1-F2 东方三圣复核 + F1 待证项 | Codex sol xhigh（联网） | `.worktrees/m1-f2`，不提交 | `/tmp/temple-research/out/m1-f2.result.md` |
-| M3-A 特征反查 | Codex astra xhigh | `.worktrees/m3-a`，不提交 | `/tmp/temple-research/out/m3-a.result.md` |
+| M4-C P1 插画与实拍接入 | Codex sol high | `.worktrees/m4-c`，不提交 | `/tmp/temple-research/out/m4-c.result.md` |
+| M3-B 组合排位与寺观动线 | Codex astra xhigh | `.worktrees/m3-b`，不提交，不改条目 YAML | `/tmp/temple-research/out/m3-b.result.md` |
 
-两者都在 Claude Code 后台运行（`run-agent.sh`）。会话断了的话，进程可能还在：`ps aux | grep "codex exec"` 确认；已结束就直接读输出文件验收。
+都在 Claude Code 后台跑（`run-agent.sh`）。会话断了的话：`ps aux | grep "codex exec"` 看进程是否还在；已结束就读输出文件验收。
 
 ## 下一步
 
-1. **验收 F2**：读报告 `docs/research/review-m1-f2.md`（在 F2 worktree 里），抽查东方三圣的来源。合并前在 main 的新 schema 下重跑 `pnpm verify`（M4-I 收紧了校验：文本字段不能有 Markdown 链接，trivia/disputes 的来源必须在本条 sources 里），不过就写返工单续接同一会话。
-   - **追加给 F2 的返工**：一佛二弟子的左右。`buddha-groups.md` 和 `jiaye-anan` 按慈山寺导览换算写"迦叶 → 释迦 → 阿难"（观者视角），但条目里两张实拍（长沙洪山寺、上博北宋像）都是观者左阿难、右迦叶。见 `docs/research/review-m4.md` 问题 2。若结论是迦叶在观者左为通例，`jiaye-anan` 插画要重画。
-2. **验收 M3-A**：重点逐条核对特征标注表（每个标注都要能在条目 recognition 里找到依据），截图在沙盒外补跑（Playwright 1.64.0，见 `review-m4.md` 的 M4-I 一节）。F2 和 M3-A 都改条目 YAML，后合并的那个可能要解冲突。
-3. **M4-B**：18 个 P1 识别插画。F2 合并后派。先联网补每尊 1–3 张参考实拍图（记录来源），再按规范出图。`docs/research/illustrations-p0/README.md` 末尾有 P1 风险清单（准提、斗姆、太乙的臂数首数最高风险）。派活单照 `docs/tasks/m4-a-illustrations-p0.md` 改写。
-4. **M3-B → M3-C**：派活单已写（`docs/tasks/m3-b-*.md`、`m3-c-*.md`），按顺序在前一片合并后派，派前填工作区路径和 sha，并改成"不提交、列出提交拆分"。
-5. M2-R1 转来的 404 页和 favicon 放到 M5。
+1. **验收 M4-C**：逐条看实拍选用表（选图按画质和定名依据，授权未标明不是排除理由），抽看几张照片；核对 18 条 `illustration` 和新增的 `features`。沙盒外重跑 `pnpm verify`，截图看 P1 神像页和列表。按报告的提交拆分提交、合并。
+2. **验收 M3-B**：核对每个组合的排位和专题一致（观者视角）；示意图截图（Playwright 1.64.0 CLI，或 ego-browser 点击走查）。
+3. **派 M3-C 本命佛**：派活单 `docs/tasks/m3-c-benmingfo.md`，派前填工作区和 sha，改成"不提交、列出提交拆分"。
+4. **M5 准备**：404 页、favicon（M2-R1 转来）；部署平台和内容许可等作者定。
+
+## 经验（详见 `docs/agents/dispatch.md`）
+
+- Codex 沙盒写不了 `.git`：派活单写"不提交"，统筹方验收后按报告拆分提交。
+- 手动续接 Codex 会话要加 `--skip-git-repo-check`，沙盒和联网用 `-c` 传。
+- 产品层面的取舍（如反查词表、排位取舍规则）直接写进派活单，别让执行方从原则推导。
 
 ## 等作者决定的事
 

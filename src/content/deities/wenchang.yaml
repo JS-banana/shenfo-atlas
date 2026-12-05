@@ -64,6 +64,44 @@ sources:
     supports: ["identity","where_found","folk_prayers"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/wenchang/ntm-sitting.jpg
+    page_url: https://collections.culture.tw/ntm_collectionsweb/Collection?GID=MPMWMSM8ME
+    image_url: https://collections.culture.tw/ntm_collectionsweb/Image?Size=640&FileName=5EK857MR5O5JM1KCM7KP0SMA0V0GM60VKP5JK50N5Y5F53M75IK75C
+    credit: 国立台湾博物馆
+    source: 国立台湾博物馆典藏查询资讯系统
+    license: 仅限公开浏览
+    location_or_object: 文昌帝君坐像，AH001118
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 冠帽、端坐、文官长袍
+    - 手在膝或座边
+    - 座旁雕饰，无清楚直笏
+    notes: 馆方标题及藏号定名。双手靠近膝部或座边，照片中未见明确直笏。
+  detail: []
+  history:
+  - file: ../../assets/photos/wenchang/nmth-carved.jpg
+    page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0358&a=132
+    image_url: https://collections.culture.tw/files/11/JPG640/20170010358_I001.JPG
+    credit: 国立台湾历史博物馆
+    source: 国立台湾历史博物馆典藏网
+    license: CC BY-NC（台湾文化部典藏网同馆藏号标示）
+    location_or_object: 木雕文昌帝君像，2017.001.0358
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 深色高帽、短须、坐姿
+    - 自身右侧手势靠近腹前，左袖垂下
+    - 袍上残留蓝色彩绘
+    notes: 馆方题名与标尺上藏号一致，图像限非商业使用。
+illustration:
+  file: "../../assets/illustrations/wenchang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "戴短翅上弯的黑幞头，短须素袍，坐木椅"
+    - "观者左侧的手空手按膝，观者右侧的手靠扶手垂下"
 features:
   mount: [马]
   attributes: [笏板]

@@ -90,6 +90,45 @@ sources:
     supports: ["where_found"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/yaowang/yulong-zhenhu.jpg
+    page_url: https://www.nmtcm.cn/collection_detail/32.html
+    image_url: https://www.nmtcm.cn/Uploads/Picture/2021/10/21/s6170e729cc2a2.jpg
+    credit: 国家中医药博物馆供图，藏于北京御生堂中医药博物馆
+    source: 国家中医药数字博物馆
+    license: All Rights Reserved（网站）
+    location_or_object: 医龙针虎药王木雕像
+    target_in_frame: 中部龛内中央坐者为孙思邈
+    verified_features:
+    - 龛形雕件、中央坐姿医者
+    - 雕件下方可辨卧虎，上及侧缘有龙形雕饰
+    - 医针细节在此图未核清
+    notes: 馆方题名和正文点名孙思邈，卧虎和龙形雕饰可见。
+  detail: []
+  history:
+  - file: ../../assets/photos/yaowang/wudang-sun.jpg
+    page_url: https://www.wudangmuseum.com/index/Article/show/id/45/cat_id/11
+    image_url: http://www.wudangmuseum.com/public/upload/201203/2012032917230120302.jpg
+    credit: 海月、韩继斌（原文合署图文）
+    source: 武当山博物馆
+    license: 未标开放图像许可
+    location_or_object: 铜铸鎏金孙思邈坐像
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 戴冠长须
+    - 正面坐像、宽袍和双足
+    - 像旁无龙、虎
+    notes: 武当山博物馆新闻图注定名为孙思邈。这件铜像两侧未见龙虎，图像授权未标明。
+illustration:
+  file: "../../assets/illustrations/yaowang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "银须医者端坐低石座"
+    - "观者左侧座旁伏虎，观者右侧座旁盘龙"
+    - "观者左侧的手拇指、食指捏针，观者右侧的手搭在龙头上"
 features:
   mount: [虎, 龙]
   attributes: [医针]

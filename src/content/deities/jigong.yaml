@@ -64,6 +64,32 @@ sources:
     supports: ["recognition","where_found"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/jigong/miaotian.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg
+    image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg/1920px-%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg
+    credit: 紀橋
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台中妙天宫济公像
+    target_in_frame: 观者偏右前景之笑相立像
+    verified_features:
+    - 笑貌、旧僧帽和宽大拼色外袍
+    - 举起的一手持深色扇状物
+    - 下半身被供物遮蔽，葫芦无法确认
+    notes: 依据文件标题、寺庙分类和地点定名。构图偏侧，脚及部分持物被供物遮挡。
+  detail: []
+  history: []
+illustration:
+  file: "../../assets/illustrations/jigong.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "戴尖破僧帽，穿补丁长袍"
+    - "观者左侧的手握有缺口的蒲扇"
+    - "观者右侧的手握双腹葫芦"
 features:
   mount: []
   attributes: [扇子, 葫芦]

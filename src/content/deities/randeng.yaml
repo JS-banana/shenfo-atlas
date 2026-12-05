@@ -112,6 +112,44 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["广东陆丰清云山定光寺的现供像、具体殿名和题签需正面照确认。","台湾已核惠中寺一像两画，仍待有题签或正式图录的当代三尊造像整坛。"]
+images:
+  main:
+    file: ../../assets/photos/randeng/deji.jpg
+    page_url: https://www.dejiart.com/digital_library/liujintongrandengfuzuoxiang/
+    image_url: https://www.dejiart.com/wp-content/uploads/2025/07/QW-116-3-01-1.jpg
+    credit: 德基艺术博物馆
+    source: 德基艺术博物馆
+    license: 未标开放图像许可
+    location_or_object: 明早期鎏金铜燃灯佛坐像
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 螺发、塔形肉髻与顶珠
+    - 右肩袒露，结跏趺坐束腰莲台
+    - 自身右手（观者左侧）抬掌，自身左手（观者右侧）仰置腹前，双手无持物
+    notes: 馆藏页标名并说明无畏印与禅定印，图像授权未标明。
+  detail: []
+  history:
+  - file: ../../assets/photos/randeng/met-xinjiang.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:MET_DP269544.jpg
+    image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/MET_DP269544.jpg/960px-MET_DP269544.jpg
+    credit: 大都会艺术博物馆
+    source: Wikimedia Commons
+    license: CC0（大都会艺术博物馆开放获取）
+    location_or_object: 新疆 6–7 世纪灰泥浮雕《肩部放焰的燃灯佛》，30.32.43
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 佛陀坐姿、佛衣与肉髻轮廓
+    - 双肩火焰轮廓及围绕坐像的背板
+    notes: 馆方定名的实物照。双肩放焰是此件早期浮雕的图式特征。
+illustration:
+  file: "../../assets/illustrations/randeng.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "螺发、塔形肉髻与顶珠"
+    - "袒一肩披袈裟，结跏趺坐低莲座"
+    - "观者左侧的手空手举掌，观者右侧的手在腹前仰掌空托"
 features:
   mount: []
   attributes: []
