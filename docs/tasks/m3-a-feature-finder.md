@@ -8,15 +8,16 @@
 
 ## 工作区
 
-- 工作树 `.worktrees/<名>`，分支 `feat/m3-find`，基于 `main`（统筹方派活时填写实际路径和 sha）。只在这里改动。
-- 沙盒里写不了 `.git`：提交失败时，在 `.scratch/` 下用独立的 `GIT_DIR` 做提交并导出 bundle（`git bundle create .scratch/m3-find.bundle main..HEAD`），或者不提交、在报告里列出建议的提交拆分。
+- 工作树 `.worktrees/m3-a`，分支 `feat/m3-find`，基于 `main` `8705351`。依赖已装好。只在这里改动。
+- 沙盒里写不了 `.git`：**不要提交**，改动留在工作区，报告里列出建议的提交拆分（每个提交只做一件事），由统筹方提交。
+- 并行：另一个 Agent 在 `.worktrees/m1-f2` 改条目的文字（`where_found`、`disputes`、`sources` 等）。你给条目加的新字段**一律追加在 YAML 文件末尾**，不要动其他字段，减少合并冲突。
 - 不推送；不写工作树以外的位置（构建缓存、pnpm store、临时目录除外）；不改 CLI 配置；不全局安装软件。不要再把任务转派给其他 Agent。
 
 ## 先读
 
 - `AGENTS.md`（内容规则、图片规则、**工程约定**）、`CONTEXT.md`（术语："识别特征"）
 - `docs/PLAN.md`："用户的三个时刻""MVP 页面"第 3 条
-- 现有代码：`src/content.config.ts`、`src/lib/`、`src/components/DeityCard.astro`、`src/pages/deities/`、`src/layouts/SiteLayout.astro`
+- 现有代码：`src/content.config.ts`、`src/lib/`、`src/components/DeityCard.astro`、`src/pages/deities/`、`src/layouts/SiteLayout.astro`。卡片的主视觉（识别插画 → 实拍 → 无图）由 `src/lib/main-visual.ts` 决定，反查结果直接复用卡片组件；`docs/research/review-m2.md`、`review-m4.md` 记录了最近两轮的结构调整
 - 49 个条目 `src/content/deities/*.yaml` 的 `recognition` 和 `variants`
 
 ## 1. 特征词表与条目标注
@@ -54,6 +55,6 @@
 - 截图：`/find/` 在 390px 和 1280px 宽，各截"未选择"和"选了 2 个特征"两种状态，存 `.scratch/screenshots/`。沙盒里浏览器起不来就跳过截图，在报告里说明，由统筹方补跑。
 - 检查跑出的失败要如实报告：写出命令和输出，能修的修，修不了的说明原因。
 
-## 提交与报告
+## 报告
 
-Conventional Commits，一个提交只做一件事（如：schema 与词表、条目标注、反查逻辑与测试、页面）。报告用中文：完成情况、词表全表、完整标注表、`pnpm verify` 摘要、改动文件清单、你做的取舍、剩余问题。
+建议的提交拆分按 Conventional Commits，一个提交只做一件事（如：schema 与词表、条目标注、反查逻辑与测试、页面）。报告用中文：完成情况、词表全表、完整标注表、`pnpm verify` 摘要、改动文件清单、你做的取舍、剩余问题。
