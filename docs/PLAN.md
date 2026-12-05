@@ -2,7 +2,7 @@
 
 英文名：Shenfo Atlas — A Field Guide to Chinese Temple Deities（仓库名 `shenfo-atlas`）
 
-> 当前阶段：**M0 已完成**；**M1** 基本完成（R1、F1、S1 已完成，S1 待作者确认，F2 待派）；**M2-A 站点骨架**已合并，条目从此以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
+> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线；下一步 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
 
 ## 定位
 
@@ -95,16 +95,16 @@
 | M4-C | P1 插画接入条目、按画质选入参考实拍、补漏标的反查特征 | Codex sol high | ✅ 完成，已验收合并（32 张实拍入选；P1 实拍偏小，待补高清） | `tasks/m4-c-p1-visuals.md` | `src/content/`、`src/assets/photos/`、`research/review-m4.md` |
 | M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | ✅ 完成，三轮返工后验收并合并（`d106159`），87 词 | `tasks/m3-a-feature-finder.md` | `src/`、`research/review-m3.md` |
 | M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | ✅ 完成，一轮小返工后验收合并（`6ceb755`） | `tasks/m3-b-groups-layouts.md` | `src/`、`research/review-m3.md` |
-| M3-C | 本命佛查询页 | Codex sol high | 🔄 进行中（`.worktrees/m3-c`，不提交） | `tasks/m3-c-benmingfo.md` | — |
+| M3-C | 本命佛查询页 | Codex sol high | ✅ 完成，一次验收通过并合并（`2ab9108`） | `tasks/m3-c-benmingfo.md` | `src/`、`research/review-m3.md` |
 
 ## 里程碑
 
-- **M0 资料研究**（进行中）：见任务看板。
-- **M1 复核定稿**：处理 `research/review-m0.md` 里的验收问题 → GLM 独立复核 → 疑点交给 DeepSeek/Codex 补证 → 统筹抽检 → 作者定封面图卡通程度 → 写出插画与封面图的画风规范，试画约 10 尊检验一致性。
-- **M2 站点骨架**：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
-- **M3 核心体验**：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
-- **M4 图片入库**：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链。
+- **M0 资料研究**（✅ 完成）：见任务看板。
+- **M1 复核定稿**（✅ 完成）：处理 `research/review-m0.md` 里的验收问题 → GLM 独立复核 → 疑点交给 DeepSeek/Codex 补证 → 统筹抽检 → 作者定封面图卡通程度 → 写出插画与封面图的画风规范，试画约 10 尊检验一致性。
+- **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
+- **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
+- **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
+- **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链；404 页和 favicon（M2-R1 转来）；上线前做一轮全站走查和换模型家族的代码复审。
 
 ## 决策记录
 
