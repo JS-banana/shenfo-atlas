@@ -23,11 +23,11 @@ variants:
     notes: "元代广胜下寺壁画有日月菩萨及成组的武士，中心药师并不靠手托药钵定名。"
 where_found:
   - hall: "药师殿"
-    position: "可作独尊或东方三圣中尊。"
+    position: "可作独尊或东方三圣中尊。面向三圣时，通例是月光菩萨在左、药师佛居中、日光菩萨在右（观者视角）。嘉义九华山地藏庵六楼药师殿的正面照可见两尊手中圆轮的“月”“日”字。"
   - hall: "大雄宝殿"
     position: "横三世佛中的东方佛。北京大觉寺大雄宝殿以释迦佛自身定位，香港慈山寺导览依入殿所见列名，两处药师佛均在右侧（观者视角）。殿宇坐向不同，左右也可能不同。"
   - hall: "大同华严寺药师殿、浙江天台国清寺药师殿"
-    position: "两殿均有东方三圣，中供药师佛。大同华严寺整龛照片及分尊图注可核左右两位日月光。"
+    position: "两殿均有东方三圣，中供药师佛。大同华严寺报道的分尊图注和同页所摄说明牌给出的方位不同，两侧像的身份仍待现场核对。"
 groups: ["东方三圣","横三世佛"]
 roles: "在东方净土教化众生；药师法门强调十二大愿及对身心困苦的济护。"
 folk_prayers: "民俗说法。常为病者、长辈祈求康宁，也可见为平安与长寿而礼拜。"
@@ -39,7 +39,13 @@ cross_tradition: null
 trivia:
   - text: "广胜下寺元代药师壁画保留了佩日月标志的两位菩萨，现由大都会艺术博物馆收藏。"
     source: "s6"
-disputes: []
+disputes:
+  - topic: "大同华严寺药师殿两侧像的题名"
+    views:
+      - view: "现场说明牌的英文以药师佛自身分侧，换算为月光在左、日光在右（观者视角）。"
+        source: "s13"
+      - view: "中国网把观者左侧的坐像照片标为日光、观者右侧标为月光。照片未见可独立判读的日月标记或题签。"
+        source: "s13"
 sources:
   - id: "s1"
     title: "《药师琉璃光如来本愿功德经》（大正藏 T0450，CBETA）"
@@ -102,17 +108,27 @@ sources:
     tier: A
     supports: ["where_found","groups"]
   - id: s13
-    title: "中国网《大同华严寺药师殿》，殿内合照和分尊图注"
+    title: "中国网《大同华严寺药师殿》，合照、分尊图注与现场说明牌"
     url: "https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm"
     tier: B
-    supports: ["where_found","groups"]
+    supports: ["where_found","groups","disputes"]
   - id: s14
     title: "天台山景区《药师殿》，国清寺"
     url: "https://www.ttsly.com.cn/scenicdetail.jspx?id=60"
     tier: A
     supports: ["where_found","groups"]
+  - id: s15
+    title: "丁福保《佛学大辞典》〈药师三尊〉"
+    url: "https://zh.wikisource.org/zh-hans/%E4%BD%9B%E5%AD%B8%E5%A4%A7%E8%BE%AD%E5%85%B8/%E8%97%A5%E5%B8%AB%E4%B8%89%E5%B0%8A"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s16
+    title: "杭州灵隐寺《丛林系列（7）》，药师殿东方三圣"
+    url: "https://www.lingyinsi.org/detail_128_14533.html"
+    tier: B
+    supports: ["where_found","groups"]
 confidence: "high"
-open_questions: []
+open_questions: ["大同华严寺药师殿的两尊菩萨仍待可辨日月标记、像前题签或寺方逐尊指认。"]
 images:
   main:
     file: ../../assets/photos/yaoshi/main.jpg

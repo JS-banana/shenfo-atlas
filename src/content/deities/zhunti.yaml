@@ -26,6 +26,10 @@ where_found:
     position: "嘉义半天岩紫云寺列有准提供奉；一般汉传佛寺的殿位缺少两份独立资料。"
   - hall: "大毘卢寺真言殿"
     position: "台北文山区大毘卢寺真言殿（四楼）供准提菩萨，与其他密教尊像同殿。"
+  - hall: "福建厦门翔安鸿石岩准提寺准提阁"
+    position: "2010年的开光报道可定位到准提阁。造像制作方的安装近照可见准提像正面额间第三眼、胸前结印与多臂。"
+  - hall: "福建厦门翔安鸿石岩准提寺大雄宝殿"
+    position: "当地《兴建大雄宝殿碑志》记殿内有准提菩萨、三宝佛祖和地藏王菩萨造像。"
 groups: ["胎藏界曼荼罗遍知院（部分图式）","观音诸尊（部分传统）"]
 roles: "构成汉传陀罗尼修持的尊格之一；佛母是宗教尊称。"
 folk_prayers: "民俗说法。有人为健康、家宅平安礼拜，祈愿说法随宫庙而变。"
@@ -93,5 +97,20 @@ sources:
     url: "https://abtemple.org/index.php?information_id=9&route=information/information&store=2"
     tier: B
     supports: ["where_found"]
+  - id: s10
+    title: "《大公报》〈厦门翔安准提寺准提阁举行佛像开光法会〉"
+    url: "https://www.tkww.hk/epaper/view/newsDetail/1372974054969053184.html"
+    tier: B
+    supports: ["where_found"]
+  - id: s11
+    title: "大庄严佛像〈厦门翔安准提寺圣像〉，制作方标名及安装近照"
+    url: "https://www.fjfoxiang.com/a/871.html"
+    tier: C
+    supports: ["where_found","variants"]
+  - id: s12
+    title: "翔安鸿山岩《兴建大雄宝殿碑志》（银同文研社照片）"
+    url: "https://yt-cs.com/uploads/20230201/a504b2394ec0d4bc0dfc2615c1581beb.jpg"
+    tier: A
+    supports: ["where_found"]
 confidence: "medium"
-open_questions: ["台湾已见两处供奉，仍缺大陆有题签的当代在位像及不同臂数的当代对照。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]
+open_questions: ["厦门翔安已见准提阁安装近照，现行题签与不同臂数的当代供像仍待比对。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]

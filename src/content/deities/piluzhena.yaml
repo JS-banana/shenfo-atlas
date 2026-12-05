@@ -28,6 +28,10 @@ where_found:
     position: "华严三圣中尊。杭州灵隐寺华严殿及飞来峰第003龛为普贤、毗卢遮那、文殊（从左到右，观者视角）；两处资料均按佛自身分胁侍。"
   - hall: "大雄宝殿"
     position: "有三身像时，通常居中代表法身；亦见主尊释迦配文殊、普贤的近似组合。"
+  - hall: "山西太原多福寺大雄宝殿"
+    position: "明代三身佛，西为释迦牟尼（应身）、中为毗卢遮那（法身）、东为卢舍那（报身）。殿坐北朝南，入殿面北看，依次从左到右（观者视角）。"
+  - hall: "山西洪洞广胜上寺毗卢殿"
+    position: "论文图1.1有三尊正面照。正面佛坛中为毗卢遮那，正文按方位注明东为卢舍那、西为释迦牟尼。"
   - hall: "山西五台南禅寺大佛殿"
     position: "按论文图3.5的正面照，文殊、释迦、普贤从左到右（观者视角）。此殿以释迦为中尊，可见两侧坐骑与灵隐寺华严殿排法不同。"
 groups: ["华严三圣","三身佛","密教曼荼罗诸尊"]
@@ -112,6 +116,21 @@ sources:
     url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D01813220.pdf#page=29"
     tier: A
     supports: ["where_found","disputes"]
+  - id: s12
+    title: "柴泽俊、贺大龙《山西佛寺壁画》，多福寺大雄宝殿一节"
+    url: "https://dokumen.pub/1nbsped-9787501018956.html"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s13
+    title: "陈俊吉〈辽代朝阳北塔天宫出土银椁三身佛造像探讨〉，第51页"
+    url: "https://www.hcu.edu.tw/upload/userfiles/436650DB9FC648D783CDF0FEAACE0321/files/39-2%E8%97%9D%E8%A1%93%E5%B0%88%E8%BC%AF%EF%BC%9A%E9%99%B3%E4%BF%8A%E5%90%89-%E9%81%BC%E4%BB%A3%E6%9C%9D%E9%99%BD%E5%8C%97%E5%A1%94%E5%A4%A9%E5%AE%AE%E5%87%BA%E5%9C%9F%E9%8A%80%E6%A3%BA%E4%B8%89%E8%BA%AB%E4%BD%9B%E9%80%A0%E5%83%8F%E6%8E%A2%E8%A8%8E.pdf#page=17"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s14
+    title: "山西大学藏《论广胜寺毗卢殿彩塑背光艺术》，图1.1及其后释文"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D01139029.pdf#page=16"
+    tier: A
+    supports: ["where_found","groups"]
 confidence: "high"
 open_questions: []
 images:

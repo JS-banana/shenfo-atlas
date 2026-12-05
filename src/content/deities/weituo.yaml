@@ -28,6 +28,8 @@ where_found:
     position: "部分寺院与伽蓝安在两侧。"
   - hall: "武汉归元禅寺韦驮殿"
     position: "韦驮与关羽伽蓝同在一殿。两侧位置按该殿导览和题签辨认；灵隐寺资料也记大雄宝殿东西两侧安置两位护法的做法。"
+  - hall: "台湾云林斗六湖山寺圆通宝殿入口"
+    position: "面向殿门，门旁浮雕为伽蓝在左、韦陀在右（观者视角）。可用正面照把《云林文献》图15、16的门框和飞天纹样对到各侧。"
 groups: ["韦陀与伽蓝二护法"]
 roles: "护持佛法、护卫寺院与修行者。"
 folk_prayers: "民俗说法。可见希望道场和僧众安稳的礼拜；杵向用来表示能否挂单的流行说法，缺通行制度证据。"
@@ -84,6 +86,16 @@ sources:
     url: "https://lingyinsi.org/detail_128_13082.html"
     tier: B
     supports: ["where_found","groups"]
+  - id: s9
+    title: "《云林文献》第61辑，湖山寺大殿前护法图15、16"
+    url: "https://lib.ylccb.gov.tw/wSite/public/Data/f1660548624541.pdf#page=56"
+    tier: A
+    supports: ["where_found"]
+  - id: s10
+    title: "Outlookxp 摄《湖山寺正殿》，大殿入口正面照"
+    url: "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%B1%B1%E5%AF%BA%E6%AD%A3%E6%AE%BF.JPG"
+    tier: C
+    supports: ["where_found"]
 confidence: "high"
 open_questions: []
 images:
