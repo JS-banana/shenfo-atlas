@@ -28,6 +28,8 @@ where_found:
     position: "台湾日治时期真言宗传播的地方实例。瀑布旁的龛内石壁上浮雕站姿明王，持剑索，有火焰。"
   - hall: "大毘卢寺真言殿"
     position: "台北文山区大毘卢寺真言殿（四楼）有不动明王供像，与多位密教尊像同殿。"
+  - hall: "台湾屏东高树青龙山不动寺"
+    position: "当地道场供奉不动明王，创寺法师曾赴日本修学真言宗。是战后台湾另有名可查的密教供奉实例。"
 groups: ["五大明王"]
 roles: "以忿怒相表示调伏障碍、护持佛法；与大日如来联系密切。"
 folk_prayers: "民俗说法。可见祈求除障和平安；生肖酉鸡的配对见本命佛专题。"
@@ -79,8 +81,18 @@ sources:
     url: "https://abtemple.org/index.php?information_id=9&route=information/information&store=2"
     tier: B
     supports: ["where_found"]
+  - id: s8
+    title: "高庆礼〈佛教文化脉络中的“不动不异”〉，台湾战后不动明王信仰"
+    url: "https://religion.tcu.edu.tw/wp-content/uploads/2025/11/5-C2_%E9%AB%98%E6%85%B6%E7%A6%AE_%E4%BD%9B%E6%95%99%E6%96%87%E5%8C%96%E8%84%88%E7%B5%A1%E4%B8%AD%E7%9A%84%E3%80%8C%E4%B8%8D%E5%8B%95%E4%B8%8D%E7%95%B0%E3%80%8D.pdf#page=15"
+    tier: A
+    supports: ["where_found"]
+  - id: s9
+    title: "惟励法师《不动明王信仰》自述及青龙山不动寺简介（法尔辞库转载）"
+    url: "https://dharmazen.org/X1Chinese/D45Dictionary/D02SamGrha001/D02SamGrhaData0009.htm"
+    tier: B
+    supports: ["where_found"]
 confidence: "medium"
-open_questions: ["仍缺大陆汉传寺院与台湾第二处有题签的不动明王供像，北投例属于日治真言宗石刻。","近现代实例的色相和发式仍待核对，勿直接套用日本不动像。"]
+open_questions: ["屏东不动寺殿内题签、供像色相和发式仍待核对；大陆当代汉传寺院的固定供像尚缺有殿名的实证。"]
 images:
   main:
     file: ../../assets/photos/budongmingwang/main.jpg
