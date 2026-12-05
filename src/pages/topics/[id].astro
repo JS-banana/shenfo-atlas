@@ -21,6 +21,13 @@ const { Content } = await render(topic);
       <a href="/#topics"><span aria-hidden="true">←</span> 寺观专题</a>
       <h1>{title}</h1>
       <span>{traditionNames[tradition]} · 专题</span>
+      {topic.id === "benmingfo" && (
+        <p class="query">
+          <a href="/benmingfo/">
+            按生肖查本命佛 <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )}
     </header>
     <div class="prose"><Content /></div>
   </article>
@@ -46,6 +53,12 @@ h1 {
 header > span {
   color: var(--cinnabar);
   font-size: 0.88rem;
+}
+.query {
+  margin-top: 0.55rem;
+}
+.query a {
+  color: var(--cinnabar);
 }
 .prose :global(p),
 .prose :global(ul),
