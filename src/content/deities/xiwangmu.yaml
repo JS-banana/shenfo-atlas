@@ -66,6 +66,32 @@ sources:
 confidence: "medium"
 open_questions:
   - "大陆与台湾在位像的王母冠式、持物和典型配祀缺足量独立照片；汉代画像不用于推定当代塑像。"
+images:
+  main:
+    file: ../../assets/photos/xiwangmu/nmth-jinmu.jpg
+    page_url: https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMTA4Ng%3D%3D&SYSUID=11
+    image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=11&IMG=KWK851M10IM6MRKN56MSM706M6MZM7MWMRMJ06MW09MHMYMSKY58KKMJMHM4MP5TM9KM5SKXMCMHMHMXMEMFM5MI5TM6ML5OMGKL0TMCMWMJM1MZMSM3MAKHK6MHMZKX04MR0V0OMAKQMQMLM2MS5V0IM4MG0GME0EMYMA04M4MG0GMW&TEXT=K7KG575Y&FROM=5YKK57
+    credit: 国立台湾历史博物馆
+    source: 台湾文化部典藏网
+    license: 仅限公开浏览
+    location_or_object: 木雕瑶池金母像，2017.001.1086
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 圈背椅、脚几、长裙云肩
+    - 冠两侧垂饰，凤翅依馆方描述确认
+    - 双手交握隐藏在宽袖间
+    notes: 馆方定名为瑶池金母。现存冠顶磨损，凤翅据馆方描述辨识。
+  detail: []
+  history: []
+illustration:
+  file: "../../assets/illustrations/xiwangmu.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "横展凤冠，耳侧有凤翅装饰"
+    - "披云肩，坐圈背椅，脚下有脚几"
+    - "双手交收于腹前宽袖中"
 features:
   mount: [狐狸, 兔子, 三足鸟]
   attributes: [蟠桃]

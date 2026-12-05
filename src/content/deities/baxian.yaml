@@ -71,6 +71,59 @@ sources:
 confidence: "medium"
 open_questions:
   - "八仙群像的殿内陈设、装饰位置及吕祖有无剑的现供像还缺大陆和台湾独立成组现场资料。"
+images:
+  main:
+    file: ../../assets/photos/baxian/three-gorges-ivory.jpg
+    page_url: https://www.3gmuseum.cn/web/article/1432473000642674688/web/content_1432473000642674688.html
+    image_url: https://www.3gmuseum.cn/stacteresource/30059/ORIGINAL/MEDIA/PICTURE/2025/7/22/95a373296cea4cd487433dcf06faeebf_wh1024x682.jpg
+    credit: 重庆中国三峡博物馆
+    source: 重庆中国三峡博物馆
+    license: 未标开放图像许可
+    location_or_object: 牙雕八仙
+    target_in_frame: 中间一列八件牙雕像，自左至右
+    verified_features:
+    - 八位全员披袍立姿
+    - 发式、冠饰和年龄各异
+    - 持物轮廓各异，浅雕小物无法逐一从本图核姓名
+    notes: 馆方题名确认八仙群像。浅雕小物难以逐件辨认，图像授权未标明。
+  detail: []
+  history:
+  - file: ../../assets/photos/baxian/th-ludongbin.jpg
+    page_url: https://collections.culture.tw/Object?RNO=MTk5NDAwMTA2OTQ%3D&SYSUID=107
+    image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=107&IMG=5TKDKW08M6M1MC5U5D0VM1MR0O0EMAM1M8MZMEMPMCMGM50451K6KCM7MZMKM4MP5SMUK55UKWM7M5MYM6MRMJ06MRKMMMMY59MK5SM2MS0TMRM6MCMQKMMQ5VKPMZ0E53M1M5MQMZM55SMYMJ04ME5V0RM6MB0IME0RMEM601MWMF0ZMD&TEXT=K7KG575Y&FROM=5YKK57
+    credit: 国史馆台湾文献馆
+    source: 台湾文化部典藏网
+    license: CC BY-NC（页面图片标示）
+    location_or_object: 木雕吕洞宾像，19940010694
+    target_in_frame: 中央单尊，侧面
+    verified_features:
+    - 长须道士、腰间佩剑
+    - 高举拂尘、另一侧近瓶
+    - 全身立像
+    notes: 馆方题名与动作说明明确，可见吕洞宾腰间佩剑及举起的拂尘。
+  - file: ../../assets/photos/baxian/dpm-hexian.jpg
+    page_url: https://www.dpm.org.cn/collection/sculpture/370842.html
+    image_url: https://ggzl-img.dpm.org.cn/ggbwg8/a0bb344137e24e8084bb8ea681eaf6fd.jpg
+    credit: 故宫博物院
+    source: 故宫博物院
+    license: 未标开放图像许可
+    location_or_object: 泥塑彩绘八仙之何仙姑像
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 成年女仙、过翘半凤冠与宫衣
+    - 衣袖交拢，主手和荷花在这个角度不清楚
+    - 清宫八仙庆寿剧目泥塑的一件
+    notes: 故宫藏品页题名明确，可辨何仙姑的冠式和宫衣。图像授权未标明。
+illustration:
+  file: "../../assets/illustrations/baxian.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "八位立像，按上三、中二、下三排列"
+    - "上排从观者左起可见背剑剑柄、铁拐与葫芦、芭蕉扇"
+    - "中排观者左抱渔鼓，观者右持莲花"
+    - "下排从观者左起可见花篮、横笛、两块拍板"
 features:
   mount: [驴]
   attributes: [剑, 杖, 扇子, 莲花, 瓶, 乐器, 笏板, 葫芦, 花篮, 拂尘]

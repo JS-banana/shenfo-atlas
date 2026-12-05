@@ -79,6 +79,45 @@ sources:
     supports: ["variants","recognition.mount"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/doumu/nmth-front.jpg
+    page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0083&a=132
+    image_url: https://collections.culture.tw/files/11/JPG640/20170010083_I001.JPG
+    credit: 国立台湾历史博物馆
+    source: 国立台湾历史博物馆典藏网
+    license: 仅限公开浏览（文化部同藏号页）
+    location_or_object: 木雕斗姥像，2017.001.0083
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 站姿、低莲座
+    - 左右外展多手；胸前主手各握一物
+    - 正中央面与旁侧头部轮廓
+    notes: 馆方定名说明记三头六臂，胸前两手持龙角、宝杵。上方的日月轮已缺损。
+  detail: []
+  history:
+  - file: ../../assets/photos/doumu/nmth-oblique.jpg
+    page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0083&a=132
+    image_url: https://collections.culture.tw/files/11/JPG640/20170010083_I009.JPG
+    credit: 国立台湾历史博物馆
+    source: 国立台湾历史博物馆典藏网
+    license: 仅限公开浏览（文化部同藏号页）
+    location_or_object: 木雕斗姥像，2017.001.0083 的斜上视角
+    target_in_frame: 中央单尊，从斜上方看臂与冠
+    verified_features:
+    - 多臂分层和肩旁出肢
+    - 主冠与侧首轮廓
+    - 若干手位持物已经佚失
+    notes: 同一馆藏木雕的斜上视角，可看清多臂从肩旁伸出的层次与侧首。
+illustration:
+  file: "../../assets/illustrations/doumu.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "一正面、两侧面，各戴一顶小道冠，共六臂"
+    - "上方两手托轮，观者左为日轮，观者右为有白月牙的月轮"
+    - "胸前两手持物，观者左为短宝杵，观者右为龙角"
 features:
   mount: [猪]
   attributes: [杵, 日月轮]

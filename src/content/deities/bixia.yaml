@@ -63,9 +63,35 @@ sources:
 confidence: "medium"
 open_questions:
   - "冠上是否必有凤饰、手部持物和现供面相需要独立实拍；不同文献所记铜像尺寸、侍者人数应逐件对应。"
+images:
+  main:
+    file: ../../assets/photos/bixia/nmth-front.jpg
+    page_url: https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMDk3Mw%3D%3D&SYSUID=11
+    image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=11&IMG=KQ51K8MCMFMJ06KH52M5MWMRM1MHMWMGMGMXM4MFMR0EM2M1KX5DKKMJMKM4MQKGKA59KQ59M4M7M8MJMHMWMIM7MTMSMBK8M45RMWMWM1M2MAMHMQ590VMO51MPMP5MM4MWMIMEM45909M4MSMM5U01MDMA0RME0EMYMR0WM4MG0GMA&TEXT=K7KG575Y&FROM=5YKK57
+    credit: 国立台湾历史博物馆
+    source: 台湾文化部典藏网
+    license: 仅限公开浏览
+    location_or_object: 木雕碧霞元君像，2017.001.0973
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 高髻与山形法冠轮廓
+    - 宽袖、长裙、端坐和耳饰
+    - 腹部巾帛内双手交握，现无可辨圭笏
+    notes: 馆方题名、藏号与造型说明吻合。木雕双手仍呈交握状，圭笏已失。
+  detail: []
+  history: []
+illustration:
+  file: "../../assets/illustrations/bixia.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "单髻，山形法冠有三个不等高的冠峰"
+    - "宽袖长裙，端坐低台"
+    - "双手收在腹前布帛下"
 features:
   mount: []
   attributes: [笏板]
-  head: []
+  head: [道冠]
   face_body: []
   hands: []

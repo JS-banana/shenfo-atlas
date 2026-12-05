@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import DeityCard from "../components/DeityCard.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { groupDeities } from "../lib/catalog";
+import { findDeities } from "../lib/feature-finder";
 import {
   featureGroups,
   featureHints,
@@ -14,6 +15,7 @@ const entries = groupDeities(await getCollection("deities")).flatMap(
   (division) => division.entries,
 );
 const index = entries.map(({ id, data }) => ({ id, features: data.features }));
+const { counts } = findDeities(index, []);
 const description =
   "看到什么就点什么，动物也看脚下、身旁和手里。点开候选神像可核对识别口诀。";
 ---
@@ -33,17 +35,19 @@ const description =
             <span class="selection" id={`selected-${group}`}></span>
           </summary>
           <fieldset class="options" aria-labelledby={`label-${group}`}>
-            {featureTerms[group].map((value) => (
-              <button
-                type="button"
-                name={group}
-                value={value}
-                title={featureHints[value]}
-                aria-pressed="false"
-              >
-                {value} <small></small>
-              </button>
-            ))}
+            {featureTerms[group]
+              .toSorted((a, b) => counts[group][b] - counts[group][a])
+              .map((value) => (
+                <button
+                  type="button"
+                  name={group}
+                  value={value}
+                  title={featureHints[value]}
+                  aria-pressed="false"
+                >
+                  {value} <small></small>
+                </button>
+              ))}
           </fieldset>
         </details>
       ))}

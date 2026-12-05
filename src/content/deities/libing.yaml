@@ -81,6 +81,31 @@ confidence: "medium"
 open_questions:
   - "二王庙已有两王分殿记录；震后现供像的冠服、持物和附祀像需要本地文保或现场照片。"
   - "二郎神各地身份不可合并为同一历史人物。"
+images:
+  main:
+    file: ../../assets/photos/libing/fulongguan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%86%B0%E7%9F%B3%E5%83%8F.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/d/da/%E6%9D%8E%E5%86%B0%E7%9F%B3%E5%83%8F.jpg
+    credit: Shizhao
+    source: Wikimedia Commons
+    license: CC BY-SA 3.0
+    location_or_object: 都江堰伏龙观东汉李冰石像
+    target_in_frame: 中央单尊，隔展示玻璃斜向拍摄
+    verified_features:
+    - 直立宽袖石人和低官冠
+    - 袖臂叠收于身前
+    - 衣铭在该图无法通读
+    notes: 摄影者标明伏龙观李冰石像，出土衣铭支持身份。展示玻璃有反光，照片上的铭文难以通读。
+  detail: []
+  history: []
+illustration:
+  file: "../../assets/illustrations/libing.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "低矮官冠、交领宽袖，直立"
+    - "双臂一高一低收拢于身前，双手藏在袖内"
 features:
   mount: []
   attributes: []

@@ -66,6 +66,45 @@ sources:
 confidence: "medium"
 open_questions:
   - "秦尉的门扇方向及神荼郁垒各执何物缺跨地区实证。应将有题签的门画按具体门扇发布。"
+images:
+  main:
+    file: ../../assets/photos/menshen/cihui-qin.jpg
+    page_url: https://hch.hakka.gov.tw/reportdetail.asp?ArID=2614&MenuID=1&Rank=&SubID=22&pageNums=2
+    image_url: https://hch.hakka.gov.tw/hakkexpertmaintain/specialfile/2025102417265077.jpg
+    credit: 客家委员会客家文化发展中心
+    source: 客家文化资产数位网
+    license: 馆方要求申请图像授权
+    location_or_object: 慈惠宫秦琼门神彩绘
+    target_in_frame: 较靠右的红门扇正面
+    verified_features:
+    - 浅面武将与甲胄
+    - 金色直锏
+    - 确实绘在庙门上
+    notes: 档案照片图注明白脸秦琼持金锏。门板有磨损，脸部与锏仍可辨。馆方要求申请图像授权。
+  detail:
+  - file: ../../assets/photos/menshen/cihui-yuchi.jpg
+    page_url: https://hch.hakka.gov.tw/reportdetail.asp?ArID=2614&MenuID=1&Rank=&SubID=22&pageNums=2
+    image_url: https://hch.hakka.gov.tw/hakkexpertmaintain/specialfile/20251024172417003.jpg
+    credit: 客家委员会客家文化发展中心
+    source: 客家文化资产数位网
+    license: 馆方要求申请图像授权
+    location_or_object: 慈惠宫尉迟恭门神彩绘
+    target_in_frame: 观者左前方展开的门扇正面
+    verified_features:
+    - 深面武将、浓须与甲胄
+    - 鞭形持物
+    - 庙门门板彩绘
+    notes: 档案照片图注明黑脸尉迟恭持钢鞭。脸部和鞭形可辨，门板局部磨损。馆方要求申请图像授权。
+  history: []
+illustration:
+  file: "../../assets/illustrations/menshen.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "两位武将并立，戴有缨短盔、披甲"
+    - "观者左秦琼面色浅、须较细，握四棱金锏"
+    - "观者右尉迟恭面色深、浓须，握有节硬鞭"
 features:
   mount: [虎, 马]
   attributes: [鞭, 绳索, 锏, 桃符]

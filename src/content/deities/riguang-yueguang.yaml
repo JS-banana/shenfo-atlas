@@ -93,6 +93,45 @@ sources:
     supports: ["where_found","groups"]
 confidence: "high"
 open_questions: ["大同华严寺药师殿的两尊菩萨仍待可辨日月标记、像前题签或寺方逐尊指认。"]
+images:
+  main:
+    file: ../../assets/photos/riguang-yueguang/tszshan.jpg
+    page_url: https://www.tszshanmuseum.org/cn/collection/item/%E6%97%A5%E5%85%89%E8%8F%A9%E8%90%A8%E5%9D%90%E5%83%8F/75
+    image_url: https://www.tszshanmuseum.org/assets/uploads/collection_pics/B-22.08.png
+    credit: 慈山寺佛教艺术博物馆
+    source: 慈山寺佛教艺术博物馆
+    license: 未标开放图像许可
+    location_or_object: 明代木雕彩绘日光菩萨坐像，2017.31
+    target_in_frame: 中央单尊稍侧
+    verified_features:
+    - 五叶冠、高髻
+    - 岩座半跏，袈裟有红彩残留
+    - 自身左手（观者右侧）上托圆日轮，自身右手（观者左侧）抚膝
+    notes: 馆方定名并说明托轮手位。图像授权未标明，透明底转为 JPEG 白底。
+  detail: []
+  history:
+  - file: ../../assets/photos/riguang-yueguang/nmh-moon.jpg
+    page_url: https://chest.nmh.gov.tw/full_house/6.html
+    image_url: https://chest.nmh.gov.tw/uploads/house/image/51/image.jpeg
+    credit: 国立历史博物馆
+    source: 开箱中華文物箱
+    license: All rights reserved（专题页）
+    location_or_object: 中华文物箱木雕《月光菩萨》
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 木雕立姿、披帛、低莲座
+    - 自身左手（观者右侧）举掌，自身右手（观者左侧）垂下
+    - 双手未见月轮
+    notes: 专题图注逐件定名，此为文物箱中的木雕展件。
+illustration:
+  file: "../../assets/illustrations/riguang-yueguang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "两尊均戴五叶式宝冠，披天衣，立于低莲座"
+    - "观者左为月光，持青莲，圆轮内有白色月牙"
+    - "观者右为日光，托完整的赭金色日轮"
 features:
   mount: []
   attributes: [莲花, 日月轮]

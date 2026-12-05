@@ -67,6 +67,45 @@ sources:
 confidence: "medium"
 open_questions:
   - "柳枝、水盂及九头狮已有独立图像，需补北京白云观与台湾宫庙的现供立体像和题签。"
+images:
+  main:
+    file: ../../assets/photos/taiyi/kaohsiung-daodeyuan.jpg
+    page_url: https://tcmb.culture.tw/zh-tw/detail?id=508710&indexCode=Culture_Object
+    image_url: https://dcm.s3.hicloud.net.tw/new/excel/object/2020-07-08/852ad6c1-9776-4ed7-ad62-fe89b0162e4f/collection/5431fba5-cb07-414b-81c3-9473971c7cce/1b8a9cbd-219a-4a4a-b6cf-cb8a25364c3b.JPG
+    credit: 摄影者不明（台湾卫生福利部国家中医药研究所建档）
+    source: 国家文化记忆库
+    license: CC BY-NC 3.0 TW +（依档案页标示）
+    location_or_object: 高雄道德院太乙救苦天尊供像
+    target_in_frame: 中央上方着道袍神像，狮首在画面左下
+    verified_features:
+    - 有须道者、冠帽与坐姿
+    - 柳枝在观者左侧举起，观者右侧手在胸前托器
+    - 座下可见成簇狮首。前方灯和白色座具遮住兽足及下部
+    notes: 档案正文点名为道德院供像。柳枝在观者左侧，与识别插画的方位相反。图像限非商业使用。
+  detail: []
+  history:
+  - file: ../../assets/photos/taiyi/baiyun-scroll.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E4%B9%99%E6%95%91%E8%8B%A6%E5%A4%A9%E5%B0%8A.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/4/43/%E5%A4%AA%E4%B9%99%E6%95%91%E8%8B%A6%E5%A4%A9%E5%B0%8A.jpg
+    credit: 北京白云观藏；原作作者不详，数字摄影未署
+    source: Wikimedia Commons
+    license: Public domain（公有领域二维作品的忠实翻拍）
+    location_or_object: 北京白云观藏《太乙救苦天尊》
+    target_in_frame: 上中部跨坐于狮上的长须道者
+    verified_features:
+    - 道袍冠帽与黑髯
+    - 胯下九头狮题材，多个侧脸围绕主狮首
+    - 有花盖与背光，是画轴现场线索
+    notes: 文物翻拍，作品题名及白云观藏地见 Commons 物件档案。
+illustration:
+  file: "../../assets/illustrations/taiyi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "戴莲花道冠、蓄黑须"
+    - "骑一身四足一尾的九头狮"
+    - "观者左侧的手托水盂，观者右侧的手持柳枝"
 features:
   mount: [狮子, 九头狮]
   attributes: [钵盂, 柳枝]
