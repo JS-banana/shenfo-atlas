@@ -1,0 +1,137 @@
+---
+import { getCollection } from "astro:content";
+import GuideSources from "../../components/GuideSources.astro";
+import TempleHall from "../../components/TempleHall.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+export async function getStaticPaths() {
+  return (await getCollection("temples")).map(({ id, data }) => ({
+    params: { id },
+    props: { data },
+  }));
+}
+const { data } = Astro.props;
+const { id } = Astro.params;
+const entries = new Map(
+  (await getCollection("deities")).map((entry) => [entry.id, entry]),
+);
+---
+
+<SiteLayout title={data.name} description={data.summary}>
+  <article>
+    <header>
+      <nav aria-label="选择寺观动线">
+        <a
+          href="/temples/buddhist/"
+          aria-current={id === "buddhist" ? "page" : undefined}
+          >佛寺</a
+        >
+        <a
+          href="/temples/taoist/"
+          aria-current={id === "taoist" ? "page" : undefined}
+          >道观</a
+        >
+      </nav>
+      <h1>{data.name}</h1>
+      <p>{data.summary}</p>
+    </header>
+    <section>
+      <h2>从山门往里走</h2>
+      <ol class="axis">
+        {data.axis.map((halls, i) => (
+          <li>
+            <span class="stop" aria-hidden="true">
+              {i + 1}
+            </span>
+            {halls.map((hall) => (
+              <TempleHall hall={hall} entries={entries} routeId={id} />
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <h2>配殿与专殿</h2>
+      {data.side_halls.map((hall) => (
+        <TempleHall hall={hall} entries={entries} routeId={id} />
+      ))}
+    </section>
+    <section>
+      <h2>动线来源</h2>
+      <GuideSources sources={data.sources} />
+    </section>
+  </article>
+</SiteLayout>
+<style>
+article {
+  max-width: 48rem;
+  margin: auto;
+}
+header {
+  padding-top: clamp(1.25rem, 4vw, 2.5rem);
+}
+header nav {
+  display: inline-flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+nav a {
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  color: var(--muted);
+}
+nav a[aria-current] {
+  color: var(--cinnabar);
+  border-bottom: 2px solid currentColor;
+}
+h1 {
+  margin-block: 0.65rem 0.5rem;
+}
+header p {
+  color: var(--muted);
+}
+section {
+  margin-top: clamp(1.5rem, 4vw, 2.6rem);
+}
+h2 {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.6rem;
+}
+.axis {
+  padding: 0;
+  margin: 0.55rem 0 0;
+  list-style: none;
+}
+.axis li {
+  position: relative;
+  padding-left: 2.75rem;
+}
+.axis li::before {
+  content: "";
+  position: absolute;
+  left: 0.93rem;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--rule);
+}
+.axis li:first-child::before {
+  top: 1.6rem;
+}
+.axis li:last-child::before {
+  bottom: auto;
+  height: 1.6rem;
+}
+.stop {
+  position: absolute;
+  top: 0.76rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cinnabar);
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--cinnabar);
+  background: var(--paper);
+  border-radius: 50%;
+  font: 600 1rem var(--serif);
+}
+</style>

@@ -1,0 +1,189 @@
+name: 佛寺典型动线
+summary: 从山门进天王殿，再到大雄宝殿。法堂与藏经处多在后部，有时上下合设。实际次序随地形、宗派和寺院规模而变。
+sources:
+  - title: 佛光山人间佛教研究院刊载的汉传寺院中轴配置研究
+    url: https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-BJ010/bj010603822.pdf#page=7
+  - title: 中国文化研究院《佛寺的建筑布局有规定》
+    url: https://chiculture.org.hk/en/node/1522
+axis:
+  - - name: 山门／山门殿
+      position: 入口若设二金刚，常在门洞两侧各立一尊。
+      check: 先看有无成对怒目的武士。有的山门仅作入口，有的与天王殿合在一栋。
+      deities:
+        - deity_id: jingang-lishi
+      sources:
+        - title: 河北省文物局《河北省第一至六批全国重点文物保护单位简介》，正定隆兴寺
+          url: https://wenwu.hebei.gov.cn/system/2023/10/16/030257948.shtml
+        - title: "《文物鉴定与鉴赏》〈隆兴寺金刚力士形象研究〉"
+          url: https://m.fx361.com/news/2022/0114/11741912.html
+        - title: 中国文化研究院《佛寺的建筑布局有规定》
+          url: https://chiculture.org.hk/en/node/1522
+  - - name: 天王殿
+      position: 入殿正中多见布袋弥勒，两侧列四大天王。绕到弥勒背后，常能看到朝向内院的韦陀。
+      check: 主尊也可能戴天冠。认四天王要看琵琶、剑、蛇龙、伞或塔。韦陀在有些寺院与伽蓝同在主殿前。
+      deities:
+        - deity_id: mile
+        - deity_id: sidatianwang
+        - deity_id: weituo
+      sources:
+        - title: 北京市文物局《大觉寺寺庙建筑布局和艺术（上）》
+          url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731295/index.html
+        - title: 北京市文物局《大觉寺的韦驮》
+          url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731211/index.html
+        - title: 北京市文物局《四大天王》
+          url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+        - title: 台湾承天禅寺《大雄宝殿》
+          url: https://www.ctbm.org.tw/service_1/52.htm
+        - title: 香港慈山寺《参观导览图》
+          url: https://www.tszshan.org/home/new/uploads/map3.pdf#page=1
+  - - name: 大雄宝殿
+      position: 释迦常在主坛中央，近旁可立二弟子或文殊、普贤。山墙两侧可列罗汉，绕到主坛背面有时能看见海岛观音。
+      check: 先读主坛题名。横三世可见阿弥陀、释迦、药师，竖三世可见燃灯、释迦、弥勒，三身佛可见毗卢遮那居中。也有主殿只供一尊佛。
+      deities:
+        - deity_id: shijiamouni
+        - deity_id: jiaye-anan
+        - deity_id: wenshu
+        - deity_id: puxian
+        - deity_id: luohan
+        - deity_id: guanyin
+        - deity_id: amituo
+        - deity_id: yaoshi
+        - deity_id: randeng
+        - deity_id: mile
+        - deity_id: piluzhena
+      sources:
+        - title: 北京市文物局《大觉寺的三世佛》
+          url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html
+        - title: "《故宫学刊》2006，兴化寺个案及三佛配置"
+          url: https://www.dpm.org.cn/Uploads/File/2019/11/14/u5dcd32ce65e00.pdf#page=27
+        - title: 胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期
+          url: https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3
+        - title: 陈清香《降龙伏虎罗汉图像源流考》
+          url: https://www.chibs.edu.tw/ch_html/bcc/an019_16.htm
+        - title: 北京市文物局《海岛观音悬塑》
+          url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731349/index.html
+        - title: "《台湾文献》第74卷第1期，大雄宝殿调查例"
+          url: https://ws.th.gov.tw/002/TH/tjpdf20241015/var/www/html/new_site/05publish/03publishquery/02journal/tj/401074107.pdf#page=26
+  - - name: 法堂
+      position: 多在主殿之后，以讲席、法座与集会空间为主。
+      check: 有的寺院省去法堂，也有和藏经楼上下合设的。若见佛龛，按本寺登记辨认。
+      deities: []
+      sources:
+        - title: 佛光山人间佛教研究院刊载的汉传寺院中轴配置研究
+          url: https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-BJ010/bj010603822.pdf#page=7
+        - title: 中国文化研究院《佛寺的建筑布局有规定》
+          url: https://chiculture.org.hk/en/node/1522
+    - name: 藏经楼／藏经阁
+      position: 在靠后的院落，或设于法堂楼上，以收藏经卷、法物为主。
+      check: 开放楼层和供坛各寺不同。若兼设礼拜空间，可读供坛题名。
+      deities: []
+      sources:
+        - title: 佛光山人间佛教研究院刊载的汉传寺院中轴配置研究
+          url: https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-BJ010/bj010603822.pdf#page=7
+        - title: 中国文化研究院《中国名刹》专题，崔勇撰
+          url: https://chiculture.org.hk/sites/mainsite/files/2019-05/20208_zhongguomingsha_pdf_hk_4.pdf#page=14
+side_halls:
+  - name: 伽蓝殿
+    position: 东配殿可见伽蓝殿。关公坐在正中时，旁边可有关平和周仓。
+    check: 也有寺院奉其他护寺者。按殿匾找，东配殿在画面的哪一侧取决于你的朝向。
+    deities:
+      - deity_id: qielan
+    sources:
+      - title: 佛教导航《汉族佛寺布局简介》
+        url: https://www.fjdh.cn/wumin/2009/04/01142670618.html
+      - title: 中台禅寺《伽蓝殿》
+        url: https://www.ctworld.org.tw/chungtai/tour/b04-gb.htm
+      - title: 上海玉佛禅寺《伽蓝殿》
+        url: https://www.yufotemple.com/view/160
+      - title: 新华网《关公与伽蓝殿》
+        url: https://www.xinhuanet.com/politics/2017-02/09/c_129471962.htm
+  - name: 祖师殿
+    position: 有的寺院设在西配殿，主位可奉达摩、开山祖师或本寺传承祖师。
+    check: 可能陈列历代祖师像、名录或牌位，按本寺所列尊名辨认。
+    deities: []
+    sources:
+      - title: 佛教导航《汉族佛寺布局简介》
+        url: https://www.fjdh.cn/wumin/2009/04/01142670618.html
+      - title: 中国文化研究院《中国名刹》专题，崔勇撰
+        url: https://chiculture.org.hk/sites/mainsite/files/2019-05/20208_zhongguomingsha_pdf_hk_4.pdf#page=14
+      - title: 中国佛教协会编《中国佛教》第二辑《中国佛教仪轨制度》转载
+        url: https://book.bfnn.org/books2/1105.htm
+  - name: 观音殿／观音阁
+    position: 侧院或侧阁内，观音可居主位。
+    check: 找冠中小佛、净瓶或多臂，再用殿匾确认。
+    deities:
+      - deity_id: guanyin
+    sources:
+      - title: 澎湃新闻《青莲寺塑像修复暂停施工，山西省文物专家仍在评估》
+        url: https://www.thepaper.cn/newsDetail_forward_2448463
+      - title: 中国文化研究院《佛寺的建筑布局有规定》
+        url: https://chiculture.org.hk/en/node/1522
+      - title: 台湾文化部国家文化记忆库《观音菩萨》
+        url: https://tcmb.culture.tw/zh-tw/detail?id=14000075074&indexCode=MOCCOLLECTIONS
+  - name: 地藏殿／地藏阁
+    position: 地藏可居侧殿主位，常作僧形，持锡杖或宝珠。
+    check: 同龛可能有道明、闵公，也可能见十王题材。
+    deities:
+      - deity_id: dizang
+    sources:
+      - title: 澎湃新闻《青莲寺塑像修复暂停施工，山西省文物专家仍在评估》
+        url: https://www.thepaper.cn/newsDetail_forward_2448463
+      - title: 故宫博物院刊载《九华山“地藏三尊”图像的形成》
+        url: https://www.dpm.org.cn/journal/246978.html?_list=1
+      - title: 芝加哥大学东亚艺术中心，智化寺地藏与十王壁画
+        url: https://caeacollections.lib.uchicago.edu/view/557/dizang-bodhisattva-with-the-ten-kings-of-hell-mural-from-zhihua-hall-zhihuadian-hall-of-transforming-wisdom-dizang?limit=25&offset=416&q=facet%2Cmetadata.WORK_Material1.en.keyword%2Cequals%2Cwood&sort=-year.WORK_Year.en.keyword&sort=title.keyword
+  - name: 弥陀殿／净土佛殿
+    position: 主坛可供阿弥陀佛，或与观音、大势至同供。
+    check: 先读中尊题签，再看两侧宝冠上的小佛与宝瓶。
+    deities:
+      - deity_id: amituo
+      - deity_id: guanyin
+      - deity_id: dashizhi
+    sources:
+      - title: 北京市文物局：大觉寺无量寿佛殿
+        url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731280/index.html
+      - title: 美浓雷音禅寺西方三圣正面照
+        url: https://commons.wikimedia.org/wiki/File:Chinese_temple_bouddha.jpg
+  - name: 药师殿
+    position: 药师佛可独供，或配日光、月光菩萨。
+    check: 用药器、日月轮和题签辨认。大同华严寺的两侧像仍须现场核对。
+    deities:
+      - deity_id: yaoshi
+      - deity_id: riguang-yueguang
+    sources:
+      - title: 嘉义九华山地藏庵《六楼药师殿——东方教主药师佛》
+        url: https://cydza1717.org.tw/index.php?information_id=42&route=information%2Finformation
+      - title: 杭州灵隐寺药师殿
+        url: https://www.lingyinsi.org/detail_128_14533.html
+      - title: 中国网大同华严寺药师殿
+        url: https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm
+  - name: 文殊殿
+    position: 独立殿阁可单供文殊，五台山佛寺可先看殿名和龛签。
+    check: 看狮、剑和题名。若旁边还有普贤，要再核中尊与整坛。
+    deities:
+      - deity_id: wenshu
+    sources:
+      - title: 中台山《四大菩萨与其坐骑》
+        url: https://m.ctworld.org.tw/buddaart/290-gb.htm
+      - title: 生态中国网《中国五台山：凭什么被称为“清凉世界”？》
+        url: https://www.eco.gov.cn/news_info/1143.html
+  - name: 普贤殿
+    position: 峨眉山等佛寺的专殿内，普贤可居主位。
+    check: 找白象坐骑，再看匾额或题签。
+    deities:
+      - deity_id: puxian
+    sources:
+      - title: 峨眉山市政府《乐山乡镇简志》节选，万年寺普贤供奉资料
+        url: https://www.emeishan.gov.cn/emss/dqzl/2c7ebb23701f4a39be93f77c0.html
+      - title: 中台山《四大菩萨与其坐骑》
+        url: https://m.ctworld.org.tw/buddaart/290-gb.htm
+  - name: 弥勒殿
+    position: 弥勒也可独居主位。山西青莲寺下寺可见垂足的庄严像。
+    check: 遇到与天王殿布袋弥勒外观不同的像，先看殿名与题签。
+    deities:
+      - deity_id: mile
+    sources:
+      - title: 晋城市政府《青莲寺》唐塑及寺院介绍
+        url: https://www.jcgov.gov.cn/dtxx/ztzl/2023ncsmp/jcmpbzjc/csmp_gjz/202307/t20230707_1820095.shtml
+      - title: 北京市文物局《大觉寺的弥勒佛》
+        url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731247/index.html
