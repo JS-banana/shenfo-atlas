@@ -23,7 +23,7 @@ variants:
     notes: "部分造像内侧为二弟子、外侧另有两位菩萨，敦煌第202窟即见。"
 where_found:
   - hall: "大雄宝殿或释迦殿"
-    position: "两人贴近佛座分立。香港慈山寺导览以佛身方位写名，换算是左侧迦叶、右侧阿难（观者视角）；其他殿宜按老少和题签核查。"
+    position: "两人贴近佛座分立。常见左侧阿难、右侧迦叶（观者视角），例如香港慈山寺大雄宝殿、天津大悲禅院释迦宝殿和大理崇圣寺大雄宝殿。现场先看题签，再对照像貌和手势。"
   - hall: "石窟礼佛龛"
     position: "可作主尊最靠近的两尊侍像。"
 groups: ["一佛二弟子","佛与二弟子二菩萨"]
@@ -38,7 +38,15 @@ cross_tradition: null
 trivia:
   - text: "敦煌第202窟的两像虽经后代重修，仍保留老迦叶、少阿难的明显对照。"
     source: "s1"
-disputes: []
+disputes:
+  - topic: "两位弟子的排位"
+    views:
+      - view: "常见殿堂排法为阿难在观者左侧、迦叶在观者右侧。《中国佛教》以释迦自身方位记载这一排法。"
+        source: "s9"
+      - view: "古代佛画也见迦叶在观者左侧、阿难在观者右侧。莫高窟第285窟东壁门北的无量寿佛说法图，有题记可辨认二人。"
+        source: "s13"
+      - view: "刘彤所刊的18世纪藏传唐卡图二，画面从观者左到右是迦叶、释迦、阿难。"
+        source: "s14"
 sources:
   - id: "s1"
     title: "敦煌研究院《莫高窟第202窟》"
@@ -80,8 +88,38 @@ sources:
     url: "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004028"
     tier: "A"
     supports: ["identity","recognition"]
+  - id: "s9"
+    title: "中国佛教协会编《中国佛教》第二辑，林子青〈殿堂〉"
+    url: "https://www.malaysianbuddhistassociation.org/wp-content/uploads/stories/demo/bd_ws_list_pdf/05.pdf#page=4"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s10"
+    title: "天津大悲禅院《释迦宝殿》"
+    url: "https://www.dabeichanyuan.com.cn/dbcy/dtjs/57.shtml"
+    tier: "B"
+    supports: ["where_found","recognition"]
+  - id: "s11"
+    title: "天津大悲禅院释迦宝殿正面照，知乎游记"
+    url: "https://www.zhihu.com/tardis/bd/art/55275382"
+    tier: "C"
+    supports: ["where_found"]
+  - id: "s12"
+    title: "大理崇圣寺三塔景区，大雄宝殿组像及正面照"
+    url: "https://www.dalisanta.com/content/read/82.html"
+    tier: "B"
+    supports: ["where_found","groups"]
+  - id: "s13"
+    title: "于向东《莫高窟第285窟西壁两侧龛内人物身份研究》图7及题记释读"
+    url: "https://dhxyjs.lzu.edu.cn/userfiles/files/20220930/6380015678498138397463324.pdf#page=95"
+    tier: "A"
+    supports: ["disputes"]
+  - id: "s14"
+    title: "刘彤《佛教美术中的莲花、蔓草、圣树来源考》图二"
+    url: "https://www.sohu.com/a/965609951_122268983"
+    tier: "C"
+    supports: ["disputes"]
 confidence: "high"
-open_questions: ["慈山寺可作有说明的个案；台湾与大陆拟采用的任何示意图仍需对各自的正面挂牌全景。"]
+open_questions: ["长沙洪山寺原照可辨观者左侧阿难题签，观者右侧题签被遮挡，仍待清楚的近照。","当代汉传佛殿是否有迦叶在观者左侧、阿难在观者右侧的供奉实例，仍待具名整坛照片核实。"]
 images:
   main:
     file: ../../assets/photos/jiaye-anan/main.jpg
@@ -91,10 +129,10 @@ images:
     source: Wikimedia Commons
     license: CC BY 3.0
     location_or_object: 长沙洪山寺大雄宝殿
-    target_in_frame: 观者左侧较圆脸的剃发僧为阿难，观者右侧瘦削有额纹的剃发僧为迦叶；中间为释迦牟尼
+    target_in_frame: 正中为释迦牟尼，观者左侧为阿难，观者右侧为迦叶
     size: [2000, 1487]
-    verified_features: [一佛两侧各立一位剃发僧, 左侧脸圆年轻, 右侧脸瘦有皱褶, 均着袈裟]
-    notes: 由直链原图裁切。按实见的老少僧相及组像判定。原文将一位误写成 Kassapa Buddha，画面未提供弟子的独立题签。
+    verified_features: [一佛两侧各立一位剃发僧, 观者左侧脸圆年轻, 观者右侧脸瘦有皱褶, 均着袈裟]
+    notes: 由原图裁切。原图中尊题签写释迦牟尼佛，观者左侧题签可读出阿难。观者右侧的题签被遮挡，依同坛组合和老僧相定为迦叶尊者。原图说明误称该像为 Kassapa Buddha。
   detail: []
   history:
   - file: ../../assets/photos/jiaye-anan/history-1.jpg
@@ -104,10 +142,13 @@ images:
     source: Wikimedia Commons
     license: CC BY-SA 4.0
     location_or_object: 上海博物馆展陈，北宋迦叶与阿难
-    target_in_frame: 观者左为阿难，右为大迦叶
+    target_in_frame: 观者左侧双手作揖的是大迦叶，观者右侧交叠双手、持念珠的是阿难
     size: [330, 248]
-    verified_features: [左像面部较丰圆, 右像有明显老态, 两者均剃发穿僧衣]
-    notes: 本轮沿用上一轮本地预览（prev/thumbs/jiaye-anan/01.jpg），原图请求遇到 429；以下直链指向来源原图。上海博物馆北宋石雕，双像并列展陈。
+    verified_features: [观者左侧双手作揖, 观者右侧双手交叠并持念珠, 两者均剃发穿僧衣]
+    notes: 上海博物馆2015年展陈照片。两件单尊的馆藏图和说明可用手式、念珠、衣纹及莲座与合照比对。照片只记录双像并列展陈。
+    evidence_urls:
+      - https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000800
+      - https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000798
 illustration:
   file: "../../assets/illustrations/jiaye-anan.jpg"
   ai_generated: true

@@ -41,3 +41,24 @@
 
 - 首次 `rtk pnpm verify` 在启动包管理器时返回 `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK`，打开 `pnpm-store-operation-locks` 时沙盒返回 `Operation not permitted (os error 1)`。把本机已缓存的 pnpm 10.34.9 加入本次命令的 `PATH` 后，运行同一 `pnpm verify` 脚本通过。Biome 检查 19 个文件，Astro 检查 14 个文件且诊断为零，Vitest 通过 3 项测试，静态构建生成 59 页。
 - `git diff --check` 通过。额外解析了 49 个条目，确认 ID 与字段结构一致，各有 3 条识别口诀，条目内来源 URL 无重复，争议及补充材料的来源编号均可解析。
+
+## 一佛二弟子
+
+面向佛坛，从左到右的常见排法是 **阿难 → 释迦 → 迦叶**。慈山寺的导览应按观者视角读。另序 **迦叶 → 释迦 → 阿难** 有具名佛画图例。现代汉传佛殿的另排仍待具名整坛照核实。上海博物馆照片记录的是两尊石像的展陈位置。
+
+| 来源与等级 | 核验结果 |
+| --- | --- |
+| 香港慈山寺《参观导览图》，B。曾绍樑殿内照片，B | 导览同段先把三佛列为阿弥陀居左、释迦居中、药师居右，再写“釋迦牟尼佛的左側為阿難尊者，右側為迦葉尊者”。原文没有另注明弟子的左右参照系。殿内实拍从观者看，年轻的阿难在中尊左，年长的迦叶在右，与导览按观者视角读相合。 [寺方导览](https://www.tszshan.org/home/new/uploads/map3.pdf#page=1) · [曾绍樑图文](https://www.master-insight.com/article/14132) · [殿内照片](https://bucket-image.inkmaginecms.com/version/desktop/5/image/2024/10/41ef32c3-6a45-45fc-a594-74785945fd7b.jpg) |
+| 长沙洪山寺大雄宝殿原照，C | 原图中尊前的牌写“释迦牟尼佛”，观者左侧像前的牌可读“阿难”。同一摄影者的另一角度可见观者右侧也有题签，字被遮挡且不够清楚，右像依同坛组合和老僧相指认为迦叶尊者。原图说明称其为 “Kassapa Buddha”，误用了佛的称谓。主图左右定名保留。 [主图原页](https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg) · [同坛另一角度](https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040106.jpg) |
+| 上海博物馆馆藏说明，A。2015年展陈照片，C | 馆方分别标名并说明迦叶双手作揖、阿难交叠双手持念珠。用手式、念珠、衣纹和莲座与合照逐尊比对，照片中观者左为大迦叶、右为阿难，原图鉴标注颠倒，已更正。 [合照原页](https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg) · [馆方展陈说明](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004028) · [迦叶石像](https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000800) · [阿难石像](https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000798) |
+| 中国佛教协会编《中国佛教》第二辑，林子青〈殿堂〉，A，本次新增 | 通例写“释迦之左”安擎拳迦叶，“其右”安合掌阿难。同段以药师在左、弥陀在右描述丛林三佛，也沿用佛身方位。换成观者视角，阿难在左、迦叶在右。 [原文第4页](https://www.malaysianbuddhistassociation.org/wp-content/uploads/stories/demo/bd_ws_list_pdf/05.pdf#page=4) |
+| 天津大悲禅院释迦宝殿，B。独立实拍，C。本次新增 | 寺方逐尊用手势定名，迦叶抱拳、阿难合十。正面照中合十者在观者左，抱拳者在观者右。 [寺方导览](https://www.dabeichanyuan.com.cn/dbcy/dtjs/57.shtml) · [实拍原页](https://www.zhihu.com/tardis/bd/art/55275382) · [正面照片](https://picx.zhimg.com/v2-0e4f4610cf1297c40ecd04dcdeb327bf_1440w.jpg?consumer=ZHI_MENG) |
+| 大理崇圣寺三塔景区官网，B，本次新增 | 正文定名中尊前二人为迦叶、阿难。同页正面照中，观者左侧持长茎供物者脸圆年轻，观者右侧举掌者额纹明显。 [景区原页](https://www.dalisanta.com/content/read/82.html) · [正面照片](https://www.dalisanta.com/upload/image/202001/16/6d6b6786c1cfb304aea8a4871832cce1.jpg) |
+| 刘彤《佛教美术中的莲花、蔓草、圣树来源考》图二，C，本次新增 | 作者按画面为所刊唐卡定名，画面左侧迦叶、中央释迦、右侧阿难。藏例年代标为18世纪，用作另排的图像补证。 [文章与图二](https://www.sohu.com/a/965609951_122268983) |
+| 莫高窟第285窟东壁门北说法图，数字敦煌及《敦煌学辑刊》，A，本次新增 | 题记定位也是观者左迦叶、观者右阿难。中尊题为无量寿佛，画中还有目连、舍利弗及菩萨。这一例只用于说明二弟子在历史图像中的左右也可互换。 [数字敦煌](https://www.e-dunhuang.com/cave/10.0001/0001.0001.0285) · [于向东论文图7及题记释读](https://dhxyjs.lzu.edu.cn/userfiles/files/20220930/6380015678498138397463324.pdf#page=95) |
+
+- `src/content/topics/buddha-groups.md` 更新一佛二弟子一行，注明观者视角的常见排法和唐卡另排。
+- `src/content/deities/jiaye-anan.yaml` 修订 `where_found`、`disputes`、`sources`、`open_questions`。多处独立资料支持常见排位，`confidence` 保留 high。补记洪山寺主图的题签依据，纠正上博展陈照的 `target_in_frame` 并补馆藏图录。
+- `docs/research/review-m1-f2.md` 追加本节。全量检索 `src/content/` 中的迦叶、阿难，其他页面仅介绍成员，条目识别插画的方位与图中人物相符。
+
+本次 `rtk pnpm verify` 启动时返回 `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK`，沙盒无法打开 `pnpm-store-operation-locks`（`Operation not permitted (os error 1)`）。把已缓存的 pnpm 10.34.9 加入本次命令的 `PATH` 后，`pnpm verify` 通过。Biome 检查 27 个文件，Astro 检查 21 个文件且诊断为零，Vitest 通过 21 项测试，静态构建生成 59 页。`git diff --check` 通过。
