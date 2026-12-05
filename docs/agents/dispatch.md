@@ -1,0 +1,40 @@
+# 派活与验收方法
+
+统筹方（Claude）不写产品代码，把任务派给其他 Agent，再逐条验收。分工见 `docs/PLAN.md`"分工"一节。本文记录实际跑通的命令和踩过的坑。
+
+## 派活脚本
+
+用 agent-dispatch skill 自带的脚本，阻塞到 Agent 退出；在 Claude Code 里用 Bash 的 `run_in_background` 跑，等完成通知，不轮询。
+
+```bash
+/Users/sunss/.claude/skills/agent-dispatch/scripts/run-agent.sh <codex|pi> <工作目录> <派活单.md> <输出前缀> [模型] [档位] -- [透传参数]
+```
+
+产物是 `<输出前缀>.result.md`（最终答复）和 `<输出前缀>.log`。派活单统一存进 `docs/tasks/<里程碑>-<编号>-<主题>.md`。
+
+## 各路线的实测参数
+
+| 用途 | 命令要点 |
+| :-- | :-- |
+| 资料研究（Codex） | `codex gpt-6.2-sol xhigh -- -c 'web_search="live"' -c 'sandbox_workspace_write.network_access=true' --sandbox workspace-write`。工作目录用 `/tmp/temple-research/<任务>/`，验收后再拷进仓库 |
+| 生图（Codex） | 同上，不需要联网。生成的图默认落在 `~/.codex/generated_images/…`，派活单里要求它复制到工作目录并写出原始路径 |
+| 开发（Codex） | 先 `git worktree add -b <分支> .worktrees/<名> main`。参数在研究参数基础上加 `--add-dir <仓库>/.git --add-dir ~/Library/pnpm --add-dir ~/Library/Caches`：worktree 提交要写主仓库的 `.git`，pnpm store 和 Playwright 浏览器缓存在用户目录 |
+| 中文复核（GLM） | `pi … zai-coding-cn/glm-5.4 high`。pi 没有沙盒：把材料复制到单独目录，派活单写明只读 |
+| 中文联网补证（DeepSeek） | `POST https://api.deepseek.com/v1/tools/search`，请求体 `{"query": "...", "count": 8}`，Key 在环境变量 `DEEPSEEK_API_KEY`。每次约 0.005 元，只用在有争议的点上 |
+
+`gpt-6.2-astra` 用在难度高的切片（信息架构、视觉设计）；其他默认 `gpt-6.2-sol`。Gemini 额度紧，暂不用。
+
+## 验收步骤
+
+1. 读 `<输出前缀>.result.md`，逐条对照派活单。
+2. 结构检查：YAML 能解析、必填字段齐全、来源编号无断链、id 和文件名一致（用 `python3 -I` 跑一段校验脚本）。
+3. 抽查：事实抽 2–3 条核原文；图片缩小后亲眼看（`sips -Z 560 -s format jpeg`），核对持物、坐骑、冠饰、左右。
+4. Agent 要直接改仓库内容时，先给相关目录做快照，改完用 `diff -rq` 看范围；开发切片看 `git diff --stat` 和关键 diff，重跑 `pnpm verify`。
+5. 结论写进 `docs/research/review-m*.md`，更新 `docs/PLAN.md` 任务看板和决策记录，本地提交。
+
+## 踩过的坑
+
+- **zsh 不会拆分 `$VAR`**：`for id in $IDS` 只循环一次。用数组：`ids=(a b c); for id in "${ids[@]}"`。
+- **文献里的左右**：多以主尊自身为参照，Agent 经常直接当成观者视角。规则见 `docs/research/protocol.md` 第 4 条；验收组合排位时专门检查。
+- **图片标题不可靠**：Commons 等网站的文件名可能写错，核图必须看画面特征。
+- `/tmp` 下的工作目录重启会丢，验收通过的产出要及时拷进仓库并提交。

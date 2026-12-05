@@ -67,6 +67,8 @@
 
 ## 任务流程
 
+具体命令、参数和踩过的坑见 `agents/dispatch.md`；会话交接见 `HANDOFF.md`。
+
 1. 统筹方把派活单写进 `tasks/<里程碑>-<编号>-<主题>.md`，连同 `research/protocol.md`、`research/entity-schema.md` 发给执行方。
 2. 执行方在隔离目录里完成（开发用 git worktree），交付报告。
 3. 统筹方逐条对照派活单验收，抽检关键事实和关键代码；需要返工就写返工单，沿用同一会话。
