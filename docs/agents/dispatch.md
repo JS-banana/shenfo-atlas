@@ -18,7 +18,7 @@
 | :-- | :-- |
 | 资料研究（Codex） | `codex gpt-6.2-sol xhigh -- -c 'web_search="live"' -c 'sandbox_workspace_write.network_access=true' --sandbox workspace-write`。工作目录用 `/tmp/temple-research/<任务>/`，验收后再拷进仓库 |
 | 生图（Codex） | 同上，不需要联网。生成的图默认落在 `~/.codex/generated_images/…`，派活单里要求它复制到工作目录并写出原始路径 |
-| 开发（Codex） | 先 `git worktree add -b <分支> .worktrees/<名> main`。参数在研究参数基础上加 `--add-dir <仓库>/.git --add-dir ~/Library/pnpm --add-dir ~/Library/Caches`：worktree 提交要写主仓库的 `.git`，pnpm store 和 Playwright 浏览器缓存在用户目录 |
+| 开发（Codex） | 先 `git worktree add -b <分支> .worktrees/<名> main`。参数在研究参数基础上加 `--add-dir ~/Library/pnpm --add-dir ~/Library/Caches`（pnpm store、浏览器缓存）。**沙盒里提交不了、浏览器也起不来**（见下方"踩过的坑"），派活单里让它把提交导出成 git bundle（`git bundle create .scratch/<名>.bundle main..HEAD`），截图交给统筹方在沙盒外跑 |
 | 中文复核（GLM） | `pi … zai-coding-cn/glm-5.4 high`。pi 没有沙盒：把材料复制到单独目录，派活单写明只读 |
 | 中文联网补证（DeepSeek） | `POST https://api.deepseek.com/v1/tools/search`，请求体 `{"query": "...", "count": 8}`，Key 在环境变量 `DEEPSEEK_API_KEY`。每次约 0.005 元，只用在有争议的点上 |
 
@@ -34,6 +34,9 @@
 
 ## 踩过的坑
 
+- **Codex 沙盒禁止写 `.git`**：加了 `--add-dir <仓库>/.git` 也一样，`git add` 报 `index.lock: Operation not permitted`。处理：让它导出 git bundle，统筹方执行 `git fetch <bundle> <分支>:refs/heads/<临时分支>`，确认和工作区一致后 `git reset --mixed` 对齐，再合并。
+- **Codex 沙盒里浏览器起不来**（Chromium 报 `MachPortRendezvousServer: Permission denied`）：截图由统筹方在沙盒外执行。
+- **lefthook 钩子**：clone 或新 worktree 后要在主检出上 `pnpm install` 一次，钩子才会装进 `.git/hooks`。
 - **zsh 不会拆分 `$VAR`**：`for id in $IDS` 只循环一次。用数组：`ids=(a b c); for id in "${ids[@]}"`。
 - **文献里的左右**：多以主尊自身为参照，Agent 经常直接当成观者视角。规则见 `docs/research/protocol.md` 第 4 条；验收组合排位时专门检查。
 - **图片标题不可靠**：Commons 等网站的文件名可能写错，核图必须看画面特征。

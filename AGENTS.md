@@ -2,7 +2,7 @@
 
 开源的中国寺观神像图鉴网站（Shenfo Atlas — A Field Guide to Chinese Temple Deities）：帮游客认出寺观里的佛、菩萨、道教神仙和民间神祇。非盈利、学习用途。纯静态 Astro 站点，内容和图片都维护在仓库里，没有后端和数据库。
 
-规划、分工、任务看板和决策记录见 `docs/PLAN.md`，派活单在 `docs/tasks/`，术语见 `CONTEXT.md`。
+规划、分工、任务看板和决策记录见 `docs/PLAN.md`，派活单在 `docs/tasks/`，派活与验收方法见 `docs/agents/dispatch.md`，会话交接见 `docs/HANDOFF.md`，术语见 `CONTEXT.md`。
 
 ## 文档同步
 
