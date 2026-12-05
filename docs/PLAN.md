@@ -2,7 +2,7 @@
 
 英文名：Shenfo Atlas — A Field Guide to Chinese Temple Deities（仓库名 `shenfo-atlas`）
 
-> 当前阶段：**M0 已完成**；**M1** 进行中（R1、F1 已完成，S1 试画进行中，F2 待派）；**M2-A 站点骨架**已合并，条目从此以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
+> 当前阶段：**M0 已完成**；**M1** 基本完成（R1、F1、S1 已完成，S1 待作者确认，F2 待派）；**M2-A 站点骨架**已合并，条目从此以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
 
 ## 定位
 
@@ -87,7 +87,7 @@
 | M1-R1 | 49 个条目 + 8 篇专题的独立复核（只读，挑错） | GLM-5.4 high（经 pi） | ✅ 完成，15 条问题已裁定（12 采纳、2 核实后改、1 存疑待核原文） | `tasks/m1-r1-glm-review.md` | `research/review-m1-glm.md` |
 | M1-F1 | 资料修订：左右口径全量统一、验收与复核问题逐条处理、漏项补入、口诀补齐、来源 URL 全量检查 | Codex sol xhigh | ✅ 完成，已验收（东方三圣主次待复核，转 F2，见 `research/review-m1.md`） | `tasks/m1-f1-content-fixes.md` | `research/review-m1-fixes.md` |
 | M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol | 待派（M2-A 已合并，可以派；在 `src/content/` 上改） | — | — |
-| M1-S1 | 画风规范 + 10 尊试画（识别插画、封面图各 10 张） | Codex sol high | 进行中 | `tasks/m1-s1-art-style-trial.md` | — |
+| M1-S1 | 画风规范 + 10 尊试画（识别插画、封面图各 10 张） | Codex sol high | ✅ 完成，已验收，待作者确认一致性 | `tasks/m1-s1-art-style-trial.md` | `design/art-style.md`、`research/style-trial/` |
 | M2-A | 站点骨架：工程化、内容迁移到 `src/content/`、schema 构建校验、神像页、图鉴列表、专题页 | Codex astra xhigh | ✅ 完成，已验收并合并（`8d9387c`），3 个遗留问题见 `research/review-m2.md` | `tasks/m2-a-site-skeleton.md` | `src/`、`README.md` |
 
 ## 里程碑
@@ -96,7 +96,7 @@
 - **M1 复核定稿**：处理 `research/review-m0.md` 里的验收问题 → GLM 独立复核 → 疑点交给 DeepSeek/Codex 补证 → 统筹抽检 → 作者定封面图卡通程度 → 写出插画与封面图的画风规范，试画约 10 尊检验一致性。
 - **M2 站点骨架**：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**：特征反查、组合排位图、寺观动线、本命佛。
-- **M4 图片入库**：识别插画和封面图批量生成并人工核对；实拍图下载入库并记录出处。
+- **M4 图片入库**：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画和封面图并人工核对，把 S1 的 10 尊试画接进 `src/content/`；补齐缺口实拍图。
 - **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链。
 
 ## 决策记录
