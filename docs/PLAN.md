@@ -88,9 +88,9 @@
 | M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol xhigh | 🔄 进行中（`.worktrees/m1-f2`，不提交，统筹方验收后提交） | `tasks/m1-f2-content-fixes.md` | `src/content/`、`research/review-m1-f2.md` |
 | M1-S1 | 画风规范 + 10 尊试画（识别插画、封面图各 10 张） | Codex sol high | ✅ 完成，作者确认 A 识别插画，L2 封面不用 | `tasks/m1-s1-art-style-trial.md` | `design/art-style.md`、`research/style-trial/` |
 | M2-A | 站点骨架：工程化、内容迁移到 `src/content/`、schema 构建校验、神像页、图鉴列表、专题页 | Codex astra xhigh | ✅ 完成，已验收并合并（`8d9387c`），3 个遗留问题见 `research/review-m2.md` | `tasks/m2-a-site-skeleton.md` | `src/`、`README.md` |
-| M2-R1 | 站点骨架代码复审（只读，换模型家族） | GLM-5.4 high（经 pi） | 🔄 进行中 | `tasks/m2-r1-code-review.md` | 待写入 `research/review-m2.md` |
-| M4-A | 21 尊 P0 识别插画 | Codex sol high | 🔄 进行中（`/tmp/temple-research/m4-a/`） | `tasks/m4-a-illustrations-p0.md` | 待验收后入库 |
-| M4-I | 插画接入：S1 与 M4-A 的识别插画进 `src/content/`，神像页主图和列表卡片改用插画，删 schema 的 `cover`；顺带修 M2 遗留 2、3 和 R1 采纳的问题 | Codex sol high | 待派（F2 合并、R1 返回后） | — | — |
+| M2-R1 | 站点骨架代码复审（只读，换模型家族） | GLM-5.4 high（经 pi） | ✅ 完成，11 条已裁定（8 采纳转 M4-I，2 不改，1 转 M5） | `tasks/m2-r1-code-review.md` | `research/review-m2.md`、`research/review-m2-glm.md` |
+| M4-A | 21 尊 P0 识别插画 | Codex sol high | ✅ 完成，已验收（伽蓝脸色返工；迦叶阿难左右转 F2 复核） | `tasks/m4-a-illustrations-p0.md` | `src/assets/illustrations/`、`research/illustrations-p0/`、`research/review-m4.md` |
+| M4-I | 插画接入：S1 与 M4-A 的识别插画进 `src/content/`，神像页主图和列表卡片改用插画，删 schema 的 `cover`；顺带修 M2 遗留 2、3 和 R1 采纳的问题 | Codex sol high | 🔄 进行中（`.worktrees/m4-i`，与 F2 并行，只新增 `illustration` 字段） | `tasks/m4-i-illustration-wiring.md` | — |
 | M4-B | 18 尊 P1 识别插画（先补参考实拍图） | Codex sol high | 待派（M4-A 验收、F2 合并后） | — | — |
 | M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | 派活单已写，M4-I 合并后派 | `tasks/m3-a-feature-finder.md` | — |
 | M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | 派活单已写，M3-A 合并后派 | `tasks/m3-b-groups-layouts.md` | — |
