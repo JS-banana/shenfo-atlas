@@ -23,6 +23,9 @@ const page = Astro.url.pathname;
       <div class="bar wrap">
         <a class="brand" href="/">神佛图鉴</a>
         <nav aria-label="主导航">
+          <a href="/find/" aria-current={page === "/find/" ? "page" : undefined}
+            >认一尊</a
+          >
           <a
             href="/deities/"
             aria-current={page === "/deities/"
