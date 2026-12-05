@@ -1,0 +1,459 @@
+randeng:
+- file: randeng/deji.jpg
+  page_url: https://www.dejiart.com/digital_library/liujintongrandengfuzuoxiang/
+  image_url: https://www.dejiart.com/wp-content/uploads/2025/07/QW-116-3-01-1.jpg
+  credit: 德基艺术博物馆
+  source: 德基艺术博物馆
+  license: 未标开放图像许可
+  location_or_object: 明早期鎏金铜燃灯佛坐像
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 螺发、塔形肉髻与顶珠
+  - 右肩袒露，结跏趺坐束腰莲台
+  - 自身右手（观者左侧）抬掌，自身左手（观者右侧）仰置腹前，双手无持物
+  notes: 馆藏页标名并说明无畏印与禅定印。图清楚，授权待确认，仅作参考。
+- file: randeng/met-xinjiang.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:MET_DP269544.jpg
+  image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/MET_DP269544.jpg/960px-MET_DP269544.jpg
+  credit: 大都会艺术博物馆
+  source: Wikimedia Commons
+  license: CC0（大都会艺术博物馆开放获取）
+  location_or_object: 新疆 6–7 世纪灰泥浮雕《肩部放焰的燃灯佛》，30.32.43
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 佛陀坐姿、佛衣与肉髻轮廓
+  - 双肩火焰轮廓及围绕坐像的背板
+  notes: 馆方定名的实物照，可作为站点历史图式补充；年代、材质和有焰图式与本次立意有别。
+riguang-yueguang:
+- file: riguang-yueguang/tszshan.png
+  page_url: https://www.tszshanmuseum.org/cn/collection/item/%E6%97%A5%E5%85%89%E8%8F%A9%E8%90%A8%E5%9D%90%E5%83%8F/75
+  image_url: https://www.tszshanmuseum.org/assets/uploads/collection_pics/B-22.08.png
+  credit: 慈山寺佛教艺术博物馆
+  source: 慈山寺佛教艺术博物馆
+  license: 未标开放图像许可
+  location_or_object: 明代木雕彩绘日光菩萨坐像，2017.31
+  target_in_frame: 中央单尊稍侧
+  verified_features:
+  - 五叶冠、高髻
+  - 岩座半跏，袈裟有红彩残留
+  - 自身左手（观者右侧）上托圆日轮，自身右手（观者左侧）抚膝
+  notes: 馆方逐手定名，仅作参考。
+- file: riguang-yueguang/nmh-moon.jpg
+  page_url: https://chest.nmh.gov.tw/full_house/6.html
+  image_url: https://chest.nmh.gov.tw/uploads/house/image/51/image.jpeg
+  credit: 国立历史博物馆
+  source: 开箱中華文物箱
+  license: All rights reserved（专题页）
+  location_or_object: 中华文物箱木雕《月光菩萨》
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 木雕立姿、披帛、低莲座
+  - 自身左手（观者右侧）举掌，自身右手（观者左侧）垂下
+  - 双手未见月轮
+  notes: 专题图注逐件定名，木雕为文物箱展件。仅作参考。
+kongzi:
+- file: kongzi/shanghang.jpg
+  page_url: https://www.shanghang.gov.cn/zjsh/rwls/201709/t20170908_872547.htm
+  image_url: https://www.shanghang.gov.cn/zjsh/rwls/201709/W020180530345098496811.jpg
+  credit: 上杭县人民政府（页面供图，摄影者未署）
+  source: 上杭县人民政府
+  license: 未标开放图像许可
+  location_or_object: 福建上杭孔庙孔子铜像
+  target_in_frame: 画面中央，从下向上仰摄
+  verified_features:
+  - 宽袍高束袖
+  - 须发及胸前拱手
+  - 照片只见上半身至衣裙，脚不入画
+  notes: 同页明确大成殿供孔子铜像，并记手掌恭握于胸。本文配图无独立图注，参考其衣服与动作，照片的具体殿位未核。仅作参考。
+libing:
+- file: libing/fulongguan.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%86%B0%E7%9F%B3%E5%83%8F.jpg
+  image_url: https://upload.wikimedia.org/wikipedia/commons/d/da/%E6%9D%8E%E5%86%B0%E7%9F%B3%E5%83%8F.jpg
+  credit: Shizhao
+  source: Wikimedia Commons
+  license: CC BY-SA 3.0
+  location_or_object: 都江堰伏龙观东汉李冰石像
+  target_in_frame: 中央单尊，隔展示玻璃斜向拍摄
+  verified_features:
+  - 直立宽袖石人和低官冠
+  - 袖臂叠收于身前
+  - 衣铭在该图无法通读
+  notes: 摄影者标明伏龙观李冰石像，条目所载出土题铭为身份依据。可作站点石像变体实拍，玻璃反光保留，已缩长边。
+yaowang:
+- file: yaowang/yulong-zhenhu.jpg
+  page_url: https://www.nmtcm.cn/collection_detail/32.html
+  image_url: https://www.nmtcm.cn/Uploads/Picture/2021/10/21/s6170e729cc2a2.jpg
+  credit: 国家中医药博物馆供图，藏于北京御生堂中医药博物馆
+  source: 国家中医药数字博物馆
+  license: All Rights Reserved（网站）
+  location_or_object: 医龙针虎药王木雕像
+  target_in_frame: 中部龛内中央坐者为孙思邈
+  verified_features:
+  - 龛形雕件、中央坐姿医者
+  - 雕件下方可辨卧虎，上及侧缘有龙形雕饰
+  - 医针细节在此图未核清
+  notes: 馆方题名和正文点名孙思邈。仅作参考。
+- file: yaowang/wudang-sun.jpg
+  page_url: https://www.wudangmuseum.com/index/Article/show/id/45/cat_id/11
+  image_url: http://www.wudangmuseum.com/public/upload/201203/2012032917230120302.jpg
+  credit: 海月、韩继斌（原文合署图文）
+  source: 武当山博物馆
+  license: 未标开放图像许可
+  location_or_object: 铜铸鎏金孙思邈坐像
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 戴冠长须
+  - 正面坐像、宽袍和双足
+  - 像旁无龙、虎
+  notes: 馆方新闻图注定名明确，仅作无坐骑医者式对照。
+wenchang:
+- file: wenchang/ntm-sitting.jpg
+  page_url: https://collections.culture.tw/ntm_collectionsweb/Collection?GID=MPMWMSM8ME
+  image_url: https://collections.culture.tw/ntm_collectionsweb/Image?Size=640&FileName=5EK857MR5O5JM1KCM7KP0SMA0V0GM60VKP5JK50N5Y5F53M75IK75C
+  credit: 国立台湾博物馆
+  source: 国立台湾博物馆典藏查询资讯系统
+  license: 仅限公开浏览
+  location_or_object: 文昌帝君坐像，AH001118
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 冠帽、端坐、文官长袍
+  - 手在膝或座边
+  - 座旁雕饰，无清楚直笏
+  notes: 典藏编号与馆方标题定名，仅作参考。
+- file: wenchang/nmth-carved.jpg
+  page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0358&a=132
+  image_url: https://collections.culture.tw/files/11/JPG640/20170010358_I001.JPG
+  credit: 国立台湾历史博物馆
+  source: 国立台湾历史博物馆典藏网
+  license: CC BY-NC（台湾文化部典藏网同馆藏号标示）
+  location_or_object: 木雕文昌帝君像，2017.001.0358
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 深色高帽、短须、坐姿
+  - 自身右侧手势靠近腹前，左袖垂下
+  - 袍上残留蓝色彩绘
+  notes: 馆题与标尺上藏号一致。仅作参考，限非商业使用。
+dongyue:
+- file: dongyue/tainan-hall.jpg
+  page_url: https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=231
+  image_url: https://taiwangods.moi.gov.tw/imageServices/upload/Image/H2019PA01108_600_450.jpg
+  credit: 台湾内政部门宗教文化地图（摄影者未署）
+  source: 台湾宗教文化地图
+  license: 页面版权所有，未标该图开放许可
+  location_or_object: 台南东岳殿前殿东岳泰山天齐仁圣大帝
+  target_in_frame: 观者中央主龛，旁有配祀；左右以观者为准
+  verified_features:
+  - 主位正面端坐，冕冠和旒串
+  - 浓长髯及宽礼袍
+  - 手部被冕旒、袍服及殿内布置遮蔽，持物无法核对
+  notes: 官方导览和图片图注同指东岳，照片不是后殿酆都大帝。仅作参考。
+- file: dongyue/shandong-print.jpg
+  page_url: https://bwg.sdada.edu.cn/info/1115/1165.htm
+  image_url: https://bwg.sdada.edu.cn/__local/4/B7/C1/3480BC6435C7C89476329FF98BA_3FAECFD1_8918B.png
+  credit: 山东工艺美术学院博物馆
+  source: 山东工艺美术学院博物馆
+  license: 未标开放图像许可
+  location_or_object: 馆藏《东岳大帝》年画
+  target_in_frame: 中央主神，旁有配祀
+  verified_features:
+  - 冠冕与前旒
+  - 长髯，坐相礼服
+  - 主尊与左右配祀的组合
+  notes: 馆方题名明确，为实物年画照片，仅作参考。
+yuelao:
+- file: yuelao/longshan.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:Yuelao-longshansi_20240804.jpg
+  image_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Yuelao-longshansi_20240804.jpg
+  credit: 阿道
+  source: Wikimedia Commons
+  license: CC BY-SA 4.0
+  location_or_object: 台北艋舺龙山寺月老厅月老神君
+  target_in_frame: 中央单尊，脚侧被供花遮挡
+  verified_features:
+  - 白发白眉、细长白须、蓝巾长袍
+  - 自身右手（观者左侧）持长杖
+  - 自身左手（观者右侧）近蓝色册形器物
+  notes: 摄影者图注明确月老厅，正面近视。可作站点在位像，花与灯遮住下摆，手上的红线不可核。
+- file: yuelao/nmth-carved.jpg
+  page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0340
+  image_url: https://collections.culture.tw/files/11/JPG640/20170010340_I001.JPG
+  credit: 国立台湾历史博物馆
+  source: 国立台湾历史博物馆典藏网
+  license: 未核到开放图像许可
+  location_or_object: 木雕月老尊神像，2017.001.0340
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 有须长者形、立像
+  - 自身右手（观者左侧）上举
+  - 持物与细线因残损不易核
+  notes: 馆签与藏号定名，补充立式外形。仅作参考。
+bixia:
+- file: bixia/nmth-front.jpg
+  page_url: https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMDk3Mw%3D%3D&SYSUID=11
+  image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=11&IMG=KQ51K8MCMFMJ06KH52M5MWMRM1MHMWMGMGMXM4MFMR0EM2M1KX5DKKMJMKM4MQKGKA59KQ59M4M7M8MJMHMWMIM7MTMSMBK8M45RMWMWM1M2MAMHMQ590VMO51MPMP5MM4MWMIMEM45909M4MSMM5U01MDMA0RME0EMYMR0WM4MG0GMA&TEXT=K7KG575Y&FROM=5YKK57
+  credit: 国立台湾历史博物馆
+  source: 台湾文化部典藏网
+  license: 仅限公开浏览
+  location_or_object: 木雕碧霞元君像，2017.001.0973
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 高髻与山形法冠轮廓
+  - 宽袖、长裙、端坐和耳饰
+  - 腹部巾帛内双手交握，现无可辨圭笏
+  notes: 馆方题名、藏号、造型说明吻合，仅作参考。
+xiwangmu:
+- file: xiwangmu/nmth-jinmu.jpg
+  page_url: https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMTA4Ng%3D%3D&SYSUID=11
+  image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=11&IMG=KWK851M10IM6MRKN56MSM706M6MZM7MWMRMJ06MW09MHMYMSKY58KKMJMHM4MP5TM9KM5SKXMCMHMHMXMEMFM5MI5TM6ML5OMGKL0TMCMWMJM1MZMSM3MAKHK6MHMZKX04MR0V0OMAKQMQMLM2MS5V0IM4MG0GME0EMYMA04M4MG0GMW&TEXT=K7KG575Y&FROM=5YKK57
+  credit: 国立台湾历史博物馆
+  source: 台湾文化部典藏网
+  license: 仅限公开浏览
+  location_or_object: 木雕瑶池金母像，2017.001.1086
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 圈背椅、脚几、长裙云肩
+  - 冠两侧垂饰，凤翅依馆方描述确认
+  - 双手交握隐藏在宽袖间
+  notes: 馆方定名说明。仅作参考，现存冠顶磨损，不能据照片复原冠顶每处装饰。
+- file: xiwangmu/ntm-wangmu.jpg
+  page_url: https://collections.culture.tw/Object?RNO=QUgwMDI2MzA%3D&SYSUID=13
+  image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=13&IMG=KMK5KQMPKXM9M7KDM6KEMB0V04M4M1M7KK59KM02KN5SKEMH53535HMHMZMXMDKQ5R55MHMRMQMCKWKL5NKHKMM6M7M80V0GM6M1MJ51MYMP5MM6K5MJMQMYM703MDMJK6M4KJKY0XMEKKM8M1MPMJM25RMAMXMDMR5V04MWM10GME0GMYMF04M4M10WMW&TEXT=K7KG575Y&FROM=5YKK57&WM=0x020000003123462a32714bccbef3ee7f9b1497ccbe5f5484a4b0c6137af4141d33a6f3264a6cc75136e1c9ef3a37ed52fdd95ed9&GDMID=0x02000000761ec5f8bc20d71bfa799f71ceefb09dd909b9a1e12a30f1937ec0d22ffcdd8e
+  credit: 国立台湾博物馆
+  source: 台湾文化部典藏网
+  license: 仅限公开浏览
+  location_or_object: 王母娘娘，AH002630
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 女神威仪坐相
+  - 彩绘高冠，两耳外有红色绒饰
+  - 袍服层次；胸前被图档水印覆盖
+  notes: 馆方定名说明，仅作冠型变体参考。
+longwang:
+- file: longwang/henan-front.jpg
+  page_url: https://www.chnmus.net/ch/collection/boutique/details.html?id=7066679523240054784
+  image_url: https://www.chnmus.net/webfile/collection_img/_38844_/41000002_38844_A_1.JPG
+  credit: 河南博物院
+  source: 河南博物院
+  license: 未标开放图像许可
+  location_or_object: 河南博物院藏龙王坐像
+  target_in_frame: 中央单尊，原馆图横置，本地经过 90° 旋转调正
+  verified_features:
+  - 戴高冠的长须坐像，冠饰两侧突起
+  - 冠、长袍、椅背及双足
+  - 双袖和膝位看得见，手部细节不全
+  notes: 河南博物院藏品页定名。图像可参考坐相、冠服、长须与座，吻部磨损或角度使明确龙首结构难以确认。仅作参考。
+- file: longwang/nmh-dragon-print.jpg
+  page_url: https://collections.culture.tw/nmh_collectionsweb/Collection?GID=MCM2MZM7MA
+  image_url: https://collections.culture.tw/nmh_collectionsweb/Image?Size=640&FileName=KAK85RM6KYMIMQM4MIKYKMM1MLMYMBM5MHMZMXKYK7
+  credit: 国立历史博物馆，授权人文化部典藏网
+  source: 国立历史博物馆典藏资讯
+  license: CC BY 3.0 TW +（国家文化记忆库档案标示）
+  location_or_object: 国立历史博物馆藏《龙王》，85-00487
+  target_in_frame: 画面居中龙王，两侧及四周为刻纹
+  verified_features:
+  - 龙首人身、冠袍端坐
+  - 龙脸长吻、眼和须的线描轮廓
+  - 龟背刻纹围绕
+  notes: 馆方明确描述为龙首人身。开放许可，可作站点文物图，媒材是木版画。图旁色标保留。
+jigong:
+- file: jigong/miaotian.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg
+  image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg/1920px-%E5%8F%B0%E4%B8%AD%E5%A6%99%E5%A4%A9%E5%AE%AE_15_%E6%BF%9F%E5%85%AC%E5%83%8F.jpg
+  credit: 紀橋
+  source: Wikimedia Commons
+  license: CC BY-SA 4.0
+  location_or_object: 台中妙天宫济公像
+  target_in_frame: 观者偏右前景之笑相立像
+  verified_features:
+  - 笑貌、旧僧帽和宽大拼色外袍
+  - 举起的一手持深色扇状物
+  - 下半身被供物遮蔽，葫芦无法确认
+  notes: 文件标题、寺庙分类与地理资料定位。可作站点同龛供像补图，构图偏侧，脚和部分持物遮挡。
+jingang-lishi:
+- file: jingang-lishi/biyunsi-miji.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_167.JPG
+  image_url: https://upload.wikimedia.org/wikipedia/commons/1/14/2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_167.JPG
+  credit: Miguelwang2010
+  source: Wikimedia Commons
+  license: Public domain（摄影者释入）
+  location_or_object: 北京香山碧云寺密迹金刚力士
+  target_in_frame: 中央单尊，栏杆在前
+  verified_features:
+  - 束发武士，裸上身、披帛战裙
+  - 双臂抬举和跨立
+  - 可辨手与肩的布置，栏杆遮小腿
+  notes: 现场照片图注明确写密迹金刚力士。可用于站点实拍和成对个案，多图并排阅读。
+- file: jingang-lishi/biyunsi-naluoyan.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG
+  image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG/1920px-2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG
+  credit: Miguelwang2010
+  source: Wikimedia Commons
+  license: Public domain（摄影者释入）
+  location_or_object: 北京香山碧云寺那罗延坚固王
+  target_in_frame: 中央单尊，栏杆在前
+  verified_features:
+  - 赤膊，武冠、抬臂、战裙和跨立
+  - 一掌横推，另一手从头旁上举
+  - 面呈露齿怒相，腿部受栏杆遮蔽
+  notes: 现场照片图注定名，与密迹像同作者同日。可作站点实拍，适合两图并列；已缩长边。
+menshen:
+- file: menshen/cihui-qin.jpg
+  page_url: https://hch.hakka.gov.tw/reportdetail.asp?ArID=2614&MenuID=1&Rank=&SubID=22&pageNums=2
+  image_url: https://hch.hakka.gov.tw/hakkexpertmaintain/specialfile/2025102417265077.jpg
+  credit: 客家委员会客家文化发展中心
+  source: 客家文化资产数位网
+  license: 馆方要求申请图像授权
+  location_or_object: 慈惠宫秦琼门神彩绘
+  target_in_frame: 较靠右的红门扇正面
+  verified_features:
+  - 浅面武将与甲胄
+  - 金色直锏
+  - 确实绘在庙门上
+  notes: 档案照片原图注明白脸秦琼手持金锏。仅作参考。
+- file: menshen/cihui-yuchi.jpg
+  page_url: https://hch.hakka.gov.tw/reportdetail.asp?ArID=2614&MenuID=1&Rank=&SubID=22&pageNums=2
+  image_url: https://hch.hakka.gov.tw/hakkexpertmaintain/specialfile/20251024172417003.jpg
+  credit: 客家委员会客家文化发展中心
+  source: 客家文化资产数位网
+  license: 馆方要求申请图像授权
+  location_or_object: 慈惠宫尉迟恭门神彩绘
+  target_in_frame: 观者左前方展开的门扇正面
+  verified_features:
+  - 深面武将、浓须与甲胄
+  - 鞭形持物
+  - 庙门门板彩绘
+  notes: 档案照片原图注明黑脸尉迟恭手持钢鞭。仅作参考。
+zhunti:
+- file: zhunti/xiangan-installation.jpg
+  page_url: https://www.fjfoxiang.com/a/871.html
+  image_url: https://image.fjfoxiang.com/storage/9590/article/20190822/1566459785529296..jpg
+  credit: 大庄严佛像厂
+  source: 大庄严佛像厂
+  license: 未标开放图像许可
+  location_or_object: 厦门翔安准提寺十八臂准提阁安装照
+  target_in_frame: 全幅中央，正面单尊
+  verified_features:
+  - 额上纵目，单面
+  - 胸前双手结印
+  - 多条手臂各自外展，多种器物和坐莲
+  notes: 制作方标名，厦门准提阁开光事件另有大公报报道。图带厂商水印，仅作参考。
+- file: zhunti/npm-ming-scroll.jpg
+  page_url: https://digitalarchive.npm.gov.tw/Collection/Detail/5508?dep=P
+  image_url: https://digitalarchive.npm.gov.tw/Image/GetImage?imageId=958921&randomCode=1126257643
+  credit: 国立故宫博物院，台北
+  source: 国立故宫博物院数位典藏
+  license: 馆方低阶 100 万像素图像 CC0；中阶 600 万像素 CC BY 4.0
+  location_or_object: 明人画准提菩萨轴
+  target_in_frame: 上中部主要坐像；下方另有龙王
+  verified_features:
+  - 多臂分列，胸前双手相结
+  - 宝冠天衣、结跏趺坐莲座
+  - 轮、莲花、剑等法器
+  notes: 馆方藏名明确，属照片式文物图。可作站点古画补图，台北故宫开放条款依图档级别。
+doumu:
+- file: doumu/nmth-front.jpg
+  page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0083&a=132
+  image_url: https://collections.culture.tw/files/11/JPG640/20170010083_I001.JPG
+  credit: 国立台湾历史博物馆
+  source: 国立台湾历史博物馆典藏网
+  license: 仅限公开浏览（文化部同藏号页）
+  location_or_object: 木雕斗姥像，2017.001.0083
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 站姿、低莲座
+  - 左右外展多手；胸前主手各握一物
+  - 正中央面与旁侧头部轮廓
+  notes: 馆方说明定名，文字记三头六臂、前胸左右分别为龙角与宝杵，缺损日月轮只结合馆方描述识别。仅作参考。
+- file: doumu/nmth-oblique.jpg
+  page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0083&a=132
+  image_url: https://collections.culture.tw/files/11/JPG640/20170010083_I009.JPG
+  credit: 国立台湾历史博物馆
+  source: 国立台湾历史博物馆典藏网
+  license: 仅限公开浏览（文化部同藏号页）
+  location_or_object: 木雕斗姥像，2017.001.0083 的斜上视角
+  target_in_frame: 中央单尊，从斜上方看臂与冠
+  verified_features:
+  - 多臂分层和肩旁出肢
+  - 主冠与侧首轮廓
+  - 若干手位持物已经佚失
+  notes: 同馆藏号不同角度，仅作结构参考。
+- file: doumu/datianhou.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:CC-Candyji-%E5%A4%A7%E5%A4%A9%E5%90%8E%E5%AE%AE%E6%96%97%E6%AF%8D%E5%85%83%E5%90%9B%E8%88%87%E5%A4%AA%E6%AD%B2%E6%98%9F%E5%90%9B_3.0.jpg
+  image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/CC-Candyji-%E5%A4%A7%E5%A4%A9%E5%90%8E%E5%AE%AE%E6%96%97%E6%AF%8D%E5%85%83%E5%90%9B%E8%88%87%E5%A4%AA%E6%AD%B2%E6%98%9F%E5%90%9B_3.0.jpg/250px-CC-Candyji-%E5%A4%A7%E5%A4%A9%E5%90%8E%E5%AE%AE%E6%96%97%E6%AF%8D%E5%85%83%E5%90%9B%E8%88%87%E5%A4%AA%E6%AD%B2%E6%98%9F%E5%90%9B_3.0.jpg
+  credit: Candyji
+  source: Wikimedia Commons
+  license: CC BY-SA 4.0
+  location_or_object: 台南大天后宫斗母元君与太岁星君
+  target_in_frame: 供案后上方中央的多臂神像
+  verified_features:
+  - 中尊的外展多手与日月样圆物
+  - 可见额饰、长袍
+  - 视角、题牌与供案遮腿，无法逐个核首臂
+  notes: 摄影者的题名和宫庙场景定名。250×187 下载尺寸限制，作为对读参考。
+taiyi:
+- file: taiyi/baiyun-scroll.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E4%B9%99%E6%95%91%E8%8B%A6%E5%A4%A9%E5%B0%8A.jpg
+  image_url: https://upload.wikimedia.org/wikipedia/commons/4/43/%E5%A4%AA%E4%B9%99%E6%95%91%E8%8B%A6%E5%A4%A9%E5%B0%8A.jpg
+  credit: 北京白云观藏；原作作者不详，数字摄影未署
+  source: Wikimedia Commons
+  license: Public domain（公有领域二维作品的忠实翻拍）
+  location_or_object: 北京白云观藏《太乙救苦天尊》
+  target_in_frame: 上中部跨坐于狮上的长须道者
+  verified_features:
+  - 道袍冠帽与黑髯
+  - 胯下九头狮题材，多个侧脸围绕主狮首
+  - 有花盖与背光，是画轴现场线索
+  notes: 文物翻拍，作品题名及白云观藏地由 Commons 物件档案记录。可作站点历史图式补图。
+- file: taiyi/kaohsiung-daodeyuan.jpg
+  page_url: https://tcmb.culture.tw/zh-tw/detail?id=508710&indexCode=Culture_Object
+  image_url: https://dcm.s3.hicloud.net.tw/new/excel/object/2020-07-08/852ad6c1-9776-4ed7-ad62-fe89b0162e4f/collection/5431fba5-cb07-414b-81c3-9473971c7cce/1b8a9cbd-219a-4a4a-b6cf-cb8a25364c3b.JPG
+  credit: 摄影者不明（台湾卫生福利部国家中医药研究所建档）
+  source: 国家文化记忆库
+  license: CC BY-NC 3.0 TW +（依档案页标示）
+  location_or_object: 高雄道德院太乙救苦天尊供像
+  target_in_frame: 中央上方着道袍神像，狮首在画面左下
+  verified_features:
+  - 有须道者、冠帽与坐姿
+  - 柳枝在观者左侧举起，观者右侧手在胸前托器
+  - 座下可见成簇狮首。前方灯和白色座具遮住兽足及下部
+  notes: 档案正文明确标名为道德院供像。持物方位与本次选用的台史博挂轴图式不同。限非商业，仅作参考。
+baxian:
+- file: baxian/three-gorges-ivory.jpg
+  page_url: https://www.3gmuseum.cn/web/article/1432473000642674688/web/content_1432473000642674688.html
+  image_url: https://www.3gmuseum.cn/stacteresource/30059/ORIGINAL/MEDIA/PICTURE/2025/7/22/95a373296cea4cd487433dcf06faeebf_wh1024x682.jpg
+  credit: 重庆中国三峡博物馆
+  source: 重庆中国三峡博物馆
+  license: 未标开放图像许可
+  location_or_object: 牙雕八仙
+  target_in_frame: 中间一列八件牙雕像，自左至右
+  verified_features:
+  - 八位全员披袍立姿
+  - 发式、冠饰和年龄各异
+  - 持物轮廓各异，浅雕小物无法逐一从本图核姓名
+  notes: 馆方题名给定群像身份。仅作参考。
+- file: baxian/th-ludongbin.jpg
+  page_url: https://collections.culture.tw/Object?RNO=MTk5NDAwMTA2OTQ%3D&SYSUID=107
+  image_url: https://collections.culture.tw/ShowGalImage.aspx?SYSUID=107&IMG=5TKDKW08M6M1MC5U5D0VM1MR0O0EMAM1M8MZMEMPMCMGM50451K6KCM7MZMKM4MP5SMUK55UKWM7M5MYM6MRMJ06MRKMMMMY59MK5SM2MS0TMRM6MCMQKMMQ5VKPMZ0E53M1M5MQMZM55SMYMJ04ME5V0RM6MB0IME0RMEM601MWMF0ZMD&TEXT=K7KG575Y&FROM=5YKK57
+  credit: 国史馆台湾文献馆
+  source: 台湾文化部典藏网
+  license: CC BY-NC（页面图片标示）
+  location_or_object: 木雕吕洞宾像，19940010694
+  target_in_frame: 中央单尊，侧面
+  verified_features:
+  - 长须道士、腰间佩剑
+  - 高举拂尘、另一侧近瓶
+  - 全身立像
+  notes: 馆方题名与动作说明明确，仅参考上排吕洞宾一人的服相。
+- file: baxian/dpm-hexian.jpg
+  page_url: https://www.dpm.org.cn/collection/sculpture/370842.html
+  image_url: https://ggzl-img.dpm.org.cn/ggbwg8/a0bb344137e24e8084bb8ea681eaf6fd.jpg
+  credit: 故宫博物院
+  source: 故宫博物院
+  license: 未标开放图像许可
+  location_or_object: 泥塑彩绘八仙之何仙姑像
+  target_in_frame: 中央单尊正面
+  verified_features:
+  - 成年女仙、过翘半凤冠与宫衣
+  - 衣袖交拢，主手和荷花在这个角度不清楚
+  - 清宫八仙庆寿剧目泥塑的一件
+  notes: 故宫藏品页题名明确，仅参考何仙姑服相。

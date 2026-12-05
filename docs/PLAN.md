@@ -91,7 +91,7 @@
 | M2-R1 | 站点骨架代码复审（只读，换模型家族） | GLM-5.4 high（经 pi） | ✅ 完成，11 条已裁定（8 采纳转 M4-I，2 不改，1 转 M5） | `tasks/m2-r1-code-review.md` | `research/review-m2.md`、`research/review-m2-glm.md` |
 | M4-A | 21 尊 P0 识别插画 | Codex sol high | ✅ 完成，已验收（伽蓝脸色返工；迦叶阿难左右转 F2 复核） | `tasks/m4-a-illustrations-p0.md` | `src/assets/illustrations/`、`research/illustrations-p0/`、`research/review-m4.md` |
 | M4-I | 插画接入：S1 与 M4-A 的识别插画进 `src/content/`，神像页主图和列表卡片改用插画，删 schema 的 `cover`；顺带修 M2 遗留 2、3 和 R1 采纳的问题 | Codex sol high | ✅ 完成，已验收并合并（`ff42465`） | `tasks/m4-i-illustration-wiring.md` | `src/`、`research/review-m4.md` |
-| M4-B | 18 尊 P1 识别插画（先补参考实拍图） | Codex sol high（联网） | 🔄 进行中（`/tmp/temple-research/m4-b/`） | `tasks/m4-b-illustrations-p1.md` | — |
+| M4-B | 18 尊 P1 识别插画（先补参考实拍图） | Codex sol high（联网） | ✅ 完成，已验收（18 张入库，待接入 YAML；34 张参考实拍待按画质选入） | `tasks/m4-b-illustrations-p1.md` | `src/assets/illustrations/`、`research/illustrations-p1/` |
 | M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | 🔄 返工中：页面通过，词表泛化词会漏掉正确答案（见 `research/review-m3.md`） | `tasks/m3-a-feature-finder.md` | — |
 | M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | 派活单已写，M3-A 合并后派 | `tasks/m3-b-groups-layouts.md` | — |
 | M3-C | 本命佛查询页 | Codex sol high | 派活单已写，M3-B 合并后派 | `tasks/m3-c-benmingfo.md` | — |
