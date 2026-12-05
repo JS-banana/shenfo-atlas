@@ -43,4 +43,5 @@
 - **手动续接 Codex 会话**要加 `--skip-git-repo-check`：`codex exec resume --skip-git-repo-check <session id> - < 返工单.md`，在非 git 目录里不加会直接退出。session id 在日志开头。`resume` 不接受 `--sandbox`/`--add-dir`，沙盒、联网和额外可写目录要用 `-c` 传：`-c 'sandbox_mode="workspace-write"' -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'sandbox_workspace_write.writable_roots=["<绝对路径>"]'`，模型和档位也要重新给（`-m`、`-c model_reasoning_effort=...`）。
 - **内容和接入类切片可以不让 Codex 提交**：派活单写明改动留在工作区、报告列出提交拆分，统筹方验收后提交，省掉 bundle 往返。
 - **产品层面的取舍要写死在派活单里**：M3-A 的反查词表让执行方从原则推导，来回返工三轮（太宽→太严→又太宽），最后由统筹方直接给定词表才收口。词表、排位取舍、展示规则这类决定，派活单直接给结果或给可执行的判断规则。
+- **截图**：沙盒外用 `pnpm dlx playwright@1.64.0 screenshot --browser chromium --viewport-size=390,844 --wait-for-timeout=1500 <url> <文件>`（与本机缓存的 chromium-1248 匹配）；不加等待可能截到图片还没加载的空白。`astro preview` 是单例，换端口前先 `pnpm exec astro preview stop`。要点击交互用 ego-browser。
 - `/tmp` 下的工作目录重启会丢，验收通过的产出要及时拷进仓库并提交。
