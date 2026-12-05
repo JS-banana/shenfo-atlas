@@ -1,0 +1,110 @@
+id: "jiaye-anan"
+name: "迦叶与阿难"
+aliases: ["摩诃迦叶与阿难陀","大迦叶与阿难","释迦二弟子"]
+tradition: "buddhist"
+category: "弟子"
+priority: "P0"
+summary: "释迦牟尼近旁常见的二弟子，老迦叶、少阿难。"
+identity: |
+  大迦叶和阿难都是释迦牟尼的弟子。传统称迦叶擅持头陀行，在佛陀入灭后主持早期结集。阿难长期随侍，结集传统中负责诵出所闻佛法，因此有多闻第一的称呼。汉传造像常把两位作老少僧人相配在一尊释迦佛两旁。
+recognition:
+  head: "多剃发；部分石窟或彩塑以发髻处理细节有别，仍以老少僧相辨认。"
+  face_body: "大迦叶常消瘦年长，额纹较显、表情沉着；阿难多年轻、脸圆、眉目温和。"
+  hands: "合掌或拱手常见，可持经等，单凭手式难辨。"
+  attributes: ["僧衣","老少对比"]
+  mount: "无"
+  posture: "多侍立于主尊两侧。"
+  dress: "僧衣、袈裟，通常没有菩萨的璎珞和宝冠。"
+  key_tells: ["主佛身旁两个剃发僧人","脸瘦有皱褶找迦叶，圆脸年轻找阿难","先辨老少再对题签，别只记站位"]
+variants:
+  - name: "一佛二弟子"
+    notes: "中央释迦，两侧是大迦叶和阿难。"
+  - name: "与二菩萨同龛"
+    notes: "部分造像内侧为二弟子、外侧另有两位菩萨，敦煌第202窟即见。"
+where_found:
+  - hall: "大雄宝殿或释迦殿"
+    position: "两人贴近佛座分立。香港慈山寺导览以佛身方位写名，换算是左侧迦叶、右侧阿难（观者视角）；其他殿宜按老少和题签核查。"
+  - hall: "石窟礼佛龛"
+    position: "可作主尊最靠近的两尊侍像。"
+groups: ["一佛二弟子","佛与二弟子二菩萨"]
+roles: "分别体现持戒苦行与多闻传法；两人的结集角色见佛教传承叙事。"
+folk_prayers: "民俗说法。多随主佛同礼，未找到普遍分别向两尊求特定事项的可靠记录。"
+confusions:
+  - with: "文殊、普贤"
+    how_to_tell: "二弟子是僧相，两位菩萨多有冠和璎珞。"
+  - with: "迦叶佛"
+    how_to_tell: "这是释迦的弟子大迦叶，过去佛迦叶一般呈佛相。"
+cross_tradition: null
+trivia:
+  - text: "敦煌第202窟的两像虽经后代重修，仍保留老迦叶、少阿难的明显对照。"
+    source: "s1"
+disputes: []
+sources:
+  - id: "s1"
+    title: "敦煌研究院《莫高窟第202窟》"
+    url: "https://www.dha.ac.cn/info/1425/3633.htm"
+    tier: "A"
+    supports: ["recognition","where_found","variants","groups","trivia"]
+  - id: "s2"
+    title: "中台山《二弟子像的石雕造像》"
+    url: "https://ctworld.org/buddaart/31-gb.htm"
+    tier: "B"
+    supports: ["identity","recognition","roles"]
+  - id: "s3"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["identity","roles"]
+  - id: "s4"
+    title: "《台湾文献》第74卷第1期，大雄宝殿调查例"
+    url: "https://ws.th.gov.tw/002/TH/tjpdf20241015/var/www/html/new_site/05publish/03publishquery/02journal/tj/401074107.pdf#page=26"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s5"
+    title: "法鼓文理学院佛学资讯，日治时期台南开元寺文献影录"
+    url: "https://buddhistinformatics.dila.edu.tw/taiwanbuddhism/tb/ny/ny12-05.htm"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s6"
+    title: "香港慈山寺《参观导览图》"
+    url: "https://www.tszshan.org/home/new/uploads/map3.pdf#page=1"
+    tier: "B"
+    supports: ["where_found","groups"]
+  - id: "s7"
+    title: "慈山寺佛教艺术博物馆《阿难立像》"
+    url: "https://www.tszshanmuseum.org/cn/collection/item/%E9%98%BF%E9%9A%BE%E7%AB%8B%E5%83%8F/89"
+    tier: "A"
+    supports: ["identity","recognition","roles"]
+  - id: "s8"
+    title: "上海博物馆中国古代雕塑馆展陈，迦叶与阿难"
+    url: "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004028"
+    tier: "A"
+    supports: ["identity","recognition"]
+confidence: "high"
+open_questions: ["慈山寺可作有说明的个案；台湾与大陆拟采用的任何示意图仍需对各自的正面挂牌全景。"]
+images:
+  main:
+    file: ../../assets/photos/jiaye-anan/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Mahavira_Hall%2C_Hongshan_Temple_2023040110.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 长沙洪山寺大雄宝殿
+    target_in_frame: 观者左侧较圆脸的剃发僧为阿难，观者右侧瘦削有额纹的剃发僧为迦叶；中间为释迦牟尼
+    size: [2000, 1487]
+    verified_features: [一佛两侧各立一位剃发僧, 左侧脸圆年轻, 右侧脸瘦有皱褶, 均着袈裟]
+    notes: 由直链原图裁切。按实见的老少僧相及组像判定。原文将一位误写成 Kassapa Buddha，画面未提供弟子的独立题签。
+  detail: []
+  history:
+  - file: ../../assets/photos/jiaye-anan/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/0/0c/2015-09-27-104022_-_Kasyapa_und_Ananda_%28Song%2C_960-1279_n._Chr.%29.jpg
+    credit: Zossolino
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 上海博物馆展陈，北宋迦叶与阿难
+    target_in_frame: 观者左为阿难，右为大迦叶
+    size: [330, 248]
+    verified_features: [左像面部较丰圆, 右像有明显老态, 两者均剃发穿僧衣]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/jiaye-anan/01.jpg），原图请求遇到 429；以下直链指向来源原图。上海博物馆北宋石雕，双像并列展陈。

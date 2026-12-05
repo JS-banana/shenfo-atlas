@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"deities">;
+}
+const {
+  entry: { id, data },
+} = Astro.props;
+const photo = data.images?.main;
+---
+
+<a class:list={["card", { "text-only": !photo }]} href={`/deities/${id}/`}>
+  {photo && (
+    <Image
+      src={photo.file}
+      alt={`${data.name}，${photo.location_or_object}。画面中：${photo.target_in_frame}。`}
+      widths={[200, 360, 560, 720]}
+      sizes="(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+      loading="lazy"
+    />
+  )}
+  <div class="copy">
+    <span>{data.category}</span>
+    <h3>{data.name}</h3>
+    <p>{data.summary}</p>
+  </div>
+</a>
+<style>
+.card {
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-bottom: 1px solid var(--rule);
+}
+img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center 38%;
+}
+.copy {
+  padding-block: 0.65rem 1.15rem;
+}
+.text-only {
+  background: var(--paper-deep);
+  border-top: 2px solid var(--rule);
+}
+.text-only .copy {
+  padding: 1rem;
+}
+.copy span {
+  color: var(--cinnabar);
+  font-size: 0.8rem;
+}
+h3 {
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  margin-block: 0.13rem 0.4rem;
+}
+p {
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+a:hover h3 {
+  color: var(--cinnabar);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+</style>

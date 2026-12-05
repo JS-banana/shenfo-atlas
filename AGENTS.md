@@ -11,7 +11,7 @@
 ## 内容规则（写内容、改内容都要遵守）
 
 - 核查规范：`docs/research/protocol.md`。关键结论至少 2 个独立来源、其中 1 个 A 级；有冲突就并列写出；不编造来源。
-- 条目格式：`docs/research/entity-schema.md`（建站后以 `src/content.config.ts` 为准）。
+- 神像条目维护在 `src/content/deities/`，专题维护在 `src/content/topics/`，格式以 `src/content.config.ts` 为准。`docs/research/` 保留研究过程记录，不再修改其中的条目和专题。
 - 左右方位一律按**观者视角**（面向神像时观者的左/右），并注明。
 - 用自己的话写。民俗说法明确标出"民俗说法"。
 - 立场是文化科普：不宣扬也不贬低信仰，不写开运导购。

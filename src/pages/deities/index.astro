@@ -1,0 +1,86 @@
+---
+import { getCollection } from "astro:content";
+import DeityCard from "../../components/DeityCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { groupDeities } from "../../lib/catalog";
+
+const entries = await getCollection("deities");
+const divisions = groupDeities(entries);
+---
+
+<SiteLayout
+  title="神像图鉴"
+  description="按佛教、道教、民间与跨教浏览寺观里的神像。"
+>
+  <header class="heading">
+    <h1>神像图鉴</h1>
+    <p>按体系浏览 <strong>{entries.length}</strong> 个神像条目</p>
+    <nav aria-label="跳到体系">
+      {divisions.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
+    </nav>
+  </header>
+  {divisions.map(({ id, name, entries }) => (
+    <section id={id}>
+      <h2>
+        {name} <small>{entries.length} 条</small>
+      </h2>
+      <div class="grid">
+        {entries.map((entry) => (
+          <DeityCard entry={entry} />
+        ))}
+      </div>
+    </section>
+  ))}
+</SiteLayout>
+<style>
+.heading {
+  padding-top: clamp(1.8rem, 5vw, 4rem);
+}
+.heading p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+.heading strong {
+  font-weight: 600;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-top: 0.7rem;
+}
+nav a {
+  padding-block: 0.45rem;
+}
+section {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  scroll-margin-top: 1rem;
+}
+h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+}
+small {
+  color: var(--muted);
+  font: 0.85rem var(--sans);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem clamp(0.85rem, 2vw, 1.65rem);
+}
+@media (min-width: 38rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 52rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+</style>

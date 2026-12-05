@@ -1,0 +1,141 @@
+id: "guangong"
+name: "关公"
+aliases: ["关羽","关圣帝君","关帝","武圣","文衡圣帝"]
+tradition: "syncretic"
+category: "帝君"
+priority: "P0"
+summary: "三国名将关羽的神格，兼为武财神与汉传佛教护法。"
+identity: |
+  关羽字云长，东汉末年随刘备征战，生前获封汉寿亭侯，后来成为忠义和武勇的象征。北宋先赐玉泉关庙匾额，徽宗朝加封忠惠公、武安王、义勇武安王，南宋续增尊号。元明时期关公信仰继续传播，明万历四十二年（1614）朝廷加封含“三界伏魔大帝”及“关圣帝君”的长号。清顺治九年（1652）封忠义神武关圣大帝，乾隆朝加“灵佑”，嘉庆、道光又续加尊号，清代官方祀典尊其为武圣。商家尊其重诺守信，发展出武财神的民间身份。汉传佛教还有奉他为伽蓝护法的传统。
+recognition:
+  head: "可戴青巾或武将盔，也见帝君冠。"
+  face_body: "典型为红脸、美髯；木雕漆色及武像神态可变。"
+  hands: "常见核心标志是长髯与青龙偃月刀，刀可由本人持，也可由周仓持；文像可捧读《春秋》。"
+  attributes: ["青龙偃月刀","《春秋》（文像）","关印（关平侍像可捧）"]
+  mount: "武像变体可骑赤兔马"
+  posture: "可坐、立或骑"
+  dress: "武将披甲，常见绿袍，也有帝君礼袍。"
+  key_tells: ["红脸长髯，找青龙偃月刀","同龛找捧印关平、持刀周仓","读关帝、武圣、武财神或伽蓝的匾额与题签"]
+variants:
+  - name: "文像"
+    notes: "端坐读《春秋》或扶髯，强调忠义儒将形象。"
+  - name: "武像"
+    notes: "可持刀立、坐或骑马，重点在武神形象。"
+where_found:
+  - hall: "关帝庙、武庙"
+    position: "正殿主祀，如台南祀典武庙；关平太子可捧印、周仓将军可持刀，分侍关羽两侧。台史博像组正面照为周仓、关公、关平（从左到右，观者视角），可按周仓兜鍪和关平冠辨定。各庙认题签与持物。"
+  - hall: "道观财神殿或汉传佛寺护法位"
+    position: "财神殿可奉为武财神；湖北当阳玉泉寺大殿有伽蓝关公，位置依寺而异。"
+groups: ["关帝与关平周仓","武财神","五恩主（部分台湾宫庙）"]
+roles: "道教的关圣帝君、民间忠义武神和武财神；汉传佛教称伽蓝护法。"
+folk_prayers: "民俗说法：商家礼敬关公时常祈生意顺遂、交易平安，也有人求护境与家宅平安。"
+confusions:
+  - with: "赵公明"
+    with_id: zhaogongming
+    how_to_tell: "赵像的典型搭档是黑虎，兵器是鞭；关公常找长髯、大刀、关平周仓。"
+cross_tradition: "汉传有玉泉山智顗授戒的护法传说；伽蓝神是护寺诸神的称呼，关羽是汉地常见的一位。关帝亦被尊为武圣和文衡圣帝。"
+trivia:
+  - text: "台北故宫研究指出，黑水城发现的关公版画题为义勇武安王位，边框还留下山西平阳府徐家印的线索。"
+    source: "s1"
+disputes:
+  - topic: "万历四十二年关帝长号的传文用字"
+    views: [{"view":"台北故宫论文所列为神威远镇天尊。","source":"s1"},{"view":"《关帝善书》相关论文引作神威远震天尊。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "台北故宫《故宫文物月刊》关公信仰与图像研究"
+    url: "https://theme.npm.edu.tw/academic/ChineseArtDownload.ashx?bid=6172&eid=0#page=6"
+    tier: "A"
+    supports: ["identity","recognition","variants","groups","cross_tradition"]
+  - id: "s2"
+    title: "《中国文化研究所学报》游子安〈敷化宇内：清代以来关帝善书及其信仰的传播〉"
+    url: "https://www.cuhk.edu.hk/ics/journal/articles/v50p219.pdf#page=1"
+    tier: "A"
+    supports: ["identity","roles","cross_tradition"]
+  - id: "s3"
+    title: "台湾历史博物馆：木雕关圣帝君、关平、周仓像组"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.1128&a=132"
+    tier: "A"
+    supports: ["recognition","variants","where_found","groups"]
+  - id: "s4"
+    title: "台湾内政部门宗教文化地图：台南祀典武庙"
+    url: "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=28"
+    tier: "A"
+    supports: ["identity","where_found"]
+  - id: "s5"
+    title: "台湾文献馆《台湾民俗文物辞典》〈武财神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=2496"
+    tier: "A"
+    supports: ["roles","folk_prayers"]
+  - id: "s6"
+    title: "法鼓文理学院佛学辞汇：丁福保《佛学大辞典》相关条"
+    url: "https://glossaries.dila.edu.tw/search?g=DFB&term=%E7%A5%9E"
+    tier: "A"
+    supports: ["cross_tradition"]
+  - id: "s7"
+    title: "行天宫简介"
+    url: "https://www.ht.org.tw/p1_religion.htm"
+    tier: "B"
+    supports: ["groups","roles"]
+  - id: "s8"
+    title: "《三国志》卷三十六〈关羽传〉（中国哲学书电子化计划转录）"
+    url: "https://ctext.org/text.pl?if=gb&node=603534&remap=gb"
+    tier: "A"
+    supports: ["identity"]
+  - id: "s9"
+    title: "故宫博物院藏泥塑彩绘关羽像"
+    url: "https://www.dpm.org.cn/collection/sculpture/234222.html"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","groups","roles"]
+  - id: "s10"
+    title: "中国世界文化遗产监测预警总平台刊载〈从当阳关陵与玉泉寺看集体记忆的轮回〉"
+    url: "https://www.wochmoc.org.cn/upload/file/202203/1646730208144034363.pdf#page=1"
+    tier: "A"
+    supports: ["identity","where_found","cross_tradition"]
+  - id: "s11"
+    title: "台北故宫博物院刊载：清代册封关羽年表"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4496#page=15"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: s12
+    title: "《大清会典》顺治九年敕封关羽（识典古籍转录）"
+    url: "https://www.shidianguji.com/mid-page/7596072089304645670"
+    tier: A
+    supports: ["identity"]
+  - id: s13
+    title: "中国人民大学相关研究：清帝册封关羽"
+    url: "https://cdgi.ruc.edu.cn/xwdt/yjdt/0354077659844ef783f7ef1c1d3e0516.htm"
+    tier: A
+    supports: ["identity"]
+  - id: s14
+    title: "台湾历史博物馆《木雕关圣帝君与关平周仓像组》"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=11000121867&indexCode=MOCCOLLECTIONS"
+    tier: A
+    supports: ["where_found","recognition.attributes"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/guangong/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Baling_Qiao_32_Guan_Yu.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/9/9c/Baling_Qiao_32_Guan_Yu.jpg
+    credit: Gary Todd
+    source: Wikimedia Commons
+    license: CC0
+    location_or_object: 河南许昌灞陵桥景区关羽龛
+    target_in_frame: 观者中央长髯坐像；左右较小的是侍者
+    size: [2000, 1333]
+    verified_features: [长髯与武将头冠, 坐姿抚髯, 侧侍分立]
+    notes: 灞陵桥龛所陈关羽组像，面色受造像材质影响。长刀特征不如独立的武庙造像清楚。
+  detail:
+  - file: ../../assets/photos/guangong/detail-1.jpg
+    page_url: https://www.thenewslens.com/article/241609
+    image_url: https://bucket-image.inkmaginecms.com/version/desktop/1/image/2024/09/2b08a58f-6a36-4c9b-9930-4733e22cb5be.jpg
+    credit: 关键评论网（原摄影者见来源）
+    source: The News Lens 关键评论网
+    license: unknown
+    location_or_object: 来源文章中的关公庙内神龛
+    target_in_frame: 中央戴绿色头巾的红脸关公；左右为随侍
+    size: [1000, 600]
+    verified_features: [红脸黑长髯, 绿色头巾, 背后伴黑面武将和捧物侍者]
+    notes: 补典型彩塑的脸色与头巾。
+  history: []

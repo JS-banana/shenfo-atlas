@@ -1,0 +1,153 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { traditionNames } from "../lib/catalog";
+
+const topics = (await getCollection("topics")).sort((a, b) =>
+  a.id.localeCompare(b.id, "en"),
+);
+const featured = await getEntry("deities", "amituo");
+const photo = featured?.data.images?.main;
+const description = "从冠饰、持物与手势入手，在寺观里认出眼前的神像。";
+---
+
+<SiteLayout title="神佛图鉴" description={description}>
+  <section class="opening">
+    <div class="intro">
+      <h1>这尊是谁？</h1>
+      <p>{description}</p>
+      <a class="enter" href="/deities/"
+        >进入神像图鉴 <span aria-hidden="true">→</span></a
+      >
+    </div>
+    {featured && photo && (
+      <figure>
+        <a href={`/deities/${featured.id}/`}>
+          <Image
+            src={photo.file}
+            widths={[400, 720, 1060, 1440]}
+            sizes="(min-width: 72rem) 40rem, (min-width: 48rem) 50vw, 92vw"
+            alt={`${featured.data.name}实拍。画面中：${photo.target_in_frame}。`}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </a>
+        <figcaption>
+          <strong>{photo.location_or_object}</strong>
+          <a href={`/deities/${featured.id}/`}>
+            {featured.data.name} <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
+      </figure>
+    )}
+  </section>
+  <section id="topics" aria-labelledby="topic-title">
+    <h2 id="topic-title">寺观专题</h2>
+    <ul class="topics">
+      {topics.map(({ id, data }) => (
+        <li>
+          <a href={`/topics/${id}/`}>
+            <span>{traditionNames[data.tradition]}</span>
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</SiteLayout>
+<style>
+.opening {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+h1 {
+  font-size: clamp(3.35rem, 6.2vw, 5.7rem);
+  line-height: 1.16;
+}
+.intro p {
+  font-size: clamp(1.03rem, 1.6vw, 1.27rem);
+  max-width: 22em;
+  color: var(--muted);
+  margin-block: 0.9rem 1.45rem;
+}
+.enter {
+  display: inline-flex;
+  gap: 1.65rem;
+  align-items: center;
+  padding: 0.7rem 1.2rem;
+  background: var(--cinnabar);
+  color: var(--paper);
+  text-decoration: none;
+}
+.enter:hover {
+  background: #743022;
+}
+figure {
+  border-bottom: 1px solid var(--rule);
+}
+figure img {
+  width: 100%;
+  height: auto;
+}
+figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+figcaption strong {
+  font-weight: 500;
+}
+#topics {
+  padding-top: 1rem;
+}
+h2 {
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--ink);
+}
+.topics {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: 3.5rem;
+}
+.topics li {
+  border-bottom: 1px solid var(--rule);
+}
+.topics a {
+  display: block;
+  padding: 1rem 0 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.topics span {
+  font-size: 0.8rem;
+  color: var(--cinnabar);
+}
+.topics h3 {
+  margin: 0.2rem 0 0.35rem;
+}
+.topics a:hover h3 {
+  text-decoration: underline;
+}
+.topics p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+@media (min-width: 48rem) {
+  .opening {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .topics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>

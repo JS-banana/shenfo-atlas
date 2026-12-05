@@ -1,0 +1,294 @@
+---
+import { getCollection } from "astro:content";
+import EntrySources from "../../components/EntrySources.astro";
+import PhotoFigure from "../../components/PhotoFigure.astro";
+import TopicLinks from "../../components/TopicLinks.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { traditionNames, validateConfusionLinks } from "../../lib/catalog";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("deities");
+  validateConfusionLinks(entries);
+  return entries.map(({ id, data }) => ({ params: { id }, props: { data } }));
+}
+
+const { data } = Astro.props;
+const { recognition, images } = data;
+const details = [
+  ["冠饰发型", recognition.head],
+  ["面相身色", recognition.face_body],
+  ["手势手印", recognition.hands],
+  ["持物", recognition.attributes.join("、")],
+  ["坐骑", recognition.mount],
+  ["姿态", recognition.posture],
+  ["服饰", recognition.dress],
+];
+---
+
+<SiteLayout title={data.name} description={data.summary}>
+  <article>
+    <header class="entry-heading">
+      <a href="/deities/">← 神像图鉴</a>
+      <h1>{data.name}</h1>
+      {data.aliases.length > 0 && <p>又称{data.aliases.join("、")}</p>}
+      <span>{traditionNames[data.tradition]} · {data.category}</span>
+    </header>
+    <div class:list={["recognition", { illustrated: images }]}>
+      {images && <PhotoFigure name={data.name} photo={images.main} primary />}
+      <div class="first-look">
+        <p class="summary">{data.summary}</p>
+        <section class="tells" aria-labelledby="tells">
+          <h2 id="tells">识别口诀</h2>
+          <ol>
+            {recognition.key_tells.map((tell) => <li>{tell}</li>)}
+          </ol>
+        </section>
+      </div>
+    </div>
+    <div class="reading">
+      <section>
+        <h2>识别细节</h2>
+        <dl class="details">
+          {details.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {images?.detail.map((photo) => (
+          <PhotoFigure name={data.name} photo={photo} />
+        ))}
+        {data.variants.length > 0 && (
+          <div class="variants">
+            <h3>常见变体</h3>
+            <dl>
+              {data.variants.map((variant) => (
+                <div>
+                  <dt>{variant.name}</dt>
+                  <dd>
+                    <TopicLinks text={variant.notes} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </section>
+      <section>
+        <h2>常见位置与组合</h2>
+        <dl>
+          {data.where_found.map((place) => (
+            <div>
+              <dt>{place.hall}</dt>
+              <dd>{place.position}</dd>
+            </div>
+          ))}
+        </dl>
+        {data.groups.length > 0 && (
+          <p class="groups">常见组合 · {data.groups.join("、")}</p>
+        )}
+      </section>
+      {data.confusions.length > 0 && (
+        <section>
+          <h2>易混对比</h2>
+          <dl>
+            {data.confusions.map(({ with: name, with_id, how_to_tell }) => (
+              <div>
+                <dt>
+                  {with_id ? <a href={`/deities/${with_id}/`}>{name}</a> : name}
+                </dt>
+                <dd>{how_to_tell}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      <section>
+        <h2>来历</h2>
+        <p>{data.identity}</p>
+        {data.roles && <p>{data.roles}</p>}
+        {images?.history.map((photo) => (
+          <PhotoFigure name={data.name} photo={photo} />
+        ))}
+      </section>
+      {data.folk_prayers && (
+        <section>
+          <h2>
+            民间祈愿 <small>民俗说法</small>
+          </h2>
+          <p>
+            <TopicLinks
+              text={data.folk_prayers.replace(/^民俗说法[。：]\s*/, "")}
+            />
+          </p>
+        </section>
+      )}
+      {data.cross_tradition && (
+        <section>
+          <h2>跨教身份</h2>
+          <p>{data.cross_tradition}</p>
+        </section>
+      )}
+      {data.trivia.length > 0 && (
+        <section>
+          <h2>冷知识</h2>
+          {data.trivia.map((item) => (
+            <p>
+              {item.text}{" "}
+              <a class="cite" href={`#source-${item.source}`}>
+                出处 {item.source}
+              </a>
+            </p>
+          ))}
+        </section>
+      )}
+      {data.disputes.length > 0 && (
+        <section>
+          <h2>说法不一</h2>
+          {data.disputes.map(({ topic, views }) => (
+            <div>
+              <h3>{topic}</h3>
+              <ul>
+                {views.map(({ view, source }) => (
+                  <li>
+                    {view}{" "}
+                    <a class="cite" href={`#source-${source}`}>
+                      出处 {source}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
+      <EntrySources data={data} />
+    </div>
+  </article>
+</SiteLayout>
+<style>
+article {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.entry-heading {
+  padding-block: clamp(1.1rem, 3vw, 2.25rem) 1rem;
+}
+.entry-heading a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+h1 {
+  margin-block: 0.5rem 0.3rem;
+}
+.entry-heading p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.entry-heading span {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--cinnabar);
+  font-size: 0.9rem;
+}
+.recognition {
+  display: grid;
+  align-items: start;
+  gap: 0.6rem;
+}
+.first-look {
+  max-width: 44rem;
+}
+.summary {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin: 0.3rem 0 0.85rem;
+}
+.tells {
+  background: var(--paper-deep);
+  padding: 1rem 1.15rem;
+  border-inline-start: 4px solid var(--cinnabar);
+}
+.tells h2 {
+  color: var(--cinnabar);
+  margin-bottom: 0.5rem;
+}
+.tells ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.tells li {
+  font-family: var(--serif);
+  font-size: 1.13rem;
+  font-weight: 600;
+  line-height: 1.55;
+  padding-inline-start: 0.2rem;
+}
+.tells li + li {
+  margin-top: 0.55rem;
+}
+.tells li::marker {
+  color: var(--cinnabar);
+}
+.reading {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.reading section {
+  margin-top: clamp(1.8rem, 5vw, 3rem);
+}
+.reading h2 {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+  margin-bottom: 1rem;
+}
+.reading h2 small {
+  font: 0.85rem var(--sans);
+  color: var(--cinnabar);
+}
+.reading h3 {
+  margin-block: 1rem 0.6rem;
+}
+:where(.reading dl > div) + div,
+.reading p + p {
+  margin-top: 0.78rem;
+}
+dt {
+  font-weight: 600;
+}
+.details > div {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 0.9rem;
+}
+.details dt {
+  color: var(--muted);
+}
+.reading :global(figure) {
+  margin-top: 1.1rem;
+}
+.groups {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.cite {
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+@media (min-width: 58rem) {
+  .illustrated {
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .tells {
+    padding: 1.4rem;
+  }
+  .tells li {
+    font-size: 1.3rem;
+  }
+  .summary {
+    margin: 0 0 1.15rem;
+  }
+}
+</style>

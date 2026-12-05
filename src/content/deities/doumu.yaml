@@ -1,0 +1,81 @@
+id: "doumu"
+name: "斗姆元君"
+aliases: ["斗母元君","斗姥元君","斗姆"]
+tradition: "taoist"
+category: "元君"
+priority: "P1"
+summary: "道教北斗诸星之母，多臂像常持日月。"
+identity: |
+  斗姆是道教星斗信仰中的尊神，传说她生育北斗诸星及天皇、紫微二帝。朝斗或礼斗科仪中，她常为主神。斗姆的多首多臂造型常以日月、四象和八卦解释。艺术史也指出她与佛教摩利支天图像存在渊源。
+recognition:
+  head: "常见四首，正面可有第三眼，道冠或宝冠式样均可见。"
+  face_body: "多面多臂女神，脸色不足以判别。"
+  hands: "常见日轮、月轮；其他臂可持杵、龙角等。各手位置不固定。"
+  attributes: ["日轮","月轮","宝杵或龙角（部分像）"]
+  mount: "无；部分传统图像另有座骑图式，须逐像核实。"
+  posture: "坐或立"
+  dress: "诸首戴冠，下着长袍，部分脚踏莲座。"
+  key_tells: ["从正面和侧面看多首、多臂","找两手所持的日轮和月轮","同坛有六十太岁或北斗星神时找斗姆名牌"]
+variants:
+  - name: "三头六臂像"
+    notes: "台湾历史博物馆木雕像为三头六臂，仍保留日月双轮。"
+  - name: "雍正宫廷斗坛猪辇"
+    notes: "清宫档案记斗母在祥云托起、由七猪牵引的车中供奉。辨认这种历史坛具时看座驾和图录。"
+where_found:
+  - hall: "斗姆殿、斗母宫"
+    position: "道观可有专殿。"
+  - hall: "太岁殿、礼斗坛"
+    position: "台湾一些宫庙与六十太岁合祀，礼斗坛亦可奉斗姆为主神。"
+groups: ["斗姆与北斗诸星","斗姆与六十太岁（部分宫庙）"]
+roles: "星斗神系中的母神，朝斗、祈禳等科仪的主奉神之一。"
+folk_prayers: "民俗说法：礼斗祈福、消灾、延寿，部分宫庙在岁初祭拜。"
+confusions:
+  - with: "千手观音"
+    with_id: guanyin
+    how_to_tell: "常见手臂如扇展开，众掌可有眼；斗姆重点是日月轮和四首八臂，数手只可辅助。"
+  - with: "准提菩萨"
+    with_id: zhunti
+    how_to_tell: "常见一面三目十八臂，胸前结印、其他手分持法器；斗姆看多首日月与斗坛。"
+cross_tradition: "图像学研究把斗姆与摩利支天相联系，各宫庙正式称谓依现场。"
+trivia: []
+disputes:
+  - topic: "斗姆的首臂数"
+    views: [{"view":"常见四首八臂，日月与四象八卦相应。","source":"s1"},{"view":"台湾历史博物馆收有有日月轮的三头六臂斗姆。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "台湾文化部典藏网：斗姥元君藏品说明"
+    url: "https://collections.culture.tw/Object?RNO=MjAxOC4yMzMuMDMz&SYSUID=130"
+    tier: "A"
+    supports: ["identity","recognition","roles","where_found"]
+  - id: "s2"
+    title: "台湾历史博物馆：三头六臂木雕斗姥像"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0083&a=132"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","roles"]
+  - id: "s3"
+    title: "台北指南宫：斗姆元君"
+    url: "https://www.chih-nan-temple.org/?act=menuinfo&cmd=detail&mi_id=20221020005&ml_id=20221018006"
+    tier: "B"
+    supports: ["recognition","where_found","groups"]
+  - id: "s4"
+    title: "《故宫学术季刊》〈唐宋摩利支菩萨信仰与图像考〉"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=3845#page=3"
+    tier: "A"
+    supports: ["cross_tradition"]
+  - id: "s5"
+    title: "台北故宫博物院藏《明人画准提菩萨》"
+    url: "https://digitalarchive.npm.gov.tw/Collection/Detail/5508?dep=P"
+    tier: "A"
+    supports: ["confusions"]
+  - id: "s6"
+    title: "台北故宫《故宫文物月刊》：千手观音图像"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=1455#page=4"
+    tier: "A"
+    supports: ["confusions"]
+  - id: s7
+    title: "故宫博物院《雍正帝所建斗坛与烧丹考》"
+    url: "https://www.dpm.org.cn/Uploads/File/2020/02/19/u5e4cff3c4d1c1.pdf#page=9"
+    tier: A
+    supports: ["variants","recognition.mount"]
+confidence: "high"
+open_questions: []

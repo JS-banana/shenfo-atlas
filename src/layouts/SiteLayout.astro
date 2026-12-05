@@ -1,0 +1,109 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const page = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <title>{title === "神佛图鉴" ? title : `${title} · 神佛图鉴`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="/">神佛图鉴</a>
+        <nav aria-label="主导航">
+          <a
+            href="/deities/"
+            aria-current={page === "/deities/" ? "page" : undefined}
+            >图鉴</a
+          >
+          <a href="/#topics">专题</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1"><slot /></main>
+    <footer class="wrap">
+      <span>神佛图鉴</span><span>中国寺观造像 · 非盈利文化科普</span>
+    </footer>
+  </body>
+</html>
+<style>
+header {
+  border-bottom: 1px solid var(--rule);
+}
+.bar,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.bar {
+  min-height: 4.4rem;
+}
+:where(.bar) a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand {
+  font: bold 1.55rem / 1 var(--serif);
+  letter-spacing: 0.1em;
+  border-inline-start: 4px solid var(--cinnabar);
+  padding-inline-start: 0.55rem;
+}
+nav {
+  display: flex;
+  gap: 1.2rem;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.15rem;
+  font-size: 0.95rem;
+}
+nav a:hover,
+.bar a[aria-current] {
+  color: var(--cinnabar);
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+}
+.skip {
+  position: absolute;
+  inset: 0.5rem auto auto 0.5rem;
+  transform: translateY(-200%);
+  background: var(--paper);
+  padding: 0.5rem;
+  z-index: 1;
+}
+.skip:focus {
+  transform: none;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(3rem, 8vw, 7rem);
+  padding-block: 1.3rem 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+footer span:first-child {
+  font-family: var(--serif);
+  font-weight: bold;
+}
+@media (max-width: 42rem) {
+  .bar {
+    min-height: 3.5rem;
+  }
+}
+</style>

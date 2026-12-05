@@ -1,0 +1,115 @@
+id: "dashizhi"
+name: "大势至菩萨"
+aliases: ["势至菩萨","大势至","得大势菩萨"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "阿弥陀佛的两位近侍之一，常以冠中宝瓶辨认。"
+identity: |
+  大势至是大乘佛教菩萨，净土经典把他与观音并列为阿弥陀佛的近侍。《观无量寿经》描述其智慧光明，并说其冠上有宝瓶。汉地常将他塑成宝冠璎珞的菩萨形，供在西方三圣的一侧。冠饰和手持物在实物上有变化，离开组合时定名较难。
+recognition:
+  head: "常为宝冠；冠中央见小宝瓶时识别价值最高。"
+  face_body: "通常慈和、端庄，与同组观音身段相似。"
+  hands: "可持莲花或合掌，单靠手势难辨；也有持瓶、宝珠等图式。"
+  attributes: ["冠上宝瓶（经典线索）","莲花（部分）"]
+  mount: "无"
+  posture: "立或坐。"
+  dress: "菩萨天衣、披帛及璎珞。"
+  key_tells: ["先找冠中央的小瓶","对侧冠中若有小佛多是观音","独像看不到冠饰时查题签"]
+variants:
+  - name: "冠饰明确式"
+    notes: "宝冠中央以宝瓶为记号。"
+  - name: "冠饰省略或变形"
+    notes: "历史水陆画可用莲花等持物，不能只按手里物件定名。"
+where_found:
+  - hall: "弥陀殿、净土佛殿"
+    position: "西方三圣的侧尊。北京大觉寺无量寿佛殿按阿弥陀佛自身分胁侍，换算为大势至在左侧（观者视角），台湾美浓雷音禅寺的正面照片亦见该尊位于左侧（观者视角）。"
+groups: ["西方三圣"]
+roles: "以智慧光照耀众生，与观音一起辅助阿弥陀佛接引。"
+folk_prayers: "民俗说法。多与弥陀、观音同礼，寄托净土愿望；按生肖配守护尊另见本命佛专题。"
+confusions:
+  - with: "观音菩萨"
+    with_id: guanyin
+    how_to_tell: "都可能持莲或瓶，先看冠中是瓶还是小佛，再看两者与阿弥陀佛的关系。"
+cross_tradition: null
+trivia:
+  - text: "《观无量寿经》把宝瓶写在势至的冠上；游客应先看冠中，再看手中。"
+    source: "s1"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《佛说观无量寿佛经》（大正藏 T0365，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0365"
+    tier: "A"
+    supports: ["identity","recognition","groups","roles","trivia"]
+  - id: "s2"
+    title: "《佛光大辞典》〈阿弥陀三尊〉"
+    url: "https://m.fodizi.tw/f05/72011.html"
+    tier: "A"
+    supports: ["groups","where_found"]
+  - id: "s3"
+    title: "陈俊吉《宝宁寺水陆画中无名题诸佛尊名考证》，《书画艺术学刊》21期"
+    url: "https://cart.ntua.edu.tw/uploads/root/%E6%88%90%E6%9E%9C%E7%99%BC%E8%A1%A8/%E5%87%BA%E7%89%88%E5%88%8A%E7%89%A9/%E6%9B%B8%E7%95%AB%E8%97%9D%E8%A1%93%E5%AD%B8%E5%88%8A/%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E8%BC%AF/%E9%99%B3%E4%BF%8A%E5%90%89%20%20%E5%AF%B6%E5%AF%A7%E5%AF%BA%E6%B0%B4%E9%99%B8%E7%95%AB%E4%B8%AD%E7%84%A1%E6%A6%9C%E9%A1%8C%E8%AB%B8%E4%BD%9B%E5%B0%8A%E5%90%8D%E8%80%83%E8%AD%89.pdf#page=21"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s4"
+    title: "《中华佛学学报》14期，大足石刻阿弥陀佛信仰研究"
+    url: "https://www.chibs.edu.tw/ch_html/chbj/14/chbj1403.htm"
+    tier: "A"
+    supports: ["where_found","disputes"]
+  - id: "s5"
+    title: "一行佛学辞典检索，《中华佛教百科全书》〈极乐净土〉造像排法"
+    url: "https://buddhaspace.org/dict/index.php?keyword=%E6%A5%B5%E6%A8%82%E6%B7%A8%E5%9C%9F"
+    tier: "A"
+    supports: ["where_found","disputes"]
+  - id: s6
+    title: "北京市文物局《西方三圣》，大觉寺无量寿佛殿"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731280/index.html"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s7
+    title: "台湾美浓雷音禅寺西方三圣正面照（Wikimedia Commons）"
+    url: "https://commons.wikimedia.org/wiki/File:Chinese_temple_bouddha.jpg"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/dashizhi/main.jpg
+    page_url: https://www.yufotemple.com/view/157
+    image_url: https://www.yufotemple.com/view/static/upload/dt_ssd_2.jpg
+    credit: 上海玉佛禅寺
+    source: 上海玉佛禅寺官网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 观者左侧立像，位于阿弥陀佛右胁；观者右侧为观音
+    size: [1620, 1080]
+    verified_features: [宝冠中央瓶形饰, 长茎莲花, 菩萨披帛与璎珞, 与阿弥陀佛及化佛冠观音同组]
+    notes: 正面全组中冠饰较小，配合局部与寺方释图看。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail:
+  - file: ../../assets/photos/dashizhi/detail-1.jpg
+    page_url: https://ishare.ifeng.com/c/s/7weihg4tQzQ
+    image_url: https://x0.ifengimg.com/res/2020/C29BCCFA1474BEBD2168DAB7413BF07CC56CA1C8_size206_w1080_h720.jpeg
+    credit: 上海玉佛禅寺（凤凰网转载）
+    source: 凤凰网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 画面左侧最近的一尊大势至；右缘是中央阿弥陀佛的一部分
+    size: [479, 659]
+    verified_features: [宝冠, 长茎莲花苞, 璎珞披帛]
+    notes: 由直链原图裁切。侧近摄，可看持物轮廓；冠饰以殿方说明和主图对照。
+  history:
+  - file: ../../assets/photos/dashizhi/history-1.jpg
+    page_url: https://www.metmuseum.org/art/collection/search/64967
+    image_url: https://images.metmuseum.org/CRDImages/as/original/DP164042.jpg
+    credit: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    source: 大都会艺术博物馆
+    license: CC0
+    location_or_object: 大都会艺术博物馆《大势至菩萨》，藏品号 1978.543
+    target_in_frame: 单尊
+    size: [1500, 2000]
+    verified_features: [高冠, 璎珞与披帛, 莲座立像]
+    notes: 馆方定名；木雕手部残失，冠中央小瓶不够醒目。

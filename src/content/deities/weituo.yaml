@@ -1,0 +1,103 @@
+id: "weituo"
+name: "韦陀菩萨"
+aliases: ["韦驮","韦馱","韦驮天","韦陀护法"]
+tradition: "buddhist"
+category: "护法"
+priority: "P0"
+summary: "汉传佛寺的甲胄护法，常背对天王殿的弥勒。"
+identity: |
+  韦陀是汉传佛寺常见的护法神，也写作韦驮。佛教寺院尊称其为菩萨，造像常用年轻武将面貌。他以金刚杵为常见标记，常安置在天王殿背向入口的一面，朝向主殿。一些寺院把他与伽蓝护法成对供在主坛附近。
+recognition:
+  head: "常戴武将盔冠。"
+  face_body: "多见英武青年相，常比四大天王平和。"
+  hands: "有合掌而将杵横置两腕或两臂之间的式样，也见拄杵、持杵直立式；各像持法可变。"
+  attributes: ["金刚杵"]
+  mount: "无"
+  posture: "多立。"
+  dress: "甲胄、战袍、飘带。"
+  key_tells: ["天王殿弥勒背后回头看","青年武将拿金刚杵","和长髯关公成对时认年轻的一尊"]
+variants:
+  - name: "横杵式"
+    notes: "常呈合掌，杵横置臂间。"
+  - name: "拄杵式"
+    notes: "杵向下或拄地；动作式样可作识别线索。"
+where_found:
+  - hall: "天王殿"
+    position: "在前向弥勒的背面，面向大雄宝殿；北京大觉寺是实证。"
+  - hall: "大雄宝殿或前坛"
+    position: "部分寺院与伽蓝安在两侧。"
+  - hall: "武汉归元禅寺韦驮殿"
+    position: "韦驮与关羽伽蓝同在一殿。两侧位置按该殿导览和题签辨认；灵隐寺资料也记大雄宝殿东西两侧安置两位护法的做法。"
+groups: ["韦陀与伽蓝二护法"]
+roles: "护持佛法、护卫寺院与修行者。"
+folk_prayers: "民俗说法。可见希望道场和僧众安稳的礼拜；杵向用来表示能否挂单的流行说法，缺通行制度证据。"
+confusions:
+  - with: "金刚力士"
+    with_id: jingang-lishi
+    how_to_tell: "金刚力士也拿杵，但常在门旁成对且表情凶猛；韦陀常为甲胄青年，常与弥勒背靠背。"
+  - with: "伽蓝菩萨"
+    with_id: qielan
+    how_to_tell: "关羽式通常有长髯，韦陀以杵和青年武将形象为主。"
+cross_tradition: null
+trivia:
+  - text: "北京大觉寺韦驮与天王殿弥勒方向相背，游客可从天王殿另一侧看见。"
+    source: "s1"
+disputes: []
+sources:
+  - id: "s1"
+    title: "北京市文物局《大觉寺的韦驮》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731211/index.html"
+    tier: "A"
+    supports: ["identity","recognition","where_found","variants","trivia"]
+  - id: "s2"
+    title: "故宫博物院《韦驮》"
+    url: "https://www.dpm.org.cn/lemmas/240208.html"
+    tier: "A"
+    supports: ["identity","roles","recognition"]
+  - id: "s3"
+    title: "北京市文物局《大觉寺寺庙建筑布局和艺术（上）》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731295/index.html"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s4"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["where_found","groups"]
+  - id: "s5"
+    title: "《台湾文献》第74卷第1期，大雄宝殿调查例"
+    url: "https://ws.th.gov.tw/002/TH/tjpdf20241015/var/www/html/new_site/05publish/03publishquery/02journal/tj/401074107.pdf#page=26"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s6"
+    title: "敦煌研究院《莫高窟第202窟》"
+    url: "https://www.dha.ac.cn/info/1425/3633.htm"
+    tier: "A"
+    supports: ["confusions"]
+  - id: s7
+    title: "武汉归元禅寺《韦驮殿造像》"
+    url: "https://www.guiyuanchansi.com.cn/bencandy.php?fid=89&id=1203"
+    tier: B
+    supports: ["where_found"]
+  - id: s8
+    title: "杭州灵隐寺《伽蓝菩萨》"
+    url: "https://lingyinsi.org/detail_128_13082.html"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/weituo/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(9)%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/d/d7/%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_%289%29%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    credit: 舟集 Toadboat
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾澎湖大池西林寺
+    target_in_frame: 牌题“韦驮尊者”的中央武将立像
+    size: [2000, 1500]
+    verified_features: [青年武将脸, 盔冠及甲胄, 双手拄长杵, 韦驮尊者牌]
+    notes: 两侧有供灯，杵的位置和题牌仍清楚。
+  detail: []
+  history: []

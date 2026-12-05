@@ -1,0 +1,113 @@
+id: "luohan"
+name: "十八罗汉"
+aliases: ["十八尊者","十八阿罗汉"]
+tradition: "buddhist"
+category: "罗汉"
+priority: "P0"
+summary: "汉地常见的一组罗汉，寺内多沿主殿两侧分列。"
+identity: |
+  阿罗汉是佛教中证得解脱的修行者。唐玄奘译《法住记》列十六位受佛嘱托、住世护法的罗汉。故宫词条把十八尊的早期形成追溯到唐末绘画，并举宋代苏轼题跋；陈清香对若干传唐的图像年代持保留意见。明清寺院十八尊成组供奉颇常见。各时各地给新增人物的名字并不一致，降龙、伏虎后来成为流行的一对图像称呼。
+recognition:
+  head: "多剃发或短发，少数有头巾、长眉等个性化特征。"
+  face_body: "有老少、瘦健、笑怒等差异，五官和神情较具人物感。"
+  hands: "可持经卷、钵、杖，或合掌、静坐，整组没有共同手式。"
+  attributes: ["龙（降龙）","虎（伏虎）","经卷或钵等（其他罗汉因像而异）"]
+  mount: "大多无；降龙、伏虎的龙或虎常是情节对象或身旁伴兽。"
+  posture: "可坐、立、倚，姿态多变。"
+  dress: "通常为僧衣或袈裟。"
+  key_tells: ["有一大群姿态各异的僧人先看人数","龙旁找降龙，虎旁找伏虎","没有名题时可先认整组"]
+variants:
+  - name: "十六罗汉"
+    notes: "依据《法住记》的十六位，不应直接用十八的末两尊补题。"
+  - name: "降龙罗汉"
+    notes: "常见龙自钵中、云中或座下出现，尊者与龙相对。"
+  - name: "伏虎罗汉"
+    notes: "常见虎伏在身旁或座前，未必是罗汉骑虎。"
+where_found:
+  - hall: "大雄宝殿"
+    position: "可沿两侧山墙分列，部分寺院两侧各九。"
+  - hall: "罗汉堂"
+    position: "也可独有一堂，遇到规模较大的队列可再核是否是五百罗汉。"
+groups: ["十六罗汉","十八罗汉"]
+roles: "佛教文本中的罗汉为解脱者；《法住记》所列十六罗汉被付嘱住世护法。"
+folk_prayers: "民俗说法。游客可见祈平安或数罗汉等做法；各地有不同程序和解释。"
+confusions:
+  - with: "十八罗汉与五百罗汉"
+    how_to_tell: "先数供台或读殿名，单凭一个僧人的面相难区分。"
+  - with: "大迦叶与阿难"
+    with_id: jiaye-anan
+    how_to_tell: "二弟子紧邻释迦、成老少一对；十八罗汉多沿墙成列。"
+cross_tradition: null
+trivia:
+  - text: "故宫藏明代降龙罗汉扇页，画中的龙是识别题材的重要线索。"
+    source: "s4"
+disputes:
+  - topic: "新增两尊与降龙伏虎的定名"
+    views:
+      - view: "只列十六位，未以降龙、伏虎为第十七、十八。"
+        source: "s1"
+      - view: "故宫词条列庆友与玄奘、达摩与布袋、降龙与伏虎等后增说法。"
+        source: "s6"
+      - view: "图像与传说出现多位降龙或伏虎者；一组传卢楞伽画页的乾隆题名把降龙标为嘎沙雅巴、伏虎标为纳纳答密答喇，研究对其画作年代和归名保留意见。"
+        source: "s2"
+      - view: "故宫论文专门辨析乾隆所题多组图像，以同组材料对读，题名宜随作品著录，不宜作统一标准。"
+        source: "s3"
+sources:
+  - id: "s1"
+    title: "《大阿罗汉难提蜜多罗所说法住记》（大正藏 T2030，半山经藏）"
+    url: "https://book.bshf.org.cn/reader/T2030/1"
+    tier: "A"
+    supports: ["identity","groups","roles","disputes"]
+  - id: "s2"
+    title: "陈清香《降龙伏虎罗汉图像源流考》"
+    url: "https://www.chibs.edu.tw/ch_html/bcc/an019_16.htm"
+    tier: "A"
+    supports: ["identity","recognition","where_found","variants","disputes"]
+  - id: "s3"
+    title: "故宫博物院刊载《乾隆帝定名罗汉画名相考（下）》"
+    url: "https://www.dpm.org.cn/journal/256476.html"
+    tier: "A"
+    supports: ["identity","disputes"]
+  - id: "s4"
+    title: "故宫博物院《郑重降龙罗汉像扇页》"
+    url: "https://www.dpm.org.cn/collection/paint/234160.html"
+    tier: "A"
+    supports: ["recognition","variants","trivia"]
+  - id: "s5"
+    title: "中国文化研究院《佛寺的建筑布局有规定》"
+    url: "https://chiculture.org.hk/en/node/1522"
+    tier: "B"
+    supports: ["where_found"]
+  - id: "s6"
+    title: "故宫博物院《十八罗汉》"
+    url: "https://www.dpm.org.cn/lemmas/240513.html"
+    tier: "A"
+    supports: ["identity","disputes"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/luohan/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/a/a1/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 4.0
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    target_in_frame: 壁画下方横向一列金身僧相
+    size: [500, 375]
+    verified_features: [成列僧相, 不同老少面相与坐姿, 袈裟, 各异手式]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/luohan/01.jpg），原图请求遇到 429；以下直链指向来源原图。单侧广角，条幅、花木和栏缘压住部分细节；搭配另一列照片，仍不能清点全组。
+  detail:
+  - file: ../../assets/photos/luohan/detail-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/f/ff/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 4.0
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    target_in_frame: 壁画下沿另一列罗汉坐像
+    size: [500, 375]
+    verified_features: [成列僧相, 不同手势与坐姿, 金色袈裟]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/luohan/02.jpg），原图请求遇到 429；以下直链指向来源原图。同殿相对的一列，摄影距离较远。
+  history: []

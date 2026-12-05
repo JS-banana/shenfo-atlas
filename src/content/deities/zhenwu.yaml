@@ -1,0 +1,94 @@
+id: "zhenwu"
+name: "真武大帝"
+aliases: ["玄天上帝","北极佑圣真君","玄帝","上帝公"]
+tradition: "taoist"
+category: "帝君"
+priority: "P0"
+summary: "道教镇守北方、降魔护境的大神，亦称玄天上帝。"
+identity: |
+  真武大帝的信仰与北方玄武相连，后发展出披发、赤足的人格神形象。道教传说讲他曾为净乐国太子，在武当山修道后镇守北方。明代皇室崇祀促进了武当真武信仰和造像的发展。在台湾常称玄天上帝或上帝公，有以他为主祀的地方庙宇。
+recognition:
+  head: "常披发，部分武像戴盔。"
+  face_body: "多端肃，赤足是比面色更稳定的识别点。"
+  hands: "可执宝剑，另一手常扶膝或扶座；宝剑并非每像都有。"
+  attributes: ["宝剑","足下龟蛇"]
+  mount: "无；龟蛇通常作足下标志或侍将。"
+  posture: "常端坐，也见半跏趺坐。"
+  dress: "袍服可内衬铠甲，也有全身着甲。"
+  key_tells: ["披发赤足","往脚下找龟蛇","找宝剑或真武、玄天上帝题签"]
+variants:
+  - name: "太子相半跏趺坐"
+    notes: "武当博物馆藏明代像一手扶膝、一手按座，足前见龟蛇。"
+  - name: "紫霄宫武像"
+    notes: "武当紫霄宫铜像全身披甲，披发赤足并执剑。"
+where_found:
+  - hall: "真武殿、玄帝殿或供奉玄帝的正殿"
+    position: "武当紫霄殿等可见真武主像；台湾台南北极殿也主祀玄天上帝。"
+groups: ["北极四圣（部分道教系统）"]
+roles: "北方镇护与消灾降魔，武当山所奉主要尊神。"
+folk_prayers: "民俗说法：护境、家宅平安等，龟蛇来历的故事随地方讲法而变。"
+confusions:
+  - with: "关公"
+    with_id: guangong
+    how_to_tell: "关公常见美髯和大刀、关平周仓；真武先看龟蛇和赤足。"
+  - with: "玄武龟蛇"
+    how_to_tell: "单独的龟蛇组合可表示北方玄武，人物像本身才是此条的主体。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "龟蛇的来历"
+    views: [{"view":"《道门科范大全集》从北方玄武龟蛇与真武神格来解释。","source":"s3"},{"view":"台湾藏品说明也收录屠夫修道、肠胃化龟蛇的民间故事。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "武当山道教协会《治世福神与太和文化》"
+    url: "https://www.wdsdjxh.com/detail.php?id=293"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","roles"]
+  - id: "s2"
+    title: "台湾文献馆藏玄天上帝像"
+    url: "https://collections.culture.tw/Object?RNO=MTk5NTAwMTExODk%3D&SYSUID=107"
+    tier: "A"
+    supports: ["identity","recognition","folk_prayers"]
+  - id: "s3"
+    title: "《道门科范大全集》卷六十三（维基文库转录）"
+    url: "https://zh.wikisource.org/zh-hans/%E9%81%93%E9%96%80%E7%A7%91%E7%AF%84%E5%A4%A7%E5%85%A8%E9%9B%86/%E5%8D%B7%E5%85%AD%E5%8D%81%E4%B8%89"
+    tier: "A"
+    supports: ["identity","recognition.hands","recognition.attributes","groups","roles"]
+  - id: "s4"
+    title: "武当山博物馆藏明代半跏趺坐真武像"
+    url: "https://www.chinawudang.com/collection/7870.html"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s5"
+    title: "台湾内政部门宗教文化地图：台南北极殿"
+    url: "https://taiwangods.moi.gov.tw/Religious_Culture/html/Cultural/3_0011.aspx?i=11"
+    tier: "A"
+    supports: ["identity","where_found","recognition","roles"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/zhenwu/main.jpg
+    page_url: https://ctinews.com/news/items/rPnvPERkaY
+    image_url: https://storage.ctinews.com/compression/files/default/cut-1712729179-h2MHYRG.webp
+    credit: 钟志鹏摄影
+    source: 中天新闻网
+    license: unknown
+    location_or_object: 台湾高雄莲池潭元帝庙北极玄天上帝像
+    target_in_frame: 单尊
+    size: [960, 1372]
+    verified_features: [长髯武将戴冠, 画面左手拄剑, 赤足, 画面右脚下可见龟壳与卷起的蛇]
+    notes: 由直链原图裁切。户外略有仰角，冠、剑、双足及龟蛇均清楚。这尊采用戴冠武像。
+  detail:
+  - file: ../../assets/photos/zhenwu/detail-1.jpg
+    page_url: https://ctinews.com/news/items/rPnvPERkaY
+    image_url: https://storage.ctinews.com/compression/files/default/cut-1712730183-KLvZEiX.webp
+    credit: 钟志鹏摄影
+    source: 中天新闻网
+    license: unknown
+    location_or_object: 台湾桃园新屋深圳玄天宫
+    target_in_frame: 左幅为蛇与托剑侍者，右幅为龟背与赤足
+    size: [1547, 773]
+    verified_features: [裸足, 可辨龟甲纹和龟首, 蛇形, 宝剑]
+    notes: 来源已并排对照两个局部，用于看赤足、龟甲与蛇将细部。
+  history: []

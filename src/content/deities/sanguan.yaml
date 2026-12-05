@@ -1,0 +1,114 @@
+id: "sanguan"
+name: "三官大帝"
+aliases: ["三元大帝","三界公","天官地官水官"]
+tradition: "taoist"
+category: "帝君"
+priority: "P0"
+summary: "合称天官、地官、水官，分别象征赐福、赦罪、解厄。"
+identity: |
+  三官大帝是道教的天、地、水三官。早期道教已有向天地水三官呈递文书的仪法，后逐渐和上、中、下三元以及对应节日相联系。常说天官赐福、地官赦罪、水官解厄。民间又用尧、舜、禹或其他人物来讲三官来历。
+recognition:
+  head: "三尊多着官冠，可有相似冠帽。"
+  face_body: "一般作文官或帝王相，面色和须式因像而异。"
+  hands: "常作朝仪捧笏姿势，一组中相互很像。只凭手板难辨各尊。"
+  attributes: ["朝笏（部分造像）"]
+  mount: "无"
+  posture: "常坐"
+  dress: "官袍或帝王礼服"
+  key_tells: ["看三位相似的冠服坐像同坛","三尊可都捧朝笏","中座常为天官，核对天地水三方题签"]
+variants:
+  - name: "单供天官"
+    notes: "民俗图像可单画天官赐福，辨题字或赐福图样；身份仍需看具体作品。"
+  - name: "永乐宫朝元壁画"
+    notes: "三官在一列朝拜群像中，画面从左到右（观者视角）为水官、地官、天官，属于群体朝元图。"
+where_found:
+  - hall: "三官殿、三元宫"
+    position: "八德三元宫正殿主祀三官，中座是天官；庙方按龛内方位列地官在右、水官在左，地方课程则写地官在左、水官在右；两处文字都未明示视角，按正殿照片能确认中座，两侧看神牌。上海城隍庙三官殿导览从面向龛像介绍，地官在左、水官在右（观者视角）。台史博木雕组按合照为水官在左、地官在右（观者视角）。"
+  - hall: "桃园杨梅三湖三元宫正殿"
+    position: "桃园市政府典藏正殿照片有三尊题签，水官在左、天官在中、地官在右（观者视角）。"
+groups: ["三官大帝","三元"]
+roles: "天官赐福、地官赦罪、水官解厄，与道教三元祭仪关联。"
+folk_prayers: "民俗说法：三元节祭拜求平安，日期分别是农历正月、七月、十月十五。"
+confusions:
+  - with: "三清"
+    how_to_tell: "三官常如朝廷官员，三清可看宝珠、如意、扇。先看三官或三清殿匾。"
+  - with: "玉皇大帝"
+    with_id: yuhuang
+    how_to_tell: "看是三官并排还是独尊玉皇。两种都能戴冠持笏。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "三官所对应的传说人物"
+    views: [{"view":"台湾文献馆记尧、舜、禹，也记录元始天尊三子和周幽王三谏臣诸说。","source":"s2"},{"view":"中国道教协会以天地水崇拜及道教仪法解释三官来源，并列另一套道经尊号。","source":"s1"}]
+  - topic: "三官组合中位因场景而异"
+    views: [{"view":"台史博木雕三像为天官居中。","source":"s3"},{"view":"永乐宫朝元壁画的三官一列由地官居中，属于群体朝元图。","source":"s5"}]
+  - topic: "不同宫观的两侧排位"
+    views:
+      - view: "上海城隍庙三官殿导览逐像指认，地官在左、水官在右（观者视角）。"
+        source: s6
+      - view: "三湖三元宫正殿题签清楚可读，水官在左、地官在右（观者视角）。"
+        source: s9
+sources:
+  - id: "s1"
+    title: "中国道教协会《三官大帝》"
+    url: "https://taoist.org.cn/getDjzsById.do?id=67"
+    tier: "A"
+    supports: ["identity","roles","folk_prayers"]
+  - id: "s2"
+    title: "台湾文献馆藏三官大帝及说明"
+    url: "https://www.th.gov.tw/Epaper_Content/237/8011/"
+    tier: "A"
+    supports: ["identity","recognition","where_found","groups","disputes"]
+  - id: "s3"
+    title: "台湾历史博物馆：木雕三官大帝像组"
+    url: "https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMDAyMQ%3D%3D&SYSUID=11"
+    tier: "A"
+    supports: ["recognition","where_found","groups"]
+  - id: "s4"
+    title: "八德三元宫：三官大帝"
+    url: "https://www.sanyuan.org.tw/?act=menuinfo&cmd=detail&mi_id=20201204002&ml_id=20200706001"
+    tier: "B"
+    supports: ["where_found","roles","folk_prayers"]
+  - id: "s5"
+    title: "台北故宫《故宫文物月刊》：三官图像与永乐宫壁画"
+    url: "https://theme.npm.edu.tw/academic/ChineseArtDownload.ashx?bid=10116&eid=0#page=6"
+    tier: "A"
+    supports: ["recognition","variants","groups","disputes"]
+  - id: s6
+    title: "上海城隍庙《殿堂导览·三官殿》"
+    url: "https://shchm.com/view_guide/"
+    tier: B
+    supports: ["where_found","disputes"]
+  - id: s7
+    title: "桃园市在地化课程《八德区三元宫》"
+    url: "https://tlc.tyc.edu.tw/temples/sanyuan-palace/"
+    tier: A
+    supports: ["where_found"]
+  - id: s8
+    title: "台湾内政部《八德三元宫》，正殿三官合照"
+    url: "https://taiwangods.moi.gov.tw/html/cultural_cn/3_0011.aspx?i=222"
+    tier: A
+    supports: ["where_found","recognition.hands"]
+  - id: s9
+    title: "桃园市政府典藏《三湖三元宫》，正殿名牌合照"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=161658&indexCode=Culture_Place"
+    tier: A
+    supports: ["where_found","disputes"]
+confidence: "medium"
+open_questions:
+  - "八德三元宫课程文字和部分导览对两侧的说法口径不明，公开全龛图中两侧名牌不可辨。需现场题签或庙方说明核定。"
+images:
+  main:
+    file: ../../assets/photos/sanguan/main.jpg
+    page_url: https://tcmb.culture.tw/zh-tw/detail?id=161658&indexCode=Culture_Place
+    image_url: https://dcm.s3.hicloud.net.tw/collectionOpen/2020-01-16/b44d81bf-6af0-4764-b3d9-4006edb34723/%E4%B8%89%E6%B9%96%E4%B8%89%E5%85%83%E5%AE%AE03-%E9%96%8B.jpg
+    credit: 国家文化记忆库（图像建档单位见来源）
+    source: 国家文化记忆库
+    license: unknown
+    location_or_object: 台湾苗栗三湖三元宫
+    target_in_frame: 后排三尊大像，观者左为水官，中为天官，右为地官，依像前题牌
+    size: [2000, 1333]
+    verified_features: [相近官冠及长须, 正装三尊同堂, 中尊天官, 左水右地均有题签]
+    notes: 前景也有分灵小像。官笏藏于袍服或不够清楚，靠各尊题牌落实名字。
+  detail: []
+  history: []

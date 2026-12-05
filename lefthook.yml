@@ -1,0 +1,12 @@
+pre-commit:
+  commands:
+    biome:
+      run: pnpm exec biome check --files-ignore-unknown=true --no-errors-on-unmatched {staged_files}
+
+commit-msg:
+  commands:
+    conventional:
+      run: >-
+        head -n 1 "{1}" |
+        grep -Eq '^(feat|fix|docs|chore|refactor|test|content|style|perf|build|ci)(\([^)]+\))?!?: [^[:space:]].*$'
+        || { echo '提交首行示例：feat: 增加神像页'; exit 1; }

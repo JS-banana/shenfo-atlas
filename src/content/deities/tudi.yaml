@@ -1,0 +1,89 @@
+id: "tudi"
+name: "土地公"
+aliases: ["福德正神","伯公","土地爷"]
+tradition: "folk"
+category: "民间神"
+priority: "P0"
+summary: "照看一个村、街区或地段的土地守护神。"
+identity: |
+  土地公是与地方土地、居民生活相连的神，也常称福德正神。闽台客家地区常称伯公，供奉的可以是人形像，也可以是石头、神牌等。随着商家礼敬，部分地方也把他当作带来营生顺遂的神。地方传说各有生平故事，不能据一个地方的神名给所有土地公安上同一个人。
+recognition:
+  head: "常见员外巾或便帽。"
+  face_body: "慈祥长者，长须，可作红润笑脸。"
+  hands: "常一手持手杖或如意，一手捧元宝；两手的持物可互换。"
+  attributes: ["手杖","元宝","如意（部分像）"]
+  mount: "无；个别地方有骑兽样式。"
+  posture: "常坐"
+  dress: "员外服或长袍，部分庙着正式官服。"
+  key_tells: ["看长须笑脸和员外帽","手上可见拐杖、如意或元宝","村口小祠、福德宫里找福德正神题字"]
+variants:
+  - name: "土地婆同祀"
+    notes: "竹山紫南宫配祀福德夫人。"
+  - name: "伯公石或牌位"
+    notes: "客家庄可只立神石、石碑。"
+where_found:
+  - hall: "土地庙、福德祠、福德宫"
+    position: "常主祀，例如竹山紫南宫。"
+  - hall: "村落、街巷小祠或其他宫庙配祀位"
+    position: "供奉范围比较小，神龛可贴福德正神。"
+groups: ["土地公与土地婆（部分）","土地公与虎爷（部分）"]
+roles: "守护一块土地与地方生活，部分地区兼有护财职能。"
+folk_prayers: "民俗说法：村里求平安与收成，商家祈营生顺利；竹山紫南宫另有地方性的福德金习俗。"
+confusions:
+  - with: "文财神"
+    with_id: wencaishen
+    how_to_tell: "土地公也拿元宝，通常看员外长者形象和小祠的福德正神牌。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "杖与元宝在哪只手"
+    views: [{"view":"按台史博木雕正面持物记录，自身右手（观者左侧）原持杖或如意，自身左手（观者右侧）捧元宝。","source":"s1"},{"view":"同馆玻璃画的持物互换，自身右手（观者左侧）捧金元宝，自身左手（观者右侧）执杖。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "台湾历史博物馆：木雕土地公"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2003.008.0078&a=132"
+    tier: "A"
+    supports: ["identity","recognition"]
+  - id: "s2"
+    title: "台湾历史博物馆：玻璃绘土地公"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2010.019.2609"
+    tier: "A"
+    supports: ["recognition.hands","disputes"]
+  - id: "s3"
+    title: "新北市客家文化典藏资料库《伯公／土地公之造型功能》"
+    url: "https://www.hakka-portal.ntpc.gov.tw/article/%E4%BC%AF%E5%85%AC%EF%BC%8F%E5%9C%9F%E5%9C%B0%E5%85%AC%E4%B9%8B%E9%80%A0%E5%9E%8B%E5%8A%9F%E8%83%BD15094528"
+    tier: "A"
+    supports: ["identity","recognition","where_found","roles","groups","variants"]
+  - id: "s4"
+    title: "台湾内政部门宗教文化地图：竹山社寮紫南宫吃丁酒"
+    url: "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=77"
+    tier: "A"
+    supports: ["where_found","folk_prayers","variants","groups"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/tudi/main.jpg
+    page_url: https://cushow.org.tw/?act=menuinfo&ml_id=20240202005
+    image_url: https://cushow.org.tw/upload_files/web/uploadfile/2024020616/original/240206163704681537.jpg
+    credit: 高雄市鼓寿宫
+    source: 高雄市鼓寿宫官网
+    license: unknown
+    location_or_object: 台湾高雄鼓寿宫福德正神龛
+    target_in_frame: 后排中央最高的白须坐像，前排另有小像
+    size: [1100, 733]
+    verified_features: [笑面白长须, 冠帽, 画面左侧执杖, 福德正神供龛]
+    notes: 原图长边 1100 px。其他持物受小像和神袍遮挡。
+  detail:
+  - file: ../../assets/photos/tudi/detail-1.jpg
+    page_url: https://musecat6.pixnet.net/blog/posts/10339284510
+    image_url: https://pimg.1px.tw/musecat6/1485500758-2163401474.jpg
+    credit: 金佛园神佛像居家艺术（musecat6）
+    source: 痞客邦
+    license: unknown
+    location_or_object: 金佛园神像工艺展示中的土地公
+    target_in_frame: 单尊
+    size: [450, 800]
+    verified_features: [笑面白长须, 员外式冠帽, 画面左侧执龙拐, 画面右侧托元宝]
+    notes: 工艺展示，近景用来看持物，带署名水印。
+  history: []

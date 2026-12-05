@@ -1,0 +1,78 @@
+id: "dongyue"
+name: "东岳大帝"
+aliases: ["泰山府君","天齐仁圣大帝","东岳泰山之神"]
+tradition: "syncretic"
+category: "帝君"
+priority: "P1"
+summary: "东岳泰山的神，民间也尊为掌生死的冥司主神。"
+identity: |
+  东岳大帝由泰山山神发展而来，又称泰山府君、天齐仁圣大帝。泰山相关信仰很早就与死者归宿联系，后世逐渐发展出冥府司法神职。东岳庙可用诸司官员呈现其治下分司，也有和地藏、十殿阎王分殿同庙的地方做法。《封神演义》还用黄飞虎系谱解释他的身世。
+recognition:
+  head: "常见帝王冠冕。"
+  face_body: "多庄严长髯，有的和蔼。"
+  hands: "可双手持笏，执持姿势依像而变。"
+  attributes: ["圭笏（部分图像）"]
+  mount: "无"
+  posture: "常坐"
+  dress: "帝王礼服或宽袍。"
+  key_tells: ["找东岳、天齐、泰山题签","主像可见冠冕长须，端坐如帝王","分司泥塑、公堂布置或十殿阎王是辅助线索"]
+variants:
+  - name: "东岳仪仗与诸司"
+    notes: "年画有文武官对列，东岳庙可在庑内设置多司。"
+where_found:
+  - hall: "东岳庙、岱宗殿"
+    position: "泰安岱庙主祀东岳泰山之神，北京东岳庙有七十二司的著名陈列。"
+  - hall: "台南东岳殿"
+    position: "前殿供东岳大帝，中殿地藏及十殿阎王，后殿酆都大帝。"
+groups: ["五岳山神","东岳诸司","与地藏、十殿阎王、酆都大帝同庙（个案）"]
+roles: "泰山岳神，后世信仰中的生死登记、阴司治理。"
+folk_prayers: "民俗说法：祈平安，也见为亡者求脱苦的地方祭仪。"
+confusions:
+  - with: "城隍"
+    with_id: chenghuang
+    how_to_tell: "城隍一般有行政区域名；东岳看泰山、天齐题签与诸司。"
+  - with: "第七殿泰山王"
+    how_to_tell: "十殿有一位泰山王，第七殿题名和整组十王可与东岳主神区分。"
+cross_tradition: "与佛教地藏、民间十殿神系可在同一庙宇中分殿奉祀。"
+trivia: []
+disputes:
+  - topic: "东岳的神话凡身与信仰来源"
+    views: [{"view":"台湾民俗辞典梳理泰山山神人格化、帝号及冥司传统。","source":"s1"},{"view":"年画藏品和民间叙事另有诸司配置，部分地方另以小说人物解释其来历。","source":"s3"}]
+sources:
+  - id: "s1"
+    title: "台湾文献馆《台湾民俗文物辞典》〈东岳大帝〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?Ca=283&ID=1219"
+    tier: "A"
+    supports: ["identity","roles","where_found"]
+  - id: "s2"
+    title: "台湾内政部门宗教文化地图：台南东岳殿"
+    url: "https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=231"
+    tier: "A"
+    supports: ["where_found","groups","cross_tradition","folk_prayers"]
+  - id: "s3"
+    title: "山东工艺美术学院博物馆藏《东岳大帝》年画"
+    url: "https://bwg.sdada.edu.cn/info/1115/1165.htm"
+    tier: "A"
+    supports: ["recognition","variants","folk_prayers"]
+  - id: "s4"
+    title: "台湾历史博物馆：东岳大帝神禡"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2007.001.0025&a=132"
+    tier: "A"
+    supports: ["identity","recognition","roles"]
+  - id: "s5"
+    title: "北京市文物局刊载：北京东岳庙神系及七十二司研究"
+    url: "https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869848/2020092815373418108.pdf#page=63"
+    tier: "A"
+    supports: ["where_found","groups","variants"]
+  - id: "s6"
+    title: "国立历史博物馆藏《十殿阎王：第七殿泰山王》"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=14000150327&indexCode=MOCCOLLECTIONS"
+    tier: "A"
+    supports: ["confusions"]
+  - id: "s7"
+    title: "泰山风景名胜区管理委员会：岱庙"
+    url: "https://tsgw.taian.gov.cn/art/2021/6/13/art_363479_10320189.html"
+    tier: "A"
+    supports: ["identity","where_found","roles"]
+confidence: "high"
+open_questions: []

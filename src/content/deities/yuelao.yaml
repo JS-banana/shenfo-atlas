@@ -1,0 +1,66 @@
+id: "yuelao"
+name: "月老"
+aliases: ["月下老人","月老神君","月老公"]
+tradition: "folk"
+category: "民间神"
+priority: "P1"
+summary: "源于月下老人故事、在民间掌婚姻缘分的神。"
+identity: |
+  月老来自月下老人牵定婚缘的故事。唐传奇〈定婚店〉写韦固在月下遇老者，老人查婚书，又有系夫妻脚的赤绳。后世把故事人物奉成掌姻缘的神。台湾许多月老像供在城隍庙等宫庙的同祀神龛，也有专室。
+recognition:
+  head: "白发长者，可束发或戴巾帽。"
+  face_body: "慈眉善目、白须。"
+  hands: "常持杖或姻缘簿，红线也可能在案上或由信众另取。"
+  attributes: ["拐杖","姻缘簿","红线"]
+  mount: "无"
+  posture: "坐或立"
+  dress: "长袍"
+  key_tells: ["找白发白须的老人","留意姻缘簿、杖或供案上的红线","找月下老人或月老题签"]
+variants:
+  - name: "红线与婚姻簿"
+    notes: "地方配祀有的侧重红线，有的以捧簿和拄杖呈现。"
+where_found:
+  - hall: "城隍庙同祀神位"
+    position: "例如台北大稻埕霞海城隍庙。"
+  - hall: "其他宫庙的月老龛或偏殿"
+    position: "例如台南重庆寺的月老信仰。"
+groups: []
+roles: "民间婚姻与媒妁的象征。"
+folk_prayers: "民俗说法：求姻缘，部分庙有求红线或答谢的习俗，做法随庙而异。"
+confusions:
+  - with: "土地公"
+    with_id: tudi
+    how_to_tell: "都是白须老人且可有拐杖，月老看婚书或红线，土地公多看元宝和福德正神。"
+cross_tradition: "可见于不同类型的宫庙，例如城隍庙和佛教寺院。"
+trivia:
+  - text: "〈定婚店〉里的红绳系夫妻脚，故事里的老人还有一部婚书。"
+    source: "s1"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《太平广记》卷一百五十九〈定婚店〉（维基文库转录）"
+    url: "https://zh.wikisource.org/zh-hans/%E5%AE%9A%E5%A9%9A%E5%BA%97"
+    tier: "A"
+    supports: ["identity","roles","trivia"]
+  - id: "s2"
+    title: "台湾历史博物馆藏木雕月老像"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0340"
+    tier: "A"
+    supports: ["identity","recognition","where_found","roles"]
+  - id: "s3"
+    title: "台湾内政部门宗教文化地图：大稻埕霞海城隍庙"
+    url: "https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=58"
+    tier: "A"
+    supports: ["where_found","folk_prayers"]
+  - id: "s4"
+    title: "台湾内政部门宗教文化地图：台南重庆寺"
+    url: "https://taiwangods.moi.gov.tw/Religious_Culture/html/cultural/3_0011.aspx?i=244"
+    tier: "A"
+    supports: ["where_found","folk_prayers","cross_tradition"]
+  - id: "s5"
+    title: "台湾文献馆《台湾民俗文物辞典》〈月下老人〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?Ca=287&ID=1252"
+    tier: "A"
+    supports: ["identity","recognition","roles","folk_prayers"]
+confidence: "high"
+open_questions: []

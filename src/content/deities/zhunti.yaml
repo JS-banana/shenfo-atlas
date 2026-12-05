@@ -1,0 +1,97 @@
+id: "zhunti"
+name: "准提菩萨"
+aliases: ["准提佛母","七俱胝佛母","准提观音","准胝观音"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P1"
+summary: "汉传密教佛母，常见单面三目与十八臂。"
+identity: |
+  准提是汉传佛教中与准提陀罗尼相关的尊格，又有准提佛母、七俱胝佛母等尊号。传入中国后，准提信仰在陀罗尼和多臂佛母造像中发展。东亚有将准提纳入观音部的传统，也有把她单列为佛母的系统。准提像的三目、多臂及胸前印相可以互证。
+recognition:
+  head: "常戴宝冠，一面三目，第三目位在额上。"
+  face_body: "多呈端庄菩萨或佛母相。"
+  hands: "常见十八臂，胸前主手作准提印，余手持多种法器；手位依图录所采仪轨而变。"
+  attributes: ["准提印","莲花","法轮等（持物因图式而异）"]
+  mount: "无；部分图像有龙王扶莲。"
+  posture: "多结跏趺坐于莲座。"
+  dress: "天衣、璎珞及冠饰。"
+  key_tells: ["一面三眼加约十八臂","胸前主手结印其余多持器","掌中眼密布围成手轮时优先考虑千手观音"]
+variants:
+  - name: "十八臂准提"
+    notes: "单面三目、主手结印并有多种持物，台北故宫藏明代画轴可供对照。"
+  - name: "其他臂数"
+    notes: "例如首都博物馆典藏展曾展示十二臂准提；臂数有例外。"
+where_found:
+  - hall: "准提专题供奉的寺院"
+    position: "嘉义半天岩紫云寺列有准提供奉；一般汉传佛寺的殿位缺少两份独立资料。"
+  - hall: "大毘卢寺真言殿"
+    position: "台北文山区大毘卢寺真言殿（四楼）供准提菩萨，与其他密教尊像同殿。"
+groups: ["胎藏界曼荼罗遍知院（部分图式）","观音诸尊（部分传统）"]
+roles: "构成汉传陀罗尼修持的尊格之一；佛母是宗教尊称。"
+folk_prayers: "民俗说法。有人为健康、家宅平安礼拜，祈愿说法随宫庙而变。"
+confusions:
+  - with: "千手观音"
+    with_id: guanyin
+    how_to_tell: "千手观音常有掌眼及扇形臂群；准提常见三目十八臂、主手作印。"
+  - with: "斗姆元君"
+    with_id: doumu
+    how_to_tell: "斗姆常见多面多臂且与北斗或日月星曜同组；准提常是一面三眼和佛教莲座印式。个例读题签。"
+cross_tradition: "佛教准提与道教斗姆元君同有多臂图式，图像借用研究讨论的是斗姆与佛教摩利支天的关系；相关宫庙题名应各自核对。"
+trivia:
+  - text: "台北故宫的明代准提画轴在莲座下绘两名龙王，莲花从水中长出。"
+    source: "s3"
+disputes:
+  - topic: "准提作为佛母或观音分尊"
+    views:
+      - view: "陀罗尼经用佛母等称名。"
+        source: "s1"
+      - view: "寺方解说列准提观音，并表明东亚不同密教系统归类不一。"
+        source: "s5"
+sources:
+  - id: "s1"
+    title: "《佛说七俱胝佛母心大准提陀罗尼经》（大正藏 T1077，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T20n1077"
+    tier: "A"
+    supports: ["identity","roles","disputes"]
+  - id: "s2"
+    title: "中华佛学学报18期，准提信仰研究"
+    url: "https://www.chibs.edu.tw/ch_html/chbj/18/chbj1803.htm"
+    tier: "A"
+    supports: ["identity","roles","groups"]
+  - id: "s3"
+    title: "国立故宫博物院《明人画准提菩萨 轴》"
+    url: "https://digitalarchive.npm.gov.tw/Collection/Detail/5508?dep=P"
+    tier: "A"
+    supports: ["recognition","variants","trivia"]
+  - id: "s4"
+    title: "《人间福报》〈慈悲妙相：十二臂准提观音菩萨像〉"
+    url: "https://www.merit-times.com.tw/NewsPage.aspx?unid=478955"
+    tier: "B"
+    supports: ["variants"]
+  - id: "s5"
+    title: "台湾半天岩紫云寺《供奉神明·准提菩萨》"
+    url: "https://www.ziyunsi.org.tw/divinities.html?ID=10"
+    tier: "B"
+    supports: ["where_found","groups","disputes"]
+  - id: "s6"
+    title: "《道教斗姆对密教摩利支天形象的借用》论文书目及摘要"
+    url: "https://dlbs.liberal.ntu.edu.tw/DLMBS/search/search_detail.jsp?comefrom=periodical&seq=565140"
+    tier: "A"
+    supports: ["confusions","cross_tradition"]
+  - id: "s7"
+    title: "故宫博物院刊载《雍正帝所建斗坛与烧丹考》"
+    url: "https://img.dpm.org.cn/Uploads/File/2020/02/19/u5e4cff3c4d1c1.pdf#page=11"
+    tier: "A"
+    supports: ["confusions","cross_tradition"]
+  - id: "s8"
+    title: "《千手千眼观世音菩萨广大圆满无碍大悲心陀罗尼经》（大正藏 T1060，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T20n1060"
+    tier: "A"
+    supports: ["confusions"]
+  - id: s9
+    title: "台湾大毘卢寺《佛殿介绍》"
+    url: "https://abtemple.org/index.php?information_id=9&route=information/information&store=2"
+    tier: B
+    supports: ["where_found"]
+confidence: "medium"
+open_questions: ["台湾已见两处供奉，仍缺大陆有题签的当代在位像及不同臂数的当代对照。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]
