@@ -1,0 +1,137 @@
+id: "mile"
+name: "弥勒"
+aliases: ["弥勒菩萨","弥勒佛","慈氏","大肚弥勒"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "佛教传统中的未来佛，天王殿多见布袋和尚相。"
+identity: |
+  弥勒菩萨在经典中住兜率天，将来下生人间成佛；所以既有菩萨相，也有表现未来成佛的佛相。契此是唐末五代前后活跃于浙江一带的僧人，传记称其常带布袋。宋代僧传和灯录所载的偈语，使后世把契此视为弥勒化身。汉地天王殿常见的笑脸大肚像，来自这一中国化的造像传统。
+recognition:
+  head: "布袋式多为光头；天冠式戴宝冠。"
+  face_body: "布袋式敞腹、笑脸、体态丰腴；天冠式多庄严端整。"
+  hands: "布袋式可提袋、捻珠或扶膝，手位依作品；天冠式手势多样，可见说法式，也可以合印置于膝上。"
+  attributes: ["布袋","念珠（布袋式）；宝冠（天冠式）"]
+  mount: "无"
+  posture: "布袋式常坐或倚；早期庄严型可垂双足坐或结跏趺坐。"
+  dress: "布袋式宽松僧衣、袒胸敞腹；天冠式常见天衣、璎珞。"
+  key_tells: ["笑脸大肚加布袋是布袋弥勒","冠饰庄严的弥勒可看垂足和题签","竖三世中要找未来佛的座位线索"]
+variants:
+  - name: "天冠弥勒"
+    notes: "菩萨形，见宝冠与璎珞，垂足坐是一类图式；垂足也可见于无冠弥勒佛。"
+  - name: "大肚弥勒／布袋和尚"
+    notes: "通常笑面敞腹，配布袋或念珠；契此化身的认同来自汉地传说。"
+  - name: "未来佛相"
+    notes: "竖三世的弥勒可着佛衣、具肉髻，与旁边两佛形态接近。"
+where_found:
+  - hall: "天王殿"
+    position: "布袋式常居正中，朝向来路；香港慈山寺同一位置用天冠弥勒。"
+  - hall: "弥勒殿"
+    position: "如山西青莲寺下寺主尊为早期庄严型垂足弥勒。"
+  - hall: "大雄宝殿"
+    position: "竖三世的未来佛。北京大觉寺资料按释迦佛自身定位，换算居右侧（观者视角）；现场以题签为准。"
+groups: ["竖三世佛"]
+roles: "按弥勒经典，目前是菩萨；未来继释迦在此世界成佛并说法。"
+folk_prayers: "民俗说法。大肚笑像常寄托和乐、平安与宽容的愿望。"
+confusions:
+  - with: "罗汉或济公"
+    how_to_tell: "济公多带破帽、扇子，大肚笑像见布袋时优先考虑布袋弥勒。"
+  - with: "一般宝冠菩萨"
+    how_to_tell: "仅有宝冠不能辨出弥勒，可核对坐姿、同龛成员或铭牌。"
+cross_tradition: null
+trivia:
+  - text: "博物馆所藏的一尊布袋和尚戴冠又持布袋，说明光头并非这类像的必要条件。"
+    source: "s4"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《佛说观弥勒菩萨上生兜率天经》（大正藏 T0452，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T14n0452"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛说弥勒下生成佛经》（大正藏 T0454，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T14n0454"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s3"
+    title: "《景德传灯录》（大正藏 T2076，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T51n2076"
+    tier: "A"
+    supports: ["identity"]
+  - id: "s4"
+    title: "国立台湾博物馆《布袋和尚》"
+    url: "https://collections.culture.tw/ntm_collectionsweb/Collection?GID=MDMR04MB"
+    tier: "A"
+    supports: ["identity","recognition","variants","trivia"]
+  - id: "s5"
+    title: "北京市文物局《大觉寺的弥勒佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731247/index.html"
+    tier: "A"
+    supports: ["identity","recognition","where_found"]
+  - id: "s6"
+    title: "敦煌研究院《莫高窟第244窟》"
+    url: "https://www.dha.ac.cn/info/1425/3644.htm"
+    tier: "A"
+    supports: ["variants"]
+  - id: "s7"
+    title: "晋城市政府《青莲寺》唐塑及寺院介绍"
+    url: "https://www.jcgov.gov.cn/dtxx/ztzl/2023ncsmp/jcmpbzjc/csmp_gjz/202307/t20230707_1820095.shtml"
+    tier: "A"
+    supports: ["variants","where_found"]
+  - id: "s8"
+    title: "香港慈山寺《参观导览图》"
+    url: "https://www.tszshan.org/home/new/uploads/map3.pdf#page=1"
+    tier: "B"
+    supports: ["where_found","variants"]
+  - id: "s9"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["groups","where_found"]
+  - id: "s10"
+    title: "胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3"
+    tier: "A"
+    supports: ["groups","where_found"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/mile/main.jpg
+    page_url: https://www.lemon8-app.com/%40muimuiiiiii1/7406344531421004289?region=th
+    image_url: https://p16-va.lemon8cdn.com/tos-alisg-v-a3e477-sg/owEIIABA2n2ZELBz5iDbv7riPfwewiAgQwE8CR~tplv-tej9nj120t-origin.webp
+    credit: With Mui（muimuiiiiii）
+    source: Lemon8
+    license: unknown
+    location_or_object: 成都大慈寺天王殿
+    target_in_frame: 佛龛中央袒腹坐像
+    size: [1284, 1716]
+    verified_features: [光头笑脸, 裸露圆腹, 右侧垂串珠, 披僧衣作坐姿]
+    notes: 从略偏左的位置拍摄，佛案供物遮住座下部分，布袋外形不够明确。
+    evidence_urls:
+    - https://hsu042.pixnet.net/blog/posts/16193403311
+  detail:
+  - file: ../../assets/photos/mile/detail-1.jpg
+    page_url: https://www.blisswisdom.org/topic/ceremony/5424-9362
+    image_url: https://d3v2d3f6zmz0pr.cloudfront.net/images/9/9362/936202.jpg
+    credit: 福智全球资讯网
+    source: 福智全球资讯网
+    license: unknown
+    location_or_object: 福智 2021 年线上朝礼所示弥勒菩萨像
+    target_in_frame: 单尊
+    size: [800, 1200]
+    verified_features: [高宝冠, 菩萨装与璎珞, 胸前作印, 垂足坐]
+    notes: 天冠弥勒。现代朝礼用像，来源未注明具体供殿；对比布袋式用。
+  history:
+  - file: ../../assets/photos/mile/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Cave_13,_Yungang_Grottoes.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Cave_13%2C_Yungang_Grottoes.jpg
+    credit: Dudva
+    source: Wikimedia Commons
+    license: CC0
+    location_or_object: 山西大同云冈石窟第13窟北壁主尊
+    target_in_frame: 龛内正中大像
+    size: [2000, 1912]
+    verified_features: [宝冠痕迹, 菩萨装项饰, 画面左手举掌]
+    notes: 云冈北魏交脚弥勒，原图仰拍且石刻有风化，交脚部位未全入镜。

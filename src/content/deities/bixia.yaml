@@ -1,0 +1,65 @@
+id: "bixia"
+name: "碧霞元君"
+aliases: ["泰山娘娘","泰山奶奶","天仙玉女碧霞元君"]
+tradition: "taoist"
+category: "元君"
+priority: "P1"
+summary: "泰山女神，民间常祈求护佑儿女与家庭。"
+identity: |
+  碧霞元君是供奉在泰山的女神，民间常称泰山奶奶。泰山顶上玉女及元君的崇祀经历多次重修和称号变化，后来发展出分祀的泰山行宫。泰山碧霞祠的主像与眼光、送子两尊配祀像形成容易辨认的场景。不同地方也有各自的女神来历传说。
+recognition:
+  head: "泰山碧霞祠志载高髻、高冠，其他庙可见不同冠制。"
+  face_body: "端庄女性面相。"
+  hands: "手部可收于身前。台史博木雕双手交握，馆方判断为作持圭状，原持物已失。"
+  attributes: ["高冠","两旁配祀（情境标志）"]
+  mount: "无"
+  posture: "常坐"
+  dress: "宽袖、长裙或女神袍服。"
+  key_tells: ["找碧霞元君、泰山奶奶或泰山行宫匾","主龛可见端坐高冠女像","泰山碧霞祠可连看两侧眼光娘娘、送子娘娘"]
+variants:
+  - name: "碧霞祠铜像"
+    notes: "地方志记录泰山碧霞祠铜像着冠、宽袖长裙，旁有侍者。"
+where_found:
+  - hall: "泰山碧霞祠"
+    position: "正间主祀碧霞元君，眼光娘娘和送子娘娘在两侧次间。"
+  - hall: "碧霞元君祠、泰山行宫"
+    position: "各地可单立女神像或配祀金童玉女、送子娘娘。"
+groups: ["碧霞元君与眼光娘娘、送子娘娘（泰山碧霞祠）"]
+roles: "泰山女神，道教奉为元君，地方习俗延伸到护佑和家庭生育等。"
+folk_prayers: "民俗说法：求儿女、保平安；特定诉求也可能向两旁配祀娘娘表达。"
+confusions:
+  - with: "妈祖"
+    with_id: mazu
+    how_to_tell: "两者都可能戴高冠。妈祖组合多见千里眼、顺风耳，碧霞祠多见眼光、送子。"
+  - with: "东岳大帝"
+    with_id: dongyue
+    how_to_tell: "同为泰山主神传统之一，东岳大帝作帝王相，碧霞元君作女神相。"
+cross_tradition: "北方地方祠庙与道教宫观均可奉祀。"
+trivia: []
+disputes:
+  - topic: "碧霞元君身份的民间传说"
+    views: [{"view":"《泰安历史文化遗迹志》汇录黄帝所遣泰山玉女的故事。","source":"s2"},{"view":"同书亦录玉帝之女下凡等说法。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "《泰安地区志》第二节〈铜铁雕铸〉"
+    url: "https://shandong-chorography.org/database/b9/section/2/article/1059/"
+    tier: "A"
+    supports: ["recognition","variants","where_found"]
+  - id: "s2"
+    title: "《泰安历史文化遗迹志》〈碧霞祠〉"
+    url: "https://shandong-chorography.org/database/b9/section/13/article/357/"
+    tier: "A"
+    supports: ["identity","where_found","groups","roles","disputes"]
+  - id: "s3"
+    title: "泰安市住房和城乡建设局：碧霞元君祠"
+    url: "https://tajs.taian.gov.cn/art/2024/4/22/art_347161_10304163.html"
+    tier: "A"
+    supports: ["identity","where_found","groups"]
+  - id: "s4"
+    title: "台湾历史博物馆藏木雕碧霞元君像"
+    url: "https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMDk3Mw%3D%3D&SYSUID=11"
+    tier: "A"
+    supports: ["recognition","variants"]
+confidence: "medium"
+open_questions:
+  - "冠上是否必有凤饰、手部持物和现供面相需要独立实拍；不同文献所记铜像尺寸、侍者人数应逐件对应。"

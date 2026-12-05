@@ -1,0 +1,141 @@
+id: "amituo"
+name: "阿弥陀佛"
+aliases: ["无量寿佛","无量光佛","接引佛"]
+tradition: "buddhist"
+category: "佛"
+priority: "P0"
+summary: "西方极乐世界的佛，汉传净土信仰的主尊。"
+identity: |
+  阿弥陀佛是大乘净土经典中的佛。《无量寿经》叙述法藏比丘发愿、修行后成佛，建立西方极乐世界。无量光和无量寿是汉译经典用来说明他的名号。汉传寺院里，他既可独受供奉，也可与观音、大势至组成西方三圣。
+recognition:
+  head: "常见螺发、肉髻，和多尊佛相似。"
+  face_body: "表情安详，金身和彩绘均见；身色无法单独定名。"
+  hands: "一种接引立像的自身右手（观者左侧）下垂伸掌，自身左手（观者右侧）在胸腹间托莲台或作印，以德基艺术博物馆明代立像为例。坐像可叠掌结禅定印或作其他印相。"
+  attributes: ["莲台（接引像可见）","莲座"]
+  mount: "无"
+  posture: "结跏趺坐或立于莲座上。"
+  dress: "佛衣、袈裟。"
+  key_tells: ["垂手接引加手托小莲台可提示接引佛","看是否和冠中有小佛的观音及冠中有瓶的势至同组","三佛等高并排时看其他佛持物和题签"]
+variants:
+  - name: "接引立像"
+    notes: "常作迎接众生往生的姿态，垂手配莲台是可见的一式。"
+  - name: "净土坐佛"
+    notes: "可结禅定印，如有相邻的两位宝冠菩萨，宜按西方三圣核对。"
+  - name: "九品印"
+    notes: "《观无量寿佛经》列上品上生至下品下生九种往生。部分图像传统用定印、说法印、来迎印及手指相扣的不同组合表现九品，日本净真寺九尊坐像可作实例；各图谱和实物的对应有变化。"
+where_found:
+  - hall: "弥陀殿或净土佛殿"
+    position: "可独供或作西方三圣中尊。"
+  - hall: "大雄宝殿"
+    position: "横三世佛中的西方佛。北京大觉寺大雄宝殿以释迦佛自身定位，香港慈山寺导览依入殿所见列名，两处阿弥陀佛均在左侧（观者视角）。殿宇坐向不同，左右也可能不同。"
+groups: ["西方三圣","横三世佛"]
+roles: "净土经典以其本愿和接引往生极乐世界为核心；净土宗以称念其名号等为修持。"
+folk_prayers: "民俗说法。或祈现世平安、往生净土；生肖戌狗、亥猪的配对见[本命佛与十二生肖](../topics/benmingfo.md)。"
+confusions:
+  - with: "释迦牟尼佛"
+    with_id: shijiamouni
+    how_to_tell: "同为佛相，地触与菩提树偏向释迦；莲台接引与观音、势至的组合偏向弥陀。"
+  - with: "药师佛"
+    with_id: yaoshi
+    how_to_tell: "抬手或托容器都有可能；看托的是莲台还是药器，再看两位胁侍。"
+cross_tradition: null
+trivia:
+  - text: "德基藏明代弥陀立像以铸铭说明其为周王府供造，识别这尊像可同时看题铭和姿态。"
+    source: "s4"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《佛说阿弥陀经》（大正藏 T0366，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0366"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛说无量寿经》（大正藏 T0360，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0360"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s3"
+    title: "《佛说观无量寿佛经》（大正藏 T0365，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0365"
+    tier: "A"
+    supports: ["identity","groups"]
+  - id: "s4"
+    title: "德基艺术博物馆《周府造鎏金铜阿弥陀佛立像》"
+    url: "https://www.dejiart.com/digital_library/zhoufuzaoliujintongamituofulixiang/"
+    tier: "A"
+    supports: ["recognition","variants","trivia"]
+  - id: "s5"
+    title: "故宫博物院《刘遵伯造石西方三圣像》"
+    url: "https://www.dpm.org.cn/collection/sculpture/233237.html"
+    tier: "A"
+    supports: ["recognition","groups"]
+  - id: "s6"
+    title: "《佛光大辞典》〈阿弥陀三尊〉"
+    url: "https://m.fodizi.tw/f05/72011.html"
+    tier: "A"
+    supports: ["groups","recognition"]
+  - id: "s7"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["where_found","roles"]
+  - id: "s8"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s9"
+    title: "胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s10"
+    title: "香港慈山寺《参观导览图》"
+    url: "https://www.tszshan.org/home/new/uploads/map3.pdf#page=1"
+    tier: "B"
+    supports: ["where_found","disputes"]
+  - id: s11
+    title: "《新纂净土宗大辞典》〈九品印〉"
+    url: "https://jodoshuzensho.jp/daijiten/index.php/%E4%B9%9D%E5%93%81%E5%8D%B0"
+    tier: A
+    supports: ["variants"]
+  - id: s12
+    title: "日本净真寺《九品阿弥陀如来》"
+    url: "https://kuhombutsu.jp/about/amidanyorai/"
+    tier: B
+    supports: ["variants"]
+  - id: s13
+    title: "江西东林寺建筑与造像研究，东林大佛大雄宝殿及药师殿"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D02202921.pdf#page=83"
+    tier: A
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []
+images:
+  main:
+    file: ../../assets/photos/amituo/main.jpg
+    page_url: https://www.yufotemple.com/view/157
+    image_url: https://www.yufotemple.com/view/static/upload/dt_ssd_2.jpg
+    credit: 上海玉佛禅寺
+    source: 上海玉佛禅寺官网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 三尊正中立佛；左为大势至，右为观音（观者视角）
+    size: [1620, 1080]
+    verified_features: [螺发肉髻, 佛衣立像, 画面左手下垂接引, 画面右手托莲台, 两侧戴冠菩萨]
+    notes: 官网页面从佛身方位介绍两位胁侍，此处换算为观者视角。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail: []
+  history:
+  - file: ../../assets/photos/amituo/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/b/b6/Jin_Dynasty_statue_of_Amitabha_%28%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B%3B_%C4%80m%C3%ADtu%C3%B3f%C3%B3%29%2C_one_of_the_Five_Tathagathas_%28%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3%29_or_Five_Wisdom_Buddhas_%28%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i%29_at_Shanhua_Temple_%28%E5%96%84%E5%8C%96%E5%AF%BA%29%2C_Datong%2C_Shanxi%2C_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 山西大同善化寺大雄宝殿，五方佛之一
+    target_in_frame: 单尊
+    size: [1080, 1392]
+    verified_features: [螺发肉髻, 披袈裟跏趺坐莲座, 画面左手搭膝]
+    notes: 善化寺五方佛之一，单凭姿态难与其他佛区分。造像断代有辽晚期和金代说。

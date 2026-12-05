@@ -1,0 +1,135 @@
+id: "zhaogongming"
+name: "赵公明"
+aliases: ["赵玄坛","玄坛元帅","武财神","正财神"]
+tradition: "taoist"
+category: "尊神"
+priority: "P0"
+summary: "道教玄坛元帅，民间奉为骑黑虎的武财神。"
+identity: |
+  赵公明在不同文献中曾有瘟神、雷法护将与财神等角色。道教称他玄坛元帅，民间有称赵元帅为正财神或武财神的惯例。《封神演义》为他与招宝、纳珍、招财、利市四神的组合提供了广为流传的叙事。这个组合常以赵公明居中，称五路财神。
+recognition:
+  head: "多戴武冠或盔，另有铁冠神纸。"
+  face_body: "黑面浓髯是常见样式，有三眼图例。"
+  hands: "常见自身右手（观者左侧）执硬鞭，自身左手（观者右侧）可托元宝。台史博藏赵玄坛神禡改作自身左手（观者右侧）结诀，见该画。"
+  attributes: ["铁鞭或钢鞭","元宝（部分像）"]
+  mount: "常为黑虎，也可独坐或立"
+  posture: "跨坐、坐或立"
+  dress: "披铠甲，另见道服样式。"
+  key_tells: ["黑脸虬髯先找黑虎","武将手可持铁鞭或托元宝","看玄坛元帅、武财神或中路财神题签"]
+variants:
+  - name: "护法神将"
+    notes: "台史博所藏武将造像可不骑虎，神纸也见胸前结诀。"
+where_found:
+  - hall: "财神殿、玄坛元帅庙"
+    position: "可作独尊武财神，或居赵公明及四属神一组的中位。北港武德宫主祀赵公明，斗六五路财神宫有五路名目的实例。"
+  - hall: "玄天上帝配祀"
+    position: "台史博有配于主神的赵元帅实例，识别要看场所和题名。"
+  - hall: "北港武德宫中殿财神殿"
+    position: "庙方导览记中路赵公明的镇殿像在中央，前方另列开基五路武财神像。四位属神的东、西、南、北是神职名目，现场读神签确定个别位置。"
+groups: ["武财神","赵公明与四属神（五路财神之一说）"]
+roles: "道法中的玄坛元帅、护法神将，民俗中的武财神与赵氏五路中尊。"
+folk_prayers: "民俗说法：商店与民家可礼敬求营生顺利；初五接财神各地还有别的对象和日期。"
+confusions:
+  - with: "王灵官"
+    with_id: wanglingguan
+    how_to_tell: "并非见鞭或三只眼就能定名。找虎、脸色、殿名。"
+  - with: "关公"
+    with_id: guangong
+    how_to_tell: "关公一般红脸美髯、关联青龙偃月刀。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "五路财神是谁"
+    views: [{"view":"赵公明及萧升、曹宝、陈九公、姚少司为一组。","source":"s4"},{"view":"苏州路头传统另有五祀行神、杜氏或何五路等解释。","source":"s5"}]
+sources:
+  - id: "s1"
+    title: "中国道教协会：道教护法神将"
+    url: "https://taoist.org.cn/getDjzsById.do?id=78"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "台湾历史博物馆：赵公明钢鞭"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2004.028.1108.0002"
+    tier: "A"
+    supports: ["identity","recognition"]
+  - id: "s3"
+    title: "台湾历史博物馆：赵公明神禡"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2007.001.0021&a=132"
+    tier: "A"
+    supports: ["recognition","variants","groups","where_found"]
+  - id: "s4"
+    title: "台湾文献馆《台湾民俗文物辞典》〈武财神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=2496"
+    tier: "A"
+    supports: ["identity","recognition","groups","roles","folk_prayers"]
+  - id: "s5"
+    title: "苏州博物馆刊载〈苏州小摆件五路财神出巡仪仗的民俗特色〉"
+    url: "https://file.szmuseum.com/WaterMark/%E9%97%A8%E6%88%B7%E7%BD%91%E7%AB%99%E5%A4%9A%E5%AA%92%E4%BD%93%E6%96%87%E4%BB%B6/academic/2022/2022-12-10%E8%8B%8F%E5%B7%9E%E5%B0%8F%E6%91%86%E4%BB%B6%E4%BA%94%E8%B7%AF%E8%B4%A2%E7%A5%9E%E5%87%BA%E5%B7%A1%E4%BB%AA%E4%BB%97%E7%9A%84%E6%B0%91%E4%BF%97%E7%89%B9%E8%89%B2.pdf#page=3"
+    tier: "A"
+    supports: ["groups","disputes","folk_prayers"]
+  - id: "s6"
+    title: "云林县政府观光网：北港武德宫"
+    url: "https://tour.yunlin.gov.tw/main/modules/MySpace/index.php?xmlid=1036817"
+    tier: "A"
+    supports: ["identity","recognition","where_found","groups"]
+  - id: "s7"
+    title: "云林县斗六市公所：五路财神宫奉祀配置"
+    url: "https://dl.yunlin.gov.tw/News_Content.aspx?n=8357&s=427912"
+    tier: "A"
+    supports: ["identity","where_found","groups"]
+  - id: s8
+    title: "北港武德宫《武德导览》"
+    url: "https://www.wude.org.tw/?act=menuinfo&ml_id=20200818001"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "medium"
+open_questions:
+  - "台湾有主祀实例和五路名目；大陆现供组合以及各地四将的观者站位仍缺独立图像。"
+images:
+  main:
+    file: ../../assets/photos/zhaogongming/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/4/4b/%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北大龙峒保安宫康赵二帅
+    target_in_frame: 观者右侧骑虎、扬鞭者为赵元帅；左侧骑蹄兽为康元帅
+    size: [1609, 2000]
+    verified_features: [武冠与虬髯, 抬手举节鞭, 身下骑虎, 虎头圆耳与宽掌长尾]
+    notes: 由直链原图裁切。深色雕像与花纹背景相近，虎纹不明显；题名未逐尊标站位，依坐骑及持物定位。
+  detail:
+  - file: ../../assets/photos/zhaogongming/detail-1.jpg
+    page_url: https://n.yam.com/Article/20240422447039
+    image_url: https://enews.tw/photo/original/linecontent/1656/0a16761149166a9ee1888f879cd60c31.jpeg
+    credit: 杨登嵙供图，张毓函报道
+    source: 蕃新闻（转载 eNews 新闻网）
+    license: unknown
+    location_or_object: 台湾新闻中的武财神供像，拍摄宫庙未注明
+    target_in_frame: 神龛中央黑脸骑虎武将
+    size: [1844, 1694]
+    verified_features: [黑脸虬髯和金甲武冠, 画面左手持节状硬鞭, 画面右手托金色方块, 橙白虎首与尾, 座前塑元宝]
+    notes: 由直链原图裁切。新闻标为中路武财神；未注明实际安座地点。
+  - file: ../../assets/photos/zhaogongming/detail-2.jpg
+    page_url: https://4travel.jp/overseas/area/asia/taiwan/taipei/dihua_st_tpe/temples
+    image_url: https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/19/85/03/650x450_19850379.jpg?updated_at=1737454705
+    credit: 4travel.jp 游记（摄影者未核实）
+    source: 4travel.jp
+    license: unknown
+    location_or_object: 台湾台北迪化街景点页面所示五路财神供龛
+    target_in_frame: 中央骑黑虎大像；两旁另有小像
+    size: [650, 450]
+    verified_features: [黑面武将, 跨黑虎, 画面左举鞭, 前有“玄坛元帅”题牌]
+    notes: 仅 650 px，画面能读出黄色题牌；来源页集合多个地点，具体宫观未核实。
+  history:
+  - file: ../../assets/photos/zhaogongming/history-1.jpg
+    page_url: https://clevelandart.org/art/2004.1.12
+    image_url: https://openaccess-cdn.clevelandart.org/2004.1.12/2004.1.12_print.jpg
+    credit: The Cleveland Museum of Art（图像发布机构；摄影者未载）
+    source: 克利夫兰艺术博物馆
+    license: CC0
+    location_or_object: 克利夫兰艺术博物馆《道释人物画册：道教神众行列》第十二开，藏品号 2004.1.12
+    target_in_frame: 观者左下方横持节鞭的一尊
+    size: [2000, 1789]
+    verified_features: [武将冠甲, 长须, 横持节鞭, 另一手环状物]
+    notes: 南宋画册。用馆方定名定位；这张线描没有呈现明确黑面及骑虎。

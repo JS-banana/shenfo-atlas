@@ -1,0 +1,69 @@
+id: "taiyi"
+name: "太乙救苦天尊"
+aliases: ["太一救苦天尊","东极青华大帝","东极青玄上帝（相关尊称）"]
+tradition: "taoist"
+category: "天尊"
+priority: "P1"
+summary: "道教救苦尊神，常见于荐亡与拔度科仪。"
+identity: |
+  太乙救苦天尊是道教奉请的救苦尊神。道教叙事把他与东极青玄上帝相连，常见于荐亡拔度的科仪。图像常以莲座、九头狮和柳枝净水表达救苦的职掌。救苦也可用于生者祈请，具体仪式依道场而异。
+recognition:
+  head: "可戴莲花道冠。"
+  face_body: "端肃或慈和，部分坛画蓄长髯。"
+  hands: "常见柳枝与水盂。台史博挂轴作自身右手（观者左侧）捧水盂、自身左手（观者右侧）举柳枝，其他像以实物为准。"
+  attributes: ["柳枝","水盂","莲座"]
+  mount: "九头狮（常见）"
+  posture: "跨坐或端坐"
+  dress: "道袍"
+  key_tells: ["莲座下找九头狮","手上找柳枝与水盂","找救苦殿、青玄或东极题签"]
+variants:
+  - name: "莲座与狮环绕"
+    notes: "道教协会转引典籍有天尊坐九色莲座、狮首环绕的构图。"
+  - name: "十真君坛画"
+    notes: "国立历史博物馆藏天尊在上、十真君在下的图像。"
+where_found:
+  - hall: "救苦殿"
+    position: "北京白云观中路主轴旁设救苦殿，殿堂细目记在老律堂院东侧。《道观杰作》也记殿内供太乙救苦天尊。"
+  - hall: "拔度斋仪坛场"
+    position: "台湾历史博物馆说明记此类悬挂像用于拔度。"
+groups: ["太乙救苦与十方救苦（依科仪）"]
+roles: "救度苦厄及荐拔亡魂。"
+folk_prayers: "民俗说法：民间道场常为亡者荐拔，也有人祈求消灾。"
+confusions:
+  - with: "地藏菩萨"
+    with_id: dizang
+    how_to_tell: "两者都可与亡者救度相连。观音式净水持物也可能重叠，识别太乙优先找九头狮与道冠题签。"
+  - with: "太乙真人"
+    how_to_tell: "民间小说中的太乙真人常与哪吒相连，现场认东极或救苦题签。"
+cross_tradition: "与佛教救度类图像有可比较的题材，殿内名称与仪式上下文更可靠。"
+trivia: []
+disputes: []
+sources:
+  - id: "s1"
+    title: "中国道教协会《太乙救苦天尊》"
+    url: "https://taoist.org.cn/getDjzsById.do?id=69"
+    tier: "A"
+    supports: ["identity","roles","recognition","variants"]
+  - id: "s2"
+    title: "台湾历史博物馆藏救苦天尊画像挂轴"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=11000012222&indexCode=MOCCOLLECTIONS"
+    tier: "A"
+    supports: ["identity","recognition","where_found","folk_prayers"]
+  - id: "s3"
+    title: "国立历史博物馆藏《太乙救苦天尊与十真君》"
+    url: "https://collections.culture.tw/Object?RNO=NzMtMDAxMzk%3D&SYSUID=14"
+    tier: "A"
+    supports: ["identity","recognition","groups","variants"]
+  - id: "s4"
+    title: "维基百科〈白云观〉殿宇记述"
+    url: "https://zh.wikipedia.org/wiki/%E7%99%BD%E4%BA%91%E8%A7%82"
+    tier: "B"
+    supports: ["where_found"]
+  - id: s5
+    title: "《道观杰作》〈北京白云观：明代重修后奠定中路布局〉"
+    url: "https://szzy.7lue.cn/read/ff18698e309a93a3fa77879ba20afbd9/Text-chapter8.xhtml"
+    tier: B
+    supports: ["where_found"]
+confidence: "medium"
+open_questions:
+  - "柳枝、水盂及九头狮已有独立图像，需补北京白云观与台湾宫庙的现供立体像和题签。"

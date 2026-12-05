@@ -1,0 +1,92 @@
+id: "jingang-lishi"
+name: "金刚力士"
+aliases: ["金刚","二力士","哼哈二将（俗称）"]
+tradition: "buddhist"
+category: "护法"
+priority: "P1"
+summary: "常在佛寺门区成对站立、护卫佛法的武力护法。"
+identity: |
+  金刚力士是佛教护法造像中的一类，金刚杵象征坚固、锐利。汉地佛寺门区或石窟常在两侧塑成对力士；张口闭口是可见的造型区别。明代小说《封神演义》将郑伦、陈奇封为哼哈二将，后世寺庙解说常以这个名字称佛寺成对力士。佛教力士图像早于小说。
+recognition:
+  head: "常束发或作武士发式，也有盔冠。"
+  face_body: "多肌肉突出、怒目，一些成对像一张口、一闭口。"
+  hands: "可握金刚杵、举拳或作拦护姿态，手位与物件依现场造像变化。"
+  attributes: ["金刚杵（部分）"]
+  mount: "无"
+  posture: "多立，扭身、跨步或举臂。"
+  dress: "早期石窟可裸上身、着战裙；部分山门例穿甲胄。"
+  key_tells: ["山门门洞两侧的武士先看是否成对","怒目和张闭口对照","查有没有金刚杵及寺院题名"]
+variants:
+  - name: "山门二金刚"
+    notes: "两旁守门，张闭口是常见对照。借小说动作辨认时，闭口的为鼻中哼白气的郑伦，张口的为口中哈黄气的陈奇；具体像名以寺方题签为准。"
+  - name: "佛龛力士"
+    notes: "莫高窟第202窟佛龛最外侧有半裸执杵力士，属于同类守护图像。"
+where_found:
+  - hall: "山门殿"
+    position: "门洞两侧可成对。河北正定隆兴寺的现存首殿为天王殿，殿内另见弥勒和韦驮；隆兴寺相关研究所述力士还包括寺内石炉浮雕和摩尼殿壁画。"
+  - hall: "石窟或佛龛"
+    position: "在龛口、组合外缘等位置。"
+groups: ["山门二力士","佛龛二力士"]
+roles: "守护佛法、殿门和佛龛，显示护法的威力。"
+folk_prayers: "民俗说法。守门镇护常联系到祈求平安；一些讲解用哼与哈分别说明闭口和张口像。"
+confusions:
+  - with: "四大天王"
+    with_id: sidatianwang
+    how_to_tell: "四天王常四尊并列，持物含琵琶和伞；门旁两位肌肉发达护卫更可能是力士。"
+  - with: "韦陀"
+    with_id: weituo
+    how_to_tell: "韦陀常单尊、侧重青年甲胄将相，在弥勒背后朝内。"
+cross_tradition: null
+trivia:
+  - text: "敦煌第202窟有佛、二弟子、二菩萨和最外侧两位力士，力士也可以守佛龛。"
+    source: "s1"
+disputes:
+  - topic: "力士名称与小说人物"
+    views:
+      - view: "敦煌研究院将石窟相应造像称作金刚力士，依据佛龛结构和金刚杵定类。"
+        source: "s1"
+      - view: "小说的哼哈二将是郑伦和陈奇；用它给各地佛寺的古力士逐一题名需要当地证据。"
+        source: "s5"
+sources:
+  - id: "s1"
+    title: "敦煌研究院《莫高窟第202窟》"
+    url: "https://www.dha.ac.cn/info/1425/3633.htm"
+    tier: "A"
+    supports: ["identity","recognition","where_found","variants","roles","disputes","trivia"]
+  - id: "s2"
+    title: "河北省文物局《河北省第一至六批全国重点文物保护单位简介》，正定隆兴寺"
+    url: "https://wenwu.hebei.gov.cn/system/2023/10/16/030257948.shtml"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s3"
+    title: "《文物鉴定与鉴赏》〈隆兴寺金刚力士形象研究〉"
+    url: "https://m.fx361.com/news/2022/0114/11741912.html"
+    tier: "A"
+    supports: ["identity","recognition","where_found","variants"]
+  - id: "s4"
+    title: "《金门日报》〈对面金刚哼哈二王尊外护海印寺〉"
+    url: "https://www.kmdn.gov.tw/1117/1271/1272/219653"
+    tier: "B"
+    supports: ["identity","where_found","disputes"]
+  - id: "s5"
+    title: "《封神演义》第九十九回（维基文库所录小说文本）"
+    url: "https://zh.wikisource.org/wiki/%E5%B0%81%E7%A5%9E%E6%BC%94%E7%BE%A9/%E5%8D%B7099"
+    tier: "A"
+    supports: ["identity","disputes"]
+  - id: "s6"
+    title: "中国文化研究院《佛寺的建筑布局有规定》"
+    url: "https://chiculture.org.hk/en/node/1522"
+    tier: "B"
+    supports: ["where_found"]
+  - id: s7
+    title: "《封神演义》第七十四回（维基文库）"
+    url: "https://zh.wikisource.org/wiki/%E5%B0%81%E7%A5%9E%E6%BC%94%E7%BE%A9/%E5%8D%B7074"
+    tier: B
+    supports: ["variants","recognition.face_body"]
+  - id: s8
+    title: "正定县融媒体中心《隆兴寺现存北宋年代最早建筑——天王殿》"
+    url: "https://www.thepaper.cn/newsDetail_forward_25986095"
+    tier: B
+    supports: ["where_found"]
+confidence: "high"
+open_questions: []

@@ -1,0 +1,66 @@
+id: "wenchang"
+name: "文昌帝君"
+aliases: ["梓潼帝君","文昌君","张亚子（传说人物）"]
+tradition: "taoist"
+category: "帝君"
+priority: "P1"
+summary: "由文昌星与梓潼信仰合流的文教、功名之神。"
+identity: |
+  文昌帝君的来历一头连着文昌星官，一头连着四川梓潼地方神。元代朝廷加封梓潼神为文昌帝君，是两条信仰合流的重要节点。后来学子和士人把他视作主掌文运、科名的神。台湾另有与魁星等同尊为五文昌的做法。
+recognition:
+  head: "官冠或幞头。"
+  face_body: "常见端雅文官，有须或无须均见。"
+  hands: "可垂手扶膝、敛手或手持笏板，持物未必保留。"
+  attributes: ["朝笏（部分像）"]
+  mount: "通常无；少数有禄马相关配置。"
+  posture: "常坐"
+  dress: "文官长袍"
+  key_tells: ["看文官冠袍与可见的朝笏","找主像旁的侍童天聋、地哑","找文昌或梓潼题签"]
+variants:
+  - name: "五文昌"
+    notes: "一些宫庙合祀文昌帝君、关帝、孚佑帝君吕洞宾、魁星、朱衣神君。"
+where_found:
+  - hall: "文昌宫、文昌祠或文昌阁"
+    position: "地方可独祀，如四川七曲山大庙、台湾新庄文昌祠。"
+  - hall: "道观或地方宫庙配殿"
+    position: "可单设文昌殿，或纳入五文昌。"
+groups: ["五文昌（部分宫庙）","文昌与天聋地哑"]
+roles: "文教、文章与士人科名，也代表地方祭祀中的文运。"
+folk_prayers: "民俗说法：考试、升学、学业顺遂。"
+confusions:
+  - with: "魁星"
+    how_to_tell: "魁星常有点斗、执笔与踢斗姿态；文昌一般文官坐像，两者可同祀。"
+  - with: "文财神"
+    with_id: wencaishen
+    how_to_tell: "如都穿官袍，认文昌牌位与天聋、地哑。"
+cross_tradition: "民间文教崇祀和道教神谱都能见到他。"
+trivia: []
+disputes: []
+sources:
+  - id: "s1"
+    title: "上海市民政局《文昌阁及其由来》"
+    url: "https://mzj.sh.gov.cn/lnb-wsws/20221202/38e6b43984684778b7354125a1a6ff1d.html"
+    tier: "A"
+    supports: ["identity","roles","where_found","folk_prayers"]
+  - id: "s2"
+    title: "台湾历史博物馆：木雕文昌帝君像"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0358"
+    tier: "A"
+    supports: ["identity","recognition","groups"]
+  - id: "s3"
+    title: "台湾博物馆藏文昌帝君坐像"
+    url: "https://collections.culture.tw/ntm_collectionsweb/Collection?GID=MPMWMSM8ME"
+    tier: "A"
+    supports: ["identity","recognition","groups"]
+  - id: "s4"
+    title: "台湾文化部国家文化记忆库：新庄文昌祠天聋地哑"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=139365&indexCode=Culture_Object"
+    tier: "A"
+    supports: ["where_found","recognition","groups"]
+  - id: "s5"
+    title: "云南弥勒市人民政府：弥阳文昌宫及梓潼文昌信仰"
+    url: "https://www.hhml.gov.cn/info/5181/822912.htm"
+    tier: "A"
+    supports: ["identity","where_found","folk_prayers"]
+confidence: "high"
+open_questions: []

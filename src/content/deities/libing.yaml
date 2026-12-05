@@ -1,0 +1,83 @@
+id: "libing"
+name: "李冰"
+aliases: ["李冰父子（二王庙祭祀名称）","李冰王","川主（部分地方称号）"]
+tradition: "folk"
+category: "先贤"
+priority: "P1"
+summary: "主持蜀地水利工程的秦代蜀守，都江堰奉为治水先贤。"
+identity: |
+  《史记·河渠书》记秦代蜀守李冰凿离堆、开通水道。民间因感念水利之功，发展出川主等奉祀。都江堰二王庙奉李冰与李二郎，地方传统多称两者为父子，但二郎的历史身世具有争议。出土的东汉李冰石像有题记，可与今日庙内的祭祀像互相参照。
+recognition:
+  head: "地方庙像可为官冠，东汉石像保留冠服的时代特色。"
+  face_body: "以历史官员、治水先贤为形象，面貌依像。"
+  hands: "今供李冰手中是否有固定器物未核实。石像有刻铭衣襟及衣袖，可读题名。"
+  attributes: ["题铭（出土石像）","李冰、川主或通济王神位（适用具体庙）"]
+  mount: "无"
+  posture: "庙像可坐，东汉石像立。"
+  dress: "官员袍服，雕刻年代不同导致服制差异。"
+  key_tells: ["二王庙找李冰、李二郎各自题名","庙里的李冰可见官冠、袍服与坐姿","伏龙观相关东汉石像直立，衣上可见刻铭"]
+variants:
+  - name: "东汉题铭石像"
+    notes: "都江堰河床出土，有东汉建宁年间纪年与李冰名款。"
+  - name: "二王庙在位像"
+    notes: "和李二郎一道接受纪念与奉祀，现供造型应以现场标识为准。"
+where_found:
+  - hall: "都江堰二王庙"
+    position: "道教文化中心的建筑记录列老王殿奉李冰夫妇，二王大殿奉三眼二郎神，并记有二郎木像附祀。现供详貌请看殿名和题签。"
+  - hall: "伏龙观"
+    position: "都江堰相关的李冰纪念和出土石像资料展示点。"
+groups: ["二王庙的李冰与李二郎"]
+roles: "治水先贤与地方水利保护神。"
+folk_prayers: "民俗说法：祭李冰纪念修堰功绩，祈水旱得宜和农事平安；开水节有地方性的纪念仪式。"
+confusions:
+  - with: "李二郎"
+    how_to_tell: "二王庙内另有李二郎。二郎神也有赵昱、杨姓等传统，不能一概都称李冰。"
+  - with: "缙云县令李阳冰"
+    how_to_tell: "二人年代、事迹不同。缙云城隍庙碑是唐代李阳冰所作。"
+cross_tradition: "地方川主崇祀有时采用道教化尊号，各地所称川主可不同。"
+trivia:
+  - text: "都江堰出土东汉石像，身上刻有纪年和李冰名款，是祭祀史的实物。"
+    source: "s4"
+disputes:
+  - topic: "李二郎的历史身份"
+    views: [{"view":"二王庙地方叙事奉李冰与李二郎为父子。","source":"s2"},{"view":"相关史学研究、地方志指出早期治水记载与后出的二郎神传统之间有材料缺口。","source":"s3"}]
+sources:
+  - id: "s1"
+    title: "《史记·河渠书》（中国哲学书电子化计划转录）"
+    url: "https://ctext.org/text.pl?if=en&node=5819&show=parallel"
+    tier: "A"
+    supports: ["identity"]
+  - id: "s2"
+    title: "都江堰文明网《都江堰人文景观——二王庙》"
+    url: "https://scdjy.wenming.cn/mldjy/201212/t20121203_2184069.html"
+    tier: "A"
+    supports: ["identity","where_found","groups","variants"]
+  - id: "s3"
+    title: "西华大学李冰研究中心：李冰有无子及二郎信仰考证"
+    url: "https://lbzx.xhu.edu.cn/_upload/article/files/31/b1/1372b06c4f258a303f6ee6f23ae3/ff7d1717-bd49-41c0-8ab3-6e46abafc98b.pdf#page=4"
+    tier: "A"
+    supports: ["identity","groups","disputes"]
+  - id: "s4"
+    title: "《西华大学学报》〈历代所撰与李冰相关碑记述论〉，东汉石像题铭"
+    url: "https://aj.xhu.edu.cn/xhdxxbzskb/cn/article/pdf/preview/10.19642/j.issn.1672-8505.2018.04.003.pdf#page=3"
+    tier: "A"
+    supports: ["identity","recognition","trivia"]
+  - id: "s5"
+    title: "光绪《南川县志》〈祀典志·川主祠〉"
+    url: "https://www.shidianguji.com/book/7502751603523321856/chapter/1ll695ndf6e4q"
+    tier: "A"
+    supports: ["groups","disputes"]
+  - id: "s6"
+    title: "《1945年都江堰“开水节”李冰祭祀及其意义》"
+    url: "https://yangtze.silkroadinfo.org.cn/2018/7/31/20180731114013.pdf#page=2"
+    tier: "A"
+    supports: ["roles","folk_prayers","where_found"]
+  - id: s7
+    title: "道教文化中心《二王庙》"
+    url: "https://zh.daoinfo.org/index.php?title=%E4%BA%8C%E7%8E%8B%E5%BB%9F&variant=zh-hans"
+    tier: B
+    supports: ["where_found","variants"]
+confidence: "medium"
+open_questions:
+  - "二王庙已有两王分殿记录；震后现供像的冠服、持物和附祀像需要本地文保或现场照片。"
+  - "二郎神各地身份不可合并为同一历史人物。"

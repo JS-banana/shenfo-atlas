@@ -1,0 +1,121 @@
+id: "yuhuang"
+name: "玉皇大帝"
+aliases: ["玉皇上帝","玉帝","天公","昊天金阙至尊玉皇大帝"]
+tradition: "taoist"
+category: "帝君"
+priority: "P0"
+summary: "道教天庭的统御神，台湾民间常称天公。"
+identity: |
+  玉皇大帝以天帝的形象统御天庭，在道教神谱中，三清居尊位，玉皇统御天庭；民间天公信仰把玉皇奉为主神。宋以来的玉皇崇祀发展出宫观专殿和不同的神谱组合。台湾也有以玉皇上帝为主祀的天公庙。立帝王像和以牌位祭天的做法都能见到。
+recognition:
+  head: "帝王冕冠；垂珠帘有无视造像。"
+  face_body: "庄严帝王相，有长须或髭须样式。"
+  hands: "常双手合执圭笏；失去圭板时会只见交握的手。"
+  attributes: ["冕冠","圭笏"]
+  mount: "无"
+  posture: "坐"
+  dress: "帝王冕服，可见龙纹，例如国立传统艺术中心藏玉皇大帝版画；不同作品可采用不同冠服。"
+  key_tells: ["看帝王冕冠与圭笏","可见长须端坐、帝王礼服","找玉皇、玉帝或天公神位，部分庙只供神牌"]
+variants:
+  - name: "天公牌位"
+    notes: "台南首庙天坛正殿以神主牌位主祀。"
+  - name: "龙纹袍版画"
+    notes: "国立传统艺术中心藏像穿黄底镶边龙纹长袍。台湾历史博物馆另藏一尊木雕，馆签将袍服称作蟒袍；以各作品记录为准。"
+where_found:
+  - hall: "玉皇殿"
+    position: "北京白云观中路灵官殿之后设玉皇殿。"
+  - hall: "天公庙及玉皇宫"
+    position: "台南首庙天坛、开基玉皇宫以玉皇上帝信仰为核心。"
+groups: ["部分四御体系","部分六御体系"]
+roles: "统御天界诸神及天庭秩序，民间又把他视为天公。"
+folk_prayers: "民俗说法：拜天公祈平安、谢天等，台南天公信仰也与农历正月初九相关。"
+confusions:
+  - with: "三官大帝"
+    with_id: sanguan
+    how_to_tell: "三官多做三尊成组。遇到单尊帝王像，认牌位比数旒可靠。"
+  - with: "元始天尊／三清"
+    with_id: yuanshi
+    how_to_tell: "三清居道教神谱尊位，玉皇主天庭政务。玉皇殿可见戴帝王冕冠、捧圭笏的坐像；三清常三尊并坐，道冠长须，中尊为元始天尊。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "玉皇是否列入四御"
+    views: [{"view":"香港道教文化中心列玉皇、紫微、勾陈、后土为四御。历史研究还记另有六御等神谱。","source":"s7"},{"view":"黎志添研究指出，明清一些道观尊玉皇于四御之上，另列紫微、南极长生、勾陈、后土为四御。","source":"s5"}]
+sources:
+  - id: "s1"
+    title: "台湾历史博物馆：木雕玉皇大帝像"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0416"
+    tier: "A"
+    supports: ["identity","recognition","variants"]
+  - id: "s2"
+    title: "北京市西城区人民政府：白云观"
+    url: "https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv736416.html"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s3"
+    title: "《台湾文献》〈台南开基玉皇宫与诸天信仰〉"
+    url: "https://www.th.gov.tw/News_Content/128/3445/"
+    tier: "A"
+    supports: ["identity","where_found","roles"]
+  - id: "s4"
+    title: "台湾内政部门宗教文化地图：台南首庙天坛"
+    url: "https://taiwangods.moi.gov.tw/html/landscape/1_0011.aspx?i=20"
+    tier: "A"
+    supports: ["identity","variants","where_found","folk_prayers"]
+  - id: "s5"
+    title: "中央研究院历史语言研究所：元妙观及玉皇、四御信仰研究"
+    url: "https://www11.ihp.sinica.edu.tw/storage/w2_file/3031IDIxVGb.pdf#page=30"
+    tier: "A"
+    supports: ["identity","groups","where_found","roles"]
+  - id: "s6"
+    title: "北京大学历史学系刊载论文：宋代玉帝和孔子造像的冕旒比较"
+    url: "https://fh.pku.edu.cn/docs/2018-11/20181108123254954835.pdf#page=27"
+    tier: "A"
+    supports: ["identity","recognition.head","groups","where_found"]
+  - id: "s7"
+    title: "香港道教文化中心资料库《四御》"
+    url: "https://zh.daoinfo.org/index.php?title=%E5%9B%9B%E5%BE%A1&variant=zh-hans"
+    tier: "B"
+    supports: ["identity","groups","disputes"]
+  - id: s9
+    title: "中国道教协会《三清》"
+    url: "https://taoist.org.cn/getDjzsById.do?id=1"
+    tier: A
+    supports: ["identity","roles","confusions"]
+  - id: s10
+    title: "国立传统艺术中心藏《玉皇大帝画像》"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=110000016560&indexCode=MOCCOLLECTIONS"
+    tier: A
+    supports: ["recognition.dress","variants"]
+confidence: "medium"
+open_questions:
+  - "冕冠及圭笏的当代大陆在位像需再补馆方或庙方详图。"
+  - "不同宫观的四御名单须逐处核对，不从殿名推断。"
+images:
+  main:
+    file: ../../assets/photos/yuhuang/main.jpg
+    page_url: https://yuanbaotemple.blogspot.com/2015/03/introduction-of-yuan-bao-temple-gods_1.html
+    image_url: https://2.bp.blogspot.com/-cqqWmXqBOVo/VOrOJCK7AUI/AAAAAAAAAKM/iWwphnZcqRw/s1600/P2100026.JPG
+    credit: Yuan Bao Temple 元保宫博客（摄影者未署名）
+    source: Blogger
+    license: unknown
+    location_or_object: 台湾台中元保宫凌霄宝殿五楼玉皇殿
+    target_in_frame: 单尊
+    size: [1046, 1600]
+    verified_features: [帝王冕冠及珠旒, 龙纹帝袍, 双手交执金色圭笏, 端坐]
+    notes: 圭笏本身挡到像的口鼻下缘，眼眉和执圭姿势清楚。
+    evidence_urls:
+    - https://www.yuanbao.org.tw/
+  detail:
+  - file: ../../assets/photos/yuhuang/detail-1.jpg
+    page_url: https://www.sohu.com/a/788540347_121903115
+    image_url: https://q0.itc.cn/images01/20240626/54b432051d014d1196fd70991b434669.jpeg
+    credit: 搜狐号原文配图（摄影者未署名）
+    source: 搜狐
+    license: unknown
+    location_or_object: 文章所示玉皇大帝像，具体宫庙未标
+    target_in_frame: 单尊
+    size: [2000, 1125]
+    verified_features: [冕冠及珠旒, 双手执金色竖笏, 笏上可见玉皇题字]
+    notes: 冕冠与圭笏的近景；画面在胸以下截断。
+  history: []

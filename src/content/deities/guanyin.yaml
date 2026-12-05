@@ -1,0 +1,190 @@
+id: "guanyin"
+name: "观音菩萨"
+aliases: ["观世音","观自在","观世音菩萨","南海观音"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "大乘佛教的慈悲菩萨，常单独供奉或随侍阿弥陀佛。"
+identity: |
+  观音是大乘佛教中以慈悲救苦著称的菩萨。《法华经·普门品》讲述称念其名及随众生需要而现身教化的叙事。《观无量寿经》将观音与大势至置于极乐净土的观想中，其冠中可见化佛。汉地发展出白衣、送子、海岛、千手等图像，性别外观也随时代与图式而变。
+recognition:
+  head: "宝冠上可见小佛；白衣像可罩头巾，多面像另有小面层叠。"
+  face_body: "常见慈和面相；汉地许多观音呈柔和女性化外观，历史上也有男性或中性相。"
+  hands: "常配杨柳枝与净瓶，也可一手托瓶、另一手作印。慈山寺博物馆唐代杨柳观音像自身右手（观者左侧）举杨柳，自身左手（观者右侧）持净瓶。千手式的主手可在胸前合掌，背后多手可见掌眼。"
+  attributes: ["化佛冠","净瓶","杨柳枝","莲花（均为可见式样）"]
+  mount: "常见无；部分专门图式有龙等陪衬或驭乘。"
+  posture: "可立、结跏趺坐或一腿屈起自在坐。"
+  dress: "菩萨天衣、璎珞；白衣式以披衣包头或覆身。"
+  key_tells: ["先看宝冠中央有没有化佛","手中常见净瓶和杨柳枝","扇状多臂伴掌眼可辨千手式，抱婴孩可辨送子式"]
+variants:
+  - name: "千手千眼观音"
+    notes: "多臂呈扇状或轮状并有掌眼；臂数随表现方法不同，大足石刻是著名实例。民俗生肖鼠的配对见[本命佛与十二生肖](../topics/benmingfo.md)。"
+  - name: "送子观音"
+    notes: "观音怀抱婴孩或有童子相伴，是求子民俗常用的图像。"
+  - name: "白衣观音"
+    notes: "白衣披覆头身，可坐在岩石、水边等布景中。"
+  - name: "南海观音／海岛观音"
+    notes: "南海题材常设岩岛、波涛，并可见善财和龙女；海岛悬塑有的结合群像，也可装于主佛背后。"
+  - name: "滴水观音／净瓶式"
+    notes: "突出净瓶，滴水也叫洒水观音，造型可强调倾瓶或洒水的动作；具体题名由当地或馆藏记录确认。"
+where_found:
+  - hall: "观音殿、圆通殿"
+    position: "常作正中主尊。"
+  - hall: "大雄宝殿"
+    position: "可在主坛背面的海岛群塑居中。"
+  - hall: "净土佛殿"
+    position: "西方三圣的侧尊。北京大觉寺无量寿佛殿按阿弥陀佛自身分胁侍，换算为观音在右侧（观者视角），台湾美浓雷音禅寺的正面照片亦见该尊位于右侧（观者视角）。"
+  - hall: "大雄宝殿的娑婆三圣坛"
+    position: "香港东林念佛堂以释迦牟尼居中、观音和僧形地藏分侍两侧。"
+groups: ["西方三圣","娑婆三圣（部分寺院称法）"]
+roles: "以慈悲救苦和随类应现著称；在净土系统中协助阿弥陀佛接引。"
+folk_prayers: "民俗说法。常见祈求平安、出行顺遂与求子，海路活动地区也可见祈航行平安。千手观音的生肖鼠配对见[本命佛与十二生肖](../topics/benmingfo.md)。"
+confusions:
+  - with: "大势至菩萨"
+    with_id: dashizhi
+    how_to_tell: "同在阿弥陀两侧，冠上小佛通常属观音，宝瓶多提示大势至。"
+  - with: "准提菩萨"
+    with_id: zhunti
+    how_to_tell: "准提常见单面三目十八臂；千手观音多见掌眼与扇状臂群。"
+cross_tradition: "汉地部分道观与民间宫庙以慈航道人、慈航真人等名称解释或并祀观音；具体庙里仍须核对神位题名。"
+trivia:
+  - text: "北京大觉寺资料所记海岛悬塑有大量群像，观音可从主尊背面另一路看到。"
+    source: "s11"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《妙法莲华经》〈观世音菩萨普门品〉（大正藏 T0262，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T09n0262"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛说观无量寿佛经》（大正藏 T0365，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0365"
+    tier: "A"
+    supports: ["identity","recognition","groups"]
+  - id: "s3"
+    title: "《千手千眼观世音菩萨广大圆满无碍大悲心陀罗尼经》（大正藏 T1060，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T20n1060"
+    tier: "A"
+    supports: ["variants"]
+  - id: "s4"
+    title: "大足石刻研究院《大足石刻千手观音造像抢救性保护工程》"
+    url: "https://www.dzskyjy.cn/web/article/1429901266366046208/web/content_1429901266366046208.html"
+    tier: "A"
+    supports: ["variants","recognition"]
+  - id: "s5"
+    title: "台湾文化部国家文化记忆库《送子观音》"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=14000075076&indexCode=MOCCOLLECTIONS"
+    tier: "A"
+    supports: ["variants","folk_prayers"]
+  - id: "s6"
+    title: "台湾文化部国家文化记忆库《观音菩萨》"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=14000075074&indexCode=MOCCOLLECTIONS"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s7"
+    title: "慈山寺佛教艺术博物馆《杨柳观音菩萨立像》"
+    url: "https://www.tszshanmuseum.org/cn/collection/item/%E6%9D%A8%E6%9F%B3%E8%A7%82%E9%9F%B3%E8%8F%A9%E8%90%A8%E7%AB%8B%E5%83%8F/72"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s8"
+    title: "中国国家博物馆刊载《莫高窟唐代观音画像中的净瓶造型探析》"
+    url: "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_36461.shtml"
+    tier: "A"
+    supports: ["recognition.attributes"]
+  - id: "s9"
+    title: "《台湾文献》第63卷第3期〈台湾观音信仰的主要型态〉，滴水观音俗称"
+    url: "https://ws.th.gov.tw/Download.ashx?n=NDAxMDYzMzA5LnBkZg%3D%3D&u=LzAwMi9USC90anBkZjIwMjQxMDE1L3Zhci93d3cvaHRtbC9uZXdfc2l0ZS8wNXB1Ymxpc2gvMDNwdWJsaXNocXVlcnkvMDJqb3VybmFsL3RqLzQwMTA2MzMwOS5wZGY%3D#page=10"
+    tier: "A"
+    supports: ["variants"]
+  - id: "s10"
+    title: "故宫博物院《白衣观音像页》"
+    url: "https://www.dpm.org.cn/collection/paint/230775.html"
+    tier: "A"
+    supports: ["variants"]
+  - id: "s11"
+    title: "北京市文物局《海岛观音悬塑》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731349/index.html"
+    tier: "A"
+    supports: ["where_found","variants","trivia"]
+  - id: "s12"
+    title: "中国文化研究院《佛寺的建筑布局有规定》"
+    url: "https://chiculture.org.hk/en/node/1522"
+    tier: "B"
+    supports: ["where_found"]
+  - id: "s13"
+    title: "香港东林念佛堂《大雄宝殿》，娑婆三圣个案"
+    url: "https://www.tunglum.org.hk/post/_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF"
+    tier: "B"
+    supports: ["groups"]
+  - id: "s14"
+    title: "《佛光大辞典》〈阿弥陀三尊〉"
+    url: "https://m.fodizi.tw/f05/72011.html"
+    tier: "A"
+    supports: ["groups"]
+  - id: "s15"
+    title: "《中华佛学学报》14期，大足石刻阿弥陀佛信仰研究"
+    url: "https://www.chibs.edu.tw/ch_html/chbj/14/chbj1403.htm"
+    tier: "A"
+    supports: ["disputes","where_found"]
+  - id: "s16"
+    title: "一行佛学辞典检索，《中华佛教百科全书》〈极乐净土〉造像排法"
+    url: "https://buddhaspace.org/dict/index.php?keyword=%E6%A5%B5%E6%A8%82%E6%B7%A8%E5%9C%9F"
+    tier: "A"
+    supports: ["disputes","where_found"]
+  - id: "s17"
+    title: "日本道教学会第75届大会摘要〈道教における慈航（観音菩薩）観について〉"
+    url: "https://dokyogakkai.sakura.ne.jp/taoistic-research/wp-content/uploads/2024/10/%E7%AC%AC75%E5%9B%9E%E5%A4%A7%E4%BC%9A%E8%A6%81%E9%A0%85.pdf#page=21"
+    tier: "A"
+    supports: ["cross_tradition"]
+  - id: s18
+    title: "北京市文物局《西方三圣》，大觉寺无量寿佛殿"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731280/index.html"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s19
+    title: "台湾美浓雷音禅寺西方三圣正面照（Wikimedia Commons）"
+    url: "https://commons.wikimedia.org/wiki/File:Chinese_temple_bouddha.jpg"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: ["已有道教学会会议摘要，仍需道教宫庙官方神谱与图版核对具体地方的慈航称谓。","滴水观音与持净瓶观音名称交叠，需补当代大陆和台湾见例。"]
+images:
+  main:
+    file: ../../assets/photos/guanyin/main.jpg
+    page_url: https://www.eturia.ro/templul-statuilor-de-jad-ale-lui-buddha
+    image_url: https://content.eturia.ro/images/location/9e503ca1-851f-40a1-bc2b-09c07c3435e0/b7f66f464c30577da962858e1274e729/original_1.jpeg
+    credit: Eturia（摄影者未署名）
+    source: Eturia
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 观者右侧立像；中央为阿弥陀佛，观者左侧为大势至
+    size: [1920, 1280]
+    verified_features: [宝冠中央化佛, 画面右侧手托净瓶, 另一手在胸前作持枝状, 菩萨天衣与披帛]
+    notes: 两侧供花接近莲座，脸、冠、主要持物均可辨。殿官网用佛身方位描述。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail:
+  - file: ../../assets/photos/guanyin/detail-1.jpg
+    page_url: https://www.xinhuanet.com/politics/2021-04/12/c_1127321754.htm
+    image_url: https://www.xinhuanet.com/politics/2021-04/12/1127321754_16182284923161n.jpg
+    credit: 黄伟（新华社）
+    source: 新华网
+    license: unknown
+    location_or_object: 重庆大足宝顶山大佛湾千手观音龛
+    target_in_frame: 龛内中央坐像及背后成片手臂
+    size: [1023, 781]
+    verified_features: [多臂呈扇状放射, 中央坐像]
+    notes: 千手千眼式。
+  - file: ../../assets/photos/guanyin/detail-2.jpg
+    page_url: https://www.xinhuanet.com/politics/2021-04/12/c_1127321754.htm
+    image_url: https://www.xinhuanet.com/politics/2021-04/12/1127321754_16182284923191n.jpg
+    credit: 大足石刻研究院供图
+    source: 新华网
+    license: unknown
+    location_or_object: 重庆大足宝顶山大佛湾千手观音龛
+    target_in_frame: 千手观音龛部分手臂
+    size: [1023, 682]
+    verified_features: [层叠手臂, 各手手姿及持物有别]
+    notes: 修复前的近摄。手掌、手指及所持法器清楚；仅凭此图无法确认清楚的掌眼纹。
+  history: []
