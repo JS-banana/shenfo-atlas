@@ -80,6 +80,44 @@ sources:
 confidence: "medium"
 open_questions:
   - "龙首像与人面帝王像在当代大陆和台湾的分布、当代现供组合与方位仍缺独立图录。"
+images:
+  main:
+    file: ../../assets/photos/longwang/henan-front.jpg
+    page_url: https://www.chnmus.net/ch/collection/boutique/details.html?id=7066679523240054784
+    image_url: https://www.chnmus.net/webfile/collection_img/_38844_/41000002_38844_A_1.JPG
+    credit: 河南博物院
+    source: 河南博物院
+    license: 未标开放图像许可
+    location_or_object: 河南博物院藏龙王坐像
+    target_in_frame: 中央单尊，原馆图横置，本地经过 90° 旋转调正
+    verified_features:
+    - 戴高冠的长须坐像，冠饰两侧突起
+    - 冠、长袍、椅背及双足
+    - 双袖和膝位看得见，手部细节不全
+    notes: 河南博物院藏品页定名。冠服、长须和坐姿清楚，面部受磨损或角度影响，龙首结构难以确认。图像授权未标明。
+  detail: []
+  history:
+  - file: ../../assets/photos/longwang/nmh-dragon-print.jpg
+    page_url: https://collections.culture.tw/nmh_collectionsweb/Collection?GID=MCM2MZM7MA
+    image_url: https://collections.culture.tw/nmh_collectionsweb/Image?Size=640&FileName=KAK85RM6KYMIMQM4MIKYKMM1MLMYMBM5MHMZMXKYK7
+    credit: 国立历史博物馆，授权人文化部典藏网
+    source: 国立历史博物馆典藏资讯
+    license: CC BY 3.0 TW +（国家文化记忆库档案标示）
+    location_or_object: 国立历史博物馆藏《龙王》，85-00487
+    target_in_frame: 画面居中龙王，两侧及四周为刻纹
+    verified_features:
+    - 龙首人身、冠袍端坐
+    - 龙脸长吻、眼和须的线描轮廓
+    - 龟背刻纹围绕
+    notes: 馆方明确描述为龙首人身。媒材为木版画，照片保留图旁色标。
+illustration:
+  file: "../../assets/illustrations/longwang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "龙首人身，可见龙吻、双角和细须"
+    - "着龙纹袍端坐，双手空手扶膝"
 features:
   mount: [龙]
   attributes: [笏板]

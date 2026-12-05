@@ -90,6 +90,45 @@ sources:
     supports: ["where_found"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/jingang-lishi/biyunsi-miji.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_167.JPG
+    image_url: https://upload.wikimedia.org/wikipedia/commons/1/14/2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_167.JPG
+    credit: Miguelwang2010
+    source: Wikimedia Commons
+    license: Public domain（摄影者释入）
+    location_or_object: 北京香山碧云寺密迹金刚力士
+    target_in_frame: 中央单尊，栏杆在前
+    verified_features:
+    - 束发武士，裸上身、披帛战裙
+    - 双臂抬举和跨立
+    - 可辨手与肩的布置，栏杆遮小腿
+    notes: 现场照片图注明确为密迹金刚力士，与那罗延坚固王为同寺的两尊。
+  detail:
+  - file: ../../assets/photos/jingang-lishi/biyunsi-naluoyan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG
+    image_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG/1920px-2010.01.18_%E9%A6%99%E5%B1%B1%E7%A2%A7%E9%9B%B2%E5%AF%BA_168.JPG
+    credit: Miguelwang2010
+    source: Wikimedia Commons
+    license: Public domain（摄影者释入）
+    location_or_object: 北京香山碧云寺那罗延坚固王
+    target_in_frame: 中央单尊，栏杆在前
+    verified_features:
+    - 赤膊，武冠、抬臂、战裙和跨立
+    - 一掌横推，另一手从头旁上举
+    - 面呈露齿怒相，腿部受栏杆遮蔽
+    notes: 现场照片图注明确为那罗延坚固王，与密迹像同作者同日拍摄。
+  history: []
+illustration:
+  file: "../../assets/illustrations/jingang-lishi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "两位赤臂力士，着战裙、赤足"
+    - "观者左一尊张口并举短双头金刚杵"
+    - "观者右一尊闭唇，胸前立掌，另一手举拳"
 features:
   mount: []
   attributes: [杵]

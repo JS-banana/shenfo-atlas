@@ -114,9 +114,49 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["厦门翔安已见准提阁安装近照，现行题签与不同臂数的当代供像仍待比对。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]
+images:
+  main:
+    file: ../../assets/photos/zhunti/xiangan-installation.jpg
+    page_url: https://www.fjfoxiang.com/a/871.html
+    image_url: https://image.fjfoxiang.com/storage/9590/article/20190822/1566459785529296..jpg
+    credit: 大庄严佛像厂
+    source: 大庄严佛像厂
+    license: 未标开放图像许可
+    location_or_object: 厦门翔安准提寺十八臂准提阁安装照
+    target_in_frame: 全幅中央，正面单尊
+    verified_features:
+    - 额上纵目，单面
+    - 胸前双手结印
+    - 多条手臂各自外展，多种器物和坐莲
+    notes: 制作方标名，翔安准提阁开光另有大公报报道。照片保留厂商水印，图像授权未标明。
+  detail: []
+  history:
+  - file: ../../assets/photos/zhunti/npm-ming-scroll.jpg
+    page_url: https://digitalarchive.npm.gov.tw/Collection/Detail/5508?dep=P
+    image_url: https://digitalarchive.npm.gov.tw/Image/GetImage?imageId=958921&randomCode=1126257643
+    credit: 国立故宫博物院，台北
+    source: 国立故宫博物院数位典藏
+    license: 馆方低阶 100 万像素图像 CC0；中阶 600 万像素 CC BY 4.0
+    location_or_object: 明人画准提菩萨轴
+    target_in_frame: 上中部主要坐像；下方另有龙王
+    verified_features:
+    - 多臂分列，胸前双手相结
+    - 宝冠天衣、结跏趺坐莲座
+    - 轮、莲花、剑等法器
+    notes: 馆方藏名明确。台北故宫开放条款依图档级别。
+illustration:
+  file: "../../assets/illustrations/zhunti.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "戴宝冠，单面三目，第三目在额上"
+    - "十八臂，胸前一对手结印，观者左右各有八条外展手臂"
+    - "观者左侧外展手可见剑、念珠和宝杵"
+    - "观者右侧外展手可见莲花、索、辐轮、净瓶和经夹"
 features:
   mount: [龙]
-  attributes: [莲花]
+  attributes: [莲花, 剑, 念珠, 杵, 绳索, 瓶, 经书经盒或书卷]
   head: [宝冠]
   face_body: [额上第三眼, 多臂]
   hands: []

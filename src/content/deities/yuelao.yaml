@@ -64,6 +64,45 @@ sources:
     supports: ["identity","recognition","roles","folk_prayers"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/yuelao/longshan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Yuelao-longshansi_20240804.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Yuelao-longshansi_20240804.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北艋舺龙山寺月老厅月老神君
+    target_in_frame: 中央单尊，脚侧被供花遮挡
+    verified_features:
+    - 白发白眉、细长白须、蓝巾长袍
+    - 自身右手（观者左侧）持长杖
+    - 自身左手（观者右侧）近蓝色册形器物
+    notes: 摄影图注明确指向月老厅。供花与灯遮住下摆，手上的红线无法核对。
+  detail: []
+  history:
+  - file: ../../assets/photos/yuelao/nmth-carved.jpg
+    page_url: https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0340
+    image_url: https://collections.culture.tw/files/11/JPG640/20170010340_I001.JPG
+    credit: 国立台湾历史博物馆
+    source: 国立台湾历史博物馆典藏网
+    license: 未核到开放图像许可
+    location_or_object: 木雕月老尊神像，2017.001.0340
+    target_in_frame: 中央单尊正面
+    verified_features:
+    - 有须长者形、立像
+    - 自身右手（观者左侧）上举
+    - 持物与细线因残损不易核
+    notes: 馆签与藏号定名。这件木雕作立姿，持物细节因残损难辨。开放图像许可未核到。
+illustration:
+  file: "../../assets/illustrations/yuelao.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "蓝巾、细长白髯，面带笑意"
+    - "观者左侧的手拈红线"
+    - "观者右侧的手托摊开的婚簿"
 features:
   mount: []
   attributes: [杖, 经书经盒或书卷, 红线]

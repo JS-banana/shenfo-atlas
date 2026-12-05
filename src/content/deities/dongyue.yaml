@@ -76,9 +76,47 @@ sources:
     supports: ["identity","where_found","roles"]
 confidence: "high"
 open_questions: []
+images:
+  main:
+    file: ../../assets/photos/dongyue/tainan-hall.jpg
+    page_url: https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=231
+    image_url: https://taiwangods.moi.gov.tw/imageServices/upload/Image/H2019PA01108_600_450.jpg
+    credit: 台湾内政部门宗教文化地图（摄影者未署）
+    source: 台湾宗教文化地图
+    license: 页面版权所有，未标该图开放许可
+    location_or_object: 台南东岳殿前殿东岳泰山天齐仁圣大帝
+    target_in_frame: 观者中央主龛，旁有配祀；左右以观者为准
+    verified_features:
+    - 主位正面端坐，冕冠和旒串
+    - 浓长髯及宽礼袍
+    - 手部被冕旒、袍服及殿内布置遮蔽，持物无法核对
+    notes: 官方导览及图注均指向前殿东岳大帝。神龛布置遮住手部，图像开放许可未标明。
+  detail: []
+  history:
+  - file: ../../assets/photos/dongyue/shandong-print.jpg
+    page_url: https://bwg.sdada.edu.cn/info/1115/1165.htm
+    image_url: https://bwg.sdada.edu.cn/__local/4/B7/C1/3480BC6435C7C89476329FF98BA_3FAECFD1_8918B.png
+    credit: 山东工艺美术学院博物馆
+    source: 山东工艺美术学院博物馆
+    license: 未标开放图像许可
+    location_or_object: 馆藏《东岳大帝》年画
+    target_in_frame: 中央主神，旁有配祀
+    verified_features:
+    - 冠冕与前旒
+    - 长髯，坐相礼服
+    - 主尊与左右配祀的组合
+    notes: 馆方题名明确，此为馆藏实物年画照片，图像授权未标明。
+illustration:
+  file: "../../assets/illustrations/dongyue.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p1/README.md"
+  verified_features:
+    - "戴冕冠，冠前有短珠旒，蓄浓长髯"
+    - "着石青帝服端坐，观者左侧的手收于腹前袖中，观者右侧的手空手扶椅"
 features:
   mount: []
   attributes: [笏板]
-  head: [冕冠]
+  head: [冕冠, 冠前珠帘]
   face_body: []
   hands: []
