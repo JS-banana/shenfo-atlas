@@ -63,3 +63,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "冠上是否必有凤饰、手部持物和现供面相需要独立实拍；不同文献所记铜像尺寸、侍者人数应逐件对应。"
+features:
+  mount: []
+  attributes: [笏板]
+  head: []
+  face_body: []
+  hands: []

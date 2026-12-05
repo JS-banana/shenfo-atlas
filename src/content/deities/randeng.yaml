@@ -105,3 +105,9 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["广东陆丰清云山定光寺的现供像、具体殿名和题签需正面照确认；台湾仍缺以佛经燃灯为过去佛的当代汉传整坛。"]
+features:
+  mount: []
+  attributes: []
+  head: [螺发肉髻]
+  face_body: []
+  hands: []

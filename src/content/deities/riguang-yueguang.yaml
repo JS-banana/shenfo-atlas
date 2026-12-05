@@ -83,3 +83,9 @@ sources:
     supports: ["where_found","recognition.attributes"]
 confidence: "medium"
 open_questions: ["已有大陆与台湾当代供奉实例；仍需更广泛的整龛题签照判断两种排位的分布。"]
+features:
+  mount: []
+  attributes: [莲花, 日月轮]
+  head: [宝冠]
+  face_body: []
+  hands: []

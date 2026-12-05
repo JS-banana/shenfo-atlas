@@ -80,3 +80,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "悬空寺孔子像冠饰和持物缺正式文物图录或清晰可定位影像。释迦居中还需招牌或有明确朝向的馆方图。"
+features:
+  mount: []
+  attributes: [笏板]
+  head: [冕冠, 儒巾]
+  face_body: []
+  hands: [双手拱手]

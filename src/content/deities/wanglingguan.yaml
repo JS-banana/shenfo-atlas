@@ -98,3 +98,9 @@ illustration:
   verified_features:
     - "戴武冠披甲站立，赭红面额上有第三眼"
     - "观者左侧高举金色硬鞭，观者右侧在胸前结诀"
+features:
+  mount: []
+  attributes: [鞭]
+  head: [武将盔]
+  face_body: [红脸, 额上第三眼]
+  hands: []

@@ -100,3 +100,9 @@ illustration:
   verified_features:
     - "披发赤足的披甲坐像"
     - "观者左侧握下垂直剑，观者右侧足旁有龟蛇"
+features:
+  mount: [蛇, 龟]
+  attributes: [剑]
+  head: [武将盔, 披发]
+  face_body: []
+  hands: []

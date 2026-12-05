@@ -80,3 +80,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "龙首像与人面帝王像在当代大陆和台湾的分布、当代现供组合与方位仍缺独立图录。"
+features:
+  mount: [龙]
+  attributes: [笏板]
+  head: [冕冠]
+  face_body: [龙首]
+  hands: []

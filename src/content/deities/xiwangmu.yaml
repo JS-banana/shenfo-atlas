@@ -66,3 +66,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "大陆与台湾在位像的王母冠式、持物和典型配祀缺足量独立照片；汉代画像不用于推定当代塑像。"
+features:
+  mount: [狐狸, 兔子, 三足鸟]
+  attributes: [蟠桃]
+  head: []
+  face_body: []
+  hands: []

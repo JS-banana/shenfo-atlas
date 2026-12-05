@@ -95,3 +95,9 @@ sources:
     supports: ["where_found"]
 confidence: "medium"
 open_questions: ["台湾已见两处供奉，仍缺大陆有题签的当代在位像及不同臂数的当代对照。","准提与斗姆被并称属何地、何时的做法，需补有题名的田野材料。"]
+features:
+  mount: [龙]
+  attributes: [莲花]
+  head: [宝冠]
+  face_body: [额上第三眼, 多臂]
+  hands: []

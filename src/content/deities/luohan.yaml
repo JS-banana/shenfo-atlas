@@ -119,3 +119,9 @@ illustration:
   verified_features:
     - "十八位剃发僧人分四排，以坐姿为主"
     - "观者左下是降龙罗汉与龙钵，右下是伏虎罗汉与卧虎"
+features:
+  mount: [虎, 龙]
+  attributes: [杖, 经书经盒或书卷, 钵盂]
+  head: [光头僧相]
+  face_body: []
+  hands: [双手合掌]

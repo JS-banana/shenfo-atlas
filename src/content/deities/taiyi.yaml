@@ -67,3 +67,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "柳枝、水盂及九头狮已有独立图像，需补北京白云观与台湾宫庙的现供立体像和题签。"
+features:
+  mount: [狮子, 九头狮]
+  attributes: [钵盂, 柳枝]
+  head: [道冠]
+  face_body: []
+  hands: []

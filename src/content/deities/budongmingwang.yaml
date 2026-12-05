@@ -117,3 +117,9 @@ illustration:
   verified_features:
     - "怒目坐于磐石，侧辫下垂"
     - "观者左侧握直剑，观者右侧握环索"
+features:
+  mount: []
+  attributes: [剑, 绳索, 火焰背光]
+  head: [头侧垂辫]
+  face_body: []
+  hands: []

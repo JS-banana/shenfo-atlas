@@ -196,3 +196,9 @@ illustration:
   verified_features:
     - "立于莲座，冠心有端坐化佛"
     - "观者左侧举柳，观者右侧托细颈净瓶"
+features:
+  mount: [龙]
+  attributes: [莲花, 瓶, 柳枝]
+  head: [宝冠, 化佛冠]
+  face_body: [多面, 多臂, 掌中有眼]
+  hands: [双手合掌, 抱婴孩]

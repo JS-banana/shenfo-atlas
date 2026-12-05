@@ -90,3 +90,9 @@ sources:
     supports: ["where_found"]
 confidence: "high"
 open_questions: []
+features:
+  mount: [虎, 龙]
+  attributes: [医针]
+  head: [道冠]
+  face_body: []
+  hands: []

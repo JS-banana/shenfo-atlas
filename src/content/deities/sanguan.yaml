@@ -120,3 +120,9 @@ illustration:
   verified_features:
     - "三位戴横翅官冠、各坐一椅"
     - "按观者视角左水官、中天官、右地官，各执一块笏"
+features:
+  mount: []
+  attributes: [笏板]
+  head: [官帽]
+  face_body: []
+  hands: []

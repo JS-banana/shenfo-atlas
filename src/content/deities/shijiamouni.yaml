@@ -107,3 +107,9 @@ illustration:
   verified_features:
     - "结跏趺坐莲座"
     - "观者左侧的手由膝外下垂，观者右侧的手空手仰掌置腿上"
+features:
+  mount: []
+  attributes: [钵盂]
+  head: [螺发肉髻, 宝冠]
+  face_body: []
+  hands: [手指垂下触地, 双手合放膝前]

@@ -147,3 +147,9 @@ illustration:
   verified_features:
     - "四位戴盔披甲的立像"
     - "按观者视角，左上持国拨琵琶，右上增长握剑，左下广目抓蛇，右下多闻握华伞"
+features:
+  mount: [龙, 蛇, 鼠]
+  attributes: [剑, 宝珠, 乐器, 伞, 塔]
+  head: [武将盔]
+  face_body: [红脸]
+  hands: []

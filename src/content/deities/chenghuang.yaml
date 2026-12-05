@@ -115,3 +115,9 @@ illustration:
   verified_features:
     - "戴横翅文官帽的长髯坐像"
     - "双手握素笏"
+features:
+  mount: []
+  attributes: [笏板, 印章]
+  head: [官帽]
+  face_body: []
+  hands: []

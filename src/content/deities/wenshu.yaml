@@ -122,3 +122,9 @@ illustration:
   verified_features:
     - "骑青狮，戴宝冠"
     - "观者左侧的手结环指手势，观者右侧的手握直刃剑"
+features:
+  mount: [狮子]
+  attributes: [剑, 经书经盒或书卷]
+  head: [宝冠, 五个发髻]
+  face_body: []
+  hands: []

@@ -143,3 +143,9 @@ illustration:
   verified_features:
     - "光头笑相，袒胸露腹坐石台"
     - "观者左侧握布袋，观者右侧在膝边捻珠"
+features:
+  mount: []
+  attributes: [布袋, 念珠]
+  head: [螺发肉髻, 宝冠, 光头僧相]
+  face_body: [大肚笑相]
+  hands: [双手合放膝前]

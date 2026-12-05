@@ -66,3 +66,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "秦尉的门扇方向及神荼郁垒各执何物缺跨地区实证。应将有题签的门画按具体门扇发布。"
+features:
+  mount: [虎, 马]
+  attributes: [鞭, 绳索, 锏, 桃符]
+  head: [武将盔]
+  face_body: [黑脸]
+  hands: []

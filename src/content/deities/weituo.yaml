@@ -109,3 +109,9 @@ illustration:
   verified_features:
     - "青年无须，戴盔披甲站立"
     - "观者左侧握竖直双头金刚杵，观者右侧空手扶腰"
+features:
+  mount: []
+  attributes: [杵]
+  head: [武将盔]
+  face_body: []
+  hands: [双手合掌, 扶杵拄地]

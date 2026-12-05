@@ -71,3 +71,9 @@ sources:
 confidence: "medium"
 open_questions:
   - "八仙群像的殿内陈设、装饰位置及吕祖有无剑的现供像还缺大陆和台湾独立成组现场资料。"
+features:
+  mount: [驴]
+  attributes: [剑, 杖, 扇子, 莲花, 瓶, 乐器, 笏板, 葫芦, 花篮, 拂尘]
+  head: [道冠]
+  face_body: []
+  hands: []

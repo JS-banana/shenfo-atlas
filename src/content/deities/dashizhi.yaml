@@ -121,3 +121,9 @@ illustration:
   verified_features:
     - "立姿，冠架中央嵌浅色小瓶"
     - "观者左侧持长茎莲花，观者右侧举空掌"
+features:
+  mount: []
+  attributes: [莲花, 瓶, 宝珠]
+  head: [宝冠, 宝瓶冠]
+  face_body: []
+  hands: [双手合掌]
