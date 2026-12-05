@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  photo: NonNullable<CollectionEntry<"deities">["data"]["images"]>["main"];
+  name: string;
+  primary?: boolean;
+}
+const { photo, name, primary = false } = Astro.props;
+---
+
+<figure>
+  <Image
+    src={photo.file}
+    alt={`${name}，${photo.location_or_object}。画面中：${photo.target_in_frame}。`}
+    widths={[360, 640, 960, 1280]}
+    sizes="(min-width: 58rem) 38rem, (min-width: 44rem) 44rem, 92vw"
+    loading={primary ? "eager" : "lazy"}
+  />
+  <figcaption>
+    <strong>{photo.location_or_object}</strong
+    ><span>{photo.target_in_frame}</span>
+  </figcaption>
+</figure>
+<style>
+figure {
+  min-width: 0;
+}
+img {
+  width: 100%;
+  height: auto;
+  max-height: 31rem;
+  object-fit: contain;
+  background: var(--paper-deep);
+}
+figcaption {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  padding-block: 0.55rem;
+  color: var(--muted);
+}
+figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+figcaption span::before {
+  content: " · ";
+}
+@media (max-width: 44rem) {
+  img {
+    max-height: 34svh;
+  }
+}
+</style>

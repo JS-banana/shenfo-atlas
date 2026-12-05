@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+// 研究条目的行内链接保留原值，展示时解析为专题路由。
+const parts = text.split(/(\[[^\]]+\]\([^()]+\))/g);
+---
+
+{parts.map((part) => {
+  const link = part.match(/^\[([^\]]+)\]\(\.\.\/topics\/([a-z0-9-]+)\.md\)$/);
+  return link ? <a href={`/topics/${link[2]}/`}>{link[1]}</a> : part;
+})}
