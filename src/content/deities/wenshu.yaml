@@ -114,3 +114,11 @@ images:
     notes: 与同殿骑白象的普贤可对照；手持长柄物的器头不易定名。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/wenshu.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "骑青狮，戴宝冠"
+    - "观者左侧的手结环指手势，观者右侧的手握直刃剑"

@@ -36,7 +36,7 @@ confusions:
   - with: "关公"
     with_id: guangong
     how_to_tell: "关公一般红脸美髯、关联青龙偃月刀。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "五路财神是谁"
@@ -133,3 +133,11 @@ images:
     size: [2000, 1789]
     verified_features: [武将冠甲, 长须, 横持节鞭, 另一手环状物]
     notes: 南宋画册。用馆方定名定位；这张线描没有呈现明确黑面及骑虎。
+illustration:
+  file: "../../assets/illustrations/zhaogongming.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "黑褐脸、浓虬髯的武将骑黑虎"
+    - "观者左侧握深铁节鞭，观者右侧托金元宝"

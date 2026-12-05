@@ -1,12 +1,18 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { sourceReferences } from "./lib/source-references";
+import { hasMarkdownLink } from "./lib/topic-links";
 
-const text = z.string().trim().min(1);
+const linkText = z.string().trim().min(1);
+const text = linkText.refine((value) => !hasMarkdownLink(value), {
+  message: "此字段不支持 Markdown 链接",
+});
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const tradition = z.enum(["buddhist", "taoist", "folk", "syncretic"]);
 const url = z.url({ protocol: /^https?$/ });
 const strings = z.array(text);
+const generationReports = import.meta.glob("/docs/**/*.md", { query: "?raw" });
 
 const deities = defineCollection({
   loader: glob({
@@ -46,8 +52,14 @@ const deities = defineCollection({
     const artwork = z.object({
       file: localImage,
       ai_generated: z.literal(true),
+      generator: text,
+      generation_report: text.refine(
+        (path) => Object.hasOwn(generationReports, `/${path}`),
+        "出图报告须是仓库 docs/ 下现存的 Markdown 文件",
+      ),
+      verified_features: strings.min(1),
     });
-    return z.object({
+    return sourceReferences.safeExtend({
       id: slug,
       name: text,
       aliases: strings.default([]),
@@ -82,37 +94,17 @@ const deities = defineCollection({
         dress: text,
         key_tells: strings.length(3, "识别口诀必须正好 3 条"),
       }),
-      variants: z.array(z.object({ name: text, notes: text })).default([]),
+      variants: z.array(z.object({ name: text, notes: linkText })).default([]),
       where_found: z.array(z.object({ hall: text, position: text })).min(1),
       groups: strings.default([]),
       roles: text.optional(),
-      folk_prayers: text.optional(),
+      folk_prayers: linkText.optional(),
       confusions: z
         .array(
           z.object({ with: text, with_id: slug.optional(), how_to_tell: text }),
         )
         .default([]),
-      cross_tradition: z.string().nullish(),
-      trivia: z.array(z.object({ text, source: text })).default([]),
-      disputes: z
-        .array(
-          z.object({
-            topic: text,
-            views: z.array(z.object({ view: text, source: text })).min(1),
-          }),
-        )
-        .default([]),
-      sources: z
-        .array(
-          z.object({
-            id: text,
-            title: text,
-            url,
-            tier: z.enum(["A", "B", "C"]),
-            supports: strings.optional(),
-          }),
-        )
-        .min(1),
+      cross_tradition: text.nullish(),
       confidence: z.enum(["high", "medium", "low"]),
       open_questions: strings.default([]),
       images: z
@@ -123,7 +115,6 @@ const deities = defineCollection({
         })
         .optional(),
       illustration: artwork.optional(),
-      cover: artwork.optional(),
     });
   },
 });

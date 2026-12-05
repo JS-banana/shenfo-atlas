@@ -139,3 +139,11 @@ images:
     size: [1080, 1392]
     verified_features: [螺发肉髻, 披袈裟跏趺坐莲座, 画面左手搭膝]
     notes: 善化寺五方佛之一，单凭姿态难与其他佛区分。造像断代有辽晚期和金代说。
+illustration:
+  file: "../../assets/illustrations/amituo.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "赤足立于浅绛莲座"
+    - "观者左侧垂手向前开掌，观者右侧手托小莲台"

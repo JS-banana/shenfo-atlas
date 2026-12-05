@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { getMainVisual } from "../lib/main-visual";
 
 interface Props {
   entry: CollectionEntry<"deities">;
@@ -8,21 +9,26 @@ interface Props {
 const {
   entry: { id, data },
 } = Astro.props;
-const photo = data.images?.main;
+const visual = getMainVisual(data);
 ---
 
-<a class:list={["card", { "text-only": !photo }]} href={`/deities/${id}/`}>
-  {photo && (
-    <Image
-      src={photo.file}
-      alt={`${data.name}，${photo.location_or_object}。画面中：${photo.target_in_frame}。`}
-      widths={[200, 360, 560, 720]}
-      sizes="(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
-      loading="lazy"
-    />
+<a class:list={["card", { "text-only": !visual }]} href={`/deities/${id}/`}>
+  {visual && (
+    <div class:list={["image", visual.kind]}>
+      <Image
+        src={visual.file}
+        alt=""
+        widths={[200, 360, 560, 720]}
+        sizes="(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+        loading="lazy"
+      />
+    </div>
   )}
   <div class="copy">
-    <span>{data.category}</span>
+    <span
+      >{data.category}{visual?.kind === "illustration" &&
+        " · AI 生成插画"}</span
+    >
     <h3>{data.name}</h3>
     <p>{data.summary}</p>
   </div>
@@ -36,10 +42,25 @@ const photo = data.images?.main;
   min-width: 0;
   border-bottom: 1px solid var(--rule);
 }
-img {
+.image {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--paper-deep);
+}
+.image img {
   width: 100%;
-  aspect-ratio: 4 / 3;
   height: auto;
+}
+.illustration {
+  background: var(--illustration-paper);
+}
+.illustration img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+.photo img {
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 38%;
 }

@@ -39,7 +39,7 @@ confusions:
   - with: "天官赐福"
     with_id: sanguan
     how_to_tell: "文财神与天官有交叠用法，看像铭和同祀对象。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "五路财神的两条主要谱系"
@@ -123,3 +123,11 @@ images:
     size: [330, 616]
     verified_features: [文官冠, 文官袍服, 长须坐相]
     notes: 本轮沿用上一轮本地预览（prev/thumbs/wencaishen/02.jpg），原图请求遇到 429；以下直链指向来源原图。文财神的范蠡版本；身份依展陈说明区分。
+illustration:
+  file: "../../assets/illustrations/wencaishen.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴官帽、留长髯"
+    - "观者左侧握短云头如意，观者右侧托舟形元宝"

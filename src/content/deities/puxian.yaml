@@ -104,3 +104,11 @@ images:
     notes: 可认白象，画面不足以数足六牙；与同殿文殊的青狮对照。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/puxian.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "骑六牙白象"
+    - "观者左侧举空掌向外，观者右侧托长方经盒"

@@ -96,3 +96,11 @@ images:
     size: [500, 749]
     verified_features: [高冠, 璎珞, 左侧可见花茎上端]
     notes: 本轮沿用上一轮本地预览（prev/thumbs/xukongzang/02.jpg），原图请求遇到 429；以下直链指向来源原图。五代壁画残件，局部保留比全幅更易辨的冠饰，持物形状仍不完整。
+illustration:
+  file: "../../assets/illustrations/xukongzang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴宝冠的坐像"
+    - "观者左侧握直剑，观者右侧握莲茎，莲瓣托住圆珠"

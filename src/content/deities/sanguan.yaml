@@ -35,7 +35,7 @@ confusions:
   - with: "玉皇大帝"
     with_id: yuhuang
     how_to_tell: "看是三官并排还是独尊玉皇。两种都能戴冠持笏。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "三官所对应的传说人物"
@@ -112,3 +112,11 @@ images:
     notes: 前景也有分灵小像。官笏藏于袍服或不够清楚，靠各尊题牌落实名字。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/sanguan.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "三位戴横翅官冠、各坐一椅"
+    - "按观者视角左水官、中天官、右地官，各执一块笏"

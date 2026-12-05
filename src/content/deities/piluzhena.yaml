@@ -129,3 +129,11 @@ images:
     notes: 善化寺五方佛主尊。此例为佛相，无高宝冠；断代有辽晚期及金代说。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/piluzhena.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "螺发肉髻，着双肩袈裟，结跏趺坐低莲座"
+    - "胸前结智拳印"

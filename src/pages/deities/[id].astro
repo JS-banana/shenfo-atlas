@@ -1,19 +1,46 @@
 ---
 import { getCollection } from "astro:content";
 import EntrySources from "../../components/EntrySources.astro";
+import IllustrationFigure from "../../components/IllustrationFigure.astro";
 import PhotoFigure from "../../components/PhotoFigure.astro";
 import TopicLinks from "../../components/TopicLinks.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { traditionNames, validateConfusionLinks } from "../../lib/catalog";
+import { getMainVisual } from "../../lib/main-visual";
+import { parseTopicLinks } from "../../lib/topic-links";
 
 export async function getStaticPaths() {
   const entries = await getCollection("deities");
+  const topicIds = new Set((await getCollection("topics")).map(({ id }) => id));
   validateConfusionLinks(entries);
-  return entries.map(({ id, data }) => ({ params: { id }, props: { data } }));
+  return entries.map(({ id, data }) => {
+    function parse(text: string, field: string) {
+      try {
+        return parseTopicLinks(text, topicIds);
+      } catch (error) {
+        throw new Error(`${id}.yaml 的 ${field}：${(error as Error).message}`, {
+          cause: error,
+        });
+      }
+    }
+    const variants = data.variants.map(({ name, notes }, index) => ({
+      name,
+      notes: parse(notes, `variants[${index}].notes`),
+    }));
+    const folkPrayers = data.folk_prayers
+      ? parse(
+          data.folk_prayers.replace(/^民俗说法[。：]\s*/, ""),
+          "folk_prayers",
+        )
+      : undefined;
+    return { params: { id }, props: { data, variants, folkPrayers } };
+  });
 }
 
-const { data } = Astro.props;
+const { data, variants, folkPrayers } = Astro.props;
 const { recognition, images } = data;
+const visual = getMainVisual(data);
+const sourceTitles = new Map(data.sources.map(({ id, title }) => [id, title]));
 const details = [
   ["冠饰发型", recognition.head],
   ["面相身色", recognition.face_body],
@@ -28,13 +55,34 @@ const details = [
 <SiteLayout title={data.name} description={data.summary}>
   <article>
     <header class="entry-heading">
-      <a href="/deities/">← 神像图鉴</a>
+      <a href="/deities/"><span aria-hidden="true">←</span> 神像图鉴</a>
       <h1>{data.name}</h1>
       {data.aliases.length > 0 && <p>又称{data.aliases.join("、")}</p>}
       <span>{traditionNames[data.tradition]} · {data.category}</span>
     </header>
-    <div class:list={["recognition", { illustrated: images }]}>
-      {images && <PhotoFigure name={data.name} photo={images.main} primary />}
+    <div
+      class:list={[
+        "recognition",
+        {
+          "with-visual": visual,
+          "with-illustration": visual?.kind === "illustration",
+        },
+      ]}
+    >
+      {visual && (
+        <div class="visuals">
+          {visual.kind === "illustration" ? (
+            <>
+              <IllustrationFigure file={visual.file} alt={visual.alt} />
+              {images && (
+                <PhotoFigure name={data.name} photo={images.main} showCredit />
+              )}
+            </>
+          ) : (
+            <PhotoFigure name={data.name} photo={visual.photo} primary />
+          )}
+        </div>
+      )}
       <div class="first-look">
         <p class="summary">{data.summary}</p>
         <section class="tells" aria-labelledby="tells">
@@ -59,15 +107,15 @@ const details = [
         {images?.detail.map((photo) => (
           <PhotoFigure name={data.name} photo={photo} />
         ))}
-        {data.variants.length > 0 && (
+        {variants.length > 0 && (
           <div class="variants">
             <h3>常见变体</h3>
             <dl>
-              {data.variants.map((variant) => (
+              {variants.map(({ name, notes }) => (
                 <div>
-                  <dt>{variant.name}</dt>
+                  <dt>{name}</dt>
                   <dd>
-                    <TopicLinks text={variant.notes} />
+                    <TopicLinks parts={notes} />
                   </dd>
                 </div>
               ))}
@@ -112,15 +160,13 @@ const details = [
           <PhotoFigure name={data.name} photo={photo} />
         ))}
       </section>
-      {data.folk_prayers && (
+      {folkPrayers && (
         <section>
           <h2>
             民间祈愿 <small>民俗说法</small>
           </h2>
           <p>
-            <TopicLinks
-              text={data.folk_prayers.replace(/^民俗说法[。：]\s*/, "")}
-            />
+            <TopicLinks parts={folkPrayers} />
           </p>
         </section>
       )}
@@ -136,7 +182,11 @@ const details = [
           {data.trivia.map((item) => (
             <p>
               {item.text}{" "}
-              <a class="cite" href={`#source-${item.source}`}>
+              <a
+                class="cite"
+                href={`#source-${item.source}`}
+                aria-label={`出处 ${item.source}，${sourceTitles.get(item.source)}`}
+              >
                 出处 {item.source}
               </a>
             </p>
@@ -153,7 +203,11 @@ const details = [
                 {views.map(({ view, source }) => (
                   <li>
                     {view}{" "}
-                    <a class="cite" href={`#source-${source}`}>
+                    <a
+                      class="cite"
+                      href={`#source-${source}`}
+                      aria-label={`出处 ${source}，${sourceTitles.get(source)}`}
+                    >
                       出处 {source}
                     </a>
                   </li>
@@ -186,7 +240,7 @@ h1 {
   color: var(--muted);
   font-size: 0.92rem;
 }
-.entry-heading span {
+.entry-heading > span {
   display: inline-block;
   margin-top: 0.25rem;
   color: var(--cinnabar);
@@ -196,6 +250,11 @@ h1 {
   display: grid;
   align-items: start;
   gap: 0.6rem;
+}
+.visuals {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
 }
 .first-look {
   max-width: 44rem;
@@ -276,8 +335,19 @@ dt {
   font-size: 0.83rem;
   white-space: nowrap;
 }
+@media (max-width: 44rem) {
+  /* Keep the first tell in view without squeezing the full-height illustration. */
+  .with-illustration .first-look {
+    grid-row: 1;
+  }
+}
+@media (max-width: 44rem) and (max-height: 46rem) {
+  .with-visual .first-look {
+    grid-row: 1;
+  }
+}
 @media (min-width: 58rem) {
-  .illustrated {
+  .with-visual {
     grid-template-columns: 1.2fr 1fr;
     gap: clamp(2rem, 4vw, 3.5rem);
   }

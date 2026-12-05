@@ -111,3 +111,11 @@ images:
     verified_features: [成列僧相, 不同手势与坐姿, 金色袈裟]
     notes: 本轮沿用上一轮本地预览（prev/thumbs/luohan/02.jpg），原图请求遇到 429；以下直链指向来源原图。同殿相对的一列，摄影距离较远。
   history: []
+illustration:
+  file: "../../assets/illustrations/luohan.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "十八位剃发僧人分四排，以坐姿为主"
+    - "观者左下是降龙罗汉与龙钵，右下是伏虎罗汉与卧虎"

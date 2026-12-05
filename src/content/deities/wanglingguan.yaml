@@ -31,7 +31,7 @@ confusions:
   - with: "赵公明"
     with_id: zhaogongming
     how_to_tell: "二者都可能拿鞭，少数赵公明神纸也有三眼；赵像多找黑虎，灵官多看红脸和护法殿。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "王灵官的凡身传说"
@@ -90,3 +90,11 @@ images:
     verified_features: [额中第三眼, 红脸与武冠, 执鞭及手诀]
     notes: 高举的鞭梢被原片上缘截掉。
   history: []
+illustration:
+  file: "../../assets/illustrations/wanglingguan.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴武冠披甲站立，赭红面额上有第三眼"
+    - "观者左侧高举金色硬鞭，观者右侧在胸前结诀"

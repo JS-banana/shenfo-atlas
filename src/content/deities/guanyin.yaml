@@ -188,3 +188,11 @@ images:
     verified_features: [层叠手臂, 各手手姿及持物有别]
     notes: 修复前的近摄。手掌、手指及所持法器清楚；仅凭此图无法确认清楚的掌眼纹。
   history: []
+illustration:
+  file: "../../assets/illustrations/guanyin.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "立于莲座，冠心有端坐化佛"
+    - "观者左侧举柳，观者右侧托细颈净瓶"

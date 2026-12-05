@@ -35,7 +35,7 @@ confusions:
     how_to_tell: "持如意与持扇有助区分，没看到持物就读神位。"
   - with: "横三世佛"
     how_to_tell: "三清可见道冠、长须和道袍，宝珠、如意或扇也可辅助区分；横三世佛的三尊通常着佛衣，可见肉髻、螺发和佛教手印。先核殿名与题签。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "三清两侧的在殿实例"
@@ -143,3 +143,11 @@ images:
     verified_features: [双手捧如意, 灵宝大天尊神位]
     notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
   history: []
+illustration:
+  file: "../../assets/illustrations/lingbao.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "长髯，戴道冠、着道袍端坐木椅"
+    - "双手斜捧云头如意"

@@ -107,3 +107,11 @@ images:
     notes: 笏板竖到面部前，神袍和小神像遮住座下；双手和冠可见。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/chenghuang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴横翅文官帽的长髯坐像"
+    - "双手握素笏"

@@ -36,7 +36,7 @@ confusions:
   - with: "元始天尊／三清"
     with_id: yuanshi
     how_to_tell: "三清居道教神谱尊位，玉皇主天庭政务。玉皇殿可见戴帝王冕冠、捧圭笏的坐像；三清常三尊并坐，道冠长须，中尊为元始天尊。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "玉皇是否列入四御"
@@ -119,3 +119,11 @@ images:
     verified_features: [冕冠及珠旒, 双手执金色竖笏, 笏上可见玉皇题字]
     notes: 冕冠与圭笏的近景；画面在胸以下截断。
   history: []
+illustration:
+  file: "../../assets/illustrations/yuhuang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴平冕短珠旒、穿龙衣端坐"
+    - "双手执同一块竖圭"
