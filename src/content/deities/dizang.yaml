@@ -102,3 +102,11 @@ images:
     verified_features: [剃发僧相, 锡杖, 手托透明圆形宝珠, 袈裟]
     notes: 近摄可看清锡杖与宝珠组合。
   history: []
+illustration:
+  file: "../../assets/illustrations/dizang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "剃发立于莲座"
+    - "观者左侧执环首锡杖，观者右侧托珠"

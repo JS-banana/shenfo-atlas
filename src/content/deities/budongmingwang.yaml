@@ -109,3 +109,11 @@ images:
     evidence_urls:
     - https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=215
   history: []
+illustration:
+  file: "../../assets/illustrations/budongmingwang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "怒目坐于磐石，侧辫下垂"
+    - "观者左侧握直剑，观者右侧握环索"

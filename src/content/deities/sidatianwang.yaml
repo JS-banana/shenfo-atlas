@@ -139,3 +139,11 @@ images:
     verified_features: [广目红面且一手上举, 广目另一手旁可见龙形, 多闻持长柄卷伞]
     notes: 由直链原图裁切。
   history: []
+illustration:
+  file: "../../assets/illustrations/sidatianwang.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "四位戴盔披甲的立像"
+    - "按观者视角，左上持国拨琵琶，右上增长握剑，左下广目抓蛇，右下多闻握华伞"

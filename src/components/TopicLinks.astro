@@ -1,13 +1,12 @@
 ---
+import type { TopicLinkPart } from "../lib/topic-links";
+
 interface Props {
-  text: string;
+  parts: TopicLinkPart[];
 }
-const { text } = Astro.props;
-// 研究条目的行内链接保留原值，展示时解析为专题路由。
-const parts = text.split(/(\[[^\]]+\]\([^()]+\))/g);
+const { parts } = Astro.props;
 ---
 
-{parts.map((part) => {
-  const link = part.match(/^\[([^\]]+)\]\(\.\.\/topics\/([a-z0-9-]+)\.md\)$/);
-  return link ? <a href={`/topics/${link[2]}/`}>{link[1]}</a> : part;
-})}
+{parts.map((part) =>
+  typeof part === "string" ? part : <a href={part.href}>{part.label}</a>,
+)}

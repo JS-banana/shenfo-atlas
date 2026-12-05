@@ -135,3 +135,11 @@ images:
     size: [2000, 1912]
     verified_features: [宝冠痕迹, 菩萨装项饰, 画面左手举掌]
     notes: 云冈北魏交脚弥勒，原图仰拍且石刻有风化，交脚部位未全入镜。
+illustration:
+  file: "../../assets/illustrations/mile.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "光头笑相，袒胸露腹坐石台"
+    - "观者左侧握布袋，观者右侧在膝边捻珠"

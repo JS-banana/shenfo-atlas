@@ -99,3 +99,11 @@ images:
     notes: 由直链原图裁切。殿顶有少量逆光，面部和印相清楚。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/shijiamouni.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "结跏趺坐莲座"
+    - "观者左侧的手由膝外下垂，观者右侧的手空手仰掌置腿上"

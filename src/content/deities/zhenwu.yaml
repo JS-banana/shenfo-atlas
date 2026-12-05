@@ -33,7 +33,7 @@ confusions:
     how_to_tell: "关公常见美髯和大刀、关平周仓；真武先看龟蛇和赤足。"
   - with: "玄武龟蛇"
     how_to_tell: "单独的龟蛇组合可表示北方玄武，人物像本身才是此条的主体。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "龟蛇的来历"
@@ -92,3 +92,11 @@ images:
     verified_features: [裸足, 可辨龟甲纹和龟首, 蛇形, 宝剑]
     notes: 来源已并排对照两个局部，用于看赤足、龟甲与蛇将细部。
   history: []
+illustration:
+  file: "../../assets/illustrations/zhenwu.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "披发赤足的披甲坐像"
+    - "观者左侧握下垂直剑，观者右侧足旁有龟蛇"

@@ -92,3 +92,11 @@ images:
     verified_features: [红脸, 华丽官冠, 披绣袍与绶带, 坐像轮廓]
     notes: 庙方去背图。神袍仍挡住双手，主要用于看冠、面和衣服。
   history: []
+illustration:
+  file: "../../assets/illustrations/zaojun.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "戴文官帽的无须青年独坐"
+    - "双手空手覆于腰前玉带"

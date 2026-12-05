@@ -33,7 +33,7 @@ confusions:
   - with: "文财神"
     with_id: wencaishen
     how_to_tell: "土地公也拿元宝，通常看员外长者形象和小祠的福德正神牌。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes:
   - topic: "杖与元宝在哪只手"
@@ -87,3 +87,11 @@ images:
     verified_features: [笑面白长须, 员外式冠帽, 画面左侧执龙拐, 画面右侧托元宝]
     notes: 工艺展示，近景用来看持物，带署名水印。
   history: []
+illustration:
+  file: "../../assets/illustrations/tudi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "白须笑面，戴圆帽坐木椅"
+    - "观者左侧抓龙首杖，观者右侧托舟形元宝"

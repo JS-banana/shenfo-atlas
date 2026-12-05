@@ -101,3 +101,11 @@ images:
     notes: 两侧有供灯，杵的位置和题牌仍清楚。
   detail: []
   history: []
+illustration:
+  file: "../../assets/illustrations/weituo.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "青年无须，戴盔披甲站立"
+    - "观者左侧握竖直双头金刚杵，观者右侧空手扶腰"

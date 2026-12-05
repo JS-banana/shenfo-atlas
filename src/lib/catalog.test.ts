@@ -1,12 +1,61 @@
 import { expect, test } from "vitest";
 import { groupDeities, validateConfusionLinks } from "./catalog";
 
-test("三个分区按体系归档，区内按优先级和拼音 id 排序", () => {
+test("三个分区按体系归档，区内按类别、优先级和 id 排序", () => {
   const entries = [
-    { id: "a", data: { tradition: "folk", priority: "P1" } },
-    { id: "z", data: { tradition: "syncretic", priority: "P0" } },
-    { id: "b", data: { tradition: "folk", priority: "P0" } },
-    { id: "c", data: { tradition: "buddhist", priority: "P0" } },
+    { id: "a", data: { tradition: "folk", category: "先贤", priority: "P0" } },
+    {
+      id: "z",
+      data: { tradition: "syncretic", category: "民间神", priority: "P0" },
+    },
+    {
+      id: "b",
+      data: { tradition: "folk", category: "民间神", priority: "P0" },
+    },
+    {
+      id: "c",
+      data: { tradition: "syncretic", category: "民间神", priority: "P1" },
+    },
+    {
+      id: "d",
+      data: { tradition: "syncretic", category: "帝君", priority: "P1" },
+    },
+    {
+      id: "e",
+      data: { tradition: "syncretic", category: "元君", priority: "P0" },
+    },
+    {
+      id: "f",
+      data: { tradition: "buddhist", category: "菩萨", priority: "P0" },
+    },
+    {
+      id: "g",
+      data: { tradition: "buddhist", category: "佛", priority: "P1" },
+    },
+    {
+      id: "h",
+      data: { tradition: "buddhist", category: "护法", priority: "P0" },
+    },
+    {
+      id: "i",
+      data: { tradition: "buddhist", category: "天王", priority: "P0" },
+    },
+    {
+      id: "j",
+      data: { tradition: "buddhist", category: "明王", priority: "P0" },
+    },
+    {
+      id: "k",
+      data: { tradition: "taoist", category: "护法", priority: "P0" },
+    },
+    {
+      id: "l",
+      data: { tradition: "taoist", category: "仙真", priority: "P1" },
+    },
+    {
+      id: "m",
+      data: { tradition: "taoist", category: "天尊", priority: "P0" },
+    },
   ] as const;
   expect(
     groupDeities([...entries]).map(({ name, entries }) => [
@@ -14,9 +63,9 @@ test("三个分区按体系归档，区内按优先级和拼音 id 排序", () =
       entries.map(({ id }) => id),
     ]),
   ).toEqual([
-    ["佛教", ["c"]],
-    ["道教", []],
-    ["民间与跨教", ["b", "z", "a"]],
+    ["佛教", ["g", "f", "j", "i", "h"]],
+    ["道教", ["m", "l", "k"]],
+    ["民间与跨教", ["d", "e", "b", "z", "c", "a"]],
   ]);
 });
 

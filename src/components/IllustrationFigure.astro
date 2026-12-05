@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  file: ImageMetadata;
+  alt: string;
+}
+const { file, alt } = Astro.props;
+---
+
+<figure>
+  <Image
+    src={file}
+    alt={alt}
+    widths={[360, 640, 960, 1080]}
+    sizes="(min-width: 58rem) 38rem, (min-width: 48rem) 44rem, 92vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <figcaption>AI 生成插画</figcaption>
+</figure>
+<style>
+figure {
+  max-width: 33rem;
+  margin-inline: auto;
+  width: 100%;
+}
+img {
+  width: 100%;
+  height: auto;
+  background: var(--illustration-paper);
+}
+figcaption {
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding-block: 0.4rem;
+}
+</style>

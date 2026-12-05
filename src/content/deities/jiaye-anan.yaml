@@ -108,3 +108,11 @@ images:
     size: [330, 248]
     verified_features: [左像面部较丰圆, 右像有明显老态, 两者均剃发穿僧衣]
     notes: 本轮沿用上一轮本地预览（prev/thumbs/jiaye-anan/01.jpg），原图请求遇到 429；以下直链指向来源原图。上海博物馆北宋石雕，双像并列展陈。
+illustration:
+  file: "../../assets/illustrations/jiaye-anan.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "两位剃发僧人并立，各站矮莲座"
+    - "观者左侧阿难合掌，观者右侧迦叶拢袖"

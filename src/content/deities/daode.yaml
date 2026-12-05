@@ -39,7 +39,7 @@ confusions:
     how_to_tell: "先分扇和如意，太极图也会出现在老君像上。"
   - with: "横三世佛"
     how_to_tell: "三清可见道冠、长须和道袍，宝珠、如意或扇也可辅助区分；横三世佛的三尊通常着佛衣，可见肉髻、螺发和佛教手印。先核殿名与题签。"
-cross_tradition: ""
+cross_tradition: null
 trivia: []
 disputes: []
 sources:
@@ -141,3 +141,11 @@ images:
     verified_features: [白长须, 长柄扇, 道德大天尊神位]
     notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
   history: []
+illustration:
+  file: "../../assets/illustrations/daode.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "白发长须，着宽袖道袍端坐木椅"
+    - "双手握同一柄长柄宽扇"

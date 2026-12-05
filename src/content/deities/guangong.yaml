@@ -139,3 +139,11 @@ images:
     verified_features: [红脸黑长髯, 绿色头巾, 背后伴黑面武将和捧物侍者]
     notes: 补典型彩塑的脸色与头巾。
   history: []
+illustration:
+  file: "../../assets/illustrations/guangong.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "青巾、红脸长髯、绿袍披甲立姿"
+    - "观者左侧握青龙偃月刀，观者右侧扶长髯"

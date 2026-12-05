@@ -110,3 +110,11 @@ images:
     verified_features: [主尊妈祖冠, 顺风耳与千里眼两侧配置, 标明两位随侍的背板]
     notes: 活动陈设，适合对照同组角色；主尊有玻璃反光。
   history: []
+illustration:
+  file: "../../assets/illustrations/mazu.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/style-trial/README.md"
+  verified_features:
+    - "垂珠冕冠、云纹礼服，端坐扶椅"
+    - "观者左侧握云头如意，观者右侧空手搁膝"

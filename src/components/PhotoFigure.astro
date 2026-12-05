@@ -1,26 +1,34 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { getPhotoAlt } from "../lib/main-visual";
 
 interface Props {
   photo: NonNullable<CollectionEntry<"deities">["data"]["images"]>["main"];
   name: string;
   primary?: boolean;
+  showCredit?: boolean;
 }
-const { photo, name, primary = false } = Astro.props;
+const { photo, name, primary = false, showCredit = primary } = Astro.props;
 ---
 
-<figure>
+<figure class:list={[{ primary }]}>
   <Image
     src={photo.file}
-    alt={`${name}，${photo.location_or_object}。画面中：${photo.target_in_frame}。`}
+    alt={getPhotoAlt(name, photo)}
     widths={[360, 640, 960, 1280]}
     sizes="(min-width: 58rem) 38rem, (min-width: 44rem) 44rem, 92vw"
     loading={primary ? "eager" : "lazy"}
   />
   <figcaption>
-    <strong>{photo.location_or_object}</strong
+    <strong>{showCredit && "实拍 · "}{photo.location_or_object}</strong
     ><span>{photo.target_in_frame}</span>
+    {showCredit && (
+      <small>
+        {photo.credit} · <a href={photo.page_url}>{photo.source}</a> ·{" "}
+        {photo.license === "unknown" ? "许可未注明" : photo.license}
+      </small>
+    )}
   </figcaption>
 </figure>
 <style>
@@ -30,9 +38,11 @@ figure {
 img {
   width: 100%;
   height: auto;
-  max-height: 31rem;
   object-fit: contain;
   background: var(--paper-deep);
+}
+.primary img {
+  max-height: 31rem;
 }
 figcaption {
   font-size: 0.82rem;
@@ -47,9 +57,13 @@ figcaption strong {
 figcaption span::before {
   content: " · ";
 }
+figcaption small {
+  display: block;
+  font-size: inherit;
+}
 @media (max-width: 44rem) {
-  img {
-    max-height: 34svh;
+  .primary img {
+    max-height: min(42svh, 18rem);
   }
 }
 </style>

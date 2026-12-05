@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { traditionNames } from "../lib/catalog";
+import { getMainVisual } from "../lib/main-visual";
 
 const topics = (await getCollection("topics")).sort((a, b) =>
   a.id.localeCompare(b.id, "en"),
 );
 const featured = await getEntry("deities", "amituo");
-const photo = featured?.data.images?.main;
+const visual = getMainVisual(featured?.data);
 const description = "从冠饰、持物与手势入手，在寺观里认出眼前的神像。";
 ---
 
@@ -21,20 +22,28 @@ const description = "从冠饰、持物与手势入手，在寺观里认出眼�
         >进入神像图鉴 <span aria-hidden="true">→</span></a
       >
     </div>
-    {featured && photo && (
-      <figure>
+    {featured && visual && (
+      <figure class={visual.kind}>
         <a href={`/deities/${featured.id}/`}>
           <Image
-            src={photo.file}
+            src={visual.file}
             widths={[400, 720, 1060, 1440]}
-            sizes="(min-width: 72rem) 40rem, (min-width: 48rem) 50vw, 92vw"
-            alt={`${featured.data.name}实拍。画面中：${photo.target_in_frame}。`}
+            sizes={
+              visual.kind === "illustration"
+                ? "(min-width: 27rem) 24rem, 92vw"
+                : "(min-width: 72rem) 40rem, (min-width: 48rem) 50vw, 92vw"
+            }
+            alt={visual.alt}
             loading="eager"
             fetchpriority="high"
           />
         </a>
         <figcaption>
-          <strong>{photo.location_or_object}</strong>
+          <strong>
+            {visual.kind === "illustration"
+              ? "AI 生成插画"
+              : visual.photo.location_or_object}
+          </strong>
           <a href={`/deities/${featured.id}/`}>
             {featured.data.name} <span aria-hidden="true">↗</span>
           </a>
@@ -92,6 +101,10 @@ figure {
 figure img {
   width: 100%;
   height: auto;
+}
+.illustration {
+  width: min(100%, 24rem);
+  margin-inline: auto;
 }
 figcaption {
   display: flex;

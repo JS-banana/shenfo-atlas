@@ -152,3 +152,11 @@ images:
     size: [1905, 1508]
     verified_features: [佛髻, 佛衣, 莲座跏趺坐, 两侧有冠饰胁侍]
     notes: 元代壁画。主尊身份依馆方定名；手中药器不够清楚。
+illustration:
+  file: "../../assets/illustrations/yaoshi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "结跏趺坐低莲座"
+    - "观者左侧的手在腰膝间向前开掌，观者右侧的手托圆腹带盖药器"

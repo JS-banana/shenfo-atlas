@@ -113,3 +113,11 @@ images:
     size: [1500, 2000]
     verified_features: [高冠, 璎珞与披帛, 莲座立像]
     notes: 馆方定名；木雕手部残失，冠中央小瓶不够醒目。
+illustration:
+  file: "../../assets/illustrations/dashizhi.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "立姿，冠架中央嵌浅色小瓶"
+    - "观者左侧持长茎莲花，观者右侧举空掌"

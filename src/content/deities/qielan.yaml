@@ -135,3 +135,11 @@ images:
     verified_features: [红面长髯, 武将甲胄, 长兵器, 伽蓝护法题牌]
     notes: 本轮沿用上一轮本地预览（prev/thumbs/qielan/02.jpg），原图请求遇到 429；以下直链指向来源原图。台湾宫庙中设题牌的立像例。
   history: []
+illustration:
+  file: "../../assets/illustrations/qielan.jpg"
+  ai_generated: true
+  generator: "imagegen"
+  generation_report: "docs/research/illustrations-p0/README.md"
+  verified_features:
+    - "赭红脸、长髯，披甲端坐"
+    - "观者左侧抚髯，观者右侧扶腿，双手空"
