@@ -40,6 +40,6 @@
 - **zsh 不会拆分 `$VAR`**：`for id in $IDS` 只循环一次。用数组：`ids=(a b c); for id in "${ids[@]}"`。
 - **文献里的左右**：多以主尊自身为参照，Agent 经常直接当成观者视角。规则见 `docs/research/protocol.md` 第 4 条；验收组合排位时专门检查。
 - **图片标题不可靠**：Commons 等网站的文件名可能写错，核图必须看画面特征。
-- **手动续接 Codex 会话**要加 `--skip-git-repo-check`：`codex exec resume --skip-git-repo-check <session id> - < 返工单.md`，在非 git 目录里不加会直接退出。session id 在日志开头。
+- **手动续接 Codex 会话**要加 `--skip-git-repo-check`：`codex exec resume --skip-git-repo-check <session id> - < 返工单.md`，在非 git 目录里不加会直接退出。session id 在日志开头。`resume` 不接受 `--sandbox`/`--add-dir`，沙盒、联网和额外可写目录要用 `-c` 传：`-c 'sandbox_mode="workspace-write"' -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'sandbox_workspace_write.writable_roots=["<绝对路径>"]'`，模型和档位也要重新给（`-m`、`-c model_reasoning_effort=...`）。
 - **内容和接入类切片可以不让 Codex 提交**：派活单写明改动留在工作区、报告列出提交拆分，统筹方验收后提交，省掉 bundle 往返。
 - `/tmp` 下的工作目录重启会丢，验收通过的产出要及时拷进仓库并提交。
