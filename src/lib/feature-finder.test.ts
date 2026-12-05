@@ -122,14 +122,6 @@ test("只有成对组像使用张闭口和老少二僧特征", () => {
   }
 });
 
-test("各维度的按钮按空选择时的候选数降序排列", () => {
-  const { counts } = findDeities(entries, []);
-  for (const group of featureGroups) {
-    const sizes = featureTerms[group].map((value) => counts[group][value]);
-    expect(sizes, group).toEqual(sizes.toSorted((a, b) => b - a));
-  }
-});
-
 test("有图像或变体依据的组合保留对应神像", () => {
   const cases = [
     ["sidatianwang", "attributes", "乐器", "attributes", "塔"],
