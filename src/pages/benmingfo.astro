@@ -1,0 +1,148 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import DeityCard from "../components/DeityCard.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { requireDeity } from "../lib/guide-entries";
+
+const topic = await getEntry("topics", "benmingfo");
+if (!topic?.data.zodiac) throw new Error("本命佛专题缺少生肖对照表");
+
+const deities = new Map(
+  (await getCollection("deities")).map((entry) => [entry.id, entry]),
+);
+const pairings = Object.entries(topic.data.zodiac).map(([animal, pairing]) => ({
+  animal,
+  name: pairing.name,
+  entry: requireDeity(deities, pairing.deity_id, `本命佛 · ${animal}`),
+}));
+const description = "按生肖查看民俗说法中配对的尊像。";
+---
+
+<SiteLayout title="本命佛查询" description={description}>
+  <div class="lookup">
+    <h1>本命佛查询</h1>
+    <fieldset>
+      <legend>选择生肖</legend>
+      <div class="options">
+        {pairings.map(({ animal, name, entry }) => (
+          <div class="choice">
+            <label>
+              <input type="radio" name="zodiac" value={animal}>
+              {animal}
+              <span class="sr-only">，民俗说法配{name}</span>
+            </label>
+            <section class="result">
+              <p class="folk">民俗说法</p>
+              <h2>{name}</h2>
+              {animal === "鼠" && (
+                <p class="image-note">
+                  插画画的是杨柳观音，图鉴条目也收录了千手观音造像。
+                </p>
+              )}
+              <div class="deity">
+                <DeityCard entry={entry} />
+              </div>
+            </section>
+          </div>
+        ))}
+        <p class="prompt">{description}</p>
+      </div>
+    </fieldset>
+    <p class="topic">
+      想了解这套配对从何而来？<a href="/topics/benmingfo/"
+        >读本命佛与十二生肖专题</a
+      >。
+    </p>
+  </div>
+</SiteLayout>
+
+<style>
+.lookup {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-top: clamp(1.8rem, 5vw, 4rem);
+}
+fieldset {
+  min-width: 0;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.choice {
+  display: contents;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+label:hover,
+label:has(input:checked) {
+  background: var(--paper-deep);
+  border-color: var(--cinnabar);
+}
+input {
+  margin: 0;
+  accent-color: var(--cinnabar);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.result,
+.prompt {
+  order: 1;
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+.prompt,
+.image-note {
+  color: var(--muted);
+}
+.result,
+.options:has(input:checked) .prompt {
+  display: none;
+}
+label:has(input:checked) + .result {
+  display: block;
+}
+.folk {
+  color: var(--cinnabar);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.image-note {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+.deity {
+  width: min(100%, 15rem);
+  margin-top: 0.8rem;
+}
+.topic {
+  margin-top: 1rem;
+}
+@media (min-width: 42rem) {
+  .options {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+</style>

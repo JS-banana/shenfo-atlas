@@ -2,6 +2,19 @@
 title: 本命佛与十二生肖
 summary: 十二生肖与八尊如何配对，这套民俗说法又从何而来。
 tradition: buddhist
+zodiac:
+  鼠: { branch: 子, deity_id: guanyin, name: 千手观音 }
+  牛: { branch: 丑, deity_id: xukongzang, name: 虚空藏菩萨 }
+  虎: { branch: 寅, deity_id: xukongzang, name: 虚空藏菩萨 }
+  兔: { branch: 卯, deity_id: wenshu, name: 文殊菩萨 }
+  龙: { branch: 辰, deity_id: puxian, name: 普贤菩萨 }
+  蛇: { branch: 巳, deity_id: puxian, name: 普贤菩萨 }
+  马: { branch: 午, deity_id: dashizhi, name: 大势至菩萨 }
+  羊: { branch: 未, deity_id: piluzhena, name: 大日如来（毗卢遮那佛） }
+  猴: { branch: 申, deity_id: piluzhena, name: 大日如来（毗卢遮那佛） }
+  鸡: { branch: 酉, deity_id: budongmingwang, name: 不动明王 }
+  狗: { branch: 戌, deity_id: amituo, name: 阿弥陀佛 }
+  猪: { branch: 亥, deity_id: amituo, name: 阿弥陀佛 }
 ---
 
 **“本命佛”是按出生生肖配佛、菩萨或明王的民俗说法。** 八尊覆盖十二生肖。这套配法在日本守本尊信仰和当代中文传播中都能查到。钱寅的比较研究把中文流行说法追溯到日本真言宗的“十二支守本尊”；目前查到的材料还不足以确定它何时、经何地以“本命佛”之名传入中文语境。 [钱寅《时间、空间、命运——本命佛信仰研究》，2021，台大佛学数位图书馆书目与摘要](https://dlbs.liberal.ntu.edu.tw/DLMBS/search/search_detail.jsp?comefrom=searchengine&q=destiny&qf=TOPIC&seq=690442)、[日本国立国会图书馆参考咨询数据库《守り本尊について知りたい》](https://crd.ndl.go.jp/reference/entry/reference/show?asc=desc&dtltbs=1&fi=2_3&id=1000295543&ldtl=1&mcmd=25&ndc1=180&ndc_lk=1&page=ref_view&st=update)、[日本曹洞宗梅宗寺《干支の守り本尊・八尊仏》](https://baisouji.com/hassonbutsu.html)、[日本浅草寺《影向堂》](https://www.senso-ji.jp/guide/guide07.html)、[新浪财经转载《弘扬中国传统佛文化》（2007，企业宣传材料，仅作传播年代的实物证据）](https://finance.sina.com.cn/consume/20071015/17394062180.shtml)
