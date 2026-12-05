@@ -85,16 +85,23 @@
 | M0-D | 封面图卡通程度探索（3 种程度 × 3 主题） | Codex sol medium | ✅ 完成，作者选 L2 国风 Q 版 | `tasks/m0-d-cover-style.md` | `research/cover-exploration/` |
 | M1-R1 | 49 个条目 + 8 篇专题的独立复核（只读，挑错） | GLM-5.4 high（经 pi） | ✅ 完成，15 条问题已裁定（12 采纳、2 核实后改、1 存疑待核原文） | `tasks/m1-r1-glm-review.md` | `research/review-m1-glm.md` |
 | M1-F1 | 资料修订：左右口径全量统一、验收与复核问题逐条处理、漏项补入、口诀补齐、来源 URL 全量检查 | Codex sol xhigh | ✅ 完成，已验收（东方三圣主次待复核，转 F2，见 `research/review-m1.md`） | `tasks/m1-f1-content-fixes.md` | `research/review-m1-fixes.md` |
-| M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol | 待派（M2-A 已合并，可以派；在 `src/content/` 上改） | — | — |
+| M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol xhigh | 🔄 进行中（`.worktrees/m1-f2`，不提交，统筹方验收后提交） | `tasks/m1-f2-content-fixes.md` | `src/content/`、`research/review-m1-f2.md` |
 | M1-S1 | 画风规范 + 10 尊试画（识别插画、封面图各 10 张） | Codex sol high | ✅ 完成，作者确认 A 识别插画，L2 封面不用 | `tasks/m1-s1-art-style-trial.md` | `design/art-style.md`、`research/style-trial/` |
 | M2-A | 站点骨架：工程化、内容迁移到 `src/content/`、schema 构建校验、神像页、图鉴列表、专题页 | Codex astra xhigh | ✅ 完成，已验收并合并（`8d9387c`），3 个遗留问题见 `research/review-m2.md` | `tasks/m2-a-site-skeleton.md` | `src/`、`README.md` |
+| M2-R1 | 站点骨架代码复审（只读，换模型家族） | GLM-5.4 high（经 pi） | 🔄 进行中 | `tasks/m2-r1-code-review.md` | 待写入 `research/review-m2.md` |
+| M4-A | 21 尊 P0 识别插画 | Codex sol high | 🔄 进行中（`/tmp/temple-research/m4-a/`） | `tasks/m4-a-illustrations-p0.md` | 待验收后入库 |
+| M4-I | 插画接入：S1 与 M4-A 的识别插画进 `src/content/`，神像页主图和列表卡片改用插画，删 schema 的 `cover`；顺带修 M2 遗留 2、3 和 R1 采纳的问题 | Codex sol high | 待派（F2 合并、R1 返回后） | — | — |
+| M4-B | 18 尊 P1 识别插画（先补参考实拍图） | Codex sol high | 待派（M4-A 验收、F2 合并后） | — | — |
+| M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | 派活单已写，M4-I 合并后派 | `tasks/m3-a-feature-finder.md` | — |
+| M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | 派活单已写，M3-A 合并后派 | `tasks/m3-b-groups-layouts.md` | — |
+| M3-C | 本命佛查询页 | Codex sol high | 派活单已写，M3-B 合并后派 | `tasks/m3-c-benmingfo.md` | — |
 
 ## 里程碑
 
 - **M0 资料研究**（进行中）：见任务看板。
 - **M1 复核定稿**：处理 `research/review-m0.md` 里的验收问题 → GLM 独立复核 → 疑点交给 DeepSeek/Codex 补证 → 统筹抽检 → 作者定封面图卡通程度 → 写出插画与封面图的画风规范，试画约 10 尊检验一致性。
 - **M2 站点骨架**：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
-- **M3 核心体验**：特征反查、组合排位图、寺观动线、本命佛。
+- **M3 核心体验**：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
 - **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链。
 
