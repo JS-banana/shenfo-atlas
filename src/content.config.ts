@@ -129,7 +129,47 @@ const deities = defineCollection({
 
 const topics = defineCollection({
   loader: glob({ base: "./src/content/topics", pattern: "*.md" }),
-  schema: z.object({ title: text, summary: text, tradition }),
+  schema: z.object({
+    title: text,
+    summary: text,
+    tradition,
+    zodiac: z
+      .record(
+        z.enum([
+          "鼠",
+          "牛",
+          "虎",
+          "兔",
+          "龙",
+          "蛇",
+          "马",
+          "羊",
+          "猴",
+          "鸡",
+          "狗",
+          "猪",
+        ]),
+        z.object({
+          branch: z.enum([
+            "子",
+            "丑",
+            "寅",
+            "卯",
+            "辰",
+            "巳",
+            "午",
+            "未",
+            "申",
+            "酉",
+            "戌",
+            "亥",
+          ]),
+          deity_id: slug,
+          name: text,
+        }),
+      )
+      .optional(),
+  }),
 });
 
 const guideSources = z.array(z.object({ title: text, url })).min(1);
