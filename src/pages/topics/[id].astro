@@ -18,7 +18,7 @@ const { Content } = await render(topic);
 <SiteLayout title={title} description={summary}>
   <article>
     <header>
-      <a href="/#topics">← 寺观专题</a>
+      <a href="/#topics"><span aria-hidden="true">←</span> 寺观专题</a>
       <h1>{title}</h1>
       <span>{traditionNames[tradition]} · 专题</span>
     </header>
@@ -43,7 +43,7 @@ h1 {
   font-size: clamp(2.15rem, 4.7vw, 3.6rem);
   margin-block: 0.6rem;
 }
-header span {
+header > span {
   color: var(--cinnabar);
   font-size: 0.88rem;
 }

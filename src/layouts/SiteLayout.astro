@@ -25,7 +25,11 @@ const page = Astro.url.pathname;
         <nav aria-label="主导航">
           <a
             href="/deities/"
-            aria-current={page === "/deities/" ? "page" : undefined}
+            aria-current={page === "/deities/"
+              ? "page"
+              : page.startsWith("/deities/")
+                ? "location"
+                : undefined}
             >图鉴</a
           >
           <a href="/#topics">专题</a>
