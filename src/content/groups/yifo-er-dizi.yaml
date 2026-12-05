@@ -6,14 +6,14 @@ members:
   - name: 阿难
     deity_id: jiaye-anan
     tell: 年轻圆脸的剃发僧人。
-    part_of_entry: true
+    illustration_half: left
   - name: 释迦牟尼佛
     deity_id: shijiamouni
     tell: 成道像可见垂手触地。
   - name: 迦叶
     deity_id: jiaye-anan
     tell: 年长清瘦，面上可见皱纹。
-    part_of_entry: true
+    illustration_half: right
 arrangements:
   - title: 香港慈山寺、天津大悲禅院的常见排法
     order: [ 阿难, 释迦牟尼佛, 迦叶 ]

@@ -6,14 +6,14 @@ members:
   - name: 月光菩萨
     deity_id: riguang-yueguang
     tell: 看圆轮上的月字或月形。
-    part_of_entry: true
+    illustration_half: left
   - name: 药师佛
     deity_id: yaoshi
     tell: 看掌中是否托药钵或药器。
   - name: 日光菩萨
     deity_id: riguang-yueguang
     tell: 看圆轮上的日字或日形。
-    part_of_entry: true
+    illustration_half: right
 arrangements:
   - title: 药师三尊通例
     order: [ 月光菩萨, 药师佛, 日光菩萨 ]

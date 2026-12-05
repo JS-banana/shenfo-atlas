@@ -1,30 +1,22 @@
 name: 四大天王
 tradition: buddhist
-hall: 天王殿内两侧通常各列两尊，也可见于门区或石窟入口。
-recognition: 先认四位甲胄武将，再用持物和题牌逐尊核实。东南西北指各自护持的方位，不能据此推算殿内座次。
+hall: 天王殿两侧通常各列两尊，座次各寺不同，可按持物和像前题牌逐尊辨认。门区或石窟入口也可见四大天王。
+recognition: 找四位披甲武将，分别看琵琶、剑、蛇龙和伞或塔。东南西北指各自护持的方位。
+illustration_entry: sidatianwang
 members:
-  - name: 增长天王
-    deity_id: sidatianwang
-    tell: 南方增长，常见宝剑。
-    part_of_entry: true
   - name: 持国天王
     deity_id: sidatianwang
     tell: 东方持国，常抱琵琶。
-    part_of_entry: true
+  - name: 增长天王
+    deity_id: sidatianwang
+    tell: 南方增长，常见宝剑。
   - name: 广目天王
     deity_id: sidatianwang
     tell: 西方广目，可持蛇或龙。
-    part_of_entry: true
   - name: 多闻天王
     deity_id: sidatianwang
     tell: 北方多闻，可持伞或塔。
-    part_of_entry: true
-arrangements:
-  - title: 一张并列彩塑实拍 · 寺名未注明
-    order: [ 增长天王, 持国天王, 广目天王, 多闻天王 ]
-    sources:
-      - title: Buddha Weekly · 并列四天王正面照
-        url: https://buddhaweekly.com/four-buddhist-heavenly-kings-mantras-and-sadhana/
+arrangements: []
 sources:
   - title: 北京市文物局《四大天王》
     url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html

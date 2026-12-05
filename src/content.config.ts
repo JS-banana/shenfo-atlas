@@ -143,24 +143,23 @@ const groups = defineCollection({
       tradition: z.enum(["buddhist", "taoist"]),
       hall: text,
       recognition: text,
+      illustration_entry: slug.optional(),
       members: z
         .array(
           z.strictObject({
             name: text,
             deity_id: slug.optional(),
-            part_of_entry: z.literal(true).optional(),
+            illustration_half: z.enum(["left", "right"]).optional(),
             tell: text,
           }),
         )
         .min(2),
-      arrangements: z
-        .array(
-          z.union([
-            z.strictObject({ ...arrangement, order: memberOrder }),
-            z.strictObject({ ...arrangement, center: text }),
-          ]),
-        )
-        .min(1),
+      arrangements: z.array(
+        z.union([
+          z.strictObject({ ...arrangement, order: memberOrder }),
+          z.strictObject({ ...arrangement, center: text }),
+        ]),
+      ),
       alternatives: z
         .array(
           z.strictObject({

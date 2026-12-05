@@ -11,22 +11,28 @@ const { member, position } = Astro.props;
 const Tag = member.deity_id ? "a" : "div";
 ---
 
-<Tag class="member" href={member.deity_id && `/deities/${member.deity_id}/`}>
+<Tag
+  class:list={["member", { compact: !member.illustration }]}
+  href={member.deity_id && `/deities/${member.deity_id}/`}
+>
   {position && <span class="position">{position}</span>}
-  <div class:list={["portrait", { tablet: !member.illustration }]}>
-    {member.illustration ? (
+  {member.illustration && (
+    <div class="portrait">
       <Image
         src={member.illustration}
-        widths={[128, 240, 400]}
+        class:list={[{ half: member.illustration_half }]}
+        style={
+          member.illustration_half &&
+          `aspect-ratio: ${member.illustration.width} / ${2 * member.illustration.height}; object-position: ${member.illustration_half} center`
+        }
+        widths={member.illustration_half ? [200, 360, 560] : [128, 240, 400]}
         sizes="(max-width: 40rem) 28vw, 12rem"
         alt=""
       />
-    ) : (
-      <strong>{member.name}</strong>
-    )}
-  </div>
+    </div>
+  )}
   <div class="caption">
-    {member.illustration && <strong>{member.name}</strong>}
+    <strong>{member.name}</strong>
     <p>{member.tell}</p>
   </div>
 </Tag>
@@ -57,16 +63,17 @@ const Tag = member.deity_id ? "a" : "div";
   object-fit: contain;
   min-height: 0;
 }
-.tablet {
+.portrait img.half {
+  width: auto;
+  object-fit: cover;
+}
+.compact .caption {
   background: var(--paper-deep);
-  border-block: 1px solid var(--rule);
-  text-align: center;
+  border-top: 1px solid var(--rule);
+  padding: 0.55rem 0.65rem;
 }
 strong {
   font: bold clamp(1.02rem, 2.2vw, 1.42rem) / 1.4 var(--serif);
-}
-.tablet strong {
-  padding-inline: 0.25rem;
 }
 a.member strong {
   text-decoration: underline;

@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import GroupMember from "../../components/GroupMember.astro";
+import GroupRow from "../../components/GroupRow.astro";
 import GuideSources from "../../components/GuideSources.astro";
+import IllustrationFigure from "../../components/IllustrationFigure.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { requireDeity } from "../../lib/guide-entries";
 
@@ -10,6 +12,13 @@ export async function getStaticPaths() {
     (await getCollection("deities")).map((entry) => [entry.id, entry]),
   );
   return (await getCollection("groups")).map(({ id, data }) => {
+    const groupIllustration = data.illustration_entry
+      ? requireDeity(
+          entries,
+          data.illustration_entry,
+          `groups/${id}.yaml 的整组插画`,
+        ).data.illustration
+      : undefined;
     const members = data.members.map((member) => {
       const entry = member.deity_id
         ? requireDeity(
@@ -20,15 +29,16 @@ export async function getStaticPaths() {
         : undefined;
       return {
         ...member,
-        illustration: member.part_of_entry
-          ? undefined
-          : entry?.data.illustration?.file,
+        illustration:
+          member.deity_id === data.illustration_entry
+            ? undefined
+            : entry?.data.illustration?.file,
       };
     });
-    return { params: { id }, props: { data, members } };
+    return { params: { id }, props: { data, members, groupIllustration } };
   });
 }
-const { data, members } = Astro.props;
+const { data, members, groupIllustration } = Astro.props;
 const byName = Object.fromEntries(
   members.map((member) => [member.name, member]),
 );
@@ -47,27 +57,32 @@ const sources = [
     <header>
       <a class="back" href="/groups/">← 组合</a>
       <h1>{data.name}</h1>
-      <p class="viewpoint">观者视角：面向神像时的左右</p>
+      {data.arrangements.length > 0 && (
+        <p class="viewpoint">观者视角：面向神像时的左右</p>
+      )}
     </header>
+    {groupIllustration && (
+      <div class="group-art">
+        <IllustrationFigure
+          file={groupIllustration.file}
+          alt={`${data.name}成组识别插画。${groupIllustration.verified_features.join("。")}。`}
+        />
+      </div>
+    )}
     <div
       class:list={["arrangements", { parallel: data.arrangements.length > 1 }]}
     >
+      {data.arrangements.length === 0 && (
+        <section class="arrangement">
+          <h2>按持物辨认</h2>
+          <GroupRow members={members} ordered={false} />
+        </section>
+      )}
       {data.arrangements.map((layout) => (
         <section class="arrangement">
           <h2>{layout.title}</h2>
           {"order" in layout ? (
-            <div class="row" style={`--members: ${layout.order.length}`}>
-              {layout.order.map((name, i) => (
-                <GroupMember
-                  member={byName[name]}
-                  position={
-                    layout.order.length === 3
-                      ? ["左", "中", "右"][i]
-                      : `左起第${["一", "二", "三", "四"][i] ?? i + 1}位`
-                  }
-                />
-              ))}
-            </div>
+            <GroupRow members={layout.order.map((name) => byName[name])} />
           ) : (
             <div class="undetermined">
               <div class="center">
@@ -109,7 +124,7 @@ const sources = [
             <div class="example">
               <h3>{example.title}</h3>
               {example.order && (
-                <p class="order">{example.order.join(" → ")}（观者视角）</p>
+                <GroupRow members={example.order.map((name) => byName[name])} />
               )}
               <p>{example.note}</p>
               <GuideSources sources={example.sources} />
@@ -156,10 +171,9 @@ h1 {
   font-size: clamp(1.05rem, 2vw, 1.4rem);
   margin-bottom: 0.8rem;
 }
-.row {
-  display: grid;
-  grid-template-columns: repeat(var(--members), minmax(0, 1fr));
-  gap: clamp(0.45rem, 2vw, 1.2rem);
+.group-art {
+  width: min(100%, 18rem);
+  margin: 0 auto 1rem;
 }
 .undetermined {
   max-width: 32rem;
@@ -178,7 +192,7 @@ h1 {
   color: var(--muted);
   margin: 0.3rem 0 0.55rem;
 }
-.flanks :global(.member) {
+.flanks :global(.member:not(.compact)) {
   display: grid;
   grid-template-columns: minmax(3.5rem, 32%) 1fr;
   align-items: center;
@@ -217,8 +231,8 @@ h1 {
 .example h3 {
   margin-bottom: 0.3rem;
 }
-.order {
-  font-weight: 600;
+.example :global(.row) {
+  margin-block: 0.65rem;
 }
 @media (min-width: 50rem) {
   .parallel {

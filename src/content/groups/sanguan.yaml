@@ -2,19 +2,17 @@ name: 三官
 tradition: taoist
 hall: 三官殿，或以三官为主祀的三元宫正殿。
 recognition: 三尊多戴冠捧笏，衣冠相近。先认中座天官，再逐一读神牌。八德三元宫的现有合照只能确认中座。
+illustration_entry: sanguan
 members:
   - name: 地官
     deity_id: sanguan
     tell: 找“地官”或“赦罪”神位。
-    part_of_entry: true
   - name: 天官
     deity_id: sanguan
-    tell: 中座，找“天官”或“赐福”神位。
-    part_of_entry: true
+    tell: 找“天官”或“赐福”神位。
   - name: 水官
     deity_id: sanguan
     tell: 找“水官”或“解厄”神位。
-    part_of_entry: true
 arrangements:
   - title: 上海城隍庙三官殿
     order: [ 地官, 天官, 水官 ]
