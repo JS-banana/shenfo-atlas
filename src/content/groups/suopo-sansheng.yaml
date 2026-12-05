@@ -1,0 +1,38 @@
+name: 娑婆三圣
+tradition: buddhist
+hall: 个别寺院的大雄宝殿设娑婆三圣坛。
+recognition: 先找三圣题签。释迦两侧，一位可戴化佛冠或作千手相，另一位是僧形，可持锡杖或宝珠。
+members:
+  - name: 观音菩萨
+    deity_id: guanyin
+    tell: 宝冠中央可见一尊小佛。
+  - name: 释迦牟尼佛
+    deity_id: shijiamouni
+    tell: 成道像可见垂手触地。
+  - name: 地藏菩萨
+    deity_id: dizang
+    tell: 僧形，常持锡杖或宝珠。
+arrangements:
+  - title: 释迦居中
+    center: 释迦牟尼佛
+    sources:
+      - title: 香港东林念佛堂《大雄宝殿》，娑婆三圣个案
+        url: https://www.tunglum.org.hk/post/_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF
+alternatives:
+  - title: 香港东林念佛堂大雄宝殿
+    note: 释迦居中，观音与地藏分侍两侧。两侧各是哪一尊，须读本殿题签。
+    sources:
+      - title: 香港东林念佛堂：大雄宝殿
+        url: https://www.tunglum.org.hk/post/_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF
+  - title: 台北大毘卢寺毘卢殿
+    note: 殿内同供释迦、千手观音、地藏等多尊。导览可核同殿供奉，未给出这三尊的左右次序。
+    sources:
+      - title: 台北大毘卢寺：佛殿介绍
+        url: https://abtemple.org/index.php?information_id=9&route=information/information&store=2
+sources:
+  - title: 慈山寺佛教艺术博物馆《地藏菩萨立像》
+    url: https://www.tszshanmuseum.org/cn/collection/item/%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8%E7%AB%8B%E5%83%8F/23
+  - title: 大足石刻研究院《大足石刻千手观音造像抢救性保护工程》
+    url: https://www.dzskyjy.cn/web/article/1429901266366046208/web/content_1429901266366046208.html
+  - title: 慈山寺佛教艺术博物馆《杨柳观音菩萨立像》
+    url: https://www.tszshanmuseum.org/cn/collection/item/%E6%9D%A8%E6%9F%B3%E8%A7%82%E9%9F%B3%E8%8F%A9%E8%90%A8%E7%AB%8B%E5%83%8F/72

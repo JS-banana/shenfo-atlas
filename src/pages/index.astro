@@ -21,7 +21,11 @@ const description = "从冠饰、持物与手势入手，在寺观里认出眼�
       <a class="enter" href="/deities/"
         >进入神像图鉴 <span aria-hidden="true">→</span></a
       >
-      <a class="find" href="/find/">认一尊</a>
+      <nav class="guide-links" aria-label="现场识别与参观">
+        <a href="/find/">认一尊</a>
+        <a href="/groups/">组合</a>
+        <a href="/temples/buddhist/">逛寺观</a>
+      </nav>
     </div>
     {featured && visual && (
       <figure class={visual.kind}>
@@ -96,9 +100,14 @@ h1 {
 .enter:hover {
   background: #743022;
 }
-.find {
-  display: inline-block;
-  padding: 0.7rem 1rem;
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  margin-top: 0.4rem;
+}
+.guide-links a {
+  padding-block: 0.55rem;
 }
 figure {
   border-bottom: 1px solid var(--rule);

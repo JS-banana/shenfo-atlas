@@ -1,0 +1,24 @@
+name: 四大天王
+tradition: buddhist
+hall: 天王殿两侧通常各列两尊，座次各寺不同，可按持物和像前题牌逐尊辨认。门区或石窟入口也可见四大天王。
+recognition: 找四位披甲武将，分别看琵琶、剑、蛇龙和伞或塔。东南西北指各自护持的方位。
+illustration_entry: sidatianwang
+members:
+  - name: 持国天王
+    deity_id: sidatianwang
+    tell: 东方持国，常抱琵琶。
+  - name: 增长天王
+    deity_id: sidatianwang
+    tell: 南方增长，常见宝剑。
+  - name: 广目天王
+    deity_id: sidatianwang
+    tell: 西方广目，可持蛇或龙。
+  - name: 多闻天王
+    deity_id: sidatianwang
+    tell: 北方多闻，可持伞或塔。
+arrangements: []
+sources:
+  - title: 北京市文物局《四大天王》
+    url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+  - title: "《Religions》论文〈Lute, Sword, Snake, and Parasol〉，四大天王图像定型研究"
+    url: https://www.mdpi.com/2077-1444/14/6/798

@@ -1,0 +1,38 @@
+name: 竖三世佛
+tradition: buddhist
+hall: 大雄宝殿可见以过去、现在、未来相配的三佛。
+recognition: 读过去、现在、未来三尊的题签。弥勒有多种像式，这组的未来佛也可穿佛衣。大觉寺导览介绍了这套排法，该寺现殿供横三世佛。
+members:
+  - name: 燃灯佛
+    deity_id: randeng
+    tell: 找“燃灯”或“定光”题签。
+  - name: 释迦牟尼佛
+    deity_id: shijiamouni
+    tell: 成道像可见垂手触地。
+  - name: 弥勒
+    deity_id: mile
+    tell: 认未来佛题签，坛上也可穿佛衣。
+arrangements:
+  - title: 北京市文物局导览所述的一式
+    order: [ 燃灯佛, 释迦牟尼佛, 弥勒 ]
+    sources:
+      - title: 北京市文物局：大觉寺大雄宝殿
+        url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html
+      - title: "《故宫文物月刊》第313期，第85页"
+        url: https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3
+alternatives:
+  - title: 故宫藏缂丝三世佛唐卡
+    note: 这件唐卡题为过去佛的是迦叶佛，与释迦座前的迦叶尊者身份不同。
+    sources:
+      - title: 故宫博物院《缂丝三世佛唐卡》
+        url: https://www.dpm.org.cn/collection/religion/231967.html
+  - title: 台中惠中寺大雄宝殿
+    note: 中央供释迦像，燃灯与弥勒绘在两侧墙面。
+    sources:
+      - title: 人间通讯社〈台湾家具产业协会参访惠中寺品蔬食礼顶冠佛〉，新寺大殿导览
+        url: https://www.lnanews.com/news/169964
+sources:
+  - title: 故宫博物院《佛日楼》
+    url: https://www.dpm.org.cn/explore/building/236573.html
+  - title: 人间通讯社〈台湾家具产业协会参访惠中寺品蔬食礼顶冠佛〉，新寺大殿导览
+    url: https://www.lnanews.com/news/169964

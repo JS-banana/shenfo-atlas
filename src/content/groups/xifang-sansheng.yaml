@@ -1,0 +1,27 @@
+name: 西方三圣
+tradition: buddhist
+hall: 弥陀殿或净土佛殿，如北京大觉寺无量寿佛殿。
+recognition: 找中尊的莲台与接引手势，再看两尊菩萨的冠心。观音冠中可见小佛，大势至冠上可见宝瓶。
+members:
+  - name: 大势至菩萨
+    deity_id: dashizhi
+    tell: 留意宝冠上的小宝瓶。
+  - name: 阿弥陀佛
+    deity_id: amituo
+    tell: 看托莲台或垂手接引。
+  - name: 观音菩萨
+    deity_id: guanyin
+    tell: 宝冠中央可见一尊小佛。
+arrangements:
+  - title: 北京大觉寺、美浓雷音禅寺
+    order: [ 大势至菩萨, 阿弥陀佛, 观音菩萨 ]
+    sources:
+      - title: 北京市文物局：大觉寺无量寿佛殿
+        url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731280/index.html
+      - title: 美浓雷音禅寺西方三圣正面照
+        url: https://commons.wikimedia.org/wiki/File:Chinese_temple_bouddha.jpg
+      - title: 故宫博物院《刘遵伯造石西方三圣像》
+        url: https://www.dpm.org.cn/collection/sculpture/233237.html
+sources:
+  - title: "《佛说观无量寿佛经》（大正藏 T0365，CBETA）"
+    url: https://cbetaonline.dila.edu.tw/zh/T12n0365

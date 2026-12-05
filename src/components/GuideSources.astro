@@ -1,0 +1,26 @@
+---
+interface Props {
+  sources: { title: string; url: string }[];
+}
+const { sources } = Astro.props;
+---
+
+<ul class="sources">
+  {sources.map((source) => (
+    <li>
+      <a href={source.url}>{source.title}</a>
+    </li>
+  ))}
+</ul>
+<style>
+.sources {
+  margin: 0.45rem 0 0;
+  padding-inline-start: 1.35rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.sources li + li {
+  margin-top: 0.3rem;
+}
+</style>
