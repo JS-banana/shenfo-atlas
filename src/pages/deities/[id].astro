@@ -6,11 +6,13 @@ import PhotoFigure from "../../components/PhotoFigure.astro";
 import TopicLinks from "../../components/TopicLinks.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { traditionNames, validateConfusionLinks } from "../../lib/catalog";
+import { groupsForDeity } from "../../lib/guide-entries";
 import { getMainVisual } from "../../lib/main-visual";
 import { parseTopicLinks } from "../../lib/topic-links";
 
 export async function getStaticPaths() {
   const entries = await getCollection("deities");
+  const groups = await getCollection("groups");
   const topicIds = new Set((await getCollection("topics")).map(({ id }) => id));
   validateConfusionLinks(entries);
   return entries.map(({ id, data }) => {
@@ -33,11 +35,19 @@ export async function getStaticPaths() {
           "folk_prayers",
         )
       : undefined;
-    return { params: { id }, props: { data, variants, folkPrayers } };
+    return {
+      params: { id },
+      props: {
+        data,
+        variants,
+        folkPrayers,
+        groupMentions: groupsForDeity(groups, id, data.groups),
+      },
+    };
   });
 }
 
-const { data, variants, folkPrayers } = Astro.props;
+const { data, variants, folkPrayers, groupMentions } = Astro.props;
 const { recognition, images } = data;
 const visual = getMainVisual(data);
 const sourceTitles = new Map(data.sources.map(({ id, title }) => [id, title]));
@@ -133,8 +143,20 @@ const details = [
             </div>
           ))}
         </dl>
-        {data.groups.length > 0 && (
-          <p class="groups">常见组合 · {data.groups.join("、")}</p>
+        {groupMentions.length > 0 && (
+          <p class="groups">
+            相关组合 ·{" "}
+            {groupMentions.map((group, i) => (
+              <>
+                {i > 0 && "、"}
+                {group.id ? (
+                  <a href={`/groups/${group.id}/`}>{group.name}</a>
+                ) : (
+                  group.name
+                )}
+              </>
+            ))}
+          </p>
         )}
       </section>
       {data.confusions.length > 0 && (

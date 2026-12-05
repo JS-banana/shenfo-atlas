@@ -5,32 +5,43 @@ import { getMainVisual } from "../lib/main-visual";
 
 interface Props {
   entry: CollectionEntry<"deities">;
+  compact?: boolean;
+  member?: string;
 }
 const {
   entry: { id, data },
+  compact = false,
+  member,
 } = Astro.props;
-const visual = getMainVisual(data);
+const visual = member ? undefined : getMainVisual(data);
 ---
 
-<a class:list={["card", { "text-only": !visual }]} href={`/deities/${id}/`}>
+<a
+  class:list={["card", { "text-only": !visual, compact }]}
+  href={`/deities/${id}/`}
+>
   {visual && (
     <div class:list={["image", visual.kind]}>
       <Image
         src={visual.file}
         alt=""
-        widths={[200, 360, 560, 720]}
-        sizes="(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+        widths={compact ? [64, 120] : [200, 360, 560, 720]}
+        sizes={
+          compact
+            ? "3.4rem"
+            : "(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+        }
         loading="lazy"
       />
     </div>
   )}
   <div class="copy">
     <span
-      >{data.category}{visual?.kind === "illustration" &&
-        " · AI 生成插画"}</span
+      >{member ? `见${data.name}条目` : data.category}{visual?.kind ===
+        "illustration" && " · AI 生成插画"}</span
     >
-    <h3>{data.name}</h3>
-    <p>{data.summary}</p>
+    <h3>{member ?? data.name}</h3>
+    {!compact && <p>{data.summary}</p>}
   </div>
 </a>
 <style>
@@ -86,6 +97,24 @@ p {
   color: var(--muted);
   font-size: 0.91rem;
   line-height: 1.65;
+}
+.compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+.compact .image {
+  width: 3.4rem;
+  flex: none;
+}
+.compact .copy {
+  padding: 0.5rem 0.2rem;
+}
+.compact h3 {
+  font-size: 1.06rem;
+}
+.compact.text-only {
+  padding-inline: 0.6rem;
 }
 a:hover h3 {
   color: var(--cinnabar);

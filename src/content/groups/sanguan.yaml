@@ -1,0 +1,44 @@
+name: 三官
+tradition: taoist
+hall: 三官殿，或以三官为主祀的三元宫正殿。
+recognition: 三尊多戴冠捧笏，衣冠相近。先认中座天官，再逐一读神牌。八德三元宫的现有合照只能确认中座。
+members:
+  - name: 地官
+    deity_id: sanguan
+    tell: 找“地官”或“赦罪”神位。
+    part_of_entry: true
+  - name: 天官
+    deity_id: sanguan
+    tell: 中座，找“天官”或“赐福”神位。
+    part_of_entry: true
+  - name: 水官
+    deity_id: sanguan
+    tell: 找“水官”或“解厄”神位。
+    part_of_entry: true
+arrangements:
+  - title: 上海城隍庙三官殿
+    order: [ 地官, 天官, 水官 ]
+    sources:
+      - title: 上海城隍庙导览
+        url: https://shchm.com/view_guide/
+  - title: 桃园杨梅三湖三元宫正殿
+    order: [ 水官, 天官, 地官 ]
+    sources:
+      - title: 桃园市政府典藏《三湖三元宫》，正殿名牌合照
+        url: https://tcmb.culture.tw/zh-tw/detail?id=161658&indexCode=Culture_Place
+      - title: 台湾历史博物馆：木雕三官大帝像组
+        url: https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMDAyMQ%3D%3D&SYSUID=11
+sources:
+  - title: 桃园市课程图文
+    url: https://tlc.tyc.edu.tw/temples/sanyuan-palace/
+  - title: 台湾内政部：八德三元宫
+    url: https://taiwangods.moi.gov.tw/html/cultural_cn/3_0011.aspx?i=222
+  - title: 中国道教协会：三官大帝
+    url: https://taoist.org.cn/getDjzsById.do?id=67
+alternatives:
+  - title: 永乐宫朝元壁画
+    note: 画中的三官排在朝拜群像里，地官在这一列居中。
+    order: [ 水官, 地官, 天官 ]
+    sources:
+      - title: 台北故宫《故宫文物月刊》：三官图像与永乐宫壁画
+        url: https://theme.npm.edu.tw/academic/ChineseArtDownload.ashx?bid=10116&eid=0#page=6

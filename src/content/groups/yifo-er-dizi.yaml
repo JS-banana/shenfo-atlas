@@ -1,0 +1,41 @@
+name: 一佛二弟子
+tradition: buddhist
+hall: 大雄宝殿或释迦殿，两位僧人靠近佛座侍立。
+recognition: 看两侧是否都剃发、穿僧衣，再辨老少。阿难多年轻圆润，迦叶多年长清瘦。最后用尊名题签核对。
+members:
+  - name: 阿难
+    deity_id: jiaye-anan
+    tell: 年轻圆脸的剃发僧人。
+    part_of_entry: true
+  - name: 释迦牟尼佛
+    deity_id: shijiamouni
+    tell: 成道像可见垂手触地。
+  - name: 迦叶
+    deity_id: jiaye-anan
+    tell: 年长清瘦，面上可见皱纹。
+    part_of_entry: true
+arrangements:
+  - title: 香港慈山寺、天津大悲禅院的常见排法
+    order: [ 阿难, 释迦牟尼佛, 迦叶 ]
+    sources:
+      - title: 中国佛教协会编《中国佛教》第二辑
+        url: https://www.malaysianbuddhistassociation.org/wp-content/uploads/stories/demo/bd_ws_list_pdf/05.pdf#page=4
+      - title: 香港慈山寺参观导览图
+        url: https://www.tszshan.org/home/new/uploads/map3.pdf#page=1
+      - title: 天津大悲禅院释迦宝殿
+        url: https://www.dabeichanyuan.com.cn/dbcy/dtjs/57.shtml
+alternatives:
+  - title: 十八世纪藏传唐卡
+    note: 刘彤所刊图二中，两位弟子的侧位与上述殿堂相反。
+    order: [ 迦叶, 释迦牟尼佛, 阿难 ]
+    sources:
+      - title: 刘彤所刊唐卡图二
+        url: https://www.sohu.com/a/965609951_122268983
+  - title: 莫高窟第285窟说法图
+    note: 无量寿佛说法图中，迦叶在观者左侧、阿难在观者右侧。这是辨认两位弟子的画例。
+    sources:
+      - title: 莫高窟第285窟图版及题记
+        url: https://dhxyjs.lzu.edu.cn/userfiles/files/20220930/6380015678498138397463324.pdf#page=95
+sources:
+  - title: 敦煌研究院《莫高窟第202窟》
+    url: https://www.dha.ac.cn/info/1425/3633.htm

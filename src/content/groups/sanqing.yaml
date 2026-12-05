@@ -1,0 +1,36 @@
+name: 三清
+tradition: taoist
+hall: 三清殿或三清阁。
+recognition: 先认中座元始，再找如意与扇。青羊宫一式据游客说明牌的面对龛像读法。佳县的另一式也见于《元人三清图》及宜兰、桃园八德的正殿照片。到本殿仍要读两侧题签。
+members:
+  - name: 灵宝天尊
+    deity_id: lingbao
+    tell: 双手可持如意。
+  - name: 元始天尊
+    deity_id: yuanshi
+    tell: 居中，可托宝珠或作虚捧手势。
+  - name: 道德天尊
+    deity_id: daode
+    tell: 可执扇，持物缺失时看神位。
+arrangements:
+  - title: 成都青羊宫 · 据游客说明牌读法
+    order: [ 灵宝天尊, 元始天尊, 道德天尊 ]
+    sources:
+      - title: 青羊宫三清殿说明牌
+        url: https://commons.wikimedia.org/wiki/File:Sign_-_Hall_of_Three_Purities_-_Qingyang_Gong_-_Chengdu,_China_-_DSC04055.jpg
+  - title: 陕西佳县白云观 · 据殿堂调查
+    order: [ 道德天尊, 元始天尊, 灵宝天尊 ]
+    sources:
+      - title: 雷朝晖：佳县白云观三清殿研究
+        url: https://lishiwenhua.snnu.edu.cn/__local/8/0E/39/16E40DC3E27F4B95DC22C520636_E0616159_1A5DDC.pdf?e=.pdf#page=1
+      - title: 台北故宫《元人三清图》
+        url: https://digitalarchive.npm.gov.tw/Collection/Detail/700?dep=P
+      - title: 宜兰文旅及正殿实拍
+        url: https://travel.yilan.gov.tw/zh-tw/attraction/432/
+      - title: 宜兰道教总庙三清宫正殿正面照
+        url: https://eattnn.com/03-9515135/
+      - title: 桃园八德三清宫正殿正面照
+        url: https://luckytemple.blogspot.com/2011/04/blog-post_1964.html
+sources:
+  - title: 中国道教协会：三清
+    url: https://taoist.org.cn/getDjzsById.do?id=1

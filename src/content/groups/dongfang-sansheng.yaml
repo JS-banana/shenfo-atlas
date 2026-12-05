@@ -1,0 +1,33 @@
+name: 东方三圣
+tradition: buddhist
+hall: 药师殿，或大雄宝殿内的药师坛。
+recognition: 先核中尊的药器与题名，再读两侧圆轮上的“月”“日”或图案。大同华严寺报道的分尊图注与说明牌有出入，须现场核对。
+members:
+  - name: 月光菩萨
+    deity_id: riguang-yueguang
+    tell: 看圆轮上的月字或月形。
+    part_of_entry: true
+  - name: 药师佛
+    deity_id: yaoshi
+    tell: 看掌中是否托药钵或药器。
+  - name: 日光菩萨
+    deity_id: riguang-yueguang
+    tell: 看圆轮上的日字或日形。
+    part_of_entry: true
+arrangements:
+  - title: 药师三尊通例
+    order: [ 月光菩萨, 药师佛, 日光菩萨 ]
+    sources:
+      - title: 丁福保《佛学大辞典》〈药师三尊〉
+        url: https://zh.wikisource.org/zh-hans/%E4%BD%9B%E5%AD%B8%E5%A4%A7%E8%BE%AD%E5%85%B8/%E8%97%A5%E5%B8%AB%E4%B8%89%E5%B0%8A
+      - title: 杭州灵隐寺药师殿
+        url: https://www.lingyinsi.org/detail_128_14533.html
+      - title: 嘉义九华山地藏庵六楼药师殿
+        url: https://cydza1717.org.tw/index.php?information_id=42&route=information%2Finformation
+      - title: 大都会艺术博物馆药师佛壁画
+        url: https://www.metmuseum.org/zh/art/collection/search/42716
+sources:
+  - title: 中国网大同华严寺药师殿
+    url: https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm
+  - title: 大都会艺术博物馆《药师佛》，山西广胜下寺元代壁画
+    url: https://www.metmuseum.org/zh/art/collection/search/42716

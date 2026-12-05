@@ -1,0 +1,75 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { traditionNames } from "../../lib/catalog";
+
+const entries = (await getCollection("groups")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, "zh-Hans"),
+);
+---
+
+<SiteLayout
+  title="组合"
+  description="按观者视角看寺观造像排位，用持物、衣冠和题签认出每一尊。"
+>
+  <header>
+    <h1>组合</h1>
+    <p>对照同一座佛坛或神龛，看各尊的排位与持物。</p>
+  </header>
+  {(["buddhist", "taoist"] as const).map((tradition) => (
+    <section>
+      <h2>{traditionNames[tradition]}</h2>
+      <ul>
+        {entries
+          .filter(({ data }) => data.tradition === tradition)
+          .map(({ id, data }) => (
+            <li>
+              <a href={`/groups/${id}/`}>
+                <h3>{data.name}</h3>
+                <p>{data.hall}</p>
+              </a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))}
+</SiteLayout>
+<style>
+header {
+  padding-block: clamp(1.8rem, 5vw, 4rem) 1rem;
+}
+header p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+section {
+  margin-top: 1.5rem;
+}
+h2 {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.5rem;
+}
+ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+}
+li a {
+  display: block;
+  height: 100%;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1rem;
+  text-decoration: none;
+}
+li a:hover h3 {
+  text-decoration: underline;
+}
+li p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 0.3rem;
+}
+</style>

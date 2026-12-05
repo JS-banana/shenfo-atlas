@@ -1,0 +1,33 @@
+name: 华严三圣
+tradition: buddhist
+hall: 华严殿或毗卢殿，杭州灵隐寺华严殿、飞来峰第003龛均有实例。
+recognition: 两侧找狮和象，再核中尊题名。文殊、普贤也可以陪侍释迦。
+members:
+  - name: 普贤菩萨
+    deity_id: puxian
+    tell: 找白象坐骑。
+  - name: 毗卢遮那佛
+    deity_id: piluzhena
+    tell: 认法身题签，也可见智拳印。
+  - name: 文殊菩萨
+    deity_id: wenshu
+    tell: 找青狮坐骑或手中宝剑。
+arrangements:
+  - title: 杭州灵隐寺华严殿、飞来峰第003龛
+    order: [ 普贤菩萨, 毗卢遮那佛, 文殊菩萨 ]
+    sources:
+      - title: "《佛光大辞典》〈华严三圣〉"
+        url: https://m.fodizi.tw/f05/76448.html
+      - title: 杭州灵隐寺：华严殿造像
+        url: https://www.lingyinsi.org/detail_55_15569.html
+      - title: 灵隐管理处：飞来峰第003龛正面照
+        url: https://z.hangzhou.com.cn/2020/rwwhql/content/content_7734438.htm
+alternatives:
+  - title: 相似组合 · 五台南禅寺大佛殿
+    note: 这里的一佛二菩萨依次为文殊、释迦、普贤（观者视角），中尊题名与华严三圣不同。
+    sources:
+      - title: "《不二寺彩塑研究》图3.5，山西五台南禅寺大佛殿"
+        url: https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D01813220.pdf#page=29
+sources:
+  - title: 中台山《四大菩萨与其坐骑》
+    url: https://m.ctworld.org.tw/buddaart/290-gb.htm

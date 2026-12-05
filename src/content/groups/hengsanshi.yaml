@@ -1,0 +1,31 @@
+name: 横三世佛
+tradition: buddhist
+hall: 大雄宝殿，北京大觉寺、香港慈山寺都有这组三佛。
+recognition: 三尊都穿佛衣。先找阿弥陀的莲台、药师的药器，再读题签。殿宇坐向和实际陈设会影响两侧位置。
+members:
+  - name: 阿弥陀佛
+    deity_id: amituo
+    tell: 看托莲台或垂手接引。
+  - name: 释迦牟尼佛
+    deity_id: shijiamouni
+    tell: 成道像可见垂手触地。
+  - name: 药师佛
+    deity_id: yaoshi
+    tell: 看掌中是否托药钵或药器。
+arrangements:
+  - title: 北京大觉寺、香港慈山寺大雄宝殿
+    order: [ 阿弥陀佛, 释迦牟尼佛, 药师佛 ]
+    sources:
+      - title: 北京市文物局：大觉寺大雄宝殿
+        url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html
+      - title: 香港慈山寺参观导览图
+        url: https://www.tszshan.org/home/new/uploads/map3.pdf#page=1
+      - title: 江西东林寺建筑与造像研究，第4章
+        url: https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D02202921.pdf#page=83
+sources:
+  - title: 德基艺术博物馆《周府造鎏金铜阿弥陀佛立像》
+    url: https://www.dejiart.com/digital_library/zhoufuzaoliujintongamituofulixiang/
+  - title: 国立故宫博物院《药师佛像页》
+    url: https://minghuaji.dpm.org.cn/paint/detail?id=a85d5ddb66104b6eaf98e05466459244&topicType=14
+  - title: 故宫博物院《释迦牟尼像》
+    url: https://www.dpm.org.cn/collection/sculpture/228345.html

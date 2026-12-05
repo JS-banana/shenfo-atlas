@@ -132,4 +132,103 @@ const topics = defineCollection({
   schema: z.object({ title: text, summary: text, tradition }),
 });
 
-export const collections = { deities, topics };
+const guideSources = z.array(z.object({ title: text, url })).min(1);
+const memberOrder = z.array(text).min(2);
+const arrangement = { title: text, sources: guideSources };
+const groups = defineCollection({
+  loader: glob({ base: "./src/content/groups", pattern: "*.yaml" }),
+  schema: z
+    .object({
+      name: text,
+      tradition: z.enum(["buddhist", "taoist"]),
+      hall: text,
+      recognition: text,
+      members: z
+        .array(
+          z.strictObject({
+            name: text,
+            deity_id: slug.optional(),
+            part_of_entry: z.literal(true).optional(),
+            tell: text,
+          }),
+        )
+        .min(2),
+      arrangements: z
+        .array(
+          z.union([
+            z.strictObject({ ...arrangement, order: memberOrder }),
+            z.strictObject({ ...arrangement, center: text }),
+          ]),
+        )
+        .min(1),
+      alternatives: z
+        .array(
+          z.strictObject({
+            ...arrangement,
+            note: text,
+            order: memberOrder.optional(),
+          }),
+        )
+        .default([]),
+      sources: guideSources,
+    })
+    .superRefine(({ members, arrangements, alternatives }, ctx) => {
+      const names = new Set(members.map((member) => member.name));
+      if (names.size !== members.length) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["members"],
+          message: "成员名称重复",
+        });
+      }
+      function checkOrder(order: string[], path: (string | number)[]) {
+        if (
+          order.length !== names.size ||
+          new Set(order).size !== names.size ||
+          order.some((name) => !names.has(name))
+        ) {
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: "排位须包含每位成员各一次",
+          });
+        }
+      }
+      arrangements.forEach((layout, i) => {
+        if ("order" in layout)
+          checkOrder(layout.order, ["arrangements", i, "order"]);
+        else if (!names.has(layout.center) || names.size !== 3) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["arrangements", i, "center"],
+            message: "只定中尊的组合须列出中尊与两位侧尊",
+          });
+        }
+      });
+      alternatives.forEach((layout, i) => {
+        if (layout.order)
+          checkOrder(layout.order, ["alternatives", i, "order"]);
+      });
+    }),
+});
+
+const hall = z.object({
+  name: text,
+  position: text,
+  check: text,
+  deities: z.array(z.strictObject({ deity_id: slug, member: text.optional() })),
+  sources: guideSources,
+});
+const temples = defineCollection({
+  loader: glob({ base: "./src/content/temples", pattern: "*.yaml" }),
+  schema: z.object({
+    name: text,
+    summary: text,
+    sources: guideSources,
+    // 同一段中轴可包含同栋、上下层的殿，分别展开，不强排先后。
+    axis: z.array(z.array(hall).min(1)).min(1),
+    side_halls: z.array(hall),
+  }),
+});
+
+export const collections = { deities, topics, groups, temples };
