@@ -85,7 +85,7 @@
 | M0-D | 封面图卡通程度探索（3 种程度 × 3 主题） | Codex sol medium | ✅ 完成，作者选 L2 国风 Q 版 | `tasks/m0-d-cover-style.md` | `research/cover-exploration/` |
 | M1-R1 | 49 个条目 + 8 篇专题的独立复核（只读，挑错） | GLM-5.4 high（经 pi） | ✅ 完成，15 条问题已裁定（12 采纳、2 核实后改、1 存疑待核原文） | `tasks/m1-r1-glm-review.md` | `research/review-m1-glm.md` |
 | M1-F1 | 资料修订：左右口径全量统一、验收与复核问题逐条处理、漏项补入、口诀补齐、来源 URL 全量检查 | Codex sol xhigh | ✅ 完成，已验收（东方三圣主次待复核，转 F2，见 `research/review-m1.md`） | `tasks/m1-f1-content-fixes.md` | `research/review-m1-fixes.md` |
-| M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol xhigh | ✅ 东方三圣与待证项已验收合并（`94978ae`）；🔄 追加一佛二弟子左右复核 | `tasks/m1-f2-content-fixes.md` | `src/content/`、`research/review-m1-f2.md` |
+| M1-F2 | 东方三圣复核 + F1 剩余待证项 | Codex sol xhigh | ✅ 完成，已验收合并（东方三圣 `94978ae`；一佛二弟子改为阿难—释迦—迦叶） | `tasks/m1-f2-content-fixes.md` | `src/content/`、`research/review-m1-f2.md` |
 | M1-S1 | 画风规范 + 10 尊试画（识别插画、封面图各 10 张） | Codex sol high | ✅ 完成，作者确认 A 识别插画，L2 封面不用 | `tasks/m1-s1-art-style-trial.md` | `design/art-style.md`、`research/style-trial/` |
 | M2-A | 站点骨架：工程化、内容迁移到 `src/content/`、schema 构建校验、神像页、图鉴列表、专题页 | Codex astra xhigh | ✅ 完成，已验收并合并（`8d9387c`），3 个遗留问题见 `research/review-m2.md` | `tasks/m2-a-site-skeleton.md` | `src/`、`README.md` |
 | M2-R1 | 站点骨架代码复审（只读，换模型家族） | GLM-5.4 high（经 pi） | ✅ 完成，11 条已裁定（8 采纳转 M4-I，2 不改，1 转 M5） | `tasks/m2-r1-code-review.md` | `research/review-m2.md`、`research/review-m2-glm.md` |
