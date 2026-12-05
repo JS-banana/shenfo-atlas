@@ -8,15 +8,15 @@
 
 ## 工作区
 
-- 工作树 `.worktrees/<名>`，分支 `feat/m3-benmingfo`，基于 `main`（统筹方派活时填写实际路径和 sha）。只在这里改动。
-- 沙盒里写不了 `.git`：提交失败时不提交，在报告里列出建议的提交拆分。
+- 工作树 `.worktrees/m3-c`，分支 `feat/m3-benmingfo`，基于最新 `main`。依赖已装好。只在这里改动。
+- 沙盒里写不了 `.git`：**不要提交**，改动留在工作区，报告里列出建议的提交拆分，由统筹方提交。
 - 不推送；不写工作树以外的位置（构建缓存、pnpm store、临时目录除外）；不改 CLI 配置；不全局安装软件。不要再把任务转派给其他 Agent。
 
 ## 先读
 
 - `AGENTS.md`（"民俗说法明确标出"；工程约定）
 - `src/content/topics/benmingfo.md`：十二生肖与八尊的对照表和来历
-- 现有代码：`src/content.config.ts`、`src/components/DeityCard.astro`、`src/pages/topics/[id].astro`
+- 现有代码：`src/content.config.ts`、`src/components/DeityCard.astro`、`src/pages/topics/[id].astro`；首页和导航已有"认一尊""组合""逛寺观"入口，照同样方式加"本命佛"，注意手机上导航不要挤爆（现在 5 个入口，390px 宽下已经很满，必要时调整导航，报告里说明取舍）
 
 ## 要做的事
 
