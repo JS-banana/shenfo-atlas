@@ -1,0 +1,85 @@
+id: "zhaogongming"
+name: "赵公明"
+aliases: ["赵玄坛","玄坛元帅","武财神","正财神"]
+tradition: "taoist"
+category: "尊神"
+priority: "P0"
+summary: "道教玄坛元帅，民间奉为骑黑虎的武财神。"
+identity: |
+  赵公明在不同文献中曾有瘟神、雷法护将与财神等角色。道教称他玄坛元帅，民间有称赵元帅为正财神或武财神的惯例。《封神演义》为他与招宝、纳珍、招财、利市四神的组合提供了广为流传的叙事。这个组合常以赵公明居中，称五路财神。
+recognition:
+  head: "多戴武冠或盔，另有铁冠神纸。"
+  face_body: "黑面浓髯是常见样式，有三眼图例。"
+  hands: "常见自身右手（观者左侧）执硬鞭，自身左手（观者右侧）可托元宝。台史博藏赵玄坛神禡改作自身左手（观者右侧）结诀，见该画。"
+  attributes: ["铁鞭或钢鞭","元宝（部分像）"]
+  mount: "常为黑虎，也可独坐或立"
+  posture: "跨坐、坐或立"
+  dress: "披铠甲，另见道服样式。"
+  key_tells: ["黑脸虬髯先找黑虎","武将手可持铁鞭或托元宝","看玄坛元帅、武财神或中路财神题签"]
+variants:
+  - name: "护法神将"
+    notes: "台史博所藏武将造像可不骑虎，神纸也见胸前结诀。"
+where_found:
+  - hall: "财神殿、玄坛元帅庙"
+    position: "可作独尊武财神，或居赵公明及四属神一组的中位。北港武德宫主祀赵公明，斗六五路财神宫有五路名目的实例。"
+  - hall: "玄天上帝配祀"
+    position: "台史博有配于主神的赵元帅实例，识别要看场所和题名。"
+  - hall: "北港武德宫中殿财神殿"
+    position: "庙方导览记中路赵公明的镇殿像在中央，前方另列开基五路武财神像。四位属神的东、西、南、北是神职名目，现场读神签确定个别位置。"
+groups: ["武财神","赵公明与四属神（五路财神之一说）"]
+roles: "道法中的玄坛元帅、护法神将，民俗中的武财神与赵氏五路中尊。"
+folk_prayers: "民俗说法：商店与民家可礼敬求营生顺利；初五接财神各地还有别的对象和日期。"
+confusions:
+  - with: "王灵官"
+    how_to_tell: "并非见鞭或三只眼就能定名。找虎、脸色、殿名。"
+  - with: "关公"
+    how_to_tell: "关公一般红脸美髯、关联青龙偃月刀。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "五路财神是谁"
+    views: [{"view":"赵公明及萧升、曹宝、陈九公、姚少司为一组。","source":"s4"},{"view":"苏州路头传统另有五祀行神、杜氏或何五路等解释。","source":"s5"}]
+sources:
+  - id: "s1"
+    title: "中国道教协会：道教护法神将"
+    url: "https://taoist.org.cn/getDjzsById.do?id=78"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "台湾历史博物馆：赵公明钢鞭"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2004.028.1108.0002"
+    tier: "A"
+    supports: ["identity","recognition"]
+  - id: "s3"
+    title: "台湾历史博物馆：赵公明神禡"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2007.001.0021&a=132"
+    tier: "A"
+    supports: ["recognition","variants","groups","where_found"]
+  - id: "s4"
+    title: "台湾文献馆《台湾民俗文物辞典》〈武财神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=2496"
+    tier: "A"
+    supports: ["identity","recognition","groups","roles","folk_prayers"]
+  - id: "s5"
+    title: "苏州博物馆刊载〈苏州小摆件五路财神出巡仪仗的民俗特色〉"
+    url: "https://file.szmuseum.com/WaterMark/%E9%97%A8%E6%88%B7%E7%BD%91%E7%AB%99%E5%A4%9A%E5%AA%92%E4%BD%93%E6%96%87%E4%BB%B6/academic/2022/2022-12-10%E8%8B%8F%E5%B7%9E%E5%B0%8F%E6%91%86%E4%BB%B6%E4%BA%94%E8%B7%AF%E8%B4%A2%E7%A5%9E%E5%87%BA%E5%B7%A1%E4%BB%AA%E4%BB%97%E7%9A%84%E6%B0%91%E4%BF%97%E7%89%B9%E8%89%B2.pdf#page=3"
+    tier: "A"
+    supports: ["groups","disputes","folk_prayers"]
+  - id: "s6"
+    title: "云林县政府观光网：北港武德宫"
+    url: "https://tour.yunlin.gov.tw/main/modules/MySpace/index.php?xmlid=1036817"
+    tier: "A"
+    supports: ["identity","recognition","where_found","groups"]
+  - id: "s7"
+    title: "云林县斗六市公所：五路财神宫奉祀配置"
+    url: "https://dl.yunlin.gov.tw/News_Content.aspx?n=8357&s=427912"
+    tier: "A"
+    supports: ["identity","where_found","groups"]
+  - id: s8
+    title: "北港武德宫《武德导览》"
+    url: "https://www.wude.org.tw/?act=menuinfo&ml_id=20200818001"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "medium"
+open_questions:
+  - "台湾有主祀实例和五路名目；大陆现供组合以及各地四将的观者站位仍缺独立图像。"

@@ -1,0 +1,84 @@
+id: "shijiamouni"
+name: "释迦牟尼佛"
+aliases: ["释迦佛","释尊","本师释迦牟尼佛","乔达摩·悉达多"]
+tradition: "buddhist"
+category: "佛"
+priority: "P0"
+summary: "佛教创立者，在汉传佛寺常居主殿中央。"
+identity: |
+  释迦牟尼是古印度的宗教导师，佛传称他为乔达摩·悉达多，出身释迦族。佛教传统记述他出家求道，在菩提树下觉悟，随后向弟子传法。汉传佛教称他为本师，也称其为娑婆世界的教主。在大乘三身说的一种汉地解释里，他代表在世间教化的应身。
+recognition:
+  head: "常塑肉髻和螺发，可见长耳垂、眉间白毫。"
+  face_body: "常见安详、垂目，金身或彩绘；脸色随材质和重装变化。"
+  hands: "成道像常见自身右手（观者左侧）伸向同侧膝外触地，自身左手（观者右侧）仰掌置膝上，可对照故宫博物院藏坐像。另有禅定印、说法印或托钵式。"
+  attributes: ["钵（部分）","菩提树（场景线索）"]
+  mount: "无"
+  posture: "最常见为结跏趺坐；佛传场景也有立像和卧像。"
+  dress: "僧衣、袈裟；袒一肩与通肩样式均见。"
+  key_tells: ["找伸手向地的触地印和菩提树","留意主尊的肉髻、佛衣和端坐姿态","身旁一老一少两位剃发僧人可辨释迦坛"]
+variants:
+  - name: "成道相"
+    notes: "手触地为证，常作为成道题材；仅凭手印仍可能与其他佛混淆。"
+  - name: "说法及禅定像"
+    notes: "双手可在胸前说法，或叠于膝上静坐。"
+  - name: "宝冠佛"
+    notes: "部分有冠饰与璎珞，国博藏有明确题名的宝冠释迦。"
+where_found:
+  - hall: "大雄宝殿"
+    position: "可为独尊、一佛二弟子或横三世、竖三世的中尊；三身佛配置中则为应身之一。"
+groups: ["横三世佛","竖三世佛","三身佛","一佛二弟子","一佛二菩萨"]
+roles: "佛教传法的本师；佛教传统以其成道、说法和涅槃作为佛传主线。"
+folk_prayers: "民俗说法。礼佛祈求平安、为亲友祈福或追思；这些诉求也可见于供奉其他佛的场合。"
+confusions:
+  - with: "药师佛"
+    how_to_tell: "药器与日月胁侍优先指向药师；释迦成道像可据触地手势与菩提树互证。"
+  - with: "阿弥陀佛"
+    how_to_tell: "看两侧是剃发僧人，还是观音与势至；莲座和肉髻可两者共有。"
+cross_tradition: null
+trivia:
+  - text: "国博藏有明确认定为释迦牟尼的宝冠坐像，正好说明戴冠也可以是佛。"
+    source: "s3"
+disputes: []
+sources:
+  - id: "s1"
+    title: "中国国家博物馆《铜释迦牟尼佛坐像》"
+    url: "https://www.chnmuseum.cn/zp/zpml/csp/202202/t20220225_253619.shtml"
+    tier: "A"
+    supports: ["identity","recognition"]
+  - id: "s2"
+    title: "故宫博物院《释迦牟尼像》"
+    url: "https://www.dpm.org.cn/collection/sculpture/228345.html"
+    tier: "A"
+    supports: ["recognition","identity"]
+  - id: "s3"
+    title: "中国国家博物馆《铜宝冠释迦牟尼佛坐像》"
+    url: "https://www.chnmuseum.cn/zp/zpml/csp/202201/t20220119_253428.shtml"
+    tier: "A"
+    supports: ["variants","trivia"]
+  - id: "s4"
+    title: "成都博物馆《映世菩提：这些佛像手势你都掌握了吗？》"
+    url: "https://www.cdmuseum.com/xinwen/202011/1423.html"
+    tier: "A"
+    supports: ["recognition.hands"]
+  - id: "s5"
+    title: "敦煌研究院《莫高窟第202窟》"
+    url: "https://www.dha.ac.cn/info/1425/3633.htm"
+    tier: "A"
+    supports: ["recognition","where_found","groups"]
+  - id: "s6"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s7"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["identity","where_found"]
+  - id: "s8"
+    title: "《故宫学刊》2006，兴化寺个案及三佛配置"
+    url: "https://www.dpm.org.cn/Uploads/File/2019/11/14/u5dcd32ce65e00.pdf#page=27"
+    tier: "A"
+    supports: ["identity","groups"]
+confidence: "high"
+open_questions: []

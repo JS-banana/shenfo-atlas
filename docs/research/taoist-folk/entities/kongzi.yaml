@@ -1,0 +1,80 @@
+id: "kongzi"
+name: "孔子"
+aliases: ["孔丘","至圣先师","大成至圣先师","文宣王（历史封号）"]
+tradition: "syncretic"
+category: "先贤"
+priority: "P1"
+summary: "儒家先师，文庙主祀，也是三教并列时的儒家代表。"
+identity: |
+  孔子名丘、字仲尼，是春秋末期的思想家和教育者。历代官祀为他立文庙，并有至圣先师或文宣王等尊称。嘉靖礼制改革改变了文庙大量使用塑像的做法，牌位和塑像都有现存例子。在三教殿，孔子像与释迦、老子共处，代表儒家。
+recognition:
+  head: "文庙像可戴帝王冕冠，也可见儒巾式形象。"
+  face_body: "常作端肃有须的长者。"
+  hands: "帝王样可执圭，亦可呈拱手；看文庙铭记或同奉两尊。"
+  attributes: ["镇圭（部分冠冕像）","至圣先师神位"]
+  mount: "无"
+  posture: "可坐可立"
+  dress: "王者冕服或儒者宽袖袍。"
+  key_tells: ["文庙大成殿找至圣先师像或牌位","塑像可见冕冠宽袍，也有儒巾形","三教殿内同龛另见佛衣释迦和道装老子"]
+variants:
+  - name: "牌位供奉"
+    notes: "泉州府文庙与台南孔庙是可核例。"
+  - name: "王者坐像"
+    notes: "曲阜孔庙大成殿保存王者造型，与神位同在。"
+where_found:
+  - hall: "文庙、大成殿"
+    position: "主位可供至圣先师牌位或塑像；配祀四配等先贤，各庙陈设有别。"
+  - hall: "三教殿"
+    position: "浑源悬空寺最高层释迦居中，孔子与老子分列两侧。"
+groups: ["文庙先师及从祀先贤","三教殿三尊"]
+roles: "儒家先师、官学礼制与释奠祭祀的主祀人物。"
+folk_prayers: "民俗说法：民间有敬师、祈学业顺利的做法，文庙另有正式释奠祭孔礼仪。"
+confusions:
+  - with: "文昌帝君"
+    how_to_tell: "孔子看至圣先师和大成殿，文昌看梓潼、文昌或天聋地哑。"
+  - with: "道德天尊"
+    how_to_tell: "三教殿中都可作古代长者，要看儒者冠服与像签。"
+cross_tradition: "悬空寺等三教合祀处以孔子代表儒家；文庙是独立的儒家祭祀空间。"
+trivia: []
+disputes:
+  - topic: "文庙奉牌位还是孔子像"
+    views: [{"view":"泉州府文庙记嘉靖九年由塑像改牌位。","source":"s2"},{"view":"孔子研究院指出曲阜孔庙大成殿现有王者塑像与至圣先师牌同置。","source":"s1"}]
+sources:
+  - id: "s1"
+    title: "孔子研究院〈孔子塑像与孔庙属性〉"
+    url: "https://m.kongziyjy.org/nd.jsp?id=2393"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found"]
+  - id: "s2"
+    title: "泉州市鲤城区人民政府：府文庙"
+    url: "https://www.qzlc.gov.cn/zjlc/lcfq/ji/200804/t20080405_1279123.htm"
+    tier: "A"
+    supports: ["identity","where_found","variants"]
+  - id: "s3"
+    title: "台湾内政部门宗教文化地图：台南孔子庙"
+    url: "https://taiwangods.moi.gov.tw/html/Cultural_CN/3_0011.aspx?i=107"
+    tier: "A"
+    supports: ["identity","where_found","roles"]
+  - id: "s4"
+    title: "浑源县人民政府：悬空寺"
+    url: "https://www.hunyuan.gov.cn/hyxrmzfz/sqgllssy/202307/c225082439fa4738b9b0d9e645b96483.shtml"
+    tier: "A"
+    supports: ["identity","where_found","groups","cross_tradition"]
+  - id: "s5"
+    title: "山西省人民政府驻广州办事处：悬空寺三教殿"
+    url: "https://sxszfzgzb.shanxi.gov.cn/zshz/tzdt/202603/t20260330_10089990.shtml"
+    tier: "A"
+    supports: ["where_found","cross_tradition"]
+  - id: "s6"
+    title: "台北故宫〈孔庙先儒从祀名单与神位排列〉"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=1459#page=13"
+    tier: "A"
+    supports: ["variants","groups","where_found"]
+  - id: s7
+    title: "恒山风景名胜区管理中心《“天下巨观”悬空寺》"
+    url: "https://www.byhs.net.cn/news_detial/9.html"
+    tier: A
+    supports: ["where_found","groups"]
+confidence: "medium"
+open_questions:
+  - "悬空寺孔子像冠饰和持物缺正式文物图录或清晰可定位影像。释迦居中还需招牌或有明确朝向的馆方图。"

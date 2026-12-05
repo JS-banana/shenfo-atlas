@@ -1,0 +1,115 @@
+id: "piluzhena"
+name: "毗卢遮那佛"
+aliases: ["毘盧遮那佛","毗卢佛","遍照如来","大日如来"]
+tradition: "buddhist"
+category: "佛"
+priority: "P0"
+summary: "华严传统的中央法身佛，也是密教大日如来。"
+identity: |
+  毗卢遮那有遍照之意，在汉传华严传统中是华藏世界的中心，与文殊、普贤组成华严三圣。在天台等传统的一套三身表述里，他代表法身。密教称其为大日如来，是胎藏界、金刚界等系统的核心本尊。六十卷《华严经》常用卢舍那这一译名，八十卷本常用毗卢遮那；三身像另把卢舍那列为报身。
+recognition:
+  head: "可戴高宝冠或五佛冠；另有袈裟佛相，须看同组尊名。"
+  face_body: "常见正面庄严、结跏趺坐，身色随材质与图式变化。"
+  hands: "金刚界常用智拳印，自身右手（观者左侧）握住自身左手（观者右侧）竖起的食指，可对照慈山寺佛教艺术博物馆藏唐像。胎藏界可见法界定印，飞来峰另见文物解说所称五字剑印。"
+  attributes: ["宝冠（部分）","莲座"]
+  mount: "无"
+  posture: "多结跏趺坐。"
+  dress: "可作宝冠璎珞、天衣相，也可着佛衣。"
+  key_tells: ["文殊与普贤在两侧时先查华严三圣","冠饰配智拳印是大日如来的重要线索","只见宝冠或定印时核对龛名"]
+variants:
+  - name: "华严三圣法身像"
+    notes: "中尊可有冠，飞来峰元代实例结五字剑印。"
+  - name: "金刚界大日如来"
+    notes: "常用智拳印，慈山寺佛教艺术博物馆藏唐代戴冠例。"
+  - name: "胎藏界大日如来"
+    notes: "通常结法界定印，和金刚界图式有别。"
+where_found:
+  - hall: "毗卢殿或华严殿"
+    position: "华严三圣中尊。杭州灵隐寺华严殿及飞来峰第003龛为普贤、毗卢遮那、文殊（从左到右，观者视角）；两处资料均按佛自身分胁侍。"
+  - hall: "大雄宝殿"
+    position: "有三身像时，通常居中代表法身；亦见主尊释迦配文殊、普贤的近似组合。"
+  - hall: "山西五台南禅寺大佛殿"
+    position: "按论文图3.5的正面照，文殊、释迦、普贤从左到右（观者视角）。此殿以释迦为中尊，可见两侧坐骑与灵隐寺华严殿排法不同。"
+groups: ["华严三圣","三身佛","密教曼荼罗诸尊"]
+roles: "华严传统以其表法身遍满法界；密教大日如来作为修法和曼荼罗中央本尊。"
+folk_prayers: "民俗说法。在供奉此尊的殿堂可见一般礼佛祈福。未核实普遍的独特祈愿类型。"
+confusions:
+  - with: "卢舍那佛"
+    how_to_tell: "先问是古译经典的名称还是三身像上的名牌；三身标签里卢舍那通常专指报身。"
+  - with: "宝冠释迦"
+    how_to_tell: "佛也能戴冠，手印及整组成员比冠饰更有区分力。"
+cross_tradition: null
+trivia:
+  - text: "慈山寺佛教艺术博物馆说明存世唐代智拳印毗卢遮那像很少，馆藏例戴冠并具菩萨式装束。"
+    source: "s6"
+disputes:
+  - topic: "卢舍那和毗卢遮那是否分立"
+    views:
+      - view: "六十卷《华严经》以卢舍那为主要称名，可以与八十卷本毗卢遮那对读。"
+        source: "s2"
+      - view: "天台三身说并列法身毗卢遮那、报身卢舍那、应身释迦，体现另一命名层次。"
+        source: "s9"
+  - topic: "文殊、普贤的侧位"
+    views:
+      - view: "辞典按中尊自身分胁侍，换算为普贤在左、文殊在右（观者视角）；灵隐寺华严殿的寺方说明与之相符。"
+        source: s3
+      - view: "五台南禅寺大佛殿的正面照中，骑狮文殊在左、骑象普贤在右（观者视角），中尊为释迦。"
+        source: s11
+sources:
+  - id: "s1"
+    title: "《大方广佛华严经》（大正藏 T0279，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T10n0279"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "六十卷《大方广佛华严经》（大正藏 T0278，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T09n0278"
+    tier: "A"
+    supports: ["identity","disputes"]
+  - id: "s3"
+    title: "《佛光大辞典》〈华严三圣〉"
+    url: "https://m.fodizi.tw/f05/76448.html"
+    tier: "A"
+    supports: ["identity","groups","roles"]
+  - id: "s4"
+    title: "《大毗卢遮那成佛神变加持经》（大正藏 T0848，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T18n0848"
+    tier: "A"
+    supports: ["identity"]
+  - id: "s5"
+    title: "《佛光大辞典》〈大日如来〉"
+    url: "https://www.fodian.cc/f05/63437.html"
+    tier: "A"
+    supports: ["identity","recognition","groups"]
+  - id: "s6"
+    title: "慈山寺佛教艺术博物馆《毗卢遮那佛坐像》"
+    url: "https://www.tszshanmuseum.org/cn/collection/item/%E6%AF%97%E5%8D%A2%E9%81%AE%E9%82%A3%E4%BD%9B%E5%9D%90%E5%83%8F/42"
+    tier: "A"
+    supports: ["recognition","variants","trivia"]
+  - id: "s7"
+    title: "杭州灵隐管理处《飞来峰元代造像·第003龛：华严三圣像》"
+    url: "https://z.hangzhou.com.cn/2020/rwwhql/content/content_7734438.htm"
+    tier: "A"
+    supports: ["recognition","variants","where_found"]
+  - id: "s8"
+    title: "《故宫学刊》2006，兴化寺个案及三佛配置"
+    url: "https://www.dpm.org.cn/Uploads/File/2019/11/14/u5dcd32ce65e00.pdf#page=27"
+    tier: "A"
+    supports: ["groups","where_found"]
+  - id: "s9"
+    title: "香港教育局《伦理与宗教科》佛教参考教材"
+    url: "https://www.edb.gov.hk/attachment/sc/curriculum-development/kla/pshe/references-and-resources/ethics-and-religious-studies/ch9_sc.pdf#page=176"
+    tier: "A"
+    supports: ["disputes","identity"]
+  - id: s10
+    title: "杭州灵隐寺《华严三圣之三圣圆融观》"
+    url: "https://www.lingyinsi.org/detail_55_15569.html"
+    tier: B
+    supports: ["where_found","groups"]
+  - id: s11
+    title: "山西大学藏《不二寺彩塑研究》图3.5，五台南禅寺大佛殿正面照"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D01813220.pdf#page=29"
+    tier: A
+    supports: ["where_found","disputes"]
+confidence: "high"
+open_questions: []

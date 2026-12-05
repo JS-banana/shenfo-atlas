@@ -1,0 +1,102 @@
+id: "sidatianwang"
+name: "四大天王"
+aliases: ["护世四天王","四天王","四大金刚（民间泛称）"]
+tradition: "buddhist"
+category: "天王"
+priority: "P0"
+summary: "佛教护持四方的四位天王，天王殿常成组出现。"
+identity: |
+  四大天王是佛教宇宙观中护持四方的天部神，名字依次对应东方持国、南方增长、西方广目、北方多闻。中国佛教造像常把他们塑成披甲武将，置于寺院前部。常见的琵琶、剑、蛇、伞组合在元代趋于定型，明清广泛传播，早期造像有其他兵器。民间又用四件持物解释风调雨顺。
+recognition:
+  head: "常为武将冠盔或高冠。"
+  face_body: "常见怒目举眉、身材壮硕；彩绘面色随个案变化，以持物和题名为准。"
+  hands: "四位分别多持琵琶、剑、蛇或龙、伞或塔；有的另握珠等辅物，持物手位无通用规矩。"
+  attributes: ["琵琶（持国）","宝剑（增长）","蛇或龙（广目）","伞或宝塔（多闻）"]
+  mount: "通常无；足下可见被镇伏的鬼怪。"
+  posture: "多为高大立像，古代也见坐山岩式。"
+  dress: "甲胄、护腕、战袍、飘带。"
+  key_tells: ["天王殿两侧找四尊披甲武将","琵琶辨持国，伞或塔辨多闻","剑配增长，蛇龙或珠配广目"]
+variants:
+  - name: "东方持国天王"
+    notes: "护东方；近世常持琵琶，北京大觉寺例白面。"
+  - name: "南方增长天王"
+    notes: "护南方；近世常持剑，北京大觉寺例蓝面。"
+  - name: "西方广目天王"
+    notes: "护西方；近世常持蛇或龙，有时另捧珠，北京大觉寺例红面。"
+  - name: "北方多闻天王"
+    notes: "护北方，又称毗沙门；近世常见伞，古像也可持塔，北京大觉寺例绿面。药师坛仪另记黄色、多闻持宝鼠。"
+where_found:
+  - hall: "天王殿"
+    position: "殿内两侧通常成对分列；东南西北是诸天王所护方向，进殿后要看摆位和持物。"
+  - hall: "门区、石窟入口或佛龛外侧"
+    position: "可作为寺院、洞窟或佛国的守护者出现。"
+groups: ["护世四天王"]
+roles: "佛教传统中守护四洲与佛法；持国、增长、广目、多闻各有方位。"
+folk_prayers: "民俗说法。剑锋谐风、琵琶调弦为调、伞联想雨，蛇龙或驯伏的动物配顺。明代小说与戏曲推动这一解释流传，《封神演义》第九十九回把四兄弟封为天王，明言掌风调雨顺。佛典谈风雨顺时，逐件配字是后世的图像解释。"
+confusions:
+  - with: "韦陀菩萨"
+    how_to_tell: "单尊甲胄持金刚杵常是韦陀；天王通常四尊同组。"
+  - with: "哼哈二将"
+    how_to_tell: "民间俗称哼哈二将的成对门神，按小说动作辨为闭口的哼将郑伦和张口的哈将陈奇。披甲四尊及琵琶、伞更指向四天王。"
+cross_tradition: null
+trivia:
+  - text: "大觉寺天王殿里现见的四天王是2003至2004年制作与彩绘，殿的建筑年代与现像年代不同。"
+    source: "s1"
+disputes:
+  - topic: "北方多闻的面色与持物"
+    views:
+      - view: "大觉寺现塑彩绘为绿面，资料列伞或塔。"
+        source: "s1"
+      - view: "研究所引药师坛仪有绿身持叉，也有黄身持宝鼠；早期持塔和后来的伞有各自图像传统。"
+        source: "s4"
+  - topic: "《封神演义》两回中的法宝与封号"
+    views:
+      - view: "第四十回黄飞虎介绍四将：魔礼青有青云剑，魔礼红有混元伞，魔礼海背琵琶，魔礼寿放花狐貂。"
+        source: s7
+      - view: "第九十九回封神榜：增长魔礼青掌青光宝剑、职风；广目魔礼红掌碧玉琵琶（维基文库原文作“琵瑟”）、职调；多文魔礼海掌混元珍珠伞、职雨；持国魔礼寿掌紫金龙花狐貂、职顺。两回对红、海法宝归属的写法不同。"
+        source: s6
+      - view: "北京市文物局按所述寺像与民俗对读，列持国魔礼海持琵琶、多闻魔礼红持伞。殿内四天王按神名、持物和题签辨认。"
+        source: s1
+sources:
+  - id: "s1"
+    title: "北京市文物局《四大天王》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","folk_prayers","disputes","trivia"]
+  - id: "s2"
+    title: "慈山寺佛教艺术博物馆《四大天王坐像》"
+    url: "https://www.tszshanmuseum.org/cn/collection/item/%E5%9B%9B%E5%A4%A7%E5%A4%A9%E7%8E%8B%E5%9D%90%E5%83%8F/34"
+    tier: "A"
+    supports: ["identity","recognition","variants"]
+  - id: "s3"
+    title: "故宫博物院《四大天王》"
+    url: "https://www.dpm.org.cn/lemmas/245317.html"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s4"
+    title: "《Religions》论文〈Lute, Sword, Snake, and Parasol〉，四大天王图像定型研究"
+    url: "https://www.mdpi.com/2077-1444/14/6/798"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","folk_prayers","disputes"]
+  - id: "s5"
+    title: "国史馆台湾文献馆《台湾民俗文物辞典》〈魔家四将〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=1237"
+    tier: "A"
+    supports: ["folk_prayers","disputes"]
+  - id: "s6"
+    title: "《封神演义》第九十九回（维基文库所录小说文本）"
+    url: "https://zh.wikisource.org/wiki/%E5%B0%81%E7%A5%9E%E6%BC%94%E7%BE%A9/%E5%8D%B7099"
+    tier: "A"
+    supports: ["folk_prayers","disputes"]
+  - id: s7
+    title: "《封神演义》第四十回（维基文库）"
+    url: "https://zh.wikisource.org/wiki/%E5%B0%81%E7%A5%9E%E6%BC%94%E7%BE%A9/%E5%8D%B7040"
+    tier: B
+    supports: ["disputes"]
+  - id: s8
+    title: "《封神演义》第七十四回（维基文库）"
+    url: "https://zh.wikisource.org/wiki/%E5%B0%81%E7%A5%9E%E6%BC%94%E7%BE%A9/%E5%8D%B7074"
+    tier: B
+    supports: ["confusions"]
+confidence: "high"
+open_questions: []

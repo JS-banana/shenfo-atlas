@@ -1,0 +1,2991 @@
+# P0 图片候选。每个 ID 下的 candidates 为列表，gaps 为可选的题材缺口。
+# 文件许可按图保存。depicts_verified=false 为待核线索，发布时跳过。
+shijiamouni:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Mahavira_Hall%2C_Hongshan_Temple_2023040110.jpg
+    thumb: thumbs/shijiamouni/01.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: Huangdan2060
+    attribution: 《Mahavira Hall, Hongshan Temple 2023040110.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 长沙洪山寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 结跏趺坐
+    - 佛身金色
+    - 火焰形背光
+    - 两侧站立弟子
+    use: main
+    quality: 500×333 像素。画面细节见备注。
+    notes: 文件将一位弟子写作 Kassapa Buddha。本条仅识别中央释迦主像，弟子译名需另复核。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+    - grade: A
+      label: 上海博物馆，释迦弟子迦叶与阿难的图像背景
+      url: https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004047
+    sha256: 123b9f00711b1a29c72019cf80add57d7fe6e7df0a0072e988c2f5ca27a19206
+    commons_categories:
+    - China photographs taken on 2023-04-01
+    - Self-published work
+    - Mahavira Hall, Hongshan Temple
+    original_dimensions:
+    - 5472
+    - 3648
+    disputes:
+    - source: 洪山寺文件
+      url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+      position: 把一位立姿侍者写为 Kassapa Buddha。
+    - source: 上海博物馆释迦侍者资料
+      url: https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004047
+      position: 此类组合有释迦弟子摩诃迦叶，不能据译名写为过去佛。本图侧侍逐尊定名待查。
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:Great_statue_of_Sakyamuni_in_the_Mahavira_Hall_of_Lingyin_Temple,_Hangzhou.JPG
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/09/Great_statue_of_Sakyamuni_in_the_Mahavira_Hall_of_Lingyin_Temple%2C_Hangzhou.JPG
+    thumb: thumbs/shijiamouni/02.jpg
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Pedro Ceinos
+    attribution: 《Great statue of Sakyamuni in the Mahavira Hall of Lingyin Temple, Hangzhou.JPG》，Pedro Ceinos。https://commons.wikimedia.org/wiki/File:Great_statue_of_Sakyamuni_in_the_Mahavira_Hall_of_Lingyin_Temple,_Hangzhou.JPG。CC
+      BY-SA 3.0（https://creativecommons.org/licenses/by-sa/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 杭州灵隐寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 金身坐佛
+    - 高大背光
+    - 披覆僧衣
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 侧仰拍能说明殿内尺度。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Great_statue_of_Sakyamuni_in_the_Mahavira_Hall_of_Lingyin_Temple,_Hangzhou.JPG
+    - grade: A
+      label: 中华人民共和国驻爱尔兰大使馆，参观灵隐寺
+      url: https://ie.china-embassy.gov.cn/zt/highlevelinteractions/201503/t20150319_2539853.htm
+    - grade: B
+      label: 灵隐寺大雄宝殿说明
+      url: https://jp.lingyinsi.org/list_163.html
+    sha256: 3f0c31e9e5cc9c1e1cd4d813d31604c37265f38f1321ced8e6d2ecb755268244
+    commons_categories:
+    - Interior of Lingyin Temple
+    - Statues of Shakyamuni Buddha in China
+    - Self-published work
+    original_dimensions:
+    - 3072
+    - 2304
+amituo:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Amitabha_Buddha_in_Haishan_Temple_%E6%B5%B7%E5%B1%B1%E5%AF%BA%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B%E5%83%8F_-_panoramio.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/7/72/Statue_of_Amitabha_Buddha_in_Haishan_Temple_%E6%B5%B7%E5%B1%B1%E5%AF%BA%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B%E5%83%8F_-_panoramio.jpg
+    thumb: thumbs/amituo/01.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: lienyuan lee
+    attribution: 《Statue of Amitabha Buddha in Haishan Temple 海山寺阿彌陀佛像 - panoramio.jpg》，lienyuan lee。https://commons.wikimedia.org/wiki/File:Statue_of_Amitabha_Buddha_in_Haishan_Temple_%E6%B5%B7%E5%B1%B1%E5%AF%BA%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B%E5%83%8F_-_panoramio.jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾海山寺
+    style_era: 寺院户外造像
+    visible_features:
+    - 立佛
+    - 长袍
+    - 一手下垂向外舒展
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 照片有城市背景，宜配净土三尊组合图。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Amitabha_Buddha_in_Haishan_Temple_%E6%B5%B7%E5%B1%B1%E5%AF%BA%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B%E5%83%8F_-_panoramio.jpg
+    sha256: 5e833f35b3a1069d57b707e9b555b79e6427037f1e123d6f34a192b654f83cfd
+    commons_categories:
+    - Haishan Temple
+    - Stone statues in Taitung
+    - Panoramio files uploaded by Panoramio upload bot
+    - Taiwan photographs taken on 2012-02-22
+    - Panoramio images reviewed by trusted users
+    - Photos from Panoramio
+    - Files with coordinates missing SDC location of creation
+    - Statues of Amitābha Buddha in Taiwan
+    - Statues of people in Taitung
+    - Photos from Panoramio ID 6452510
+    original_dimensions:
+    - 3562
+    - 2670
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/b/b6/Jin_Dynasty_statue_of_Amitabha_%28%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B%3B_%C4%80m%C3%ADtu%C3%B3f%C3%B3%29%2C_one_of_the_Five_Tathagathas_%28%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3%29_or_Five_Wisdom_Buddhas_%28%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i%29_at_Shanhua_Temple_%28%E5%96%84%E5%8C%96%E5%AF%BA%29%2C_Datong%2C_Shanxi%2C_China.jpg
+    thumb: thumbs/amituo/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Nyarlathotep1001
+    attribution: 《Jin Dynasty statue of Amitabha (阿彌陀佛 or 阿弥陀佛; Āmítuófó), one of the Five Tathagathas (五方佛 Wǔfāngfó)
+      or Five Wisdom Buddhas (五智如来 Wǔzhì Rúlái) at Shanhua Temple (善化寺), Datong, Shanxi, China.jpg》，Nyarlathotep1001。https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 山西大同善化寺大雄宝殿，五方佛之一
+    style_era: 辽金时期寺院彩塑，定年有异说
+    visible_features:
+    - 结跏趺坐
+    - 莲座
+    - 彩色背光
+    - 僧衣斜覆
+    use: history
+    quality: 500×644 像素。画面细节见备注。
+    notes: 这尊的身份依五方佛组合和文件说明，单靠手势难以区分。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg
+    - grade: A
+      label: 日本中国学会刊论文，善化寺五方佛
+      url: https://nippon-chugoku-gakkai.org/wp-content/uploads/2024/06/71-10.pdf#page=5
+    - grade: A
+      label: 善化寺五方佛定年研究
+      url: https://dlbs.liberal.ntu.edu.tw/en/search/search_detail.jsp?seq=391743
+    sha256: d2abc953fdc53cf4d59c4065b01496743eed20e761679f0dc9de9dfab0245734
+    commons_categories:
+    - Statues of Amitābha Buddha
+    - Self-published work
+    - Art of the Jin Dynasty (1115-1234)
+    - Statues in Shanhua Temple
+    - Mahavira Hall, Shanhua Temple
+    original_dimensions:
+    - 1080
+    - 1392
+    disputes:
+    - source: Commons 文件
+      url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg
+      position: 文件题名定为金代。
+    - source: 善化寺五方佛定年研究
+      url: https://dlbs.liberal.ntu.edu.tw/en/search/search_detail.jsp?seq=391743
+      position: 该研究认为五方佛可能建于辽代晚期。
+    - source: 日本中国学会刊论文
+      url: https://nippon-chugoku-gakkai.org/wp-content/uploads/2024/06/71-10.pdf#page=5
+      position: 将其放在辽或金的年代范围。
+  - page_url: https://clevelandart.org/art/1961.135
+    file_url: https://openaccess-cdn.clevelandart.org/1961.135/1961.135_print.jpg
+    thumb: thumbs/amituo/03.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Cleveland Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Amitābha Triad》，possibly 1400s，The Cleveland Museum of Art，1961.135。Gift of Mr. and Mrs.
+      Warren H. Corning, Mr. and Mrs. Herbert F. Leisy, Mr. and Mrs. Oscar J. Lange, and Leon Fletcher Jr.。https://clevelandart.org/art/1961.135。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: cleveland
+    depicts_verified: true
+    location_or_object: 克利夫兰艺术博物馆《阿弥陀三尊》，藏品号 1961.135
+    style_era: 明代绢画（馆方现行定名）
+    visible_features:
+    - 中央立佛
+    - 两侧立菩萨
+    - 舟形光背
+    use: history
+    quality: 509×893 像素。画面细节见备注。
+    notes: 馆方曾视为朝鲜早期佛画，现标中国明代。
+    confidence: high
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://clevelandart.org/art/1961.135
+    - grade: A
+      label: CBETA《观无量寿佛经》，净土三尊
+      url: https://cbetaonline.dila.edu.tw/zh/T0365
+    sha256: 77aa612b56dd748ef405270a2f995aebf021b3f4a9639801b2c7d84e2bd9124d
+    object_creator: 作者未载
+    disputes:
+    - source: 克利夫兰艺术博物馆曾用定名
+      url: https://clevelandart.org/art/1961.135
+      position: 馆方记载曾归朝鲜王朝早期。
+    - source: 克利夫兰艺术博物馆现行定名
+      url: https://clevelandart.org/art/1961.135
+      position: 按服饰、线条等特征改列中国明代。
+  gaps: 补一张大陆或台湾室内净土式阿弥陀佛正面和带完整题牌的西方三圣合照。
+yaoshi:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Hall_of_Bhaisajyaguru_Medicine_Buddha_(%E8%97%A5%E5%B8%AB%E4%BD%9B_Yaoshifo)_in_Baoshan_Temple_(%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E6%B7%A8%E5%AF%BA_or_%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E5%AF%BA)_in_Shanghai,_China.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/8/89/Hall_of_Bhaisajyaguru_Medicine_Buddha_%28%E8%97%A5%E5%B8%AB%E4%BD%9B_Yaoshifo%29_in_Baoshan_Temple_%28%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E6%B7%A8%E5%AF%BA_or_%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E5%AF%BA%29_in_Shanghai%2C_China.jpg
+    thumb: thumbs/yaoshi/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Nyarlathotep1001
+    attribution: 《Hall of Bhaisajyaguru Medicine Buddha (藥師佛 Yaoshifo) in Baoshan Temple (上海寶山淨寺 or 上海寶山寺) in Shanghai,
+      China.jpg》，Nyarlathotep1001。https://commons.wikimedia.org/wiki/File:Hall_of_Bhaisajyaguru_Medicine_Buddha_(%E8%97%A5%E5%B8%AB%E4%BD%9B_Yaoshifo)_in_Baoshan_Temple_(%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E6%B7%A8%E5%AF%BA_or_%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E5%AF%BA)_in_Shanghai,_China.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 上海宝山净寺药师殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 药师殿匾
+    - 中央金色坐佛
+    - 背后光轮
+    use: main
+    quality: 500×416 像素。画面细节见备注。
+    notes: 殿额可辨，手中细节较暗。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Hall_of_Bhaisajyaguru_Medicine_Buddha_(%E8%97%A5%E5%B8%AB%E4%BD%9B_Yaoshifo)_in_Baoshan_Temple_(%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E6%B7%A8%E5%AF%BA_or_%E4%B8%8A%E6%B5%B7%E5%AF%B6%E5%B1%B1%E5%AF%BA)_in_Shanghai,_China.jpg
+    sha256: a946d43c49101c1a1bb86f3c90c6f6c8c06b7645092630621922d352cd68f879
+    commons_categories:
+    - China photographs taken on 2021-05-27
+    - Self-published work
+    - May 2021 in Shanghai
+    - Baoshan Temple, Shanghai
+    - Bhaiṣajyaguru Buddha in art
+    original_dimensions:
+    - 1296
+    - 1078
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://www.metmuseum.org/art/collection/search/42716
+    file_url: https://images.metmuseum.org/CRDImages/as/original/DT227320.jpg
+    thumb: thumbs/yaoshi/02.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Buddha of Medicine Bhaishajyaguru (Yaoshi fo)》，ca. 1319，The Metropolitan Museum of Art，65.29.2。Gift
+      of Arthur M. Sackler, in honor of his parents, Isaac and Sophie Sackler, 1965。https://www.metmuseum.org/art/collection/search/42716。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: met
+    depicts_verified: true
+    location_or_object: 大都会艺术博物馆《药师佛》，藏品号 65.29.2
+    style_era: 元代寺院壁画，约 1319 年
+    visible_features:
+    - 中央坐佛
+    - 圆形头光
+    - 周边侍从
+    - 横向展开
+    use: history
+    quality: 599×474 像素。画面细节见备注。
+    notes: 展厅全景，适合讲历史和整体布局。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://www.metmuseum.org/art/collection/search/42716
+    sha256: ba9321bbd54576055b9e11577c7c0555af1c3af5ae77004448e84744759b9157
+    object_creator: 作者未载
+    open_questions:
+    - 已核实馆方单件说明，尚缺独立的图录或研究对这件作品和其识别细节作同样鉴定。
+  gaps: 补药师殿正面近景，能读清佛手持物或日光、月光侍立标识。
+mile:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Maitreya_at_Tainan_Fahua_Temple_20100219.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/1/19/Statue_of_Maitreya_at_Tainan_Fahua_Temple_20100219.jpg
+    thumb: thumbs/mile/01.jpg
+    license: CC BY 2.0
+    license_url: https://creativecommons.org/licenses/by/2.0
+    author: eazytraveler
+    attribution: 《Statue of Maitreya at Tainan Fahua Temple 20100219.jpg》，eazytraveler。https://commons.wikimedia.org/wiki/File:Statue_of_Maitreya_at_Tainan_Fahua_Temple_20100219.jpg。CC
+      BY 2.0（https://creativecommons.org/licenses/by/2.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台南法华寺
+    style_era: 寺院供奉造像
+    visible_features:
+    - 光头
+    - 宽笑
+    - 袒露胸腹
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 布袋式面部细节。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Maitreya_at_Tainan_Fahua_Temple_20100219.jpg
+    sha256: e68e61d13fd1713de8875a385f740d90e342f7812c16e5c19bd671404f64ec50
+    commons_categories:
+    - Fahua Temple (Tainan)
+    - Flickr images reviewed by FlickreviewR 2
+    - Statues of Budai in Taiwan
+    - Buddhist statues in Tainan
+    original_dimensions:
+    - 2112
+    - 2816
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Hsinchu_City_God_Temple_06.JPG
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/08/Hsinchu_City_God_Temple_06.JPG
+    thumb: thumbs/mile/02.jpg
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: KOKUYO
+    attribution: 《Hsinchu City God Temple 06.JPG》，KOKUYO。https://commons.wikimedia.org/wiki/File:Hsinchu_City_God_Temple_06.JPG。CC
+      BY-SA 3.0（https://creativecommons.org/licenses/by-sa/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾新竹都城隍庙
+    style_era: 寺观供奉造像
+    visible_features:
+    - 笑面
+    - 裸露圆腹
+    - 坐像
+    - 两侧灯塔
+    use: main
+    quality: 500×333 像素。画面细节见备注。
+    notes: 布袋式，供案花饰挡住局部。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Hsinchu_City_God_Temple_06.JPG
+    sha256: 2fe6ea6af98a353faca5013082496130265470e0bb43c5ae7548b68fd9af334c
+    commons_categories:
+    - Taken with Sony DSLR-A550
+    - Interior of the Hsinchu City God Temple
+    - Taiwan photographs taken on 2013-05-09
+    - Self-published work
+    - Religious statues in Hsinchu City
+    - 2013 photographs of Hsinchu City
+    - Statues of Budai in Taiwan
+    original_dimensions:
+    - 3344
+    - 2224
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Cave_13,_Yungang_Grottoes.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Cave_13%2C_Yungang_Grottoes.jpg
+    thumb: thumbs/mile/03.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Dudva
+    attribution: 《Cave 13, Yungang Grottoes.jpg》，Dudva。https://commons.wikimedia.org/wiki/File:Cave_13,_Yungang_Grottoes.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 山西大同云冈石窟第13窟北壁主尊
+    style_era: 北魏石窟造像
+    visible_features:
+    - 冠饰
+    - 抬起的巨手
+    - 腕臂下托举力士
+    - 交脚坐像的上段
+    use: history
+    quality: 330×315 像素。低像素预览，以整体轮廓为主。
+    notes: 北魏天冠弥勒现场照。仰拍见冠和托臂力士，双足未完整入镜。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Cave_13,_Yungang_Grottoes.jpg
+    - grade: A
+      label: 山西大学云冈学文献知识库所收第11—13窟研究
+      url: https://ygx.sxu.edu.cn/portals/detail?id=18563&index=data_yg_wfqikan
+    - grade: B
+      label: 澎湃新闻，云冈第13窟天冠与交脚两种特征及托臂力士
+      url: https://www.thepaper.cn/newsDetail_forward_32796956
+    sha256: 117a3938f215763c6c8f6459b895b9b849a667fb94360de69b3062996f97e934
+    commons_categories:
+    - Cave 13, Yungang Grottoes
+    original_dimensions:
+    - 3014
+    - 2881
+  - page_url: https://www.metmuseum.org/art/collection/search/42711
+    file_url: https://images.metmuseum.org/CRDImages/as/original/DP170134.jpg
+    thumb: thumbs/mile/04.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Bodhisattva (Maitreya) with crossed ankles》，ca. 470–80，The Metropolitan Museum of Art，22.134。Rogers
+      Fund, 1922。https://www.metmuseum.org/art/collection/search/42711。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: met
+    depicts_verified: true
+    location_or_object: 大都会艺术博物馆《交脚菩萨（弥勒）》，藏品号 22.134
+    style_era: 北魏石雕
+    visible_features:
+    - 高冠
+    - 交脚坐
+    - 长衣衣褶
+    use: history
+    quality: 469×625 像素。画面细节见备注。
+    notes: 高冠、交脚的早期菩萨式弥勒历史例。馆名以括号标定弥勒，近现代汉传天冠弥勒尚缺现场照片。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://www.metmuseum.org/art/collection/search/42711
+    - grade: B
+      label: 澎湃新闻，弥勒的多种造像（形制背景）
+      url: https://www.thepaper.cn/newsDetail_forward_32796956
+    sha256: 2225c91e4b45261b61a3eeb75cb02230de5a32f606453183eefaf1b3c05f5486
+    object_creator: 作者未载
+    open_questions:
+    - 补中国寺院明确称为天冠弥勒的署名照片和本地题签。
+  gaps: 已有布袋式与云冈天冠弥勒现场照。可再补一张近现代寺院天冠弥勒完整供龛正照，以对照北魏石窟造像。
+piluzhena:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_Vairocana_(%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5,_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i;_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B,_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3),_one_of_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Shanxi,_China.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/8/86/Jin_Dynasty_Vairocana_%28%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5%2C_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i%3B_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B%2C_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3%29%2C_one_of_Five_Tathagathas_%28%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3%29_or_Five_Wisdom_Buddhas_%28%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i%29_at_Shanhua_Temple_%28%E5%96%84%E5%8C%96%E5%AF%BA%29%2C_Shanxi%2C_China.jpg
+    thumb: thumbs/piluzhena/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Nyarlathotep1001
+    attribution: 《Jin Dynasty Vairocana (大日如来, Dàrì Rúlái; 毘盧遮那佛, Pílúzhēnà Fó), one of Five Tathagathas (五方佛 Wǔfāngfó)
+      or Five Wisdom Buddhas (五智如来 Wǔzhì Rúlái) at Shanhua Temple (善化寺), Shanxi, China.jpg》，Nyarlathotep1001。https://commons.wikimedia.org/wiki/File:Jin_Dynasty_Vairocana_(%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5,_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i;_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B,_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3),_one_of_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Shanxi,_China.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 山西大同善化寺大雄宝殿，五方佛之一
+    style_era: 辽金时期寺院彩塑，定年有异说
+    visible_features:
+    - 胸前结手印
+    - 结跏趺坐
+    - 莲座
+    - 密集背光纹饰
+    use: main
+    quality: 500×630 像素。画面细节见备注。
+    notes: 在五方佛语境下说明。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_Vairocana_(%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5,_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i;_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B,_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3),_one_of_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Shanxi,_China.jpg
+    - grade: A
+      label: 日本中国学会刊论文，善化寺五方佛
+      url: https://nippon-chugoku-gakkai.org/wp-content/uploads/2024/06/71-10.pdf#page=5
+    - grade: A
+      label: 善化寺五方佛定年研究
+      url: https://dlbs.liberal.ntu.edu.tw/en/search/search_detail.jsp?seq=391743
+    sha256: d275edc961a1e4c49e2fcc584d6490bfef5aa8f87df98e946ab77cc74fc3cc90
+    commons_categories:
+    - Statues of Vairocana Buddha in China
+    - Statues of Vairocana Buddha
+    - Self-published work
+    - Art of the Jin Dynasty (1115-1234)
+    - Statues in Shanhua Temple
+    - Mahavira Hall, Shanhua Temple
+    original_dimensions:
+    - 1080
+    - 1361
+    disputes:
+    - source: Commons 文件
+      url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_Vairocana_(%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5,_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i;_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B,_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3),_one_of_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Shanxi,_China.jpg
+      position: 文件题名定为金代。
+    - source: 善化寺五方佛定年研究
+      url: https://dlbs.liberal.ntu.edu.tw/en/search/search_detail.jsp?seq=391743
+      position: 该研究认为五方佛可能建于辽代晚期。
+    - source: 日本中国学会刊论文
+      url: https://nippon-chugoku-gakkai.org/wp-content/uploads/2024/06/71-10.pdf#page=5
+      position: 将其放在辽或金的年代范围。
+  - page_url: https://commons.wikimedia.org/wiki/File:20250118_Longxing_Temple_-_Hall_of_Vairocana_03.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/8/81/20250118_Longxing_Temple_-_Hall_of_Vairocana_03.jpg
+    thumb: thumbs/piluzhena/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Windmemories
+    attribution: 《20250118 Longxing Temple - Hall of Vairocana 03.jpg》，Windmemories。https://commons.wikimedia.org/wiki/File:20250118_Longxing_Temple_-_Hall_of_Vairocana_03.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 河北正定隆兴寺毗卢殿
+    style_era: 明万历铜铸造像
+    visible_features:
+    - 层叠莲台
+    - 莲瓣小佛
+    - 各层成组佛身
+    use: history
+    quality: 500×750 像素。画面细节见备注。
+    notes: 独特多层形制，宜作为该藏品例图。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:20250118_Longxing_Temple_-_Hall_of_Vairocana_03.jpg
+    - grade: A
+      label: 河北省文物局保护单位简介
+      url: https://wenwu.hebei.gov.cn/system/2023/10/16/030257948.shtml
+    sha256: 6ed4e878d495fed25d02ef818bc31b4fa8b584b03ed58e14c14d30d377368a68
+    commons_categories:
+    - Statues of Vairocana Buddha
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - China photographs taken on 2025-01-18
+    - Hall of Vairocana, Longxing Temple
+    original_dimensions:
+    - 1200
+    - 1800
+guanyin:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Guanyin_statue_in_Taiwan_Sheng_Chenghuang_Temple_20190515.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/92/Guanyin_statue_in_Taiwan_Sheng_Chenghuang_Temple_20190515.jpg
+    thumb: thumbs/guanyin/01.jpg
+    license: CC BY-SA 2.0
+    license_url: https://creativecommons.org/licenses/by-sa/2.0
+    author: Adam Jones from Kelowna, BC, Canada
+    attribution: 《Guanyin statue in Taiwan Sheng Chenghuang Temple 20190515.jpg》，Adam Jones from Kelowna, BC, Canada。https://commons.wikimedia.org/wiki/File:Guanyin_statue_in_Taiwan_Sheng_Chenghuang_Temple_20190515.jpg。CC
+      BY-SA 2.0（https://creativecommons.org/licenses/by-sa/2.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台北台湾省城隍庙
+    style_era: 寺观供奉造像
+    visible_features:
+    - 冠饰
+    - 金身坐像
+    - 一手持物
+    - 龛中火焰背光
+    use: main
+    quality: 500×350 像素。画面细节见备注。
+    notes: 画面可见供奉现场，前景有香客。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Guanyin_statue_in_Taiwan_Sheng_Chenghuang_Temple_20190515.jpg
+    sha256: cb107bdf03007128b1b8effc0ae4d51998200bec0a4520e49c07c2d98e0b885a
+    commons_categories:
+    - Taiwan Sheng Chenghuang Temple
+    - Photographs by Adam Jones
+    - Flickr images reviewed by FlickreviewR 2
+    - 2019 photographs of Taipei
+    - Guanyin wearing headscarf
+    - Statues of Guanyin in Taipei
+    - Interiors of temples in Taipei
+    original_dimensions:
+    - 3629
+    - 2540
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Thousand-armed_Guanyin,_Shishuang_Temple,_20_September_2020.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/d8/Statue_of_Thousand-armed_Guanyin%2C_Shishuang_Temple%2C_20_September_2020.jpg
+    thumb: thumbs/guanyin/02.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: Huangdan2060
+    attribution: 《Statue of Thousand-armed Guanyin, Shishuang Temple, 20 September 2020.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Statue_of_Thousand-armed_Guanyin,_Shishuang_Temple,_20_September_2020.jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南石霜寺千手观音殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 中央立像
+    - 多臂成扇形
+    - 圆形金色背光
+    - 殿内题额
+    use: main
+    quality: 500×333 像素。画面细节见备注。
+    notes: 掌眼在这张缩图中太小。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Thousand-armed_Guanyin,_Shishuang_Temple,_20_September_2020.jpg
+    sha256: 6674f4ea564324ccc1ec0aea9d9115ba5528ba53add794aa1750c2ebd87d5f10
+    commons_categories:
+    - Self-published work
+    - Guanyin Hall, Shishuang Temple
+    original_dimensions:
+    - 5760
+    - 3840
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Dazu_2007_711.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/a0/Dazu_2007_711.jpg
+    thumb: thumbs/guanyin/03.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: G41rn8
+    attribution: 《Dazu 2007 711.jpg》，G41rn8。https://commons.wikimedia.org/wiki/File:Dazu_2007_711.jpg。CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 重庆大足宝顶山石刻
+    style_era: 大足宝顶山崖壁石刻，修复前
+    visible_features:
+    - 双掌前合
+    - 背后密布手臂
+    - 重叠放射结构
+    use: history
+    quality: 500×611 像素。画面细节见备注。
+    notes: 2007 年拍摄。图像为修复前记录，掌眼细节需专拍。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Dazu_2007_711.jpg
+    - grade: A
+      label: 重庆市大足区政府，宝顶山千手观音
+      url: https://www.dazu.gov.cn/zwxx_175/qxdt/202203/t20220304_10464196.html
+    - grade: A
+      label: 重庆市民政局，宝顶山简介
+      url: https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202412/t20241202_13847754.html
+    sha256: c6849470dca50dab6da9ea47c119a48858b8f066e7ca26305c9417788f93eaea
+    commons_categories:
+    - Self-published work
+    - Dazu scene 8, Avalokiteshvara
+    original_dimensions:
+    - 1941
+    - 2373
+  - page_url: https://commons.wikimedia.org/wiki/File:Thousand-Armed_Thousand-Eyed_Guanyin,_Tongxi_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/3/36/Thousand-Armed_Thousand-Eyed_Guanyin%2C_Tongxi_Temple.jpg
+    thumb: thumbs/guanyin/04.jpg
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0
+    author: Huangdan2060
+    attribution: 《Thousand-Armed Thousand-Eyed Guanyin, Tongxi Temple.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Thousand-Armed_Thousand-Eyed_Guanyin,_Tongxi_Temple.jpg。CC
+      BY 4.0（https://creativecommons.org/licenses/by/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南长沙桐溪寺
+    style_era: 寺院供奉造像
+    visible_features:
+    - 莲座
+    - 胸前合掌
+    - 多臂轮廓
+    - 冠上层叠人物
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 反光明显，掌眼难辨。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Thousand-Armed_Thousand-Eyed_Guanyin,_Tongxi_Temple.jpg
+    sha256: 89f5a6153735e5f63cb610bcd16a613bcbcc49c7791fb1e4145d525a20cf147f
+    commons_categories:
+    - Tongxi Temple
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Sculptures of Thousand-Armed Avalokiteśvara in China
+    original_dimensions:
+    - 3456
+    - 4608
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  gaps: 已有多臂造型。补清晰到能看清掌上眼纹的近摄，优先修复后的宝顶山或另一处有题签的殿内图。
+wenshu:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Manjusri,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/4/4e/Manjusri%2C_Mahavira_Hall%2C_Da%27an_Temple_%28Changsha%29.jpg
+    thumb: thumbs/wenshu/01.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: Huangdan2060
+    attribution: 《Manjusri, Mahavira Hall, Da'an Temple (Changsha).jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Manjusri,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南长沙大安寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 金身坐菩萨
+    - 青色狮形坐骑
+    - 冠饰
+    - 莲座
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 同寺另有普贤白象，可并列显示。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Manjusri,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    - grade: A
+      label: 克利夫兰艺术博物馆骑狮文殊馆藏作图像对比
+      url: https://www.clevelandart.org/art/1974.90
+    sha256: bd721353c99947fc962b6930f44c2a408109510889b3e25e73b849172b80b1c0
+    commons_categories:
+    - China photographs taken on 2021-11-02
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Statues of Manjusri in China
+    - Mahavira Hall, Da'an Temple (Changsha)
+    - Mañjuśrī riding a lion
+    original_dimensions:
+    - 2736
+    - 3648
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%A4%A9%E7%A6%85%E9%99%A2_%E6%96%87%E6%AE%8A%E8%8F%A9%E8%90%A8.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/2/2c/%E4%B9%9D%E5%A4%A9%E7%A6%85%E9%99%A2_%E6%96%87%E6%AE%8A%E8%8F%A9%E8%90%A8.jpg
+    thumb: thumbs/wenshu/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Thyj
+    attribution: 《九天禅院 文殊菩萨.jpg》，Thyj。https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%A4%A9%E7%A6%85%E9%99%A2_%E6%96%87%E6%AE%8A%E8%8F%A9%E8%90%A8.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 广东汕头天坛花园九天禅院
+    style_era: 寺院供奉造像
+    visible_features:
+    - 青色狮形坐骑
+    - 高背光
+    - 金身菩萨
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 持物细节偏小。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%A4%A9%E7%A6%85%E9%99%A2_%E6%96%87%E6%AE%8A%E8%8F%A9%E8%90%A8.jpg
+    - grade: A
+      label: 克利夫兰艺术博物馆骑狮文殊馆藏作图像对比
+      url: https://www.clevelandart.org/art/1974.90
+    sha256: 8e8244d08527db99fd0baa05167381c02949b7ddd3b6b38416e8dde80c4cd105
+    commons_categories:
+    - Tiantan Garden, Shantou
+    - Self-published work
+    - Images with extracted images
+    - Statues of Manjusri in China
+    - Photos by Thyj
+    - Mañjuśrī riding a lion
+    original_dimensions:
+    - 2448
+    - 3264
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+puxian:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Samantabhadra,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/e/ee/Samantabhadra%2C_Mahavira_Hall%2C_Da%27an_Temple_%28Changsha%29.jpg
+    thumb: thumbs/puxian/01.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: Huangdan2060
+    attribution: 《Samantabhadra, Mahavira Hall, Da'an Temple (Changsha).jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Samantabhadra,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南长沙大安寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 白象
+    - 象鼻卷曲
+    - 金身菩萨
+    - 手持枝状物
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 可与同殿文殊狮座对照。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Samantabhadra,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    - grade: A
+      label: 大都会艺术博物馆释迦与胁侍菩萨馆藏作图像对比
+      url: https://www.metmuseum.org/art/collection/search/653244
+    sha256: ad5431637a245ff876b627883626569cd9db0b809ebc3f3e18ce8d13d4e26af8
+    commons_categories:
+    - China photographs taken on 2021-11-02
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Statues of Samantabhadra in China
+    - Samantabhadra riding an elephant
+    - Mahavira Hall, Da'an Temple (Changsha)
+    original_dimensions:
+    - 2736
+    - 3648
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Samantabhadra_in_Tongxi_Temple_of_Changsha.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/06/Statue_of_Samantabhadra_in_Tongxi_Temple_of_Changsha.jpg
+    thumb: thumbs/puxian/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Huangdan2060
+    attribution: 《Statue of Samantabhadra in Tongxi Temple of Changsha.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Statue_of_Samantabhadra_in_Tongxi_Temple_of_Changsha.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南长沙桐溪寺
+    style_era: 寺院供奉造像
+    visible_features:
+    - 象鼻
+    - 象牙轮廓
+    - 冠饰
+    - 火焰背光
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 相邻造像被画框截入。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Samantabhadra_in_Tongxi_Temple_of_Changsha.jpg
+    - grade: A
+      label: 大都会艺术博物馆释迦与胁侍菩萨馆藏作图像对比
+      url: https://www.metmuseum.org/art/collection/search/653244
+    sha256: cf1ba748cc9077483a5a49533a7d5f2e11600dcd76f5c8dc3a068ea737f9b4bf
+    commons_categories:
+    - CC-Zero
+    - Tongxi Temple
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Statues of Samantabhadra in China
+    original_dimensions:
+    - 3456
+    - 4608
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+dizang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Ksitigarbha_(%E5%9C%B0%E8%97%8F;_Dizang)_in_the_Bell_Tower_(%E9%90%98%E6%A8%93_or_%E9%92%9F%E6%A5%BC)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/1/10/Statue_of_Ksitigarbha_%28%E5%9C%B0%E8%97%8F%3B_Dizang%29_in_the_Bell_Tower_%28%E9%90%98%E6%A8%93_or_%E9%92%9F%E6%A5%BC%29_of_Qita_Temple_%28%E4%B8%83%E5%A1%94%E5%AF%BA%29_in_Yingzhou%2C_Ningbo%2C_China.jpg
+    thumb: thumbs/dizang/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Nyarlathotep1001
+    attribution: 《Statue of Ksitigarbha (地藏; Dizang) in the Bell Tower (鐘樓 or 钟楼) of Qita Temple (七塔寺) in Yingzhou,
+      Ningbo, China.jpg》，Nyarlathotep1001。https://commons.wikimedia.org/wiki/File:Statue_of_Ksitigarbha_(%E5%9C%B0%E8%97%8F;_Dizang)_in_the_Bell_Tower_(%E9%90%98%E6%A8%93_or_%E9%92%9F%E6%A5%BC)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 浙江宁波七塔寺钟楼
+    style_era: 寺院供奉造像
+    visible_features:
+    - 剃发僧相
+    - 长锡杖
+    - 持圆形物
+    - 金色立像
+    use: main
+    quality: 500×642 像素。画面细节见备注。
+    notes: 文件名和说明指向钟楼；另可找地藏殿组合照。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Ksitigarbha_(%E5%9C%B0%E8%97%8F;_Dizang)_in_the_Bell_Tower_(%E9%90%98%E6%A8%93_or_%E9%92%9F%E6%A5%BC)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg
+    sha256: a4e4b3900fb7f4d0762f726a37bf07f26d8816d2a0a2da68c444bc1e3f9c49d3
+    commons_categories:
+    - Statues of Ksitigarbha in China
+    - Dizang
+    - Statues of bodhisattvas in China
+    - Interiors of Buddhist temples in China
+    - Buddhist shrines in China
+    - Chán Buddhism
+    - Qita Temple, Ningbo
+    original_dimensions:
+    - 3023
+    - 3879
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%A6%99%E5%B3%B0%E5%B1%B1%E5%A8%98%E5%A8%98%E5%BA%99%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8.JPG
+    file_url: https://upload.wikimedia.org/wikipedia/commons/e/ee/%E5%A6%99%E5%B3%B0%E5%B1%B1%E5%A8%98%E5%A8%98%E5%BA%99%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8.JPG
+    thumb: thumbs/dizang/02.jpg
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Shizhao
+    attribution: 《妙峰山娘娘庙地藏菩萨.JPG》，Shizhao。https://commons.wikimedia.org/wiki/File:%E5%A6%99%E5%B3%B0%E5%B1%B1%E5%A8%98%E5%A8%98%E5%BA%99%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8.JPG。CC
+      BY-SA 3.0（https://creativecommons.org/licenses/by-sa/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 北京妙峰山娘娘庙
+    style_era: 寺观供奉造像
+    visible_features:
+    - 冠饰
+    - 袈裟
+    - 莲座
+    - 地藏名牌
+    use: detail
+    quality: 500×745 像素。画面细节见备注。
+    notes: 可比较戴冠地藏，颜色较饱和。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%A6%99%E5%B3%B0%E5%B1%B1%E5%A8%98%E5%A8%98%E5%BA%99%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8.JPG
+    sha256: f79985ed129bc34cf8960c0c7371593afc58aa2e54c35e64de0232b6de5855ce
+    commons_categories:
+    - Miaofengshan
+    - Statues of Ksitigarbha in China
+    - Kṣitigarbha with crown
+    original_dimensions:
+    - 1779
+    - 2651
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+dashizhi:
+  candidates:
+  - page_url: https://www.metmuseum.org/art/collection/search/64967
+    file_url: https://images.metmuseum.org/CRDImages/as/original/DP164042.jpg
+    thumb: thumbs/dashizhi/01.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Bodhisattva Mahasthamaprapta (Dashizhi)》，13th century，The Metropolitan Museum of Art，1978.543。Gift
+      of Clara Mertens, in memory of her husband, André Mertens, 1978。https://www.metmuseum.org/art/collection/search/64967。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: met
+    depicts_verified: true
+    location_or_object: 大都会艺术博物馆《大势至菩萨》，藏品号 1978.543
+    style_era: 金代木雕
+    visible_features:
+    - 宝冠
+    - 珠饰
+    - 层叠披帛
+    - 莲座立像
+    use: history
+    quality: 468×624 像素。画面细节见备注。
+    notes: 孤立的冠饰形状不足以断定身份，馆方定名为依据。
+    confidence: high
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://www.metmuseum.org/art/collection/search/64967
+    - grade: A
+      label: 克利夫兰艺术博物馆三尊合图作参照
+      url: https://www.clevelandart.org/art/1961.135
+    - grade: A
+      label: CBETA《观无量寿佛经》
+      url: https://cbetaonline.dila.edu.tw/zh/T0365
+    sha256: 0225b4f7cc5d427e80b6a0d141656f5ff9e6c00724959f9dac4db749df177912
+    object_creator: 作者未载
+  - page_url: https://clevelandart.org/art/1961.135
+    file_url: https://openaccess-cdn.clevelandart.org/1961.135/1961.135_print.jpg
+    thumb: thumbs/dashizhi/02.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Cleveland Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Amitābha Triad》，possibly 1400s，The Cleveland Museum of Art，1961.135。Gift of Mr. and Mrs.
+      Warren H. Corning, Mr. and Mrs. Herbert F. Leisy, Mr. and Mrs. Oscar J. Lange, and Leon Fletcher Jr.。https://clevelandart.org/art/1961.135。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: cleveland
+    depicts_verified: true
+    location_or_object: 克利夫兰艺术博物馆《阿弥陀三尊》，藏品号 1961.135
+    style_era: 明代绢画（馆方现行定名）
+    visible_features:
+    - 主尊两侧各一菩萨
+    - 其中一位携花瓶
+    - 三身光环
+    use: history
+    quality: 509×893 像素。画面细节见备注。
+    notes: 画中辨认看冠中小佛与另外一位手持花瓶，避免固定为各寺殿同一排位。
+    confidence: high
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://clevelandart.org/art/1961.135
+    - grade: A
+      label: CBETA《观无量寿佛经》
+      url: https://cbetaonline.dila.edu.tw/zh/T0365
+    sha256: 77aa612b56dd748ef405270a2f995aebf021b3f4a9639801b2c7d84e2bd9124d
+    object_creator: 作者未载
+    disputes:
+    - source: 克利夫兰艺术博物馆曾用定名
+      url: https://clevelandart.org/art/1961.135
+      position: 馆方记载曾归朝鲜王朝早期。
+    - source: 克利夫兰艺术博物馆现行定名
+      url: https://clevelandart.org/art/1961.135
+      position: 按服饰、线条等特征改列中国明代。
+  - page_url: https://commons.wikimedia.org/wiki/File:Head_of_the_Bodhisattva_Mahasthamaprapta_(Dashizhi),_Hebei_province,_Fengfeng,_southern_Xiangtangshan_Cave_Temples,_Caves_4-6,_Northern_Qi_dynasty,_550-577_AD,_limestone_with_pigment-_Freer_Gallery_of_Art_-_DSC05719.JPG
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/d2/Head_of_the_Bodhisattva_Mahasthamaprapta_%28Dashizhi%29%2C_Hebei_province%2C_Fengfeng%2C_southern_Xiangtangshan_Cave_Temples%2C_Caves_4-6%2C_Northern_Qi_dynasty%2C_550-577_AD%2C_limestone_with_pigment-_Freer_Gallery_of_Art_-_DSC05719.JPG
+    thumb: thumbs/dashizhi/03.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Daderot
+    attribution: 《Head of the Bodhisattva Mahasthamaprapta (Dashizhi), Hebei province, Fengfeng, southern Xiangtangshan
+      Cave Temples, Caves 4-6, Northern Qi dynasty, 550-577 AD, limestone with pigment- Freer Gallery of Art - DSC05719.JPG》，Daderot。https://commons.wikimedia.org/wiki/File:Head_of_the_Bodhisattva_Mahasthamaprapta_(Dashizhi),_Hebei_province,_Fengfeng,_southern_Xiangtangshan_Cave_Temples,_Caves_4-6,_Northern_Qi_dynasty,_550-577_AD,_limestone_with_pigment-_Freer_Gallery_of_Art_-_DSC05719.JPG。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 史密森尼弗利尔美术馆，响堂山大势至头像
+    style_era: 北齐石雕
+    visible_features:
+    - 多圆饰宝冠
+    - 残存颜料
+    - 闭目头像
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 采用 Commons 摄影许可；馆方单件档用来核对身份。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Head_of_the_Bodhisattva_Mahasthamaprapta_(Dashizhi),_Hebei_province,_Fengfeng,_southern_Xiangtangshan_Cave_Temples,_Caves_4-6,_Northern_Qi_dynasty,_550-577_AD,_limestone_with_pigment-_Freer_Gallery_of_Art_-_DSC05719.JPG
+    - grade: A
+      label: 史密森尼国立亚洲艺术博物馆单品目录
+      url: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1916.346a-b/
+    sha256: 13d2d371bf2f960679a3e6e66e78f4abe60a0194573eb2d0db7677484920c99b
+    commons_categories:
+    - Taken with Sony DSC-H55
+    - CC-Zero
+    - Self-published work
+    - Files uploaded by Daderot
+    - Buddhist sculptures from China in the Freer Gallery
+    - Statues of the Northern Qi Dynasty
+    - Buddhist sculptures of the Northern Qi Dynasty
+    - Statue Fragments From Xiangtangshan Caves
+    - Bodhisattva heads
+    - Xiangtangshan Southern Grottoes
+    - Statues of Mahāsthāmaprāpta
+    original_dimensions:
+    - 3240
+    - 4320
+  gaps: 现有三张均为馆藏或历史作品。补台湾或大陆寺院净土供组全景和大势至正面，拍清冠、手中持物或题牌。
+xukongzang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/f/fa/Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020.jpg
+    thumb: thumbs/xukongzang/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Ismoon ( talk ) 19:12, 5 December 2018 (UTC)
+    attribution: 《Bodhisattva Akashagarbha. Five Dynasties. Mural. Guimet Museum MA 5020.jpg》，Ismoon ( talk ) 19:12,
+      5 December 2018 (UTC)。https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 法国吉美国立亚洲艺术博物馆，河南北部寺院壁画残片 MA 5020
+    style_era: 五代彩绘泥壁画，法国文化部编目纪年 952 年
+    visible_features:
+    - 高冠
+    - 圆形头光
+    - 披帛
+    - 结跏趺坐
+    use: history
+    quality: 250×278 像素。低像素预览，以整体轮廓为主。
+    notes: 外罩反光和小尺寸限制持物细节。采用 Commons 摄影者授权。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020.jpg
+    - grade: A
+      label: 法国文化部 Joconde，吉美 MA 5020
+      url: https://pop.culture.gouv.fr/notice/joconde/50060000962
+    sha256: 6c69a18b8433b84f96a280d4a423e77963a96d9dafe5808e916a06b94173dfed
+    commons_categories:
+    - Tang dynasty-Five Dynasties period in the Musée Guimet
+    - Chinese paintings in the Musée Guimet
+    - Paintings of the Five Dynasties and Ten Kingdoms
+    - Buddhist art of the Five Dynasties and Ten Kingdoms period
+    original_dimensions:
+    - 1061
+    - 1181
+  - page_url: https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/f/f3/Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg
+    thumb: thumbs/xukongzang/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Ismoon
+    attribution: 《Bodhisattva Akashagarbha. Five Dynasties. Mural. Guimet Museum MA 5020 detail.jpg》，Ismoon。https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 法国吉美国立亚洲艺术博物馆，河南北部寺院壁画残片 MA 5020
+    style_era: 五代彩绘泥壁画，法国文化部编目纪年 952 年
+    visible_features:
+    - 高冠
+    - 成串珠饰
+    - 残存勾线与颜料
+    use: detail
+    quality: 500×749 像素。画面细节见备注。
+    notes: 与全幅为同一件作品。采用 Commons 摄影者授权，参考法国文化部藏品档定名。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg
+    - grade: A
+      label: 法国文化部 Joconde，吉美 MA 5020
+      url: https://pop.culture.gouv.fr/notice/joconde/50060000962
+    sha256: 8773fd9f054a36d95f625aa9b505ff771066f71bc88de604ae2183992dcbe243
+    commons_categories:
+    - GFDL
+    - License migration redundant
+    - CC-BY-SA-4.0,3.0,2.5,2.0,1.0
+    - Self-published work
+    - Chinese paintings in the Musée Guimet
+    - Paintings of the Five Dynasties and Ten Kingdoms
+    - Tang dynasty-Five Dynasties period in the Musée Guimet
+    - Buddhist art of the Five Dynasties and Ten Kingdoms period
+    original_dimensions:
+    - 788
+    - 1181
+  gaps: 两张已核图为同一河南壁画的全幅与局部。还缺独立的立体造像和现供奉寺院照片。云南省博物馆立像线索的文件标题与坐像说明互相矛盾。
+weituo:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Skanda_(%E9%9F%8B%E9%A6%B1_or_%E9%9F%A6%E9%A9%AE;_Wei_Tuo)_in_the_Hall_of_The_Four_Heavenly_Kings_(%E5%A4%A9%E7%8E%8B%E6%AE%BF)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/f/fc/Statue_of_Skanda_%28%E9%9F%8B%E9%A6%B1_or_%E9%9F%A6%E9%A9%AE%3B_Wei_Tuo%29_in_the_Hall_of_The_Four_Heavenly_Kings_%28%E5%A4%A9%E7%8E%8B%E6%AE%BF%29_of_Qita_Temple_%28%E4%B8%83%E5%A1%94%E5%AF%BA%29_in_Yingzhou%2C_Ningbo%2C_China.jpg
+    thumb: thumbs/weituo/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Nyarlathotep1001
+    attribution: 《Statue of Skanda (韋馱 or 韦驮; Wei Tuo) in the Hall of The Four Heavenly Kings (天王殿) of Qita Temple
+      (七塔寺) in Yingzhou, Ningbo, China.jpg》，Nyarlathotep1001。https://commons.wikimedia.org/wiki/File:Statue_of_Skanda_(%E9%9F%8B%E9%A6%B1_or_%E9%9F%A6%E9%A9%AE;_Wei_Tuo)_in_the_Hall_of_The_Four_Heavenly_Kings_(%E5%A4%A9%E7%8E%8B%E6%AE%BF)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 浙江宁波七塔寺天王殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 披甲立像
+    - 胸前两手相合
+    - 盔冠
+    - 双龙龛柱
+    use: main
+    quality: 500×641 像素。画面细节见备注。
+    notes: 玻璃反光。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Skanda_(%E9%9F%8B%E9%A6%B1_or_%E9%9F%A6%E9%A9%AE;_Wei_Tuo)_in_the_Hall_of_The_Four_Heavenly_Kings_(%E5%A4%A9%E7%8E%8B%E6%AE%BF)_of_Qita_Temple_(%E4%B8%83%E5%A1%94%E5%AF%BA)_in_Yingzhou,_Ningbo,_China.jpg
+    sha256: a4f206e4912ecb4381521ad46984eae6b4ada9e05c656b876db64765e45ca8b4
+    commons_categories:
+    - Buddhist statues in China
+    - Murugan
+    - Tiantai
+    - Chán Buddhism
+    - Dharmapala
+    - Pure Land Buddhism
+    - Skanda (Buddhism)
+    - Qita Temple, Ningbo
+    - Self-published work
+    - Zen Buddhist art
+    - Four Heavenly Kings in art
+    - Devas
+    - Media needing category review as of 16 April 2026
+    original_dimensions:
+    - 3023
+    - 3875
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(9)%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/d7/%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_%289%29%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    thumb: thumbs/weituo/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 舟集 Toadboat
+    attribution: 《大池西林寺 (9)韋馱尊者.jpg》，舟集 Toadboat。https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(9)%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾澎湖大池西林寺
+    style_era: 寺院供奉造像
+    visible_features:
+    - 甲胄
+    - 长兵器
+    - 飘带
+    - 韦驮尊者名牌
+    use: detail
+    quality: 500×375 像素。画面细节见备注。
+    notes: 供桌正面清楚。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(9)%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    sha256: bdce7aebee1c471d9a97c4410058e92c5dff9d7bfe721b526da508f046323f55
+    commons_categories:
+    - Da Chi Xi Lin Temple
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Photos by 紀橋
+    - Statues of Skanda in Taiwan
+    - Religious statues in Penghu
+    original_dimensions:
+    - 3264
+    - 2448
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+qielan:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Guan_Yu,_Baoning_Temple_20220225.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/3/37/Statue_of_Guan_Yu%2C_Baoning_Temple_20220225.jpg
+    thumb: thumbs/qielan/01.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: Huangdan2060
+    attribution: 《Statue of Guan Yu, Baoning Temple 20220225.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Statue_of_Guan_Yu,_Baoning_Temple_20220225.jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南长沙宝宁寺伽蓝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 长须
+    - 披甲坐姿
+    - 手近长须
+    - 供案
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 文件名给关羽，殿归属需结合该组文件和说明。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Guan_Yu,_Baoning_Temple_20220225.jpg
+    sha256: cb80a6cc9165b5cdef6e401cde2ebb59f579e963b046ba09900c79d44d6a4d5c
+    commons_categories:
+    - China photographs taken on 2022-02-25
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Sangharama Palace Hall, Baoning Temple (Changsha)
+    original_dimensions:
+    - 3456
+    - 4608
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(10)%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/0a/%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_%2810%29%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg
+    thumb: thumbs/qielan/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 舟集 Boattoad
+    attribution: 《大池西林寺 (10)伽藍護法.jpg》，舟集 Boattoad。https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(10)%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾澎湖大池西林寺
+    style_era: 寺院供奉造像
+    visible_features:
+    - 红色面部
+    - 长须
+    - 披甲
+    - 伽蓝护法名牌
+    use: detail
+    quality: 330×247 像素。低像素预览，以整体轮廓为主。
+    notes: 角色由寺中名牌确定，可与该寺韦驮对照。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(10)%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg
+    sha256: bfe2184d298d8613ec8e81144d67fe5563c988fe3694c4a2ef768d5c87f9804a
+    commons_categories:
+    - Da Chi Xi Lin Temple
+    - Standing statues of Guan Yu in Taiwan
+    - Statues of Guan Yu in Penghu
+    - Interiors of temples in Penghu
+    original_dimensions:
+    - 3264
+    - 2448
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+sidatianwang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:The_eastern_Dh%E1%B9%9Btar%C4%81%E1%B9%A3%E1%B9%ADra,_Lingsheng_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/b/b4/The_eastern_Dh%E1%B9%9Btar%C4%81%E1%B9%A3%E1%B9%ADra%2C_Lingsheng_Temple.jpg
+    thumb: thumbs/sidatianwang/01.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Huangdan2060
+    attribution: 《The eastern Dhṛtarāṣṭra, Lingsheng Temple.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:The_eastern_Dh%E1%B9%9Btar%C4%81%E1%B9%A3%E1%B9%ADra,_Lingsheng_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南灵圣寺天王殿，文件标东方持国天王
+    style_era: 寺院供奉造像
+    visible_features:
+    - 琵琶状弦乐器
+    - 披甲
+    - 彩带
+    - 足下小像
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 仅此殿单尊，位置与方向应由现场资料核实。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:The_eastern_Dh%E1%B9%9Btar%C4%81%E1%B9%A3%E1%B9%ADra,_Lingsheng_Temple.jpg
+    - grade: A
+      label: 北京市文物局天王图像对照
+      url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+    - grade: A
+      label: 中国人民大学佛教与宗教学理论研究所，汉传寺院仪规背景
+      url: https://isbrt.ruc.edu.cn/xszl/rucfojiaoallcmsZiyuan238.htm
+    sha256: 04d44d406667321c72b1456959ac17eb6e22a8b57d05fbffb115a37e3dc8ace5
+    commons_categories:
+    - Four Heavenly Kings Hall, Lingsheng Temple
+    - Statues of Dhrtarashtra
+    - Buddhist statues in Changsha
+    original_dimensions:
+    - 2976
+    - 3968
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:The_northern_Vai%C5%9Brava%E1%B9%87a,_Lingsheng_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/a0/The_northern_Vai%C5%9Brava%E1%B9%87a%2C_Lingsheng_Temple.jpg
+    thumb: thumbs/sidatianwang/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Huangdan2060
+    attribution: 《The northern Vaiśravaṇa, Lingsheng Temple.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:The_northern_Vai%C5%9Brava%E1%B9%87a,_Lingsheng_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南灵圣寺天王殿，文件标北方多闻天王
+    style_era: 寺院供奉造像
+    visible_features:
+    - 红冠
+    - 披甲
+    - 斜抱绿色收拢伞形物
+    - 白色小兽
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 持物在角度下看不清，需对照同殿题牌。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:The_northern_Vai%C5%9Brava%E1%B9%87a,_Lingsheng_Temple.jpg
+    - grade: A
+      label: 北京市文物局天王图像对照
+      url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+    - grade: A
+      label: 中国人民大学佛教与宗教学理论研究所，汉传寺院仪规背景
+      url: https://isbrt.ruc.edu.cn/xszl/rucfojiaoallcmsZiyuan238.htm
+    sha256: 0d99a22a21c7f755c6f3bb25656ca85f67eb465a25bea1e8f0fab90a18a0df2d
+    commons_categories:
+    - Four Heavenly Kings Hall, Lingsheng Temple
+    - Buddhist statues in Changsha
+    - Statues of Vaisravana
+    - Vaiśravaṇa in China
+    original_dimensions:
+    - 2976
+    - 3968
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:The_southern_Vir%C5%AB%E1%B8%8Dhaka,_Lingsheng_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/95/The_southern_Vir%C5%AB%E1%B8%8Dhaka%2C_Lingsheng_Temple.jpg
+    thumb: thumbs/sidatianwang/03.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Huangdan2060
+    attribution: 《The southern Virūḍhaka, Lingsheng Temple.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:The_southern_Vir%C5%AB%E1%B8%8Dhaka,_Lingsheng_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南灵圣寺天王殿，文件标南方增长天王
+    style_era: 寺院供奉造像
+    visible_features:
+    - 披甲
+    - 斜持长剑形物
+    - 旁有题牌
+    - 彩色飘带
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 小预览里题牌文字难辨，保留原页指定名称。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:The_southern_Vir%C5%AB%E1%B8%8Dhaka,_Lingsheng_Temple.jpg
+    - grade: A
+      label: 北京市文物局天王图像对照
+      url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+    - grade: A
+      label: 中国人民大学佛教与宗教学理论研究所，汉传寺院仪规背景
+      url: https://isbrt.ruc.edu.cn/xszl/rucfojiaoallcmsZiyuan238.htm
+    sha256: b0d851c0c30e499e007197ecec69c21c703523f824d54b104eeed2b01f975b1c
+    commons_categories:
+    - Four Heavenly Kings Hall, Lingsheng Temple
+    - Statues of Virudhaka
+    - Buddhist statues in Changsha
+    original_dimensions:
+    - 2976
+    - 3968
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:The_western_Vir%C5%ABp%C4%81k%E1%B9%A3a,_Lingsheng_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/b/b3/The_western_Vir%C5%ABp%C4%81k%E1%B9%A3a%2C_Lingsheng_Temple.jpg
+    thumb: thumbs/sidatianwang/04.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Huangdan2060
+    attribution: 《The western Virūpākṣa, Lingsheng Temple.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:The_western_Vir%C5%ABp%C4%81k%E1%B9%A3a,_Lingsheng_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南灵圣寺天王殿，文件标西方广目天王
+    style_era: 寺院供奉造像
+    visible_features:
+    - 长须
+    - 冠甲
+    - 手边曲形物
+    - 彩带
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 曲形物细节和本组位置仍需现场明牌。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:The_western_Vir%C5%ABp%C4%81k%E1%B9%A3a,_Lingsheng_Temple.jpg
+    - grade: A
+      label: 北京市文物局天王图像对照
+      url: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731325/index.html
+    - grade: A
+      label: 中国人民大学佛教与宗教学理论研究所，汉传寺院仪规背景
+      url: https://isbrt.ruc.edu.cn/xszl/rucfojiaoallcmsZiyuan238.htm
+    sha256: f22313209729f72d480a40db7933854d375d21e7f9f128028c3136361f5592c6
+    commons_categories:
+    - Four Heavenly Kings Hall, Lingsheng Temple
+    - Buddhist statues in Changsha
+    - Statues of Virupaksa
+    original_dimensions:
+    - 2976
+    - 3968
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 已有同一殿的四座单尊。补一张同殿或另一寺院能看齐配置的全景，顺手拍殿内题牌。
+budongmingwang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Xian_2006_4-30.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/0a/Xian_2006_4-30.jpg
+    thumb: thumbs/budongmingwang/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: G41rn8
+    attribution: 《Xian 2006 4-30.jpg》，G41rn8。https://commons.wikimedia.org/wiki/File:Xian_2006_4-30.jpg。CC BY-SA
+      4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 西安碑林博物馆，唐不动明王石像
+    style_era: 唐代石刻造像
+    visible_features:
+    - 忿怒表情
+    - 一把宽直剑
+    - 盘坐
+    - 顶束发
+    use: history
+    quality: 500×667 像素。画面细节见备注。
+    notes: 中国唐代密教语境，另需当代汉传寺院供奉实拍。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Xian_2006_4-30.jpg
+    - grade: A
+      label: 故宫博物院院刊《唐长安城大安国寺遗址出土密教造像再研究》
+      url: https://www.dpm.org.cn/journal/250389.html
+    - grade: A
+      label: 西安碑林博物馆石刻展馆资料
+      url: https://www.beilin-museum.com/INDEX.PHP?a=index&c=Lists&m=home&tid=68
+    sha256: 43b3112e56549ed6176ecf7d996b51fab9566eb4d48cab1c46351c3e83dd2cc9
+    commons_categories:
+    - Buddhist sculptures from China
+    - Self-published work
+    - Buddhist sculptures in the Stone Sculpture Exhibition Hall (Stele Forest)
+    - Sculptures of Acala
+    original_dimensions:
+    - 1944
+    - 2592
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:Tang_Acala_Vidyaraja_(14372153865).jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/df/Tang_Acala_Vidyaraja_%2814372153865%29.jpg
+    thumb: thumbs/budongmingwang/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Gary Todd from Xinzheng, China
+    attribution: 《Tang Acala Vidyaraja (14372153865).jpg》，Gary Todd from Xinzheng, China。https://commons.wikimedia.org/wiki/File:Tang_Acala_Vidyaraja_(14372153865).jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 西安碑林博物馆，唐不动明王残像
+    style_era: 唐代石刻造像
+    visible_features:
+    - 紧皱眉眼
+    - 发髻
+    - 盘坐
+    - 残损双臂
+    use: history
+    quality: 500×750 像素。画面细节见备注。
+    notes: 持物残缺，适合与该馆有剑像对照。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Tang_Acala_Vidyaraja_(14372153865).jpg
+    - grade: A
+      label: 故宫博物院院刊《唐长安城大安国寺遗址出土密教造像再研究》
+      url: https://www.dpm.org.cn/journal/250389.html
+    - grade: A
+      label: 西安碑林博物馆石刻展馆资料
+      url: https://www.beilin-museum.com/INDEX.PHP?a=index&c=Lists&m=home&tid=68
+    sha256: 643be0877d18befe7eed944d86657d0effd40540e1dad60c8f6196053ead97a7
+    commons_categories:
+    - CC-Zero
+    - Files with coordinates missing SDC location of creation
+    - Buddhist sculptures in the Stone Sculpture Exhibition Hall (Stele Forest)
+    - Flickr images reviewed by FlickreviewR 2
+    - Buddhist sculptures of the Tang Dynasty
+    - Marble Buddhist sculptures of the Tang Dynasty
+    - Sculptures of Acala
+    - Buddhist sculptures of the Tang Dynasty in the Stone Sculpture Exhibition Hall (Stele Forest)
+    original_dimensions:
+    - 3456
+    - 5184
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 只有中国唐代石像题材，缺今天汉传寺院里实际供奉的不动明王现场图。
+luohan:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/a1/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    thumb: thumbs/luohan/01.jpg
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0
+    author: Huangdan2060
+    attribution: 《Statue of Eighteen Arhats, Mahavira Hall, Longshan Temple in Zhuzhou 20250323A.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323A.jpg。CC
+      BY 4.0（https://creativecommons.org/licenses/by/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 金身罗汉列像
+    - 高低错落
+    - 多种姿势
+    - 成组贴壁供奉
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 只见一侧。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    sha256: f874d4f52723a17cf507c400f97ffb64debb5f1c18d8047eaf2fad5e480d42ef
+    commons_categories:
+    - Self-published work
+    - Mahavira Hall, Longshan Temple (Zhuzhou)
+    original_dimensions:
+    - 4096
+    - 3072
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/f/ff/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    thumb: thumbs/luohan/02.jpg
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0
+    author: Huangdan2060
+    attribution: 《Statue of Eighteen Arhats, Mahavira Hall, Longshan Temple in Zhuzhou 20250323B.jpg》，Huangdan2060。https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323B.jpg。CC
+      BY 4.0（https://creativecommons.org/licenses/by/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    style_era: 寺院供奉造像
+    visible_features:
+    - 成列罗汉
+    - 姿势各异
+    - 建筑柱列
+    - 与主坛相邻
+    use: detail
+    quality: 500×375 像素。画面细节见备注。
+    notes: 同殿另一组视图，仍需确认是否完整拍到两组。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    sha256: 25ac99b47dbdc0147297788c0186098dfebca3ea5a69deaa4550c16934be5829
+    commons_categories:
+    - Self-published work
+    - Mahavira Hall, Longshan Temple (Zhuzhou)
+    original_dimensions:
+    - 4096
+    - 3072
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E6%8E%A5%E9%9B%B2%E5%AF%BA%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2_The_Eighteen_Lohans_at_JieyunTemple_-_panoramio.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/ae/%E6%8E%A5%E9%9B%B2%E5%AF%BA%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2_The_Eighteen_Lohans_at_JieyunTemple_-_panoramio.jpg
+    thumb: thumbs/luohan/03.jpg
+    license: CC BY 3.0
+    license_url: https://creativecommons.org/licenses/by/3.0
+    author: lienyuan lee
+    attribution: 《接雲寺十八羅漢 The Eighteen Lohans at JieyunTemple - panoramio.jpg》，lienyuan lee。https://commons.wikimedia.org/wiki/File:%E6%8E%A5%E9%9B%B2%E5%AF%BA%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2_The_Eighteen_Lohans_at_JieyunTemple_-_panoramio.jpg。CC
+      BY 3.0（https://creativecommons.org/licenses/by/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾新北板桥接云寺
+    style_era: 寺观户外造像
+    visible_features:
+    - 灰石罗汉成组
+    - 站姿和坐姿不同
+    - 带题名座
+    use: detail
+    quality: 500×375 像素。画面细节见备注。
+    notes: 户外例，单图未逐一数到十八尊。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E6%8E%A5%E9%9B%B2%E5%AF%BA%E5%8D%81%E5%85%AB%E7%BE%85%E6%BC%A2_The_Eighteen_Lohans_at_JieyunTemple_-_panoramio.jpg
+    sha256: 36bb86cb7cf2b425b68328318aa50896e7b3e3982a881a7be1409b3104a0804a
+    commons_categories:
+    - Stone statues in New Taipei
+    - Jieyun Temple
+    - Panoramio files uploaded by Panoramio upload bot
+    - Taiwan photographs taken on 2011-12-18
+    - Panoramio images reviewed by trusted users
+    - Photos from Panoramio
+    - Files with coordinates missing SDC location of creation
+    - 2011 photographs of New Taipei
+    - Statues of people in New Taipei
+    - Photos from Panoramio ID 6452510
+    - Statues of 18 Arhats
+    original_dimensions:
+    - 2981
+    - 2236
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  gaps: 补能核对十八尊总数的成套画面或相对两列带题名实拍。
+jiaye-anan:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/0c/2015-09-27-104022_-_Kasyapa_und_Ananda_%28Song%2C_960-1279_n._Chr.%29.jpg
+    thumb: thumbs/jiaye-anan/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Zossolino
+    attribution: 《2015-09-27-104022 - Kasyapa und Ananda (Song, 960-1279 n. Chr.).jpg》，Zossolino。https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 上海博物馆展陈，北宋迦叶与阿难
+    style_era: 北宋石雕（上海博物馆展陈定年）
+    visible_features:
+    - 两尊并立
+    - 剃发僧相
+    - 僧衣
+    - 各立莲座
+    use: history
+    quality: 330×248 像素。低像素预览，以整体轮廓为主。
+    notes: 藏品号未查到。文件说明将左侧（观者视角）定为迦叶、右侧（观者视角）定为阿难。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg
+    - grade: A
+      label: 上海博物馆雕塑厅，北宋迦叶与阿难
+      url: https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004047
+    sha256: 1ddba57a8f9f51912d2e4bcbefaa2b828312f0787d03199bee8d8b08f0af4adb
+    commons_categories:
+    - Sculptures in the Shanghai Museum
+    original_dimensions:
+    - 4338
+    - 3262
+  - page_url: https://www.metmuseum.org/art/collection/search/61814
+    file_url: https://images.metmuseum.org/CRDImages/as/original/DP-38580-001.jpg
+    thumb: thumbs/jiaye-anan/02.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    attribution: 作者未载，《Buddha Maitreya with Ananda and Kasyapa》，dated 583，The Metropolitan Museum of Art，68.124。Anonymous
+      Gift, 1968。https://www.metmuseum.org/art/collection/search/61814。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: met
+    depicts_verified: true
+    location_or_object: 大都会艺术博物馆《弥勒佛与阿难、迦叶》，藏品号 68.124
+    style_era: 隋代纪年石雕
+    visible_features:
+    - 两侧小型僧装侍者
+    - 中央立佛
+    - 背光
+    use: history
+    quality: 469×625 像素。画面细节见备注。
+    notes: 馆方定名中央为弥勒，这张说明二弟子组合的历史例。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://www.metmuseum.org/art/collection/search/61814
+    - grade: A
+      label: 史密森尼国立亚洲艺术博物馆，另一件二弟子组合像
+      url: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_S2012.9.4518/
+    sha256: b6a23c439fff7b8b5cd04dd7ed0490ae4048f45dd92f64cb284f6f7ed4697410
+    object_creator: 作者未载
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 两张为历史馆藏。现供奉寺院应补一张同时拍清两弟子、中央佛像及题牌的现场照。
+yuanshi:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A%E9%80%A0%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/2/2e/%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A%E9%80%A0%E5%83%8F.jpg
+    thumb: thumbs/yuanshi/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 瑞丽江的河水
+    attribution: 《禄丰恐龙博物馆-明-1967年琅井保护性征集-元始天尊造像.jpg》，瑞丽江的河水。https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A%E9%80%A0%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 云南禄丰恐龙博物馆，琅井征集元始天尊造像
+    style_era: 明代雕塑（展品文件标注）
+    visible_features:
+    - 端坐
+    - 戴冠
+    - 长须
+    - 宽袍
+    - 手近胸前
+    use: history
+    quality: 500×876 像素。画面细节见备注。
+    notes: 公开藏品号未查到。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A%E9%80%A0%E5%83%8F.jpg
+    sha256: de96b09bdc81cdd351332e419d48ee5f31f8fe43ded32a7ed8dbd8fe970f7a20
+    commons_categories:
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Yuanshi Tianzun
+    - Photographs by 瑞丽江的河水/Yunnan
+    - Antiquities of Ming dynasty in Lufeng Dinosaur Museum
+    - Photographs by 瑞丽江的河水/2025-11-05
+    original_dimensions:
+    - 3175
+    - 5563
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/9f/%E4%B8%89%E6%B8%85_-_%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A.jpg
+    thumb: thumbs/yuanshi/02.jpg
+    license: Public domain
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: 原作作者不详（Commons 文件标清代）
+    attribution: 《三清 - 元始天尊.jpg》，原作作者不详（Commons 文件标清代）。https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A.jpg。Public
+      domain（https://creativecommons.org/publicdomain/mark/1.0/）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 《三清》之元始天尊绘像
+    style_era: 清代道教绘画（Commons 文件定年）
+    visible_features:
+    - 居中端坐
+    - 捧物双手
+    - 多位侍从
+    - 圆光
+    use: history
+    quality: 500×820 像素。画面细节见备注。
+    notes: 以文件来源定名，不能只凭衣色判断。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E5%85%83%E5%A7%8B%E5%A4%A9%E5%B0%8A.jpg
+    - grade: A
+      label: 故宫博物院《天穹宝殿道教画像初探》，画像背景
+      url: https://www.dpm.org.cn/explode/others/369437.html
+    sha256: b71ba510bf3e16bda5f12d05a08430a3b5e94becaa32ca4362543db653b95cf3
+    commons_categories:
+    - Paintings from China
+    - White Cloud Temple
+    - Three Pure Ones
+    - Paintings of the Qing Dynasty
+    - PD-old-100-expired
+    - PD-Art (PD-old-100-expired)
+    - CC-PD-Mark
+    - Paintings without Wikidata item
+    - PD-Art missing SDC copyright status
+    - PD-old missing SDC copyright status
+    original_dimensions:
+    - 610
+    - 1000
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 补明牌明确、正面清楚的现供奉三清组合照与元始近照。
+lingbao:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E9%9D%88%E5%AF%B6%E5%A4%A9%E5%B0%8A.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/e/ea/%E4%B8%89%E6%B8%85_-_%E9%9D%88%E5%AF%B6%E5%A4%A9%E5%B0%8A.jpg
+    thumb: thumbs/lingbao/01.jpg
+    license: Public domain
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: 原作作者不详（Commons 文件标清代）
+    attribution: 《三清 - 靈寶天尊.jpg》，原作作者不详（Commons 文件标清代）。https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E9%9D%88%E5%AF%B6%E5%A4%A9%E5%B0%8A.jpg。Public
+      domain（https://creativecommons.org/publicdomain/mark/1.0/）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 《三清》之灵宝天尊绘像
+    style_era: 清代道教绘画（Commons 文件定年）
+    visible_features:
+    - 中央绿袍坐像
+    - 立式弯首持物
+    - 圆光
+    - 侍从
+    use: history
+    quality: 500×819 像素。画面细节见备注。
+    notes: 与元始一组的对照图，不外推其他殿排位。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%B8%85_-_%E9%9D%88%E5%AF%B6%E5%A4%A9%E5%B0%8A.jpg
+    sha256: 6fa2dd48ef7d6133ae7d40e9b81d3194ede385b81f0cf579077ad5b1bc02f810
+    commons_categories:
+    - Three Pure Ones
+    - White Cloud Temple
+    - Paintings from China
+    - Paintings of the Qing Dynasty
+    original_dimensions:
+    - 1080
+    - 1770
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:The_Three_Purities,_one_of_three_-_Lingbao_Tianzun.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/09/The_Three_Purities%2C_one_of_three_-_Lingbao_Tianzun.jpg
+    thumb: thumbs/lingbao/02.jpg
+    license: Public domain
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: 原作作者不详；Minneapolis Institute of Art（文件所列图像来源）
+    attribution: 《The Three Purities, one of three - Lingbao Tianzun.jpg》，原作作者不详；Minneapolis Institute of Art（文件所列图像来源）。https://commons.wikimedia.org/wiki/File:The_Three_Purities,_one_of_three_-_Lingbao_Tianzun.jpg。Public
+      domain（https://creativecommons.org/publicdomain/mark/1.0/）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 明尼阿波利斯艺术博物馆《三清》组画之一，灵宝天尊
+    style_era: 明代道教挂画（Commons 文件定年）
+    visible_features:
+    - 蓝绿画面
+    - 主尊端坐
+    - 胸前长柄物
+    - 下方两侍从
+    use: history
+    quality: 500×904 像素。画面细节见备注。
+    notes: 馆藏官网链接可追溯整件组画；需馆方图录复核选幅与角色对应。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:The_Three_Purities,_one_of_three_-_Lingbao_Tianzun.jpg
+    - grade: A
+      label: 明尼阿波利斯艺术博物馆组画目录
+      url: https://collections.artsmia.org/art/62140/the-three-purities-china
+    sha256: 82810c051be31c87ee2221880b986a754f84173cb416bfdb177f0defa8082383
+    commons_categories:
+    - Three Pure Ones
+    - Paintings from China
+    - Religious paintings of the Ming Dynasty
+    - Collections of the Minneapolis Institute of Art
+    original_dimensions:
+    - 2218
+    - 4008
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 现有两张均为传统绘画。补三清同龛实拍及灵宝近照，附题牌。
+daode:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Changchun-Temple-TaiQingDian-TaiShangLaoJun-0308.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/e/e0/Changchun-Temple-TaiQingDian-TaiShangLaoJun-0308.jpg
+    thumb: thumbs/daode/01.jpg
+    license: CC BY-SA 3.0
+    license_url: http://creativecommons.org/licenses/by-sa/3.0/
+    author: User:Vmenkov
+    attribution: 《Changchun-Temple-TaiQingDian-TaiShangLaoJun-0308.jpg》，User:Vmenkov。https://commons.wikimedia.org/wiki/File:Changchun-Temple-TaiQingDian-TaiShangLaoJun-0308.jpg。CC
+      BY-SA 3.0（http://creativecommons.org/licenses/by-sa/3.0/）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 湖北武汉长春观太清殿
+    style_era: 道观供奉造像
+    visible_features:
+    - 长白须
+    - 端坐
+    - 红帘和多层供桌
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 神龛反光，脸部细节有损。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Changchun-Temple-TaiQingDian-TaiShangLaoJun-0308.jpg
+    sha256: 4be5886145af34538af5534652103a6fb26d4c8717bdd67ae76fb4a760535e1f
+    commons_categories:
+    - GFDL
+    - Taken with Casio Exilim EX-Z50
+    - CC-BY-SA-2.5,2.0,1.0
+    - Changchun Temple (Wuhan)
+    - License migration redundant
+    - Self-published work
+    - Daode Tianzun
+    original_dimensions:
+    - 1536
+    - 2048
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://www.metmuseum.org/art/collection/search/39488
+    file_url: https://images.metmuseum.org/CRDImages/as/original/DP156671.jpg
+    thumb: thumbs/daode/02.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    attribution: Chen Yanqing，《Daoist immortal Laozi》，1438，The Metropolitan Museum of Art，1997.139。Purchase, Friends
+      of Asian Art Gifts, 1997。https://www.metmuseum.org/art/collection/search/39488。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: met
+    depicts_verified: true
+    location_or_object: 大都会艺术博物馆《道教神仙老子》，藏品号 1997.139
+    style_era: 明代铜雕
+    visible_features:
+    - 高髻
+    - 长须
+    - 袍袖
+    - 座姿
+    use: history
+    quality: 454×624 像素。画面细节见备注。
+    notes: 馆藏定名为老子，可补说明其与太上老君图像的关系。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://www.metmuseum.org/art/collection/search/39488
+    sha256: 38b34c175a1a92bd88f5e4e00444f3ab4496b38853613f1b52aa04090c6e5476
+    object_creator: Chen Yanqing
+    open_questions:
+    - 已核实馆方单件说明，尚缺独立的图录或研究对这件作品和其识别细节作同样鉴定。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%90%9B%E5%83%8F-%E5%94%90-%E5%8D%8E%E6%B8%85%E5%AE%AB%E6%9C%9D%E5%85%83%E9%98%81-%E8%A5%BF%E5%AE%89%E7%A2%91%E6%9E%97%E7%9F%B3%E5%88%BB%E8%89%BA%E6%9C%AF%E5%AE%A4.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/98/%E8%80%81%E5%90%9B%E5%83%8F-%E5%94%90-%E5%8D%8E%E6%B8%85%E5%AE%AB%E6%9C%9D%E5%85%83%E9%98%81-%E8%A5%BF%E5%AE%89%E7%A2%91%E6%9E%97%E7%9F%B3%E5%88%BB%E8%89%BA%E6%9C%AF%E5%AE%A4.jpg
+    thumb: thumbs/daode/03.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Kcx36
+    attribution: 《老君像-唐-华清宫朝元阁-西安碑林石刻艺术室.jpg》，Kcx36。https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%90%9B%E5%83%8F-%E5%94%90-%E5%8D%8E%E6%B8%85%E5%AE%AB%E6%9C%9D%E5%85%83%E9%98%81-%E8%A5%BF%E5%AE%89%E7%A2%91%E6%9E%97%E7%9F%B3%E5%88%BB%E8%89%BA%E6%9C%AF%E5%AE%A4.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 西安碑林博物馆，华清宫朝元阁老君像
+    style_era: 唐代石雕（文件定年）
+    visible_features:
+    - 宽袍端坐
+    - 莲座形底座
+    - 局部残损
+    use: history
+    quality: 500×666 像素。画面细节见备注。
+    notes: 按文件及展陈来识别；器物原编号未查到。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%90%9B%E5%83%8F-%E5%94%90-%E5%8D%8E%E6%B8%85%E5%AE%AB%E6%9C%9D%E5%85%83%E9%98%81-%E8%A5%BF%E5%AE%89%E7%A2%91%E6%9E%97%E7%9F%B3%E5%88%BB%E8%89%BA%E6%9C%AF%E5%AE%A4.jpg
+    sha256: 4e0db109fe21c7f5b0c7c7e5dd32f4e40c0b5a95faa6ecf6775876862a06560e
+    commons_categories:
+    - Laozi
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Stone statues in the Stone Sculpture Art Room (Stele Forest)
+    - Photographs by Kcx36/2023
+    - Photographs by Kcx36/Shaanxi/Xi'an
+    original_dimensions:
+    - 3422
+    - 4557
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+yuhuang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_the_Jade_Emperor_in_Songshan_Fengtian_Temple_20250124.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/c/c2/Statue_of_the_Jade_Emperor_in_Songshan_Fengtian_Temple_20250124.jpg
+    thumb: thumbs/yuhuang/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 阿道
+    attribution: 《Statue of the Jade Emperor in Songshan Fengtian Temple 20250124.jpg》，阿道。https://commons.wikimedia.org/wiki/File:Statue_of_the_Jade_Emperor_in_Songshan_Fengtian_Temple_20250124.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台北松山奉天宫
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 后排主像
+    - 长须
+    - 主龛玉皇题签
+    - 前排三官名牌
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 同龛也供三官。前排题牌从左至右（观者视角）为水官、天官、地官，仅作该龛实例。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_the_Jade_Emperor_in_Songshan_Fengtian_Temple_20250124.jpg
+    - grade: A
+      label: 台北市信义区公所宫庙资料
+      url: https://xydo.gov.taipei/News_Content.aspx?n=BB80282AEF97F274&s=F2F6AC5D81BB3116&sms=6665B5AF1611CBE9
+    - grade: B
+      label: 松山奉天宫殿室资料
+      url: https://www.ftg.org.tw/autopage/3/all/2
+    sha256: 9bdd161b1b9c40da9fa765d7750861cb12a17c0feeeeba82f5c52655ffde952e
+    commons_categories:
+    - Jade Emperor
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Religious statues in Taipei
+    - Statues of Three Great Emperor-Officials
+    - Interior of the Songshan Fengtian Temple
+    original_dimensions:
+    - 3024
+    - 4032
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:20250409_153225_Jade_Emperor_statue_in_Wuri_Chaotian_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/08/20250409_153225_Jade_Emperor_statue_in_Wuri_Chaotian_Temple.jpg
+    thumb: thumbs/yuhuang/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Saimmx
+    attribution: 《20250409 153225 Jade Emperor statue in Wuri Chaotian Temple.jpg》，Saimmx。https://commons.wikimedia.org/wiki/File:20250409_153225_Jade_Emperor_statue_in_Wuri_Chaotian_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台中乌日朝天宫
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 后排大型主像
+    - 垂旒
+    - 黄色礼服
+    - 背景彩龙
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 玉皇匾位于主龛上方，前排三尊另列。玻璃反光。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:20250409_153225_Jade_Emperor_statue_in_Wuri_Chaotian_Temple.jpg
+    sha256: 558d4c009e39796a01ebb482b7859f615134a43cac3b6a69102f6fb6129154fb
+    commons_categories:
+    - CC-Zero
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - 2025 photographs of Taichung
+    - Religious statues in Taichung
+    - Wuri Chaotian Temple
+    original_dimensions:
+    - 3060
+    - 4080
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+wanglingguan:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%81%B5%E5%AE%98.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/8/86/%E7%8E%8B%E7%81%B5%E5%AE%98.jpg
+    thumb: thumbs/wanglingguan/01.jpg
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Shizhao
+    attribution: 《王灵官.jpg》，Shizhao。https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%81%B5%E5%AE%98.jpg。CC BY-SA
+      3.0（https://creativecommons.org/licenses/by-sa/3.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 四川成都青羊宫，王灵官神龛
+    style_era: 道观供奉造像
+    visible_features:
+    - 怒目
+    - 深长须
+    - 彩甲
+    - 手持长柄器并举起
+    use: main
+    quality: 500×674 像素。画面细节见备注。
+    notes: 玻璃反光遮住局部，额上细节宜实拍复核。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%81%B5%E5%AE%98.jpg
+    - grade: A
+      label: 王灵官信仰与宫观布局研究
+      url: https://www.mdpi.com/2077-1444/15/3/305
+    sha256: e26669304d2c310878f02b76352feb5fad7815687d0bb27c2baed7809e9ef044
+    commons_categories:
+    - Wang Lingguan (Grey Goat Temple)
+    - Lei Gong
+    original_dimensions:
+    - 2592
+    - 3494
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E7%8E%8B%E7%81%B5%E5%AE%98%E9%80%A0%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/d/de/%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E7%8E%8B%E7%81%B5%E5%AE%98%E9%80%A0%E5%83%8F.jpg
+    thumb: thumbs/wanglingguan/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 瑞丽江的河水
+    attribution: 《禄丰恐龙博物馆-明-1967年琅井保护性征集-王灵官造像.jpg》，瑞丽江的河水。https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E7%8E%8B%E7%81%B5%E5%AE%98%E9%80%A0%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 云南禄丰恐龙博物馆，琅井征集王灵官像
+    style_era: 明代雕塑（展品文件标注）
+    visible_features:
+    - 武将披甲
+    - 忿怒脸
+    - 束带
+    - 动态坐姿
+    use: history
+    quality: 500×806 像素。画面细节见备注。
+    notes: 部分器物缺失或被遮，须与展签复核。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%98%8E-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E7%8E%8B%E7%81%B5%E5%AE%98%E9%80%A0%E5%83%8F.jpg
+    - grade: A
+      label: 王灵官信仰与宫观布局研究
+      url: https://www.mdpi.com/2077-1444/15/3/305
+    sha256: 0f5f7e56480ac505709819c877d6166c13986898dc192e61b669be5f8bebec2a
+    commons_categories:
+    - Antiquities of Ming dynasty in Lufeng Dinosaur Museum
+    - Wang Lingguan
+    original_dimensions:
+    - 3500
+    - 5643
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 补能看清额部与持鞭姿态的道观现场实拍，并拍下供殿题签。
+zhenwu:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Interior_of_Bangka_Zhenwu_Temple-03.2024-02-12.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/ac/Interior_of_Bangka_Zhenwu_Temple-03.2024-02-12.jpg
+    thumb: thumbs/zhenwu/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 阿道
+    attribution: 《Interior of Bangka Zhenwu Temple-03.2024-02-12.jpg》，阿道。https://commons.wikimedia.org/wiki/File:Interior_of_Bangka_Zhenwu_Temple-03.2024-02-12.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台北艋舺真武殿
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 黑色长须
+    - 彩绣神袍
+    - 冠饰
+    - 正龛
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 仰拍，但面部和袍饰可辨。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Interior_of_Bangka_Zhenwu_Temple-03.2024-02-12.jpg
+    sha256: 6377e0823e2883a411cbacb40e38accc8140e13ba89261a90442fe4d2256aae3
+    commons_categories:
+    - Bangka Zhenwu Temple
+    - Zhenwu
+    - Interiors of Chinese temples in Taiwan
+    - Interiors of temples in Taipei
+    original_dimensions:
+    - 3024
+    - 4032
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://www.artic.edu/artworks/71479
+    file_url: https://www.artic.edu/iiif/2/60d63397-48f0-4bcd-be80-1f59d91cf994/full/full/0/default.jpg
+    thumb: thumbs/zhenwu/02.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Art Institute of Chicago（图像发布机构；摄影者未载）
+    attribution: Chen Yanqing，《Daoist God Zhenwu (Perfected Warrior), Supreme Emperor of the Dark Heaven》，Ming dynasty
+      (1368–1644), Zhengtong period (1435–1449), dated 1439，The Art Institute of Chicago，1950.1054。Gift of Robert
+      Sonnenschein II。https://www.artic.edu/artworks/71479。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。
+    source: aic
+    depicts_verified: true
+    location_or_object: 芝加哥艺术博物馆《道教神真武》，藏品号 1950.1054
+    style_era: 中国历史铜造像
+    visible_features:
+    - 长衣和甲胄
+    - 端坐
+    - 垂须
+    - 两足露出
+    use: history
+    quality: 600×778 像素。画面细节见备注。
+    notes: 馆方定名。底座周边细节宜查原馆图档。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://api.artic.edu/api/v1/artworks/71479
+    sha256: 2e445cb42026108d34052000131f04807cd1cfecaf69ec237f00884a5d791905
+    object_creator: Chen Yanqing
+    original_dimensions:
+    - 1736
+    - 2250
+    open_questions:
+    - 已核实馆方单件说明，尚缺独立的图录或研究对这件作品和其识别细节作同样鉴定。
+sanguan:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BD%9C%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/8/82/%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BD%9C%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E5%83%8F.jpg
+    thumb: thumbs/sanguan/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 雲角
+    attribution: 《澎湖三官殿｜三官大帝像.jpg》，雲角。https://commons.wikimedia.org/wiki/File:%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BD%9C%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾澎湖三官殿
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 三尊主像并列
+    - 长须
+    - 垂珠冕
+    - 礼袍
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 玻璃反光，单凭此图难读逐尊牌名。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BD%9C%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E5%83%8F.jpg
+    sha256: 0e46683f75dbf19938f47045fb7e347abb3d90cc3039fccabfa3da0729a2c33f
+    commons_categories:
+    - Interior of the Penghu Shanguan Temple
+    - Self-published work
+    - Photos by 雲角
+    - Statues of Three Great Emperor-Officials
+    - Religious statues in Penghu
+    original_dimensions:
+    - 4000
+    - 3000
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%A4%81%E6%BA%AA%E6%88%90%E5%8A%9F%E6%96%B0%E6%9D%91%E6%AD%A6%E8%81%96%E5%BB%9F%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E8%88%87%E5%91%82%E7%A5%96%E5%A4%A7%E4%BB%99%E7%A5%9E%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/f/fe/%E7%A4%81%E6%BA%AA%E6%88%90%E5%8A%9F%E6%96%B0%E6%9D%91%E6%AD%A6%E8%81%96%E5%BB%9F%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E8%88%87%E5%91%82%E7%A5%96%E5%A4%A7%E4%BB%99%E7%A5%9E%E5%83%8F.jpg
+    thumb: thumbs/sanguan/02.jpg
+    license: CC BY 3.0 tw
+    license_url: https://creativecommons.org/licenses/by/3.0/tw/deed.en
+    author: 不詳（建檔及權利來源：宜蘭縣政府文化局／國家文化記憶庫）
+    attribution: 《礁溪成功新村武聖廟三官大帝與呂祖大仙神像.jpg》，創作者：不詳 / 數位物件授權：CC BY 3.0 TW + / 建檔單位：宜蘭縣政府文化局 @ 國家文化記憶庫 https://tcmb.culture.tw/zh-tw/detail?id=282323&indexCode=Culture_Object。https://commons.wikimedia.org/wiki/File:%E7%A4%81%E6%BA%AA%E6%88%90%E5%8A%9F%E6%96%B0%E6%9D%91%E6%AD%A6%E8%81%96%E5%BB%9F%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E8%88%87%E5%91%82%E7%A5%96%E5%A4%A7%E4%BB%99%E7%A5%9E%E5%83%8F.jpg。CC
+      BY 3.0 tw（https://creativecommons.org/licenses/by/3.0/tw/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾宜兰礁溪成功新村武圣庙
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 三尊后排垂旒坐像
+    - 龙纹龛
+    - 另有前排神像
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 台灣國家文化記憶庫原条目标注一组同时供三官及吕祖。前排角色和本殿逐尊排位待现场牌位复核。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%A4%81%E6%BA%AA%E6%88%90%E5%8A%9F%E6%96%B0%E6%9D%91%E6%AD%A6%E8%81%96%E5%BB%9F%E4%B8%89%E5%AE%98%E5%A4%A7%E5%B8%9D%E8%88%87%E5%91%82%E7%A5%96%E5%A4%A7%E4%BB%99%E7%A5%9E%E5%83%8F.jpg
+    - grade: A
+      label: 国家文化记忆库同一张图与原说明
+      url: https://tcmb.culture.tw/zh-tw/detail?id=282323&indexCode=Culture_Object
+    sha256: 8b02b1d8797060830ab2f640dcf23ca7f0ead325b5875e7b595f719a418c134e
+    commons_categories:
+    - Files with coordinates missing SDC location of creation
+    - Taiwan Cultural Memory Bank
+    - Statues of Lü Dongbin
+    - Religious statues in Yilan
+    - Statues of Three Great Emperor-Officials
+    - Wusheng Temple, Jiaoxi
+    original_dimensions:
+    - 3508
+    - 2631
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%83%8F%EF%BD%9C%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BC%8E%E5%9C%B0%E5%AE%98%E5%A4%A7%E5%B8%9D.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/94/%E7%A5%9E%E5%83%8F%EF%BD%9C%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BC%8E%E5%9C%B0%E5%AE%98%E5%A4%A7%E5%B8%9D.jpg
+    thumb: thumbs/sanguan/03.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 舟集 Toadboat
+    attribution: 《神像｜澎湖三官殿．地官大帝.jpg》，舟集 Toadboat。https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%83%8F%EF%BD%9C%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BC%8E%E5%9C%B0%E5%AE%98%E5%A4%A7%E5%B8%9D.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾澎湖三官殿地官大帝
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 垂珠遮脸
+    - 刺绣长袍
+    - 龛前题牌
+    use: detail
+    quality: 500×667 像素。画面细节见备注。
+    notes: 局部示例，位置和冠饰仅描述本图。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%83%8F%EF%BD%9C%E6%BE%8E%E6%B9%96%E4%B8%89%E5%AE%98%E6%AE%BF%EF%BC%8E%E5%9C%B0%E5%AE%98%E5%A4%A7%E5%B8%9D.jpg
+    sha256: f7b565e560ae0b223a62c70097e744508a2c52f54cf572dae626a39440e7fef6
+    commons_categories:
+    - Penghu Shanguan Temple
+    - Self-published work
+    - Photos by 紀橋
+    - Statues of Three Great Emperor-Officials
+    - Religious statues in Penghu
+    original_dimensions:
+    - 1704
+    - 2272
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+guangong:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%AD%A6%E5%BB%9F%E9%97%9C%E5%85%AC%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/c/c5/%E9%B9%BD%E6%B0%B4%E6%AD%A6%E5%BB%9F%E9%97%9C%E5%85%AC%E5%83%8F.jpg
+    thumb: thumbs/guangong/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 林振宇
+    attribution: 《鹽水武廟關公像.jpg》，林振宇。https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%AD%A6%E5%BB%9F%E9%97%9C%E5%85%AC%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台南盐水武庙
+    style_era: 宫庙户外造像
+    visible_features:
+    - 红脸
+    - 长须
+    - 甲胄
+    - 长杆大刀
+    use: main
+    quality: 330×247 像素。低像素预览，以整体轮廓为主。
+    notes: 夜景照，面部和刀形可辨。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E9%B9%BD%E6%B0%B4%E6%AD%A6%E5%BB%9F%E9%97%9C%E5%85%AC%E5%83%8F.jpg
+    sha256: 1563de21391f2c7d7e13e02bc008088058488fef3c6027c84a151c54d31d77c5
+    commons_categories:
+    - Yanshui Martial Temple
+    - Standing statues of Guan Yu in Taiwan
+    original_dimensions:
+    - 4032
+    - 3024
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Baling_Qiao_32_Guan_Yu.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/9/9c/Baling_Qiao_32_Guan_Yu.jpg
+    thumb: thumbs/guangong/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Gary Todd
+    attribution: 《Baling Qiao 32 Guan Yu.jpg》，Gary Todd。https://commons.wikimedia.org/wiki/File:Baling_Qiao_32_Guan_Yu.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 河南许昌灞陵桥景区关羽龛
+    style_era: 祠庙供奉造像
+    visible_features:
+    - 长须
+    - 红袍
+    - 戴冠坐像
+    - 两侧侍者
+    use: detail
+    quality: 330×220 像素。低像素预览，以整体轮廓为主。
+    notes: 按来源标到灞陵桥景区，具体龛名和旁侍姓名未查到。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Baling_Qiao_32_Guan_Yu.jpg
+    sha256: 977b29d9303e7588114a3b40a76983c51822d7400478d994f755645ca9323982
+    commons_categories:
+    - Statues in the Baling Bridge Park
+    - Statues of Guan Yu
+    - Statues of Guan Yu in China
+    - Sitting statues of Guan Yu
+    - Sitting statues of Guan Yu in China
+    - Guan Yu in art
+    - Guan Yu
+    original_dimensions:
+    - 3888
+    - 2592
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+zhaogongming:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/4/4b/%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    thumb: thumbs/zhaogongming/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 阿道
+    attribution: 《大龍峒保安宮康趙二帥.jpg》，阿道。https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: false
+    location_or_object: 台北大龙峒保安宫康赵二帅
+    style_era: 宫庙配祀造像
+    visible_features:
+    - 成对武将
+    - 兽形坐骑
+    - 兵器
+    - 彩龙背景
+    use: detail
+    quality: 250×272 像素。低像素预览，以整体轮廓为主。
+    notes: 文件给出两位合称；照片暗，单图不足以确定哪尊为赵。
+    confidence: low
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    sha256: 1340fefcad7cc0d508ba059e99ab2a5d15bb4aa9aae8ffc6b7adee78b8a385cf
+    commons_categories:
+    - Interior of the Taipei Bao-an Temple
+    - Religious statues in Taipei
+    - Zhao Gongming
+    - Marshal Kang
+    original_dimensions:
+    - 3000
+    - 3266
+    open_questions:
+    - 需要该庙的题签或独立殿室图录定位供桌中的目标神像。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E8%B6%99%E5%85%83%E5%B8%A5%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/a/a5/%E8%B6%99%E5%85%83%E5%B8%A5%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    thumb: thumbs/zhaogongming/02.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: 唐吉訶德的侍從（文件标注的扫描／数字图像提供者）
+    attribution: 《趙元帥（三教源流搜神大全）.jpg》，唐吉訶德的侍從（文件标注的扫描／数字图像提供者）。https://commons.wikimedia.org/wiki/File:%E8%B6%99%E5%85%83%E5%B8%A5%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 《三教源流搜神大全》赵元帅插图
+    style_era: 传统木刻版画
+    visible_features:
+    - 长须
+    - 虎座和虎尾
+    - 举长鞭
+    - 线刻
+    use: history
+    quality: 500×785 像素。画面细节见备注。
+    notes: 按题名认像，适合作历史图。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E8%B6%99%E5%85%83%E5%B8%A5%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    - grade: A
+      label: 《三教源流搜神大全》
+      url: https://zh.wikisource.org/wiki/三教源流搜神大全
+    - grade: A
+      label: 克利夫兰艺术博物馆另一件定名图像
+      url: https://www.clevelandart.org/art/2004.1.12
+    sha256: 535247296a173b15574ae135ee42e5cbe8e1cea3a2fddbc999c11d950f3cae13
+    commons_categories:
+    - Zhao Gongming
+    original_dimensions:
+    - 782
+    - 1228
+    object_creator: 旧版书籍插图原作者未载
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://clevelandart.org/art/2004.1.12
+    file_url: https://openaccess-cdn.clevelandart.org/2004.1.12/2004.1.12_print.jpg
+    thumb: thumbs/zhaogongming/03.jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: The Cleveland Museum of Art（图像发布机构；摄影者未载）
+    attribution: '作者未载，《Album of Daoist and Buddhist Themes: Procession of Daoist Deities: Leaf 12》，1200s，The Cleveland
+      Museum of Art，2004.1.12。John L. Severance Fund in honor of Dr. Ju-hsi Chou and Gift of various donors to the
+      department of Asian Art (by exchange)。https://clevelandart.org/art/2004.1.12。CC0（https://creativecommons.org/publicdomain/zero/1.0/）。缩放及转码。'
+    source: cleveland
+    depicts_verified: true
+    location_or_object: 克利夫兰艺术博物馆《道释人物画册：道教神众行列》第十二开，藏品号 2004.1.12
+    style_era: 南宋纸本绘画
+    visible_features:
+    - 成组披甲神将
+    - 持杖
+    - 云纹
+    - 人物旁墨书题名
+    use: history
+    quality: 800×716 像素。画面细节见备注。
+    notes: 馆方指出画面左侧（观者视角）持杖者为赵公明。线条淡，宜放大观察。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://clevelandart.org/art/2004.1.12
+    - grade: A
+      label: 《三教源流搜神大全》，传统神名参照
+      url: https://zh.wikisource.org/wiki/三教源流搜神大全
+    sha256: ccdf02981dba8eb2d3c364d4fa6739726893841f7c7a24f0c0c25eca344f50f2
+    object_creator: 作者未载
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  gaps: 二帅同龛可作线索，待核清赵元帅在该龛的位置。补持鞭骑虎或有题牌的宫观正面。
+wencaishen:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/0b/%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg
+    thumb: thumbs/wencaishen/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 舟集 Toadboat
+    attribution: 《文財神比干廟 04 神明廳.jpg》，舟集 Toadboat。https://commons.wikimedia.org/wiki/File:%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: false
+    location_or_object: 台湾澎湖文财神比干庙神明厅
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 正龛供像
+    - 彩冠长袍
+    - 林氏宗亲标识
+    - 配祀小像
+    use: detail
+    quality: 330×247 像素。低像素预览，以整体轮廓为主。
+    notes: 文件和地点可指比干主祀庙，单一神像尚需对照牌位。
+    confidence: low
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg
+    sha256: f344d56fa7c34c4b5f5fdce99b41d6b9ff90035a8525636540f904579015036c
+    commons_categories:
+    - Penghu Caishen Bigan Temple
+    - Interiors of temples in Penghu
+    - Religious statues in Penghu
+    original_dimensions:
+    - 3264
+    - 2448
+    open_questions:
+    - 需要该庙的题签或独立殿室图录定位供桌中的目标神像。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/c/c1/%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg
+    thumb: thumbs/wencaishen/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 瑞丽江的河水
+    attribution: 《禄丰恐龙博物馆-清-1967年琅井保护性征集-文财神范蠡造像.jpg》，瑞丽江的河水。https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 云南禄丰恐龙博物馆，琅井征集文财神范蠡造像
+    style_era: 清代雕塑（文件定年）
+    visible_features:
+    - 展翅官帽
+    - 长须
+    - 官服
+    - 端坐
+    use: history
+    quality: 330×616 像素。低像素预览，以整体轮廓为主。
+    notes: 范蠡被奉为文财神属于民俗说法。该图对应范蠡像，单凭官冠无法和其他文财神区分。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg
+    - grade: A
+      label: 国家文化记忆库《文财神版印年画》文字，范蠡作为文财神的民俗记载
+      url: https://tcmb.culture.tw/zh-tw/detail?id=11000015217&indexCode=MOCCOLLECTIONS
+    sha256: df22ddbdf28ba535e2b065d45b7dc798af15d7d4463868713878f694ce4d4e7d
+    commons_categories:
+    - Antiquities of Qing dynasty in Lufeng Dinosaur Museum
+    original_dimensions:
+    - 3114
+    - 5817
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://collections.culture.tw/Object?RNO=MDc3MDE%3D&SYSUID=14
+    file_url: null
+    thumb: thumbs/wencaishen/03.jpg
+    license: 創用CC姓名標示 3.0 台灣及其後版本(CC BY 3.0 TW +)
+    license_url: https://creativecommons.org/licenses/by/3.0/tw/deed.en
+    author: 文化部典藏網／國立歷史博物館（图像发布机构；摄影者未载）
+    attribution: 增福財神 / 授權人：文化部典藏網 / 創用CC姓名標示 3.0 台灣及其後版本(CC BY 3.0 TW +) @ 國家文化記憶庫 https://tcmb.culture.tw/zh-tw/detail?id=14000064870&indexCode=MOCCOLLECTIONS。https://creativecommons.org/licenses/by/3.0/tw/deed.en。缩放及转码。
+    source: tcmb
+    depicts_verified: true
+    location_or_object: 国立历史博物馆《增福财神》07701
+    style_era: 清末木版画
+    visible_features:
+    - 两位乌纱文官并坐
+    - 如意
+    - 元宝
+    - 案上秤
+    use: history
+    quality: 403×500 像素。画面细节见备注。
+    notes: 馆方列为民俗文财神画。在线缩图含色标与馆方水印，原图直链未公开确认。
+    confidence: medium
+    evidence:
+    - grade: A
+      label: 馆藏图片与定名
+      url: https://collections.culture.tw/Object?RNO=MDc3MDE%3D&SYSUID=14
+    - grade: A
+      label: 国家文化记忆库同一藏品及许可
+      url: https://tcmb.culture.tw/zh-tw/detail?id=14000064870&indexCode=MOCCOLLECTIONS
+    sha256: 2425401dc32286653a2704b1127979cec8b920d348d4da365f190f2c246812e2
+    object_creator: 作者未载
+    file_url_status: 官方目录只核实前台小图，原图获取请从馆藏页走官方图档服务。
+    open_questions:
+    - 需独立图录复核这幅双文财神画的两位角色，并确认原图直链。
+  gaps: 已收清末木刻及范蠡展陈像。比干庙缺可辨的单尊题牌和正面细节，需要作者实拍。
+chenghuang:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E8%87%BA%E7%81%A3%E7%9C%81%E5%9F%8E%E9%9A%8D%E5%BB%9F%E5%9F%8E%E9%9A%8D%E7%88%BA.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/04/%E8%87%BA%E7%81%A3%E7%9C%81%E5%9F%8E%E9%9A%8D%E5%BB%9F%E5%9F%8E%E9%9A%8D%E7%88%BA.jpg
+    thumb: thumbs/chenghuang/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Shengchenghuang
+    attribution: 《臺灣省城隍廟城隍爺.jpg》，Shengchenghuang。https://commons.wikimedia.org/wiki/File:%E8%87%BA%E7%81%A3%E7%9C%81%E5%9F%8E%E9%9A%8D%E5%BB%9F%E5%9F%8E%E9%9A%8D%E7%88%BA.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台北台湾省城隍庙
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 长须
+    - 冠服
+    - 主龛
+    - 背后金饰
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 神像较远，以龛位和文件定名交叉核对。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E8%87%BA%E7%81%A3%E7%9C%81%E5%9F%8E%E9%9A%8D%E5%BB%9F%E5%9F%8E%E9%9A%8D%E7%88%BA.jpg
+    sha256: a542e5888378b4ead2eba498ce38ba07e10a7582e931bf818430a30653b83d9f
+    commons_categories:
+    - Taiwan Sheng Chenghuang Temple
+    original_dimensions:
+    - 2400
+    - 3200
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/3/34/%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg
+    thumb: thumbs/chenghuang/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Guan Zhen Chen
+    attribution: 《嘉義城隍廟 綏靖侯 內殿神像.jpg》，Guan Zhen Chen。https://commons.wikimedia.org/wiki/File:%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾嘉义城隍庙内殿绥靖侯
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 黑面长须
+    - 彩色绣袍
+    - 高冠
+    - 供案
+    use: main
+    quality: 500×888 像素。画面细节见备注。
+    notes: 暗部较深，可辨主尊。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg
+    - grade: A
+      label: 台湾内政主管机关嘉义城隍庙
+      url: https://taiwangods.moi.gov.tw/Religious_Culture/html/landscape/1_0011.aspx?i=58
+    sha256: 2eafdfc1c73335db9e69a6c48670272889582dd7034b62cf6141698e203b722c
+    commons_categories:
+    - Interior of the Chiayi City Chenghuang Temple
+    - City God (East Asia)
+    - Religious statues in Chiayi City
+    - Black statues in Taiwan
+    original_dimensions:
+    - 2252
+    - 4000
+tudi:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E6%B8%AF%E5%A8%81%E9%9D%88%E5%BB%9F%E8%A5%BF%E6%96%B9%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/5/56/%E9%B9%BF%E6%B8%AF%E5%A8%81%E9%9D%88%E5%BB%9F%E8%A5%BF%E6%96%B9%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    thumb: thumbs/tudi/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Outlookxp
+    attribution: 《鹿港威靈廟西方土地公神像.jpg》，Outlookxp。https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E6%B8%AF%E5%A8%81%E9%9D%88%E5%BB%9F%E8%A5%BF%E6%96%B9%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾鹿港威灵庙，西方土地公
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 长白须
+    - 文官冠
+    - 端坐
+    - 龛内牌示
+    use: main
+    quality: 500×375 像素。画面细节见备注。
+    notes: 以文件名和本龛合看。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E6%B8%AF%E5%A8%81%E9%9D%88%E5%BB%9F%E8%A5%BF%E6%96%B9%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    sha256: 59add44d21e995649c195fb03d603ce555f7eb714d31be3b7ee14102116af2a3
+    commons_categories:
+    - Lukang Wei-Ling Temple
+    - Taiwan photographs taken on 2018-09-14
+    - Self-published work
+    - 2018 photographs of Changhua
+    - Photos by Outlookxp
+    - Statues of Tudigong in Changhua
+    - Interiors of temples in Changhua
+    - Ambiguous location in EXIF
+    original_dimensions:
+    - 4032
+    - 3024
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E7%BE%85%E6%9D%B1%E4%B8%AD%E5%B1%B1%E5%85%AC%E5%9C%92%E7%A6%8F%E5%BE%B7%E5%BB%9F%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/3/39/%E7%BE%85%E6%9D%B1%E4%B8%AD%E5%B1%B1%E5%85%AC%E5%9C%92%E7%A6%8F%E5%BE%B7%E5%BB%9F%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    thumb: thumbs/tudi/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Outlookxp
+    attribution: 《羅東中山公園福德廟土地公神像.jpg》，Outlookxp。https://commons.wikimedia.org/wiki/File:%E7%BE%85%E6%9D%B1%E4%B8%AD%E5%B1%B1%E5%85%AC%E5%9C%92%E7%A6%8F%E5%BE%B7%E5%BB%9F%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾宜兰罗东中山公园福德庙
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 多尊并列
+    - 多个白须小像
+    - 神冠
+    - 绣袍
+    use: detail
+    quality: 500×375 像素。画面细节见备注。
+    notes: 适合说明同一龛可安置多尊，勿只凭高度判断主尊。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E7%BE%85%E6%9D%B1%E4%B8%AD%E5%B1%B1%E5%85%AC%E5%9C%92%E7%A6%8F%E5%BE%B7%E5%BB%9F%E5%9C%9F%E5%9C%B0%E5%85%AC%E7%A5%9E%E5%83%8F.jpg
+    sha256: 60daf9d71ddf1558f92c60f03244b757d6643522ef634de1882894ece6690669
+    commons_categories:
+    - Luodong Zhongshan Park Fude Temple
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Photos by Outlookxp
+    - Statues of Tudigong in Yilan
+    - Interiors of temples in Yilan
+    original_dimensions:
+    - 4032
+    - 3024
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+mazu:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:Mazu_statue_at_Huiju_Temple,_Kunshan,_2021.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/4/4a/Mazu_statue_at_Huiju_Temple%2C_Kunshan%2C_2021.jpg
+    thumb: thumbs/mazu/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Marcushsu
+    attribution: 《Mazu statue at Huiju Temple, Kunshan, 2021.jpg》，Marcushsu。https://commons.wikimedia.org/wiki/File:Mazu_statue_at_Huiju_Temple,_Kunshan,_2021.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 江苏昆山慧聚寺
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 深色面部
+    - 垂珠凤冠
+    - 金黄绣袍
+    - 正面坐像
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 单尊特写。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Mazu_statue_at_Huiju_Temple,_Kunshan,_2021.jpg
+    sha256: 68801b1f7b4caacc2152af82b1891866a8b25813d32f66b17640a7c3b29128b1
+    commons_categories:
+    - Self-published work
+    - Statues of Mazu
+    original_dimensions:
+    - 3024
+    - 4032
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+  - page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Mazu_in_Hsinchu_Changhe_Temple_20241021.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/0/07/Statue_of_Mazu_in_Hsinchu_Changhe_Temple_20241021.jpg
+    thumb: thumbs/mazu/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 阿道
+    attribution: 《Statue of Mazu in Hsinchu Changhe Temple 20241021.jpg》，阿道。https://commons.wikimedia.org/wiki/File:Statue_of_Mazu_in_Hsinchu_Changhe_Temple_20241021.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾新竹长和宫
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 金饰神龛
+    - 高冠垂珠
+    - 绣袍
+    - 龛前供物
+    use: main
+    quality: 500×683 像素。画面细节见备注。
+    notes: 小造像有一定遮挡。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:Statue_of_Mazu_in_Hsinchu_Changhe_Temple_20241021.jpg
+    - grade: A
+      label: 台湾内政主管机关新竹长和宫
+      url: https://taiwangods.moi.gov.tw/Religious_Culture/html/landscape/1_0011.aspx?i=31
+    sha256: 3f6f48010dd1e9427498b4dbea4948b62d7a2a9d4b14560d88aaad0ba7ad0d73
+    commons_categories:
+    - Hsinchu Changhe Temple
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - Statues of Mazu in Hsinchu City
+    original_dimensions:
+    - 2953
+    - 4032
+  - page_url: https://commons.wikimedia.org/wiki/File:20250409_153113_Mazu_statues_in_Wuri_Chaotian_Temple.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/2/24/20250409_153113_Mazu_statues_in_Wuri_Chaotian_Temple.jpg
+    thumb: thumbs/mazu/03.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: Saimmx
+    attribution: 《20250409 153113 Mazu statues in Wuri Chaotian Temple.jpg》，Saimmx。https://commons.wikimedia.org/wiki/File:20250409_153113_Mazu_statues_in_Wuri_Chaotian_Temple.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台中乌日朝天宫
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 多尊戴冠神像
+    - 红金袍饰
+    - 多层供案
+    use: detail
+    quality: 500×375 像素。画面细节见备注。
+    notes: 成组供奉现场。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:20250409_153113_Mazu_statues_in_Wuri_Chaotian_Temple.jpg
+    sha256: e3dc0fe800447a56f8182fe8a59e27c6ece20af185435ae360559d1ebc6682b9
+    commons_categories:
+    - CC-Zero
+    - Self-published work
+    - Files with coordinates missing SDC location of creation
+    - 2025 photographs of Taichung
+    - Statues of Mazu in Taichung
+    - Wuri Chaotian Temple
+    original_dimensions:
+    - 4080
+    - 3060
+    open_questions:
+    - 尚缺独立的馆寺档案或实地题签来确认此像的定名及拍摄位置。
+zaojun:
+  candidates:
+  - page_url: https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/c/ca/%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg
+    thumb: thumbs/zaojun/01.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 阿道
+    attribution: 《松山奉天宮司命真君 20250124.jpg》，阿道。https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾台北松山奉天宫司命真君龛
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 司命真君匾
+    - 长袍像
+    - 金色龛位
+    use: main
+    quality: 500×667 像素。画面细节见备注。
+    notes: 牌名最有辨识力，面部偏小。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg
+    - grade: A
+      label: 台湾文献馆司命真君馆藏说明
+      url: https://www.th.gov.tw/Epaper_Content/237/8106/
+    - grade: B
+      label: 松山奉天宫，殿室资料
+      url: https://www.ftg.org.tw/autopage/3/all/2
+    sha256: 0d168f27e698372c05f953d2ca93e9944769e445f560ae89d04816d3301bd7d6
+    commons_categories:
+    - Interior of the Songshan Fengtian Temple
+    - Kitchen God
+    - Religious statues in Taipei
+    original_dimensions:
+    - 3024
+    - 4032
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%88%A9%E6%BE%A4%E7%B0%A1%E5%BB%A3%E6%83%A0%E5%AE%AE%E7%9A%84%E7%81%B6%E5%90%9B%E7%A5%9E%E5%83%8F.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/5/52/%E5%88%A9%E6%BE%A4%E7%B0%A1%E5%BB%A3%E6%83%A0%E5%AE%AE%E7%9A%84%E7%81%B6%E5%90%9B%E7%A5%9E%E5%83%8F.jpg
+    thumb: thumbs/zaojun/02.jpg
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Outlookxp
+    attribution: 《利澤簡廣惠宮的灶君神像.jpg》，Outlookxp。https://commons.wikimedia.org/wiki/File:%E5%88%A9%E6%BE%A4%E7%B0%A1%E5%BB%A3%E6%83%A0%E5%AE%AE%E7%9A%84%E7%81%B6%E5%90%9B%E7%A5%9E%E5%83%8F.jpg。CC
+      BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 台湾宜兰利泽简广惠宫
+    style_era: 宫庙供奉造像
+    visible_features:
+    - 贴墙小龛
+    - 披袍小像
+    - 香炉供器
+    use: detail
+    quality: 330×247 像素。低像素预览，以整体轮廓为主。
+    notes: 小型安置实例；拍摄角度使面部难辨。
+    confidence: medium
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%88%A9%E6%BE%A4%E7%B0%A1%E5%BB%A3%E6%83%A0%E5%AE%AE%E7%9A%84%E7%81%B6%E5%90%9B%E7%A5%9E%E5%83%8F.jpg
+    - grade: A
+      label: 台湾内政主管机关利泽简广惠宫资料
+      url: https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=249
+    sha256: b3b38a8ba7a797e530d1cedb1ea00083d3b0094863c388a620337515c78ff211
+    commons_categories:
+    - Hedecanan Guanghui Temple
+    - Religious statues in Yilan
+    - Interiors of temples in Yilan
+    - Kitchen God
+    original_dimensions:
+    - 3264
+    - 2448
+    open_questions:
+    - 另有背景出处，尚缺独立资料确认本图具体部位、逐尊定名或年代。
+  - page_url: https://commons.wikimedia.org/wiki/File:%E5%8F%B8%E5%91%BD%E7%AB%88%E7%A5%9E%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    file_url: https://upload.wikimedia.org/wikipedia/commons/1/11/%E5%8F%B8%E5%91%BD%E7%AB%88%E7%A5%9E%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    thumb: thumbs/zaojun/03.jpg
+    license: CC0
+    license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+    author: 唐吉訶德的侍從（文件标注的扫描／数字图像提供者）
+    attribution: 《司命竈神（三教源流搜神大全）.jpg》，唐吉訶德的侍從（文件标注的扫描／数字图像提供者）。https://commons.wikimedia.org/wiki/File:%E5%8F%B8%E5%91%BD%E7%AB%88%E7%A5%9E%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg。CC0（http://creativecommons.org/publicdomain/zero/1.0/deed.en）。缩放及转码。
+    source: wikimedia
+    depicts_verified: true
+    location_or_object: 《三教源流搜神大全》司命灶神图
+    style_era: 传统木刻版画
+    visible_features:
+    - 官帽
+    - 宽袖长袍
+    - 同行人物
+    - 线刻
+    use: history
+    quality: 500×781 像素。画面细节见备注。
+    notes: 原图用题名识别，不能用帽型单独认作灶君。
+    confidence: high
+    evidence:
+    - grade: Commons
+      label: 文件页说明、分类与许可
+      url: https://commons.wikimedia.org/wiki/File:%E5%8F%B8%E5%91%BD%E7%AB%88%E7%A5%9E%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg
+    - grade: A
+      label: 台湾文献馆司命真君馆藏说明
+      url: https://www.th.gov.tw/Epaper_Content/237/8106/
+    - grade: A
+      label: 《三教源流搜神大全》原典
+      url: https://zh.wikisource.org/wiki/三教源流搜神大全
+    sha256: 96156e128d8846fedbd4c20bd6555b8255ef00f3930392b7f8ab0e24e7d31322
+    commons_categories:
+    - Kitchen God
+    original_dimensions:
+    - 766
+    - 1196
+    object_creator: 旧版书籍插图原作者未载

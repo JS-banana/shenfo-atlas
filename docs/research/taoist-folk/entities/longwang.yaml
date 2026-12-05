@@ -1,0 +1,80 @@
+id: "longwang"
+name: "龙王"
+aliases: ["龙王爷","四海龙王（其中一组）","龙神（相关）"]
+tradition: "syncretic"
+category: "民间神"
+priority: "P1"
+summary: "掌管海、河等水域及行雨的一类神。"
+identity: |
+  龙王是水域神的一类称号，可以管海、河、湖或泉潭。地方农业、航运与水利社会曾以龙王祈雨、禳水灾，地方龙王未必同名。道教和小说常说东南西北四海龙王，佛教经像又有多位龙王护法的谱系。专祠有的人形如帝王，有的用龙首或龙形元素标明身份。
+recognition:
+  head: "可作戴冠君王，也有龙首或冠饰配龙的图像。"
+  face_body: "人面帝王坐像与龙相造型都能见到。"
+  hands: "手势可搭膝或持笏，也见手部位放龙纹饰；具体依藏品和像铭。"
+  attributes: ["龙相或龙纹","圭笏（部分像）"]
+  mount: "无统一坐骑。"
+  posture: "坐像常见"
+  dress: "冠袍或龙纹袍服。"
+  key_tells: ["找龙王庙或标有水域名称的神位","观察龙首、冠饰或袍上的龙纹","帝王形可见冠冕、圭笏或端坐姿态"]
+variants:
+  - name: "地方水神"
+    notes: "可祀单个河、湖、潭、井龙王，也可见龙王同河神组合。"
+  - name: "四海龙王"
+    notes: "可成组，另有合祀地方河神的案例。"
+where_found:
+  - hall: "龙王庙、灵雨祠或靠水的神祠"
+    position: "北京门头沟三家店龙王庙正殿有四海龙王与永定河河神共五尊的文物记录。"
+  - hall: "佛教水陆画及仪式"
+    position: "可列龙王众，具体名号依榜题，不套四海谱。"
+groups: ["四海龙王","佛教龙众（独立谱系）"]
+roles: "民俗司雨、水域保护，佛教亦有护持佛法的龙众。"
+folk_prayers: "民俗说法：传统求雨、保航和平水患；地方志亦记旱时请龙、晒等旧俗。"
+confusions:
+  - with: "玉皇大帝"
+    how_to_tell: "人形龙王也是官冠袍服。若不见龙相，看四海或当地水名。"
+  - with: "真武大帝"
+    how_to_tell: "真武以赤足龟蛇最醒目；龙王的龙饰及水域称谓是另一条线索。"
+cross_tradition: "水神崇拜、道教四海系统与佛教龙众图像有交互，名字与数量依经典和场所。"
+trivia: []
+disputes:
+  - topic: "龙王组合随宗教和地点变化"
+    views: [{"view":"道教常见四海，佛教图像可列难陀等龙王，名单另有体系。","source":"s4"},{"view":"三家店龙王庙的五尊包含一尊永定河河神，另四位为四海龙王。","source":"s3"}]
+sources:
+  - id: "s1"
+    title: "国立历史博物馆藏《龙王》版画"
+    url: "https://collections.culture.tw/nmh_collectionsweb/Collection?GID=MCM2MZM7MA"
+    tier: "A"
+    supports: ["identity","recognition","variants","roles"]
+  - id: "s2"
+    title: "河南博物院藏龙王坐像"
+    url: "https://www.chnmus.net/ch/collection/boutique/details.html?id=7066679523240054784"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s3"
+    title: "北京市文物局刊载：门头沟三家店龙王庙文物资料"
+    url: "https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10853221/2020082409102444613.pdf#page=36"
+    tier: "A"
+    supports: ["where_found","groups","variants"]
+  - id: "s4"
+    title: "台北故宫《故宫文物月刊》：龙王图像与道佛龙王信仰"
+    url: "https://theme.npm.edu.tw/Academic/ChineseArtDownload.ashx?bid=3356&eid=0#page=2"
+    tier: "A"
+    supports: ["identity","groups","cross_tradition","where_found"]
+  - id: "s5"
+    title: "《云南农业大学学报》：安徽村落龙王文化研究"
+    url: "https://xb.ynau.edu.cn/jwk_sk/article/doi/10.12371/j.ynau%28s%29.202306007?viewType=HTML"
+    tier: "A"
+    supports: ["identity","roles","where_found","folk_prayers"]
+  - id: "s6"
+    title: "台州市地方志办《古老的敬龙祈雨习俗》"
+    url: "https://tzsz.zjtz.gov.cn/art/2023/2/21/art_1229142726_58905011.html"
+    tier: "A"
+    supports: ["folk_prayers"]
+  - id: "s7"
+    title: "《止善》〈点石斋画报求雨风俗考论〉"
+    url: "https://ir.lib.cyut.edu.tw/bitstream/310901800/32004/1/006%E3%80%8A%E9%BB%9E%E7%9F%B3%E9%BD%8B%E7%95%AB%E5%A0%B1%E3%80%8B%E6%B1%82%E9%9B%A8%E9%A2%A8%E4%BF%97%E8%80%83%E8%AB%96.pdf#page=39"
+    tier: "A"
+    supports: ["folk_prayers"]
+confidence: "medium"
+open_questions:
+  - "龙首像与人面帝王像在当代大陆和台湾的分布、当代现供组合与方位仍缺独立图录。"

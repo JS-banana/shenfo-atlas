@@ -1,0 +1,106 @@
+id: "randeng"
+name: "燃灯佛"
+aliases: ["燃灯古佛","定光佛","锭光佛","提和竭罗"]
+tradition: "buddhist"
+category: "佛"
+priority: "P1"
+summary: "过去佛之一，曾为释迦牟尼的前身授记。"
+identity: |
+  燃灯佛又名定光、锭光，是佛教叙事中的过去佛。《修行本起经》讲他预告修行者未来会成为佛，受授记者是释迦牟尼的前身。这个故事称为授记，在部分佛传艺术中可见。在一些汉传寺院的竖三世佛中，燃灯代表过去世。
+recognition:
+  head: "常作佛相，有肉髻或螺发；灯并非必备头饰。"
+  face_body: "通常为安详佛相，单像很难与其他佛区分。"
+  hands: "常见如来坐像的印相；没有足够汉传实物证明竖三世里的燃灯总持灯或结同一手印。"
+  attributes: ["佛座；授记故事画可见散花或布发的受记者"]
+  mount: "无"
+  posture: "竖三世可为坐佛；授记构图可见立佛。"
+  dress: "袈裟、佛衣。"
+  key_tells: ["三尊并列时找燃灯或定光题签","故事画中可见释迦前身铺发或捧花","授记场景可见一立一伏的对照"]
+variants:
+  - name: "授记图"
+    notes: "燃灯面对供花、铺发的释迦前身；用画面情节辨认。"
+  - name: "竖三世过去佛"
+    notes: "与释迦、弥勒合供，外观可接近。"
+where_found:
+  - hall: "大雄宝殿"
+    position: "竖三世佛的过去佛。北京大觉寺资料按释迦自身方位列燃灯，换算在左侧（观者视角），作为竖三世配置例。"
+  - hall: "圣迹寺燃灯古佛殿"
+    position: "美国加州圣迹寺的佛教闻法中心有专殿供奉记录，为当代海外佛教个案。"
+  - hall: "北京故宫佛日楼二层"
+    position: "故宫原状陈列记录有燃灯、释迦和弥勒的三世佛组，属清宫佛堂实例。"
+  - hall: "广东陆丰清云山定光寺"
+    position: "陆丰市政府有寺院导览，佛教媒体记这里供奉燃灯佛。现供像细节、具体殿名及题签仍待正面照核对。"
+groups: ["竖三世佛"]
+roles: "在释迦前世故事中作授记者；在按时间组合的三佛中常代表过去世。"
+folk_prayers: "民俗说法。一般随三世佛礼拜，暂无普遍独立祈愿类型的可靠资料。"
+confusions:
+  - with: "释迦牟尼佛"
+    how_to_tell: "三尊如来同型时以铭牌和组合辨识。"
+  - with: "迦叶佛"
+    how_to_tell: "同属过去佛，部分藏传三世佛以迦叶佛为过去佛；不能只按过去一词定名。"
+  - with: "闽西、台湾客家信仰的定光古佛"
+    how_to_tell: "彰化定光佛庙的定光古佛为地方信仰所称宋代僧人郑自严。遇到同名先看庙志和题签；竖三世中以过去佛身份出现的一般是佛经中的燃灯佛。"
+cross_tradition: null
+trivia:
+  - text: "汉译佛传以锭光称呼这位过去佛，并保存了授记故事。"
+    source: "s1"
+disputes:
+  - topic: "过去佛人选"
+    views:
+      - view: "汉地竖三世的一种通行说明以燃灯为过去佛。"
+        source: "s3"
+      - view: "故宫藏清代藏传三世佛唐卡例列迦叶为过去佛。"
+        source: "s5"
+sources:
+  - id: "s1"
+    title: "《修行本起经》（大正藏 T0184，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T0184"
+    tier: "A"
+    supports: ["identity","roles","trivia"]
+  - id: "s2"
+    title: "杭州灵隐寺《燃灯佛》"
+    url: "https://www.lingyinsi.com/detail_22_13380.html"
+    tier: "B"
+    supports: ["identity","variants","roles"]
+  - id: "s3"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["identity","where_found","groups","disputes"]
+  - id: "s4"
+    title: "胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s5"
+    title: "故宫博物院《缂丝三世佛唐卡》，藏传对照"
+    url: "https://www.dpm.org.cn/collection/religion/231967.html"
+    tier: "A"
+    supports: ["disputes","confusions"]
+  - id: s6
+    title: "佛教闻法中心《圣迹寺燃灯古佛殿》"
+    url: "https://www.bddlc.org/zh-hans/%E5%9C%A3%E8%BF%B9%E5%AF%BA%E5%9C%A8%E7%87%83%E7%81%AF%E5%8F%A4%E4%BD%9B%E6%AE%BF%E4%B8%BA%E5%A4%A7%E4%BC%97%E6%8F%90%E4%BE%9B%E3%80%8A%E5%85%89%E6%98%8E%E7%A5%88%E7%A6%8F%E7%81%AF%E3%80%8B"
+    tier: B
+    supports: ["where_found"]
+  - id: s7
+    title: "故宫博物院《佛日楼》"
+    url: "https://www.dpm.org.cn/explore/building/236573.html"
+    tier: A
+    supports: ["where_found"]
+  - id: s8
+    title: "台湾文献馆《彰化定光佛庙调查与研究》"
+    url: "https://www.th.gov.tw/News_Content/128/3951/"
+    tier: A
+    supports: ["confusions"]
+  - id: s9
+    title: "陆丰市人民政府《清云山定光寺》"
+    url: "https://www.lufengshi.gov.cn/swlufeng/lylf/jqjd/content/post_185643.html"
+    tier: A
+    supports: ["where_found"]
+  - id: s10
+    title: "佛宝网：金佛寺迎请燃灯造像及各地燃灯道场"
+    url: "https://www.fobao.cn/mobile/news/show-13528.html"
+    tier: B
+    supports: ["where_found"]
+confidence: "medium"
+open_questions: ["广东陆丰清云山定光寺的现供像、具体殿名和题签需正面照确认；台湾仍缺以佛经燃灯为过去佛的当代汉传整坛。"]

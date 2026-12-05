@@ -1,0 +1,65 @@
+id: "wanglingguan"
+name: "王灵官"
+aliases: ["王天君","豁落灵官","玉枢火府天将"]
+tradition: "taoist"
+category: "护法"
+priority: "P0"
+summary: "道教镇守宫观的护法神将，常以三眼执鞭现身。"
+identity: |
+  王灵官是道教护法神将，常承担镇护山门、纠察善恶的角色。道教协会转述的仙传写他名王善、从萨守坚学法。另一类神话讲述王恶与萨真人结怨，后来拜师护法。到宫观里见到三眼持鞭的武将，先找灵官殿或护法殿的名牌。
+recognition:
+  head: "常戴武将冠盔，额上开第三眼。"
+  face_body: "多作红脸怒目，带髭髯。"
+  hands: "一手执金鞭或钢鞭，另一手可结诀；断落的鞭或简式造像需认题签。"
+  attributes: ["金鞭","第三眼"]
+  mount: "无"
+  posture: "多立，也有坐像。"
+  dress: "武将铠甲"
+  key_tells: ["红脸怒目，额上另有第三眼","看披甲武将手上的鞭","进山门后找灵官殿或护法殿匾"]
+variants:
+  - name: "坐姿木雕"
+    notes: "台湾历史博物馆藏绛红脸三眼王灵官，作武将坐姿。"
+where_found:
+  - hall: "灵官殿"
+    position: "北京白云观山门之后第一座主要殿宇。"
+  - hall: "护法殿"
+    position: "广东紫金观前殿主位。"
+groups: ["萨真人与王灵官","部分宫观护法神将"]
+roles: "镇护道场，监察善恶，雷法传统也奉为神将。"
+folk_prayers: "民俗说法：进观礼敬护法、祈平安；香港啬色园的灵官宝诞也是一个可定位例子。"
+confusions:
+  - with: "赵公明"
+    how_to_tell: "二者都可能拿鞭，少数赵公明神纸也有三眼；赵像多找黑虎，灵官多看红脸和护法殿。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "王灵官的凡身传说"
+    views: [{"view":"道教协会转述宋代术士王善从萨守坚受法。","source":"s1"},{"view":"台湾历史博物馆藏品说明并录王恶、王善及湘阴庙神故事。","source":"s2"}]
+sources:
+  - id: "s1"
+    title: "中国道教协会：道教护法神将"
+    url: "https://taoist.org.cn/getDjzsById.do?id=78"
+    tier: "A"
+    supports: ["identity","recognition","roles","where_found"]
+  - id: "s2"
+    title: "台湾历史博物馆：木雕王灵官像"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0215"
+    tier: "A"
+    supports: ["identity","recognition","variants"]
+  - id: "s3"
+    title: "香港啬色园：王灵官宝诞及造像"
+    url: "https://www2.siksikyuen.org.hk/zh-cn/religious-affairs/whats-new/content/2017/10/17/d8be241a-bb9a-42d8-9458-441f3250efe7"
+    tier: "B"
+    supports: ["identity","recognition","folk_prayers"]
+  - id: "s4"
+    title: "北京市西城区人民政府：白云观"
+    url: "https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv736416.html"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s5"
+    title: "广东紫金县人民政府《紫金观》"
+    url: "https://www.zijin.gov.cn/xq/yzzj8/zjg/"
+    tier: "A"
+    supports: ["where_found"]
+confidence: "high"
+open_questions: []

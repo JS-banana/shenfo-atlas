@@ -1,0 +1,114 @@
+id: "yaoshi"
+name: "药师佛"
+aliases: ["药师琉璃光如来","药师如来","药师琉璃光佛"]
+tradition: "buddhist"
+category: "佛"
+priority: "P0"
+summary: "东方净琉璃世界的佛，以十二大愿济护众生。"
+identity: |
+  药师佛是佛教经典中东方净琉璃世界的教主。《药师经》记载他在修菩萨行时所发的十二大愿，其中涉及疾病、资生和引导众生修行。经文同时列出日光遍照、月光遍照两位菩萨。在汉传供奉中，药师佛既能单独成龛，也能和两位菩萨组成一组。
+recognition:
+  head: "常为佛髻与螺发，单看头部与其他佛很像。"
+  face_body: "常见金身或彩绘佛相，身色因造像传统而异。"
+  hands: "一种供奉式自身右手（观者左侧）结与愿印等，自身左手（观者右侧）托药钵或药器。部分历史造像缺少可辨药器。"
+  attributes: ["药钵或药器（部分）","日光与月光标记（见胁侍）"]
+  mount: "无"
+  posture: "多结跏趺坐，亦有其他形式。"
+  dress: "袈裟、佛衣。"
+  key_tells: ["托药钵可作线索","两旁菩萨持日月标记更好认","有武装药叉成组时核对题签"]
+variants:
+  - name: "药师三尊"
+    notes: "药师居中，日光和月光在两侧。"
+  - name: "药师佛与十二药叉"
+    notes: "元代广胜下寺壁画有日月菩萨及成组的武士，中心药师并不靠手托药钵定名。"
+where_found:
+  - hall: "药师殿"
+    position: "可作独尊或东方三圣中尊。"
+  - hall: "大雄宝殿"
+    position: "横三世佛中的东方佛。北京大觉寺大雄宝殿以释迦佛自身定位，香港慈山寺导览依入殿所见列名，两处药师佛均在右侧（观者视角）。殿宇坐向不同，左右也可能不同。"
+  - hall: "大同华严寺药师殿、浙江天台国清寺药师殿"
+    position: "两殿均有东方三圣，中供药师佛。大同华严寺整龛照片及分尊图注可核左右两位日月光。"
+groups: ["东方三圣","横三世佛"]
+roles: "在东方净土教化众生；药师法门强调十二大愿及对身心困苦的济护。"
+folk_prayers: "民俗说法。常为病者、长辈祈求康宁，也可见为平安与长寿而礼拜。"
+confusions:
+  - with: "阿弥陀佛"
+    how_to_tell: "托小莲台的接引像与托药器的药师像可相似；先看同组是日月菩萨还是观音与势至。"
+cross_tradition: null
+trivia:
+  - text: "广胜下寺元代药师壁画保留了佩日月标志的两位菩萨，现由大都会艺术博物馆收藏。"
+    source: "s6"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《药师琉璃光如来本愿功德经》（大正藏 T0450，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T14n0450"
+    tier: "A"
+    supports: ["identity","roles","groups"]
+  - id: "s2"
+    title: "常青〈药师佛信仰起源之辩〉，《故宫博物院院刊》2021年第7期"
+    url: "https://img.dpm.org.cn/Uploads/File/2021/07/23/u60fa64d07d700.pdf#page=11"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s3"
+    title: "国立故宫博物院《药师佛像页》"
+    url: "https://minghuaji.dpm.org.cn/paint/detail?id=a85d5ddb66104b6eaf98e05466459244&topicType=14"
+    tier: "A"
+    supports: ["recognition","where_found","folk_prayers"]
+  - id: "s4"
+    title: "台北关渡宫《关渡宫主祀诸神：药师佛祖》"
+    url: "https://www.kuantu.org.tw/GDT_C_01_02_08.html"
+    tier: "B"
+    supports: ["recognition","where_found"]
+  - id: "s5"
+    title: "故宫博物院《药师如来像页》"
+    url: "https://www.dpm.org.cn/collection/paint/230794.html"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s6"
+    title: "大都会艺术博物馆《药师佛》，山西广胜下寺元代壁画"
+    url: "https://www.metmuseum.org/zh/art/collection/search/42716"
+    tier: "A"
+    supports: ["recognition","groups","variants","trivia"]
+  - id: "s7"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["identity","where_found"]
+  - id: "s8"
+    title: "嘉义九华山地藏庵《六楼药师殿——东方教主药师佛》"
+    url: "https://cydza1717.org.tw/index.php?information_id=42&route=information%2Finformation"
+    tier: "B"
+    supports: ["where_found"]
+  - id: "s9"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s10"
+    title: "胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3"
+    tier: "A"
+    supports: ["where_found","disputes"]
+  - id: "s11"
+    title: "香港慈山寺《参观导览图》"
+    url: "https://www.tszshan.org/home/new/uploads/map3.pdf#page=1"
+    tier: "B"
+    supports: ["where_found","disputes"]
+  - id: s12
+    title: "江西东林寺建筑与造像研究，东林大佛大雄宝殿及药师殿"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D02202921.pdf#page=83"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s13
+    title: "中国网《大同华严寺药师殿》，殿内合照和分尊图注"
+    url: "https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm"
+    tier: B
+    supports: ["where_found","groups"]
+  - id: s14
+    title: "天台山景区《药师殿》，国清寺"
+    url: "https://www.ttsly.com.cn/scenicdetail.jspx?id=60"
+    tier: A
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []

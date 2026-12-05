@@ -1,0 +1,68 @@
+id: "menshen"
+name: "门神"
+aliases: ["门神爷","秦叔宝与尉迟敬德","神荼与郁垒"]
+tradition: "folk"
+category: "民间神"
+priority: "P1"
+summary: "画贴在门扇上的守门神，常以成对武将出现。"
+identity: |
+  门神是看守门庭的神祇总称。较早一组是神荼、郁垒，民间以桃符、捉鬼和伏虎故事解释其守门。秦琼字叔宝、尉迟恭字敬德，后来的传说让这两位唐代武将给唐太宗守门。武将门神常见于宫庙正门及年节门画，门扇也可绘文官、宫人等其他图式。
+recognition:
+  head: "常戴胄盔或武冠。"
+  face_body: "秦叔宝常粉面凤眼，尉迟恭常黑面浓须，颜色有版式差异。"
+  hands: "秦琼可持锏，尉迟恭可持硬鞭或武器。神荼、郁垒旧图可配绳与虎，手位和持物因画式而异。"
+  attributes: ["锏","鞭","桃符、苇索或虎（神荼郁垒题材）"]
+  mount: "通常无；另有骑马年画样式。"
+  posture: "门扇上大多站立相对。"
+  dress: "武将披甲，年画与门扇彩绘多着艳色。"
+  key_tells: ["先确认画在两扇门上","粉面、锏对黑面、鞭是秦尉线索","有桃符、绳或虎时看神荼郁垒题签"]
+variants:
+  - name: "秦琼、尉迟恭"
+    notes: "秦叔宝常见粉面金锏，尉迟恭常黑面执鞭。作品历史和版式各异，不能只凭兵器或哪一扇定名。"
+  - name: "神荼、郁垒"
+    notes: "较早的桃符传统中，两神捉鬼卫门；门画可用狰狞武士及虎、绳等表现。"
+  - name: "祈福门神"
+    notes: "侧门可能画文官或宫人以表吉庆。"
+where_found:
+  - hall: "宫庙正门门扇"
+    position: "两扇门各见一位；鹿港南靖宫另见只写神名的文字形式。"
+  - hall: "传统民居大门"
+    position: "春节可张贴成对门神年画。"
+groups: ["秦琼与尉迟恭","神荼与郁垒"]
+roles: "守护门户、象征驱除不祥；门画也有祈福题材。"
+folk_prayers: "民俗说法：岁时张贴或悬置门神图，寄托守宅平安之意。"
+confusions:
+  - with: "四大天王或金刚力士"
+    how_to_tell: "佛寺堂前立像也护门，但传统成对门神多直接画或贴在门扇，认人物还要看题名与器物。"
+cross_tradition: "地方宫庙门扇可用不同信仰的守门者。"
+trivia: []
+disputes: []
+sources:
+  - id: "s1"
+    title: "台湾文献馆《台湾民俗文物辞典》〈门神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=1723"
+    tier: "A"
+    supports: ["identity","recognition","where_found","groups","roles"]
+  - id: "s2"
+    title: "台湾历史博物馆藏门神版画"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.001.0234.0001"
+    tier: "A"
+    supports: ["identity","recognition","where_found","folk_prayers"]
+  - id: "s3"
+    title: "台湾艺术教育馆《台湾传统建筑欣赏》门扇彩绘"
+    url: "https://web.arte.gov.tw/architecture/04-3.html"
+    tier: "A"
+    supports: ["identity","recognition","where_found"]
+  - id: "s4"
+    title: "台湾文化部国家文化记忆库：门神雕版"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=17120010918&indexCode=MOCCOLLECTIONS"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s5"
+    title: "台湾内政部门宗教文化地图：鹿港南靖宫"
+    url: "https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=303"
+    tier: "A"
+    supports: ["where_found","variants"]
+confidence: "medium"
+open_questions:
+  - "秦尉的门扇方向及神荼郁垒各执何物缺跨地区实证。应将有题签的门画按具体门扇发布。"

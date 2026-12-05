@@ -1,0 +1,64 @@
+id: "jigong"
+name: "济公"
+aliases: ["道济","济颠","济公活佛","道济禅师"]
+tradition: "buddhist"
+category: "祖师"
+priority: "P1"
+summary: "南宋僧人道济的民间形象，常戴破帽、执破扇。"
+identity: |
+  济公的历史原型是南宋杭州一带的僧人道济，灵隐寺、净慈寺都与其传承有关。后来的传说、小说和戏曲塑造了济困扶弱的济公形象。今天认像常依破帽、破扇、旧僧衣等民间塑造。称他为降龙罗汉化身属于传说，寺院也有这样讲述其故事的实例。
+recognition:
+  head: "常戴旧僧帽、破帽，部分帽上见佛字。"
+  face_body: "多见笑容或诙谐表情，身形可瘦。"
+  hands: "常一手拿破蒲扇，另一手可执葫芦或作招呼状；手位随作品。"
+  attributes: ["破蒲扇","破帽","葫芦（部分）"]
+  mount: "无"
+  posture: "可坐、立、倚。"
+  dress: "破旧僧袍、袈裟，有的穿破鞋。"
+  key_tells: ["破帽和破扇优先","衣着潦草而神态诙谐","在灵隐寺等处可找济公殿题签"]
+variants:
+  - name: "道济禅师像"
+    notes: "可穿整洁僧袍，主要靠题名确认。"
+  - name: "济公故事像"
+    notes: "强调破帽、破扇、葫芦等叙事化外形。"
+where_found:
+  - hall: "济公殿或祖师纪念处"
+    position: "杭州灵隐寺设济公殿，有像与壁画；浙江天台地方资料另记济公纪念铜像。"
+  - hall: "民间宫庙"
+    position: "可能以济公活佛名义供奉。"
+groups: []
+roles: "纪念南宋僧人；在民间故事中常救急、劝善、扶助贫弱。"
+folk_prayers: "民俗说法。常见希望平安、化解难处或蒙受照护的祈愿。"
+confusions:
+  - with: "大肚弥勒"
+    how_to_tell: "都能作笑相，济公看破帽扇子，布袋弥勒看大肚与布袋。"
+  - with: "降龙罗汉"
+    how_to_tell: "降龙罗汉是可见龙的罗汉题材；济公为降龙化身是故事系统的说法。"
+cross_tradition: "民间称济公活佛；这一称呼与佛寺纪念的道济同源。"
+trivia:
+  - text: "灵隐寺用济公殿壁画讲其传说，壁画把道济表现为降龙罗汉示现。"
+    source: "s3"
+disputes: []
+sources:
+  - id: "s1"
+    title: "中国非物质文化遗产网《济公传说》"
+    url: "https://www.ihchina.cn/project_details/12205/"
+    tier: "A"
+    supports: ["identity","recognition","variants","roles"]
+  - id: "s2"
+    title: "故宫博物院《济公》"
+    url: "https://www.dpm.org.cn/lemmas/244842.html"
+    tier: "A"
+    supports: ["identity","roles","recognition"]
+  - id: "s3"
+    title: "杭州灵隐寺，济公相关介绍"
+    url: "https://lingyinsi.org/detail_1050_15763.html"
+    tier: "B"
+    supports: ["identity","where_found","trivia"]
+  - id: "s4"
+    title: "台州市地方志《济公传说》"
+    url: "https://tzsz.zjtz.gov.cn/art/2022/12/2/art_1229142734_58904846.html"
+    tier: "A"
+    supports: ["recognition","where_found"]
+confidence: "high"
+open_questions: []

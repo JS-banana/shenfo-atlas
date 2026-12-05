@@ -1,0 +1,115 @@
+id: "lingbao"
+name: "灵宝天尊"
+aliases: ["上清灵宝天尊","太上道君","经宝尊"]
+tradition: "taoist"
+category: "天尊"
+priority: "P0"
+summary: "道教三清之一，居上清境，与灵宝经教相系。"
+identity: |
+  灵宝天尊是道教尊奉的三清之一，居上清境。旧图像和文献也称他太上道君。三清的仪礼象征可对应道、经、师，灵宝天尊对应其中的经宝。与其他两尊合祀时，灵宝天尊在元始天尊一侧。
+recognition:
+  head: "戴道冠，冠饰与另两尊常相近。"
+  face_body: "长须的成年或长者相，面相不足以单独定名。"
+  hands: "可双手捧如意。台史博挂轴作自身右手（观者左侧）横于腹前、自身左手（观者右侧）抬起，两手合持如意；也有持太极图的记述。"
+  attributes: ["如意"]
+  mount: "无"
+  posture: "坐"
+  dress: "道袍"
+  key_tells: ["三清侧座先找如意，部分像手持太极图","查看道冠、长须、道袍和三尊成组","找上清、灵宝等题签"]
+variants:
+  - name: "捧太极图形象"
+    notes: "可作为辨认线索，只有图样时也可能是太上老君等像；两地现供实例仍待补查。"
+where_found:
+  - hall: "三清殿"
+    position: "元始天尊一侧。台北故宫《元人三清图》为右下（观者视角），属于可核实的画例。"
+  - hall: "成都青羊宫三清殿、陕西佳县白云观三清殿"
+    position: "元始居中。青羊宫的游客说明牌列灵宝在左、道德在右（按面对龛的导览读法）；佳县白云观论文按元始自身分侧，换算为道德在左、灵宝在右（观者视角）。其他殿看题签。"
+  - hall: "宜兰道教总庙三清宫、桃园八德三清宫正殿"
+    position: "两处正殿均可据带神位的正面照辨为道德、元始、灵宝（从左到右，观者视角）。道德天尊可见扇，灵宝天尊可见如意。"
+groups: ["三清"]
+roles: "上清尊神，道教三宝中的经宝。"
+folk_prayers: "民俗说法：可随三清礼拜祈平安；专向此尊祈求什么，本次未核得独立资料。"
+confusions:
+  - with: "道德天尊"
+    how_to_tell: "持如意与持扇有助区分，没看到持物就读神位。"
+  - with: "横三世佛"
+    how_to_tell: "三清可见道冠、长须和道袍，宝珠、如意或扇也可辅助区分；横三世佛的三尊通常着佛衣，可见肉髻、螺发和佛教手印。先核殿名与题签。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "三清两侧的在殿实例"
+    views:
+      - view: "成都青羊宫三清殿中英文游客说明牌列灵宝在左、道德在右（按面向神龛读，观者视角）。"
+        source: s9
+      - view: "佳县白云观三清殿调查由元始自身方位换算，道德在左、灵宝在右（观者视角）。"
+        source: s8
+sources:
+  - id: "s1"
+    title: "中国道教协会《三清》"
+    url: "https://taoist.org.cn/getDjzsById.do?id=1"
+    tier: "A"
+    supports: ["identity","roles","groups","where_found"]
+  - id: "s2"
+    title: "台湾历史博物馆：灵宝天尊藏品说明"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2003.001.0997&a=132"
+    tier: "A"
+    supports: ["identity","recognition.hands","recognition.attributes"]
+  - id: "s3"
+    title: "台北故宫博物院藏《元人三清图》"
+    url: "https://digitalarchive.npm.gov.tw/Collection/Detail/700?dep=P"
+    tier: "A"
+    supports: ["identity","where_found","groups"]
+  - id: "s4"
+    title: "上海市民族和宗教事务局《三清天尊座次排列和名号是怎么来的？》"
+    url: "https://mzzj.sh.gov.cn/zjzswd/20030929/0007-24416.html"
+    tier: "A"
+    supports: ["identity","where_found"]
+  - id: "s5"
+    title: "广东紫金县人民政府《紫金观》"
+    url: "https://www.zijin.gov.cn/xq/yzzj8/zjg/"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s6"
+    title: "国立历史博物馆藏《道德天尊太上老君》版画"
+    url: "https://collections.culture.tw/nmh_collectionsweb/Collection?GID=MPMSMGMCMA"
+    tier: "A"
+    supports: ["confusions"]
+  - id: "s7"
+    title: "中国文联文艺网《道》：三清造像与道教信仰"
+    url: "https://www.cflac.org.cn/wywzt/2012/dhxy/201202/t20120209_127327.html"
+    tier: "B"
+    supports: ["recognition.hands","variants","groups","where_found"]
+  - id: s8
+    title: "雷朝晖《陕西佳县白云观〈老子八十一化图〉壁画研究》"
+    url: "https://lishiwenhua.snnu.edu.cn/__local/8/0E/39/16E40DC3E27F4B95DC22C520636_E0616159_1A5DDC.pdf?e=.pdf#page=1"
+    tier: A
+    supports: ["where_found","groups"]
+  - id: s9
+    title: "成都青羊宫三清殿现场中英文说明牌（Daderot 摄）"
+    url: "https://commons.wikimedia.org/wiki/File:Sign_-_Hall_of_Three_Purities_-_Qingyang_Gong_-_Chengdu,_China_-_DSC04055.jpg"
+    tier: B
+    supports: ["where_found","disputes"]
+  - id: s10
+    title: "陕西师范大学历史文化名城数据库《白云山主要建筑》"
+    url: "https://lishiwenhua.snnu.edu.cn/info/1844/12100.htm"
+    tier: A
+    supports: ["where_found"]
+  - id: s11
+    title: "宜兰县政府《道教总庙三清宫》"
+    url: "https://travel.yilan.gov.tw/zh-tw/attraction/432/"
+    tier: A
+    supports: ["where_found"]
+  - id: s12
+    title: "宜兰道教总庙三清宫正殿正面照"
+    url: "https://eattnn.com/03-9515135/"
+    tier: C
+    supports: ["where_found"]
+  - id: s13
+    title: "桃园八德三清宫正殿正面照"
+    url: "https://luckytemple.blogspot.com/2011/04/blog-post_1964.html"
+    tier: C
+    supports: ["where_found"]
+confidence: "medium"
+open_questions:
+  - "持如意有藏品和独立记述，太极图有文字记述。两种持物都需补可定位的现供像，确认今天在各地所见的样式。"
+  - "继续补其他地区有题签的正面全景，以判断侧位和持物的分布。"

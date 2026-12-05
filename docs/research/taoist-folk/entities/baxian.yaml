@@ -1,0 +1,73 @@
+id: "baxian"
+name: "八仙"
+aliases: ["八位道教仙人","八仙过海（常见题材）"]
+tradition: "taoist"
+category: "仙真"
+priority: "P1"
+summary: "八位道教传说中的仙人，可凭法器辨认。"
+identity: |
+  八仙是道教及民间故事中常成组出现的仙人。名单历经演变，明代以来流行的组合包括吕洞宾等八位。人物各有标志性法器，工艺品和庙宇装饰也用器物直接代替人物，称暗八仙。吕洞宾号纯阳，既在八仙中，也可作为祖师独祀，台湾若干宫庙称他孚佑帝君。
+recognition:
+  head: "头冠、髻式依人物不同，吕洞宾多道冠或巾。"
+  face_body: "有长者、道人、武人、妇人等形象。吕洞宾多为蓄须道人。"
+  hands: "吕洞宾多背或执宝剑。台湾文献馆木雕佩剑于腰，自身右手（观者左侧）举拂尘，自身左手（观者右侧）托瓶。其余七位逐人看持物。"
+  attributes: ["吕洞宾—宝剑","铁拐李—铁拐、葫芦","汉钟离—芭蕉扇","张果老—渔鼓","何仙姑—荷花或荷叶","蓝采和—花篮","韩湘子—笛或箫","曹国舅—阴阳板、拍板或玉笏"]
+  mount: "群像无统一坐骑；张果老故事有倒骑驴的样式。"
+  posture: "常见群体立、行、坐或渡海姿态。"
+  dress: "道服、官服和民间服饰随人物而异。"
+  key_tells: ["剑、铁拐加葫芦、荷花分别辨吕洞宾、铁拐李、何仙姑","找持篮和吹笛的两尊，再读题签辨蓝采和、韩湘子","墙饰只见一套法器可为暗八仙"]
+variants:
+  - name: "吕祖独尊"
+    notes: "永乐宫纯阳殿及吕祖宫以吕洞宾为尊；无剑的坐像应读纯阳、吕祖或孚佑帝君题名。"
+  - name: "八仙过海及暗八仙"
+    notes: "八仙过海常作群像，暗八仙可只画八件法器，用于纹饰。"
+where_found:
+  - hall: "吕祖殿、纯阳殿"
+    position: "永乐宫纯阳殿供吕洞宾，殿内壁画另画其故事。"
+  - hall: "道观、民间宫庙建筑装饰"
+    position: "群像或暗八仙可见于梁枋、屋饰及供器；位置依建筑。"
+groups: ["八仙","暗八仙","吕洞宾（部分台湾宫庙的五恩主）"]
+roles: "传说仙人群体，吕洞宾另在全真等传统中受尊为祖师。"
+folk_prayers: "民俗说法：八仙图多寄托吉祥、祝寿的愿望；部分宫观另有吕祖祭祀。"
+confusions:
+  - with: "其他持剑神像"
+    how_to_tell: "吕洞宾看道冠道袍、背剑和吕祖题名；真武则看赤足、龟蛇。"
+cross_tradition: "部分台湾恩主庙奉吕洞宾为孚佑帝君，也可能与关帝、灶君同祀。"
+trivia: []
+disputes:
+  - topic: "蓝采和和韩湘子的法器"
+    views: [{"view":"故宫及珠海博物馆资料把花篮归蓝采和，笛箫归韩湘子。","source":"s2"},{"view":"国家博物馆所藏具体青花瓶按蓝采和持横筒、韩湘子持花笼辨识。","source":"s3"}]
+sources:
+  - id: "s1"
+    title: "故宫博物院藏紫檀木雕暗八仙立柜"
+    url: "https://www.dpm.org.cn/collection/gear/230638.html"
+    tier: "A"
+    supports: ["identity","recognition","variants","groups","roles"]
+  - id: "s2"
+    title: "珠海博物馆《八仙》"
+    url: "https://www.zhmuseum.org.cn/yanjiu/msfqInfo?id=22"
+    tier: "A"
+    supports: ["recognition","groups","folk_prayers"]
+  - id: "s3"
+    title: "中国国家博物馆藏青花八仙葫芦瓶"
+    url: "https://www.chnmuseum.cn/zp/zpml/201812/t20181218_25385.shtml"
+    tier: "A"
+    supports: ["recognition","disputes"]
+  - id: "s4"
+    title: "山西省永乐宫壁画保护研究院《永乐宫的建筑》"
+    url: "https://sxrcylg.cn/index.php?a=index&aid=1035&c=View&m=home"
+    tier: "A"
+    supports: ["identity","where_found","roles","variants"]
+  - id: "s5"
+    title: "行天宫简介"
+    url: "https://www.ht.org.tw/p1_religion.htm"
+    tier: "B"
+    supports: ["identity","groups","cross_tradition"]
+  - id: "s6"
+    title: "台湾文献馆藏木雕吕洞宾像"
+    url: "https://collections.culture.tw/Object?RNO=MTk5NDAwMTA2OTQ%3D&SYSUID=107"
+    tier: "A"
+    supports: ["recognition","variants"]
+confidence: "medium"
+open_questions:
+  - "八仙群像的殿内陈设、装饰位置及吕祖有无剑的现供像还缺大陆和台湾独立成组现场资料。"

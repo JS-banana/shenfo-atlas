@@ -1,0 +1,85 @@
+id: "wencaishen"
+name: "文财神"
+aliases: ["比干财神","范蠡财神","财帛星君（部分传统）"]
+tradition: "folk"
+category: "民间神"
+priority: "P0"
+summary: "民间对比干、范蠡等文相财神的统称。"
+identity: |
+  文财神一般是对文官、儒者或商贤形象的财神的统称。比干是商代忠谏人物，民间以无心而无偏的传说解释他为何掌财。范蠡为春秋越国谋臣，后来以陶朱公的经商故事著名。财帛星君、增福相公、禄星等在不同地方也可列作文财神。见到一尊拿如意、托元宝的文官时，仍要靠题签确认是哪一位。
+recognition:
+  head: "典型为文官乌纱、展翅幞头或其他官冠。"
+  face_body: "多见端正文官相，白面、须式因作品而异。"
+  hands: "常见托元宝、持如意或捧吉语卷轴；比干与范蠡无跨地区固定手位。"
+  attributes: ["元宝","如意","招财卷轴"]
+  mount: "无"
+  posture: "坐或立"
+  dress: "官袍、蟒袍等文官礼服。"
+  key_tells: ["找文官帽和官袍","手上可托元宝、如意或吉语卷","比干、范蠡靠神位或匾额辨名"]
+variants:
+  - name: "比干"
+    notes: "洛阳民俗博物馆馆藏比干戴官帽、蓄五绺须，持如意和元宝。"
+  - name: "范蠡"
+    notes: "看范蠡或陶朱公题签；绍兴一带的传说常从经商与散财讲起。"
+  - name: "财帛星君、增福财神"
+    notes: "部分地方把李诡祖与增福财神称号关联，也可单用财帛星君等名。"
+where_found:
+  - hall: "财神殿或专祠"
+    position: "看主神签、匾额；各地所祀不同。"
+  - hall: "商家、岁时年画"
+    position: "可见命名神像，也可只印文财神通用形象。"
+  - hall: "北港武德宫中殿财神殿"
+    position: "本殿奉赵公明及四属神的五路武财神。北港武德宫可用来对照另一种五路财神阵容。"
+groups: ["文财神","部分地方财神组合"]
+roles: "民间信仰中司财的文化分类；各地赋予人物不同的伦理意义。"
+folk_prayers: "民俗说法：商家可祈求交易顺利，年画亦可作为春节祝愿。"
+confusions:
+  - with: "福禄寿的禄星"
+    how_to_tell: "人物可重叠且都可穿文官服，福禄寿组靠其余两像和题签判断。"
+  - with: "天官赐福"
+    how_to_tell: "文财神与天官有交叠用法，看像铭和同祀对象。"
+cross_tradition: ""
+trivia: []
+disputes:
+  - topic: "五路财神的两条主要谱系"
+    views: [{"view":"赵公明居中并列招宝、纳珍、招财、利市四神，见台湾民俗辞典。","source":"s4"},{"view":"吴地接路头讲东南西北中五方，民俗研究另考杜氏五兄弟、顾野王五子、何五路等人格化解释。","source":"s5"},{"view":"现代媒体介绍的另一组依东南西北中配比干、范蠡、关羽、赵公明、王亥。","source":"s6"}]
+sources:
+  - id: "s1"
+    title: "台湾历史博物馆：文财神版印年画"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2003.008.0652&a=132"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found"]
+  - id: "s2"
+    title: "洛阳民俗博物馆《民国时期木雕财神像》"
+    url: "https://www.lymsmuseum.cn/collect/judge/173.html"
+    tier: "A"
+    supports: ["identity","recognition","variants","roles"]
+  - id: "s3"
+    title: "绍兴市社科联《文财神范蠡》"
+    url: "https://sxsk.sx.gov.cn/art/2024/12/30/art_1229811755_58722519.html"
+    tier: "A"
+    supports: ["identity","variants","roles"]
+  - id: "s4"
+    title: "台湾文献馆《台湾民俗文物辞典》〈武财神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=2496"
+    tier: "A"
+    supports: ["groups","disputes","folk_prayers"]
+  - id: "s5"
+    title: "苏州博物馆刊载〈苏州小摆件五路财神出巡仪仗的民俗特色〉"
+    url: "https://file.szmuseum.com/WaterMark/%E9%97%A8%E6%88%B7%E7%BD%91%E7%AB%99%E5%A4%9A%E5%AA%92%E4%BD%93%E6%96%87%E4%BB%B6/academic/2022/2022-12-10%E8%8B%8F%E5%B7%9E%E5%B0%8F%E6%91%86%E4%BB%B6%E4%BA%94%E8%B7%AF%E8%B4%A2%E7%A5%9E%E5%87%BA%E5%B7%A1%E4%BB%AA%E4%BB%97%E7%9A%84%E6%B0%91%E4%BF%97%E7%89%B9%E8%89%B2.pdf#page=3"
+    tier: "A"
+    supports: ["groups","disputes","folk_prayers"]
+  - id: "s6"
+    title: "央视网快看〈五路财神都是哪五路？〉（新浪新闻存档）"
+    url: "https://www.sina.cn/news/detail/5129504672710759.html"
+    tier: "B"
+    supports: ["groups","disputes"]
+  - id: s7
+    title: "北港武德宫《武德导览》"
+    url: "https://www.wude.org.tw/?act=menuinfo&ml_id=20200818001"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "medium"
+open_questions:
+  - "范蠡常见供像仍缺跨地区馆藏、现供图像对照。"
+  - "常见祭祀处及财神五人阵容需逐庙看题签。王亥居中的五人榜单已有媒体介绍，尚缺地方庙志或有题签的庙内五像。"

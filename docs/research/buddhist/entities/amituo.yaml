@@ -1,0 +1,111 @@
+id: "amituo"
+name: "阿弥陀佛"
+aliases: ["无量寿佛","无量光佛","接引佛"]
+tradition: "buddhist"
+category: "佛"
+priority: "P0"
+summary: "西方极乐世界的佛，汉传净土信仰的主尊。"
+identity: |
+  阿弥陀佛是大乘净土经典中的佛。《无量寿经》叙述法藏比丘发愿、修行后成佛，建立西方极乐世界。无量光和无量寿是汉译经典用来说明他的名号。汉传寺院里，他既可独受供奉，也可与观音、大势至组成西方三圣。
+recognition:
+  head: "常见螺发、肉髻，和多尊佛相似。"
+  face_body: "表情安详，金身和彩绘均见；身色无法单独定名。"
+  hands: "一种接引立像的自身右手（观者左侧）下垂伸掌，自身左手（观者右侧）在胸腹间托莲台或作印，以德基艺术博物馆明代立像为例。坐像可叠掌结禅定印或作其他印相。"
+  attributes: ["莲台（接引像可见）","莲座"]
+  mount: "无"
+  posture: "结跏趺坐或立于莲座上。"
+  dress: "佛衣、袈裟。"
+  key_tells: ["垂手接引加手托小莲台可提示接引佛","看是否和冠中有小佛的观音及冠中有瓶的势至同组","三佛等高并排时看其他佛持物和题签"]
+variants:
+  - name: "接引立像"
+    notes: "常作迎接众生往生的姿态，垂手配莲台是可见的一式。"
+  - name: "净土坐佛"
+    notes: "可结禅定印，如有相邻的两位宝冠菩萨，宜按西方三圣核对。"
+  - name: "九品印"
+    notes: "《观无量寿佛经》列上品上生至下品下生九种往生。部分图像传统用定印、说法印、来迎印及手指相扣的不同组合表现九品，日本净真寺九尊坐像可作实例；各图谱和实物的对应有变化。"
+where_found:
+  - hall: "弥陀殿或净土佛殿"
+    position: "可独供或作西方三圣中尊。"
+  - hall: "大雄宝殿"
+    position: "横三世佛中的西方佛。北京大觉寺大雄宝殿以释迦佛自身定位，香港慈山寺导览依入殿所见列名，两处阿弥陀佛均在左侧（观者视角）。殿宇坐向不同，左右也可能不同。"
+groups: ["西方三圣","横三世佛"]
+roles: "净土经典以其本愿和接引往生极乐世界为核心；净土宗以称念其名号等为修持。"
+folk_prayers: "民俗说法。或祈现世平安、往生净土；生肖戌狗、亥猪的配对见[本命佛与十二生肖](../topics/benmingfo.md)。"
+confusions:
+  - with: "释迦牟尼佛"
+    how_to_tell: "同为佛相，地触与菩提树偏向释迦；莲台接引与观音、势至的组合偏向弥陀。"
+  - with: "药师佛"
+    how_to_tell: "抬手或托容器都有可能；看托的是莲台还是药器，再看两位胁侍。"
+cross_tradition: null
+trivia:
+  - text: "德基藏明代弥陀立像以铸铭说明其为周王府供造，识别这尊像可同时看题铭和姿态。"
+    source: "s4"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《佛说阿弥陀经》（大正藏 T0366，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0366"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛说无量寿经》（大正藏 T0360，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0360"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s3"
+    title: "《佛说观无量寿佛经》（大正藏 T0365，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T12n0365"
+    tier: "A"
+    supports: ["identity","groups"]
+  - id: "s4"
+    title: "德基艺术博物馆《周府造鎏金铜阿弥陀佛立像》"
+    url: "https://www.dejiart.com/digital_library/zhoufuzaoliujintongamituofulixiang/"
+    tier: "A"
+    supports: ["recognition","variants","trivia"]
+  - id: "s5"
+    title: "故宫博物院《刘遵伯造石西方三圣像》"
+    url: "https://www.dpm.org.cn/collection/sculpture/233237.html"
+    tier: "A"
+    supports: ["recognition","groups"]
+  - id: "s6"
+    title: "《佛光大辞典》〈阿弥陀三尊〉"
+    url: "https://m.fodizi.tw/f05/72011.html"
+    tier: "A"
+    supports: ["groups","recognition"]
+  - id: "s7"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["where_found","roles"]
+  - id: "s8"
+    title: "北京市文物局《大觉寺的三世佛》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731205/index.html"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s9"
+    title: "胡进杉〈药师佛与千手观音的愿望〉，《故宫文物月刊》第313期"
+    url: "https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=2165#page=3"
+    tier: "A"
+    supports: ["where_found","groups","disputes"]
+  - id: "s10"
+    title: "香港慈山寺《参观导览图》"
+    url: "https://www.tszshan.org/home/new/uploads/map3.pdf#page=1"
+    tier: "B"
+    supports: ["where_found","disputes"]
+  - id: s11
+    title: "《新纂净土宗大辞典》〈九品印〉"
+    url: "https://jodoshuzensho.jp/daijiten/index.php/%E4%B9%9D%E5%93%81%E5%8D%B0"
+    tier: A
+    supports: ["variants"]
+  - id: s12
+    title: "日本净真寺《九品阿弥陀如来》"
+    url: "https://kuhombutsu.jp/about/amidanyorai/"
+    tier: B
+    supports: ["variants"]
+  - id: s13
+    title: "江西东林寺建筑与造像研究，东林大佛大雄宝殿及药师殿"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D02202921.pdf#page=83"
+    tier: A
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []

@@ -1,0 +1,90 @@
+id: "puxian"
+name: "普贤菩萨"
+aliases: ["普贤","遍吉菩萨","三曼多跋陀罗"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "代表大行与愿力的菩萨，常骑六牙白象。"
+identity: |
+  普贤是大乘佛教的重要菩萨，在华严传统中与文殊一起随侍毗卢遮那佛。《华严经》相关传统特别重视普贤的行愿。汉地艺术常以白象表现普贤，六牙是经典化的识别线索。四川峨眉山是中国佛教著名的普贤道场。
+recognition:
+  head: "常戴菩萨宝冠，冠形无固定样式。"
+  face_body: "通常眉目慈和、身段端庄。"
+  hands: "部分造像持如意、莲花、经盒或作印。按灵隐管理处记录，飞来峰第003龛普贤自身右手（观者左侧）上举、掌心向外，自身左手（观者右侧）托经盒。"
+  attributes: ["如意（部分）","经盒或其他持物（依图式）"]
+  mount: "白象，经典图像常说六牙；实物未必塑足数目。"
+  posture: "骑象或坐莲台，也可在主佛旁侍立。"
+  dress: "天衣、披帛、璎珞。"
+  key_tells: ["象比面相更好认","对侧如果是骑狮的文殊就看华严组合","无象时通过同龛成员与题签辨认"]
+variants:
+  - name: "六牙白象普贤"
+    notes: "可跨坐或以莲台坐于象背，象牙可能简化。"
+  - name: "无坐骑胁侍"
+    notes: "飞来峰实例结跏趺坐，持经盒并举掌。"
+where_found:
+  - hall: "普贤殿或峨眉山佛寺"
+    position: "专殿独供时多居主位。"
+  - hall: "大雄宝殿或华严殿"
+    position: "华严三圣侧尊，杭州灵隐寺华严殿与飞来峰第003龛均在左侧（观者视角）；按佛自身定位换算。其他殿以坐骑、持物和题签区分。"
+  - hall: "山西五台南禅寺大佛殿"
+    position: "按论文图3.5的正面照，普贤在右侧（观者视角）。此殿以释迦为中尊，可见两侧坐骑与灵隐寺华严殿排法不同。"
+groups: ["华严三圣","一佛二菩萨"]
+roles: "表示将佛法落实为修行与利益众生的愿行；与文殊所表智慧相配。"
+folk_prayers: "民俗说法。可见礼拜祈愿；生肖龙、蛇的守护尊配对见[本命佛与十二生肖](../topics/benmingfo.md)。"
+confusions:
+  - with: "文殊菩萨"
+    how_to_tell: "看象和狮；部分成对像省去坐骑，冠饰相近时看全龛。"
+cross_tradition: null
+trivia:
+  - text: "飞来峰元代华严三圣里普贤坐莲台、托经盒，未配白象。"
+    source: "s3"
+disputes:
+  - topic: "文殊、普贤的侧位"
+    views:
+      - view: "辞典按中尊自身分胁侍，换算为普贤在左、文殊在右（观者视角）；灵隐寺华严殿的寺方说明与之相符。"
+        source: s2
+      - view: "五台南禅寺大佛殿的正面照中，骑狮文殊在左、骑象普贤在右（观者视角），中尊为释迦。"
+        source: s8
+sources:
+  - id: "s1"
+    title: "《大方广佛华严经》（大正藏 T0279，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T10n0279"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛光大辞典》〈华严三圣〉"
+    url: "https://m.fodizi.tw/f05/76448.html"
+    tier: "A"
+    supports: ["identity","groups","roles"]
+  - id: "s3"
+    title: "杭州灵隐管理处《飞来峰元代造像·第003龛：华严三圣像》"
+    url: "https://z.hangzhou.com.cn/2020/rwwhql/content/content_7734438.htm"
+    tier: "A"
+    supports: ["recognition","variants","where_found","trivia"]
+  - id: "s4"
+    title: "中台山《四大菩萨与其坐骑》"
+    url: "https://m.ctworld.org.tw/buddaart/290-gb.htm"
+    tier: "A"
+    supports: ["recognition.mount","where_found"]
+  - id: "s5"
+    title: "澎湃新闻《雪象六牙：唐宋时期的白象造形》"
+    url: "https://www.thepaper.cn/newsDetail_forward_26979824"
+    tier: "B"
+    supports: ["recognition.mount","variants"]
+  - id: "s6"
+    title: "峨眉山市政府《乐山乡镇简志》节选，万年寺普贤供奉资料"
+    url: "https://www.emeishan.gov.cn/emss/dqzl/2c7ebb23701f4a39be93f77c0.html"
+    tier: "A"
+    supports: ["identity","where_found"]
+  - id: s7
+    title: "杭州灵隐寺《华严三圣之三圣圆融观》"
+    url: "https://www.lingyinsi.org/detail_55_15569.html"
+    tier: B
+    supports: ["where_found","groups"]
+  - id: s8
+    title: "山西大学藏《不二寺彩塑研究》图3.5，五台南禅寺大佛殿正面照"
+    url: "https://ygx.sxu.edu.cn/db/%E5%AD%A6%E4%BD%8D/D01813220.pdf#page=29"
+    tier: A
+    supports: ["where_found","disputes"]
+confidence: "high"
+open_questions: []

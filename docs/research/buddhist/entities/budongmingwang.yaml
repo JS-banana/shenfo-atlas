@@ -1,0 +1,81 @@
+id: "budongmingwang"
+name: "不动明王"
+aliases: ["不动尊","不动使者","大威怒王","不动金刚"]
+tradition: "buddhist"
+category: "明王"
+priority: "P0"
+summary: "密教明王，常持剑和羂索作忿怒相护法。"
+identity: |
+  不动明王是佛教密教中重要的忿怒尊，又称不动使者。在一种教义解释中，他是大日如来的教令轮身，也常居五大明王中央。怒相在此用以表现调伏障碍和护法。唐代长安已见汉地相关造像，今天普通汉传寺院中固定殿位的证据仍少。
+recognition:
+  head: "可见童子式发髻及侧垂发辫，具体梳法随传统。"
+  face_body: "怒目、牙齿或獠牙外露；有传统绘作青黑，石刻或金铜不能据材质判原身色。"
+  hands: "典型图式的自身右手（观者左侧）执剑，自身左手（观者右侧）持羂索，见《佛光大辞典》；羂索是带环的绳索。"
+  attributes: ["宝剑","羂索","火焰背光（常见图式）","磐石座"]
+  mount: "无"
+  posture: "或结跏趺坐于石座，或站立。"
+  dress: "可穿裙裳、佩项饰或臂钏，上身衣饰依图式。"
+  key_tells: ["怒面同时拿剑与绳索","火焰背光和岩座能加强判断","只有怒面或剑时先找题签"]
+variants:
+  - name: "唐长安石造不动明王"
+    notes: "大安国寺遗址出土的作品见忿怒相、剑、索、岩座。"
+  - name: "五大明王中尊"
+    notes: "在成组密教布置中可居中；与同组各尊的持物和面臂数不同。"
+where_found:
+  - hall: "密教图像、石刻或专题供奉"
+    position: "可见于明王龛、曼荼罗或专题法坛；未建立今日普通汉传寺院的固定位置。"
+  - hall: "北投不动明王石窟"
+    position: "台湾日治时期真言宗传播的地方实例。瀑布旁的龛内石壁上浮雕站姿明王，持剑索，有火焰。"
+  - hall: "大毘卢寺真言殿"
+    position: "台北文山区大毘卢寺真言殿（四楼）有不动明王供像，与多位密教尊像同殿。"
+groups: ["五大明王"]
+roles: "以忿怒相表示调伏障碍、护持佛法；与大日如来联系密切。"
+folk_prayers: "民俗说法。可见祈求除障和平安；生肖酉鸡的配对见本命佛专题。"
+confusions:
+  - with: "增长天王"
+    how_to_tell: "二者皆可拿剑，增长多是披甲天王且与另三尊成组；不动另持索，可见火焰。"
+  - with: "韦陀菩萨"
+    how_to_tell: "韦陀通常持杵、无忿怒火焰图式。"
+cross_tradition: null
+trivia:
+  - text: "大安国寺出土的不动尊为唐代长安密教造像留下了实物证据。"
+    source: "s4"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《大毗卢遮那成佛神变加持经》（大正藏 T0848，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T18n0848"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛光大辞典》〈不动明王〉"
+    url: "https://m.fodizi.tw/f05/64085.html"
+    tier: "A"
+    supports: ["identity","recognition","roles","groups","variants"]
+  - id: "s3"
+    title: "台湾教育部《重编国语辞典修订本》〈不动明王〉"
+    url: "https://dict.revised.moe.edu.tw/dictView.jsp?ID=20415&q=1&word=%E6%98%8E"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s4"
+    title: "故宫博物院刊载论文，图七唐长安大安国寺出土不动明王像"
+    url: "https://img.dpm.org.cn/Uploads/File/2019/10/18/u5da98af899d45.pdf#page=7"
+    tier: "A"
+    supports: ["recognition","variants","where_found","trivia"]
+  - id: "s5"
+    title: "台湾内政部宗教文化资产《北投不动明王石窟》"
+    url: "https://taiwangods.moi.gov.tw/Religious_Culture/html/Cultural/3_0011.aspx?i=215"
+    tier: "A"
+    supports: ["recognition","identity","where_found","roles"]
+  - id: "s6"
+    title: "日本曹洞宗梅宗寺《干支の守り本尊・八尊仏》"
+    url: "https://baisouji.com/hassonbutsu.html"
+    tier: "B"
+    supports: ["folk_prayers"]
+  - id: s7
+    title: "台湾大毘卢寺《佛殿介绍》"
+    url: "https://abtemple.org/index.php?information_id=9&route=information/information&store=2"
+    tier: B
+    supports: ["where_found"]
+confidence: "medium"
+open_questions: ["仍缺大陆汉传寺院与台湾第二处有题签的不动明王供像，北投例属于日治真言宗石刻。","近现代实例的色相和发式仍待核对，勿直接套用日本不动像。"]

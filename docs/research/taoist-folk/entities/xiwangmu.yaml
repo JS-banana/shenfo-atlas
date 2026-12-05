@@ -1,0 +1,66 @@
+id: "xiwangmu"
+name: "西王母"
+aliases: ["王母娘娘","瑶池金母","金母元君"]
+tradition: "syncretic"
+category: "元君"
+priority: "P1"
+summary: "掌昆仑瑶池的神话女神，常象征赐福延寿。"
+identity: |
+  西王母是早期中国神话已有的西方女神。汉代图像常借戴胜、神兽及仙药表达她与神仙世界的关系。后世道教与民间多奉雍容尊贵的瑶池金母，蟠桃会和祝寿叙事也随之普及。台湾花莲慈惠堂等宫庙以瑶池金母为主祀。早期传统中西王母与东王公相对，分领女仙与男仙；部分后世民俗和影视把她配给玉皇，这属于通俗叙事。
+recognition:
+  head: "今庙中多着女神冠饰，具体冠式依场所。"
+  face_body: "端庄女神，可作端坐长者或贵妇形。"
+  hands: "可持物或拢手，蟠桃多为题材或环境线索，未取作每尊像的必备持物。"
+  attributes: ["蟠桃（瑶池叙事）","瑶池金母题签"]
+  mount: "无（今常见坐像）"
+  posture: "多坐"
+  dress: "华贵女神袍服。"
+  key_tells: ["看瑶池、金母或王母题签","主祀可见高冠华袍的端坐女像","蟠桃或蟠桃会布景可辅助辨认"]
+variants:
+  - name: "汉画像石形象"
+    notes: "古物上可戴胜，配九尾狐、玉兔和三足乌等，这些线索用于汉代图像辨认。"
+where_found:
+  - hall: "王母殿、瑶池金母宫庙"
+    position: "台湾花莲慈惠堂、胜安宫都是可定位的例子。"
+  - hall: "其他道观配殿"
+    position: "可能与诸女神合祀，结合殿名和牌位。"
+groups: ["西王母与东王公（部分古代图像）","蟠桃会（题材）"]
+roles: "古代神话及道教仙界中的女神，与昆仑、瑶池、不死或长寿叙事相连。"
+folk_prayers: "民俗说法：祝寿、祈福、求平安等。"
+confusions:
+  - with: "妈祖"
+    how_to_tell: "两尊均可有高冠，王母认瑶池金母题字，妈祖看千里眼、顺风耳。"
+  - with: "碧霞元君"
+    how_to_tell: "同为女神高冠，辨泰山和昆仑瑶池的殿名、配祀。"
+cross_tradition: "道教宫观与台湾民间金母信仰共享数种名号。"
+trivia: []
+disputes: []
+sources:
+  - id: "s1"
+    title: "台湾历史博物馆藏瑶池金母像及说明"
+    url: "https://collections.culture.tw/Object?RNO=MjAxNy4wMDEuMTA4Ng%3D%3D&SYSUID=11"
+    tier: "A"
+    supports: ["identity","recognition","roles","folk_prayers"]
+  - id: "s2"
+    title: "台湾博物馆藏王母娘娘像及说明"
+    url: "https://collections.culture.tw/Object?RNO=QUgwMDI2MzA%3D&SYSUID=13"
+    tier: "A"
+    supports: ["identity","variants","roles","recognition"]
+  - id: "s3"
+    title: "中央研究院历史语言研究所历史文物陈列馆：西王母画像石"
+    url: "https://museum.sinica.edu.tw/en/collection/31/item/635/"
+    tier: "A"
+    supports: ["identity","variants","groups"]
+  - id: "s4"
+    title: "台湾文化部国家文化记忆库：花莲慈惠堂"
+    url: "https://tcmb.culture.tw/zh-tw/detail?id=509461&indexCode=Culture_Object"
+    tier: "A"
+    supports: ["identity","where_found","cross_tradition"]
+  - id: s5
+    title: "中国道教协会《西王母》"
+    url: "https://taoist.org.cn/getDjzsById.do?id=165"
+    tier: A
+    supports: ["identity","groups"]
+confidence: "medium"
+open_questions:
+  - "大陆与台湾在位像的王母冠式、持物和典型配祀缺足量独立照片；汉代画像不用于推定当代塑像。"

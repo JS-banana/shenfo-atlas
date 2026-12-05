@@ -1,0 +1,67 @@
+id: "zaojun"
+name: "灶君"
+aliases: ["灶王爷","司命灶君","司命真君","灶神"]
+tradition: "folk"
+category: "民间神"
+priority: "P0"
+summary: "守家灶、在民间故事中向天庭报一家善恶的神。"
+identity: |
+  灶君是传统家庭祭祀中的守灶神。民间故事常说，他在岁末上天报告这一家的善恶，因此有送灶或谢灶的年俗。不同地区给灶神安排了不同名姓，台湾部分鸾堂尊称张恩主。传统家庭可贴画像或写神位，少数宫庙则把司命真君塑成一尊独立的像。
+recognition:
+  head: "多见文官帽，也有灶王夫妻的不同冠饰。"
+  face_body: "男性官员样式常见，有无胡须依画像；木雕可作年轻文官。"
+  hands: "可执如意或将手置于玉带前；灶画配侍有持善恶罐的样式。"
+  attributes: ["如意（部分图像）","善恶罐（部分侍童）"]
+  mount: "无"
+  posture: "多坐"
+  dress: "官服或长袍。"
+  key_tells: ["找旧厨房灶壁的司命、定福题字","年画可见官服灶王，部分并画灶王奶奶","部分灶画还可见捧善恶罐的侍童"]
+variants:
+  - name: "灶王夫妇年画"
+    notes: "部分画把灶王爷、灶王奶奶并列，有的加两个执罐侍童。"
+  - name: "独祀或纸神位"
+    notes: "台湾多见单尊司命灶君，也可写神位代像。"
+where_found:
+  - hall: "家中厨房、旧灶壁"
+    position: "以贴灶画或神位的形式奉祀。"
+  - hall: "台湾鸾堂、部分宫庙配祀位"
+    position: "行天宫尊九天司命真君张恩主，在关圣帝君的恩主组合中同祀。"
+groups: ["灶王爷与灶王奶奶（部分年画）","五恩主（部分台湾宫庙）"]
+roles: "守灶护家；民间认为在天庭的家户监察上承担报告职责。"
+folk_prayers: "民俗说法：岁末送灶，盼家中来年平安；送灶日期及糖食随地方习惯。"
+confusions:
+  - with: "文财神"
+    how_to_tell: "都可为文官坐像。看灶间位置与司命字样，比持如意更有用。"
+cross_tradition: "部分台湾鸾堂用道教式尊号，与关帝、吕洞宾等恩主并祀。"
+trivia: []
+disputes:
+  - topic: "灶神人数、名姓及送灶日"
+    views: [{"view":"台湾民俗辞典记台湾近代多见一位男性司命；行天宫称张恩主。","source":"s1"},{"view":"国立历史博物馆保有单、双、三灶等版画传统。","source":"s3"},{"view":"兰阳博物馆民俗文章记录不同身世故事及腊月廿三、廿四并行。","source":"s4"}]
+sources:
+  - id: "s1"
+    title: "台湾文献馆《台湾民俗文物辞典》〈灶神〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?ID=1514"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found"]
+  - id: "s2"
+    title: "台湾文献馆藏司命真君及说明"
+    url: "https://www.th.gov.tw/Epaper_Content/237/8106/"
+    tier: "A"
+    supports: ["identity","recognition","roles","folk_prayers","where_found"]
+  - id: "s3"
+    title: "国立历史博物馆藏灶君版画及说明"
+    url: "https://collections.culture.tw/nmh_collectionsweb/Collection?GID=MQM2MSM7MA"
+    tier: "A"
+    supports: ["recognition","variants","where_found","folk_prayers"]
+  - id: "s4"
+    title: "宜兰县立兰阳博物馆《台湾与越南的春节比较（上）》"
+    url: "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000687949/"
+    tier: "A"
+    supports: ["identity","folk_prayers","disputes"]
+  - id: "s5"
+    title: "行天宫简介"
+    url: "https://www.ht.org.tw/p1_religion.htm"
+    tier: "B"
+    supports: ["identity","where_found","groups","cross_tradition"]
+confidence: "high"
+open_questions: []

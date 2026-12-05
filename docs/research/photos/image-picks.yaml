@@ -1,0 +1,842 @@
+shijiamouni:
+  main:
+    file: files/shijiamouni/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Mahavira_Hall%2C_Hongshan_Temple_2023040110.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 长沙洪山寺大雄宝殿
+    target_in_frame: 中央大型坐佛，两侧较小的立像为弟子
+    size: [2000, 1503]
+    verified_features: [蓝色螺发与肉髻, 金身披袈裟跏趺坐, 双手相叠结禅定印, 左右各有一位剃发立僧]
+    notes: 由直链原图裁切。殿顶有少量逆光，面部和印相清楚。
+  detail: []
+  history: []
+amituo:
+  main:
+    file: files/amituo/main.jpg
+    page_url: https://www.yufotemple.com/view/157
+    image_url: https://www.yufotemple.com/view/static/upload/dt_ssd_2.jpg
+    credit: 上海玉佛禅寺
+    source: 上海玉佛禅寺官网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 三尊正中立佛；左为大势至，右为观音（观者视角）
+    size: [1620, 1080]
+    verified_features: [螺发肉髻, 佛衣立像, 画面左手下垂接引, 画面右手托莲台, 两侧戴冠菩萨]
+    notes: 官网页面从佛身方位介绍两位胁侍，此处换算为观者视角。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail: []
+  history:
+  - file: files/amituo/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_statue_of_Amitabha_(%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B;_%C4%80m%C3%ADtu%C3%B3f%C3%B3),_one_of_the_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Datong,_Shanxi,_China.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/b/b6/Jin_Dynasty_statue_of_Amitabha_%28%E9%98%BF%E5%BD%8C%E9%99%80%E4%BD%9B_or_%E9%98%BF%E5%BC%A5%E9%99%80%E4%BD%9B%3B_%C4%80m%C3%ADtu%C3%B3f%C3%B3%29%2C_one_of_the_Five_Tathagathas_%28%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3%29_or_Five_Wisdom_Buddhas_%28%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i%29_at_Shanhua_Temple_%28%E5%96%84%E5%8C%96%E5%AF%BA%29%2C_Datong%2C_Shanxi%2C_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 山西大同善化寺大雄宝殿，五方佛之一
+    target_in_frame: 单尊
+    size: [1080, 1392]
+    verified_features: [螺发肉髻, 披袈裟跏趺坐莲座, 画面左手搭膝]
+    notes: 善化寺五方佛之一，单凭姿态难与其他佛区分。造像断代有辽晚期和金代说。
+yaoshi:
+  main:
+    file: files/yaoshi/main.jpg
+    page_url: https://www.sohu.com/a/356582884_467442
+    image_url: https://5b0988e595225.cdn.sohucs.com/images/20191126/983e3b2dc86a4e63ba8bbc4bf5cb2aa5.jpeg
+    credit: 上海玉佛禅寺
+    source: 搜狐号“上海玉佛禅寺”
+    license: unknown
+    location_or_object: 上海玉佛禅寺药师殿
+    target_in_frame: 单尊
+    size: [982, 1473]
+    verified_features: [螺发与佛髻, 金身披佛衣跏趺坐, 画面右手膝上托药钵, 画面左手上举作印]
+    notes: 单尊式，可直接看到持钵手与举掌手。
+    evidence_urls:
+    - https://www.yufotemple.com/view/855
+  detail:
+  - file: files/yaoshi/detail-1.jpg
+    page_url: https://jp.lingyinsi.org/list_164.html
+    image_url: https://jp.lingyinsi.org/files/image/info/2014/06/12/1714113958.jpg
+    credit: 杭州灵隐寺
+    source: 杭州灵隐寺官网（日文）
+    license: unknown
+    location_or_object: 杭州灵隐寺药师殿
+    target_in_frame: 正中跏趺坐佛；两侧立像为日光、月光胁侍
+    size: [1000, 646]
+    verified_features: [中央佛像手托圆形药器, 东方三圣组像]
+    notes: 补药师佛的同龛组合。两位胁侍的日月标记不够清楚。
+  history:
+  - file: files/yaoshi/history-1.jpg
+    page_url: https://www.metmuseum.org/art/collection/search/42716
+    image_url: https://images.metmuseum.org/CRDImages/as/original/DT227320.jpg
+    credit: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    source: 大都会艺术博物馆
+    license: CC0
+    location_or_object: 大都会艺术博物馆《药师佛》，藏品号 65.29.2
+    target_in_frame: 中央蓝色螺发的大坐佛
+    size: [1905, 1508]
+    verified_features: [佛髻, 佛衣, 莲座跏趺坐, 两侧有冠饰胁侍]
+    notes: 元代壁画。主尊身份依馆方定名；手中药器不够清楚。
+mile:
+  main:
+    file: files/mile/main.jpg
+    page_url: https://www.lemon8-app.com/%40muimuiiiiii1/7406344531421004289?region=th
+    image_url: https://p16-va.lemon8cdn.com/tos-alisg-v-a3e477-sg/owEIIABA2n2ZELBz5iDbv7riPfwewiAgQwE8CR~tplv-tej9nj120t-origin.webp
+    credit: With Mui（muimuiiiiii）
+    source: Lemon8
+    license: unknown
+    location_or_object: 成都大慈寺天王殿
+    target_in_frame: 佛龛中央袒腹坐像
+    size: [1284, 1716]
+    verified_features: [光头笑脸, 裸露圆腹, 右侧垂串珠, 披僧衣作坐姿]
+    notes: 从略偏左的位置拍摄，佛案供物遮住座下部分，布袋外形不够明确。
+    evidence_urls:
+    - https://hsu042.pixnet.net/blog/posts/16193403311
+  detail:
+  - file: files/mile/detail-1.jpg
+    page_url: https://www.blisswisdom.org/topic/ceremony/5424-9362
+    image_url: https://d3v2d3f6zmz0pr.cloudfront.net/images/9/9362/936202.jpg
+    credit: 福智全球资讯网
+    source: 福智全球资讯网
+    license: unknown
+    location_or_object: 福智 2021 年线上朝礼所示弥勒菩萨像
+    target_in_frame: 单尊
+    size: [800, 1200]
+    verified_features: [高宝冠, 菩萨装与璎珞, 胸前作印, 垂足坐]
+    notes: 天冠弥勒。现代朝礼用像，来源未注明具体供殿；对比布袋式用。
+  history:
+  - file: files/mile/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Cave_13,_Yungang_Grottoes.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Cave_13%2C_Yungang_Grottoes.jpg
+    credit: Dudva
+    source: Wikimedia Commons
+    license: CC0
+    location_or_object: 山西大同云冈石窟第13窟北壁主尊
+    target_in_frame: 龛内正中大像
+    size: [2000, 1912]
+    verified_features: [宝冠痕迹, 菩萨装项饰, 画面左手举掌]
+    notes: 云冈北魏交脚弥勒，原图仰拍且石刻有风化，交脚部位未全入镜。
+piluzhena:
+  main:
+    file: files/piluzhena/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Jin_Dynasty_Vairocana_(%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5,_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i;_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B,_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3),_one_of_Five_Tathagathas_(%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3)_or_Five_Wisdom_Buddhas_(%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i)_at_Shanhua_Temple_(%E5%96%84%E5%8C%96%E5%AF%BA),_Shanxi,_China.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/8/86/Jin_Dynasty_Vairocana_%28%E5%A4%A7%E6%97%A5%E5%A6%82%E6%9D%A5%2C_D%C3%A0r%C3%AC_R%C3%BAl%C3%A1i%3B_%E6%AF%98%E7%9B%A7%E9%81%AE%E9%82%A3%E4%BD%9B%2C_P%C3%ADl%C3%BAzh%C4%93n%C3%A0_F%C3%B3%29%2C_one_of_Five_Tathagathas_%28%E4%BA%94%E6%96%B9%E4%BD%9B_W%C7%94f%C4%81ngf%C3%B3%29_or_Five_Wisdom_Buddhas_%28%E4%BA%94%E6%99%BA%E5%A6%82%E6%9D%A5_W%C7%94zh%C3%AC_R%C3%BAl%C3%A1i%29_at_Shanhua_Temple_%28%E5%96%84%E5%8C%96%E5%AF%BA%29%2C_Shanxi%2C_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 山西大同善化寺大雄宝殿，五方佛之一
+    target_in_frame: 单尊
+    size: [1080, 1361]
+    verified_features: [胸前智拳印, 螺发佛相, 莲座跏趺坐]
+    notes: 善化寺五方佛主尊。此例为佛相，无高宝冠；断代有辽晚期及金代说。
+  detail: []
+  history: []
+guanyin:
+  main:
+    file: files/guanyin/main.jpg
+    page_url: https://www.eturia.ro/templul-statuilor-de-jad-ale-lui-buddha
+    image_url: https://content.eturia.ro/images/location/9e503ca1-851f-40a1-bc2b-09c07c3435e0/b7f66f464c30577da962858e1274e729/original_1.jpeg
+    credit: Eturia（摄影者未署名）
+    source: Eturia
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 观者右侧立像；中央为阿弥陀佛，观者左侧为大势至
+    size: [1920, 1280]
+    verified_features: [宝冠中央化佛, 画面右侧手托净瓶, 另一手在胸前作持枝状, 菩萨天衣与披帛]
+    notes: 两侧供花接近莲座，脸、冠、主要持物均可辨。殿官网用佛身方位描述。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail:
+  - file: files/guanyin/detail-1.jpg
+    page_url: https://www.xinhuanet.com/politics/2021-04/12/c_1127321754.htm
+    image_url: https://www.xinhuanet.com/politics/2021-04/12/1127321754_16182284923161n.jpg
+    credit: 黄伟（新华社）
+    source: 新华网
+    license: unknown
+    location_or_object: 重庆大足宝顶山大佛湾千手观音龛
+    target_in_frame: 龛内中央坐像及背后成片手臂
+    size: [1023, 781]
+    verified_features: [多臂呈扇状放射, 中央坐像]
+    notes: 千手千眼式。
+  - file: files/guanyin/detail-2.jpg
+    page_url: https://www.xinhuanet.com/politics/2021-04/12/c_1127321754.htm
+    image_url: https://www.xinhuanet.com/politics/2021-04/12/1127321754_16182284923191n.jpg
+    credit: 大足石刻研究院供图
+    source: 新华网
+    license: unknown
+    location_or_object: 重庆大足宝顶山大佛湾千手观音龛
+    target_in_frame: 千手观音龛部分手臂
+    size: [1023, 682]
+    verified_features: [层叠手臂, 各手手姿及持物有别]
+    notes: 修复前的近摄。手掌、手指及所持法器清楚；仅凭此图无法确认清楚的掌眼纹。
+  history: []
+wenshu:
+  main:
+    file: files/wenshu/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Manjusri,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/4/4e/Manjusri%2C_Mahavira_Hall%2C_Da%27an_Temple_%28Changsha%29.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 湖南长沙大安寺大雄宝殿
+    target_in_frame: 单尊菩萨与座下青狮
+    size: [1500, 2000]
+    verified_features: [宝冠, 菩萨天衣披帛, 座下青狮张口露齿]
+    notes: 与同殿骑白象的普贤可对照；手持长柄物的器头不易定名。
+  detail: []
+  history: []
+puxian:
+  main:
+    file: files/puxian/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Samantabhadra,_Mahavira_Hall,_Da%27an_Temple_(Changsha).jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/e/ee/Samantabhadra%2C_Mahavira_Hall%2C_Da%27an_Temple_%28Changsha%29.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 湖南长沙大安寺大雄宝殿
+    target_in_frame: 单尊菩萨与座下白象
+    size: [1500, 2000]
+    verified_features: [宝冠, 金身菩萨坐像, 白象卷鼻及外露象牙, 执长柄持物]
+    notes: 可认白象，画面不足以数足六牙；与同殿文殊的青狮对照。
+  detail: []
+  history: []
+dizang:
+  main:
+    file: files/dizang/main.jpg
+    page_url: https://www.hanjitemple.cn/p/lishiyuanyuan.html
+    image_url: https://cdn.hanjitemple.cn/uploads/20240413/c2bbfb62965fc048a00ef4a041be0256.jpg
+    credit: 汉济寺
+    source: 地藏道场汉济寺官网
+    license: unknown
+    location_or_object: 上海金山汉济寺
+    target_in_frame: 画面中央立像
+    size: [1176, 1414]
+    verified_features: [剃发僧相, 金色袈裟, 画面左手执环头锡杖, 画面右手在胸前托有焰形饰的持物]
+    notes: 花饰接近莲座；右侧手中器形与金衣同色，杖环更易辨认。
+  detail:
+  - file: files/dizang/detail-1.jpg
+    page_url: https://min.news/en/buddhism/258a186c4a0e7e40ff979dcd383dbde8.html
+    image_url: https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/790023bea79c4177a000a064c18cdd69.jpg
+    credit: iMedia（原摄影者未署名）
+    source: iMedia
+    license: unknown
+    location_or_object: 文章所配地藏菩萨像，摄影地点未载
+    target_in_frame: 单尊
+    size: [1000, 1310]
+    verified_features: [剃发僧相, 锡杖, 手托透明圆形宝珠, 袈裟]
+    notes: 近摄可看清锡杖与宝珠组合。
+  history: []
+dashizhi:
+  main:
+    file: files/dashizhi/main.jpg
+    page_url: https://www.yufotemple.com/view/157
+    image_url: https://www.yufotemple.com/view/static/upload/dt_ssd_2.jpg
+    credit: 上海玉佛禅寺
+    source: 上海玉佛禅寺官网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 观者左侧立像，位于阿弥陀佛右胁；观者右侧为观音
+    size: [1620, 1080]
+    verified_features: [宝冠中央瓶形饰, 长茎莲花, 菩萨披帛与璎珞, 与阿弥陀佛及化佛冠观音同组]
+    notes: 正面全组中冠饰较小，配合局部与寺方释图看。
+    evidence_urls:
+    - https://www.yufotemple.com/cn/view/157
+  detail:
+  - file: files/dashizhi/detail-1.jpg
+    page_url: https://ishare.ifeng.com/c/s/7weihg4tQzQ
+    image_url: https://x0.ifengimg.com/res/2020/C29BCCFA1474BEBD2168DAB7413BF07CC56CA1C8_size206_w1080_h720.jpeg
+    credit: 上海玉佛禅寺（凤凰网转载）
+    source: 凤凰网
+    license: unknown
+    location_or_object: 上海玉佛禅寺三圣殿
+    target_in_frame: 画面左侧最近的一尊大势至；右缘是中央阿弥陀佛的一部分
+    size: [479, 659]
+    verified_features: [宝冠, 长茎莲花苞, 璎珞披帛]
+    notes: 由直链原图裁切。侧近摄，可看持物轮廓；冠饰以殿方说明和主图对照。
+  history:
+  - file: files/dashizhi/history-1.jpg
+    page_url: https://www.metmuseum.org/art/collection/search/64967
+    image_url: https://images.metmuseum.org/CRDImages/as/original/DP164042.jpg
+    credit: The Metropolitan Museum of Art（图像发布机构；摄影者未载）
+    source: 大都会艺术博物馆
+    license: CC0
+    location_or_object: 大都会艺术博物馆《大势至菩萨》，藏品号 1978.543
+    target_in_frame: 单尊
+    size: [1500, 2000]
+    verified_features: [高冠, 璎珞与披帛, 莲座立像]
+    notes: 馆方定名；木雕手部残失，冠中央小瓶不够醒目。
+xukongzang:
+  main:
+    file: files/xukongzang/main.jpg
+    page_url: https://www.yonghegong.cn/2017-06/20/content_41062683.htm
+    image_url: https://images.china.cn/site1000/2017-06/20/0019b91ec9231ab2fbb014.jpg
+    credit: 雍和宫
+    source: 雍和宫官网
+    license: unknown
+    location_or_object: 北京雍和宫殿堂佛尊图录中的虚空藏菩萨
+    target_in_frame: 单尊
+    size: [400, 600]
+    verified_features: [宝冠与璎珞, 莲台立姿, 画面左手在胸前作印]
+    notes: 身份由雍和宫的独立佛尊条目确认。画面右侧长茎上端形状不够清楚，未确认剑与莲珠组合。
+  detail: []
+  history:
+  - file: files/xukongzang/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/f/f3/Bodhisattva_Akashagarbha._Five_Dynasties._Mural._Guimet_Museum_MA_5020_detail.jpg
+    credit: Ismoon
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 法国吉美国立亚洲艺术博物馆，河南北部寺院壁画残片 MA 5020
+    target_in_frame: 单尊壁画的头肩局部
+    size: [500, 749]
+    verified_features: [高冠, 璎珞, 左侧可见花茎上端]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/xukongzang/02.jpg），原图请求遇到 429；以下直链指向来源原图。五代壁画残件，局部保留比全幅更易辨的冠饰，持物形状仍不完整。
+weituo:
+  main:
+    file: files/weituo/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(9)%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/d/d7/%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_%289%29%E9%9F%8B%E9%A6%B1%E5%B0%8A%E8%80%85.jpg
+    credit: 舟集 Toadboat
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾澎湖大池西林寺
+    target_in_frame: 牌题“韦驮尊者”的中央武将立像
+    size: [2000, 1500]
+    verified_features: [青年武将脸, 盔冠及甲胄, 双手拄长杵, 韦驮尊者牌]
+    notes: 两侧有供灯，杵的位置和题牌仍清楚。
+  detail: []
+  history: []
+qielan:
+  main:
+    file: files/qielan/main.jpg
+    page_url: https://www.yufotemple.com/view/160
+    image_url: https://www.yufotemple.com/view/static/upload/dt_qld_1.jpg
+    credit: 上海玉佛禅寺
+    source: 上海玉佛禅寺官网
+    license: unknown
+    location_or_object: 上海玉佛禅寺伽蓝殿
+    target_in_frame: 中央关公坐像
+    size: [1620, 1080]
+    verified_features: [武冠, 长髯, 甲胄, 一手抚髯一手扶腰, 伽蓝殿供像]
+    notes: 铜色造像不呈典型红面，案上供花未遮住脸和抚髯姿势。
+  detail:
+  - file: files/qielan/detail-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_(10)%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/0/0a/%E5%A4%A7%E6%B1%A0%E8%A5%BF%E6%9E%97%E5%AF%BA_%2810%29%E4%BC%BD%E8%97%8D%E8%AD%B7%E6%B3%95.jpg
+    credit: 舟集 Boattoad
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾澎湖大池西林寺
+    target_in_frame: 牌题“伽蓝护法”的中央立像
+    size: [330, 247]
+    verified_features: [红面长髯, 武将甲胄, 长兵器, 伽蓝护法题牌]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/qielan/02.jpg），原图请求遇到 429；以下直链指向来源原图。台湾宫庙中设题牌的立像例。
+  history: []
+sidatianwang:
+  main:
+    file: files/sidatianwang/main.jpg
+    page_url: https://buddhaweekly.com/four-buddhist-heavenly-kings-mantras-and-sadhana/
+    image_url: https://buddhaweekly.com/wp-content/uploads/4-heavenly-kings_68281070-low.jpg
+    credit: Buddha Weekly（摄影者未署名）
+    source: Buddha Weekly
+    license: unknown
+    location_or_object: 汉式天王殿并列彩塑，来源未标寺名
+    target_in_frame: 自观者左至右为南方增长、东方持国、西方广目、北方多闻
+    size: [1600, 822]
+    verified_features: [增长持长剑, 持国抱琵琶, 广目手旁可见龙形且一手上举, 多闻持长柄卷伞, 四座前有各自题牌]
+    notes: 红栏杆略挡台座。广目手中细节较小，方向以像前题牌为准。来源页未列寺名。
+  detail:
+  - file: files/sidatianwang/detail-1.jpg
+    page_url: https://buddhaweekly.com/four-buddhist-heavenly-kings-mantras-and-sadhana/
+    image_url: https://buddhaweekly.com/wp-content/uploads/4-heavenly-kings_68281070-low.jpg
+    credit: Buddha Weekly（摄影者未署名）
+    source: Buddha Weekly
+    license: unknown
+    location_or_object: 汉式天王殿并列彩塑，来源未标寺名
+    target_in_frame: 左为增长，右为持国（观者视角）
+    size: [784, 653]
+    verified_features: [增长斜持长剑, 持国横抱琵琶]
+    notes: 由直链原图裁切。
+  - file: files/sidatianwang/detail-2.jpg
+    page_url: https://buddhaweekly.com/four-buddhist-heavenly-kings-mantras-and-sadhana/
+    image_url: https://buddhaweekly.com/wp-content/uploads/4-heavenly-kings_68281070-low.jpg
+    credit: Buddha Weekly（摄影者未署名）
+    source: Buddha Weekly
+    license: unknown
+    location_or_object: 汉式天王殿并列彩塑，来源未标寺名
+    target_in_frame: 左为广目，右为多闻（观者视角）
+    size: [784, 805]
+    verified_features: [广目红面且一手上举, 广目另一手旁可见龙形, 多闻持长柄卷伞]
+    notes: 由直链原图裁切。
+  history: []
+budongmingwang:
+  main:
+    file: files/budongmingwang/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Xian_2006_4-30.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/0/0a/Xian_2006_4-30.jpg
+    credit: G41rn8
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 西安碑林博物馆，唐不动明王石像
+    target_in_frame: 单尊
+    size: [1500, 2000]
+    verified_features: [忿怒面, 画面左手竖持宽刃长剑, 岩形坐座, 头侧垂发]
+    notes: 唐代馆藏造像，身无可辨的火焰背光；画面右侧持物不完整，羂索无法核准。
+  detail:
+  - file: files/budongmingwang/detail-1.jpg
+    page_url: https://stephenchencyk.pixnet.net/blog/posts/16094077475
+    image_url: https://pimg.1px.tw/stephenchencyk/1682068168-3118734316-g.jpg
+    credit: stephenchencyk
+    source: 痞客邦
+    license: unknown
+    location_or_object: 文章介绍台北北投不动明王石窟；这张坐像的拍摄点未获独立确认
+    target_in_frame: 单尊
+    size: [418, 640]
+    verified_features: [火焰背光, 画面左手持剑, 画面右手握环状绳索, 忿怒面]
+    notes: 图中是坐姿。北投现存题名的岩壁浮雕是立姿，故此图仅供剑索形制参照。
+    evidence_urls:
+    - https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=215
+  history: []
+luohan:
+  main:
+    file: files/luohan/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/a/a1/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323A.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 4.0
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    target_in_frame: 壁画下方横向一列金身僧相
+    size: [500, 375]
+    verified_features: [成列僧相, 不同老少面相与坐姿, 袈裟, 各异手式]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/luohan/01.jpg），原图请求遇到 429；以下直链指向来源原图。单侧广角，条幅、花木和栏缘压住部分细节；搭配另一列照片，仍不能清点全组。
+  detail:
+  - file: files/luohan/detail-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Eighteen_Arhats,_Mahavira_Hall,_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/f/ff/Statue_of_Eighteen_Arhats%2C_Mahavira_Hall%2C_Longshan_Temple_in_Zhuzhou_20250323B.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 4.0
+    location_or_object: 湖南株洲龙山寺大雄宝殿
+    target_in_frame: 壁画下沿另一列罗汉坐像
+    size: [500, 375]
+    verified_features: [成列僧相, 不同手势与坐姿, 金色袈裟]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/luohan/02.jpg），原图请求遇到 429；以下直链指向来源原图。同殿相对的一列，摄影距离较远。
+  history: []
+jiaye-anan:
+  main:
+    file: files/jiaye-anan/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Mahavira_Hall,_Hongshan_Temple_2023040110.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Mahavira_Hall%2C_Hongshan_Temple_2023040110.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 长沙洪山寺大雄宝殿
+    target_in_frame: 观者左侧较圆脸的剃发僧为阿难，观者右侧瘦削有额纹的剃发僧为迦叶；中间为释迦牟尼
+    size: [2000, 1487]
+    verified_features: [一佛两侧各立一位剃发僧, 左侧脸圆年轻, 右侧脸瘦有皱褶, 均着袈裟]
+    notes: 由直链原图裁切。按实见的老少僧相及组像判定。原文将一位误写成 Kassapa Buddha，画面未提供弟子的独立题签。
+  detail: []
+  history:
+  - file: files/jiaye-anan/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:2015-09-27-104022_-_Kasyapa_und_Ananda_(Song,_960-1279_n._Chr.).jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/0/0c/2015-09-27-104022_-_Kasyapa_und_Ananda_%28Song%2C_960-1279_n._Chr.%29.jpg
+    credit: Zossolino
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 上海博物馆展陈，北宋迦叶与阿难
+    target_in_frame: 观者左为阿难，右为大迦叶
+    size: [330, 248]
+    verified_features: [左像面部较丰圆, 右像有明显老态, 两者均剃发穿僧衣]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/jiaye-anan/01.jpg），原图请求遇到 429；以下直链指向来源原图。上海博物馆北宋石雕，双像并列展陈。
+yuanshi:
+  main:
+    file: files/yuanshi/main.jpg
+    page_url: https://www.mensuno.tw/%E8%B7%A8%E8%B6%8A%E4%BF%A1%E4%BB%B0%E8%88%87%E4%B8%96%E4%BB%A3%E7%9A%84%E5%B0%8D%E8%A9%B1%EF%BC%9A%E7%B4%80%E9%8C%84%E7%89%87%E3%80%8A%E4%B8%89%E6%B8%85%E3%80%8B%E5%A6%82%E4%BD%95%E5%BE%9E%E5%AE%AE/
+    image_url: https://twhung266.admin.metabiz.tw/storage/twhung266/2026/01/%E9%9B%BB%E5%BD%B1%E4%B8%89%E6%B8%85%E7%9A%84%E7%89%87%E5%90%8D%E5%8F%96%E8%87%AA%E9%81%93%E6%95%99%E6%9C%80%E9%AB%98%E7%A5%9E%E7%A5%87%E4%B8%89%E6%B8%85%E9%81%93%E7%A5%96%E7%9A%84%E8%81%96%E8%99%9F-scaled.jpg
+    credit: men’s uno Taiwan（摄影者未署名）
+    source: men’s uno Taiwan
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 后排三尊大像中间一尊
+    size: [2000, 1334]
+    verified_features: [三清中座, 戴道冠留长须, 观者左手在胸前虚拈, 观者右手朝上虚捧]
+    notes: 前排小像遮到座前，主尊的脸和手势可辨。同龛的挂牌参见局部图。
+    evidence_urls:
+    - https://eattnn.com/03-9515135/
+    - https://travel.yilan.gov.tw/zh-tw/attraction/432/
+  detail:
+  - file: files/yuanshi/detail-1.jpg
+    page_url: https://www.dcard.tw/f/marvel/p/237689328
+    image_url: https://megapx-assets.dcard.tw/images/0f57fbf8-23f1-4852-8f9b-83fd56b9b438/full.jpeg
+    credit: Dcard 原帖分享者（原摄影者未署名）
+    source: Dcard
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 中央元始天尊和其座前蓝色神位
+    size: [761, 1197]
+    verified_features: [虚拈虚捧, 元始大天尊神位]
+    notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
+  history: []
+lingbao:
+  main:
+    file: files/lingbao/main.jpg
+    page_url: https://www.mensuno.tw/%E8%B7%A8%E8%B6%8A%E4%BF%A1%E4%BB%B0%E8%88%87%E4%B8%96%E4%BB%A3%E7%9A%84%E5%B0%8D%E8%A9%B1%EF%BC%9A%E7%B4%80%E9%8C%84%E7%89%87%E3%80%8A%E4%B8%89%E6%B8%85%E3%80%8B%E5%A6%82%E4%BD%95%E5%BE%9E%E5%AE%AE/
+    image_url: https://twhung266.admin.metabiz.tw/storage/twhung266/2026/01/%E9%9B%BB%E5%BD%B1%E4%B8%89%E6%B8%85%E7%9A%84%E7%89%87%E5%90%8D%E5%8F%96%E8%87%AA%E9%81%93%E6%95%99%E6%9C%80%E9%AB%98%E7%A5%9E%E7%A5%87%E4%B8%89%E6%B8%85%E9%81%93%E7%A5%96%E7%9A%84%E8%81%96%E8%99%9F-scaled.jpg
+    credit: men’s uno Taiwan（摄影者未署名）
+    source: men’s uno Taiwan
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 后排三尊大像中观者右侧一尊
+    size: [2000, 1334]
+    verified_features: [道冠长须, 三清侧座, 双手横斜捧如意, 如意云头]
+    notes: 前排小像遮到座前，主尊脸与如意清楚。同龛的挂牌参见局部图。
+    evidence_urls:
+    - https://eattnn.com/03-9515135/
+    - https://travel.yilan.gov.tw/zh-tw/attraction/432/
+  detail:
+  - file: files/lingbao/detail-1.jpg
+    page_url: https://www.dcard.tw/f/marvel/p/237689328
+    image_url: https://megapx-assets.dcard.tw/images/0f57fbf8-23f1-4852-8f9b-83fd56b9b438/full.jpeg
+    credit: Dcard 原帖分享者（原摄影者未署名）
+    source: Dcard
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 观者右侧灵宝天尊和其座前蓝色神位
+    size: [670, 1197]
+    verified_features: [双手捧如意, 灵宝大天尊神位]
+    notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
+  history: []
+daode:
+  main:
+    file: files/daode/main.jpg
+    page_url: https://www.mensuno.tw/%E8%B7%A8%E8%B6%8A%E4%BF%A1%E4%BB%B0%E8%88%87%E4%B8%96%E4%BB%A3%E7%9A%84%E5%B0%8D%E8%A9%B1%EF%BC%9A%E7%B4%80%E9%8C%84%E7%89%87%E3%80%8A%E4%B8%89%E6%B8%85%E3%80%8B%E5%A6%82%E4%BD%95%E5%BE%9E%E5%AE%AE/
+    image_url: https://twhung266.admin.metabiz.tw/storage/twhung266/2026/01/%E9%9B%BB%E5%BD%B1%E4%B8%89%E6%B8%85%E7%9A%84%E7%89%87%E5%90%8D%E5%8F%96%E8%87%AA%E9%81%93%E6%95%99%E6%9C%80%E9%AB%98%E7%A5%9E%E7%A5%87%E4%B8%89%E6%B8%85%E9%81%93%E7%A5%96%E7%9A%84%E8%81%96%E8%99%9F-scaled.jpg
+    credit: men’s uno Taiwan（摄影者未署名）
+    source: men’s uno Taiwan
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 后排三尊大像中观者左侧一尊
+    size: [2000, 1334]
+    verified_features: [三清侧座, 长须, 两手执有宽扇面的长柄扇]
+    notes: 前排小像遮到座前，主尊脸与扇清楚。同龛的挂牌参见局部图。
+    evidence_urls:
+    - https://eattnn.com/03-9515135/
+    - https://travel.yilan.gov.tw/zh-tw/attraction/432/
+  detail:
+  - file: files/daode/detail-1.jpg
+    page_url: https://www.dcard.tw/f/marvel/p/237689328
+    image_url: https://megapx-assets.dcard.tw/images/0f57fbf8-23f1-4852-8f9b-83fd56b9b438/full.jpeg
+    credit: Dcard 原帖分享者（原摄影者未署名）
+    source: Dcard
+    license: unknown
+    location_or_object: 台湾宜兰冬山道教总庙三清宫正殿
+    target_in_frame: 观者左侧道德天尊和其座前蓝色神位
+    size: [694, 1197]
+    verified_features: [白长须, 长柄扇, 道德大天尊神位]
+    notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
+  history: []
+yuhuang:
+  main:
+    file: files/yuhuang/main.jpg
+    page_url: https://yuanbaotemple.blogspot.com/2015/03/introduction-of-yuan-bao-temple-gods_1.html
+    image_url: https://2.bp.blogspot.com/-cqqWmXqBOVo/VOrOJCK7AUI/AAAAAAAAAKM/iWwphnZcqRw/s1600/P2100026.JPG
+    credit: Yuan Bao Temple 元保宫博客（摄影者未署名）
+    source: Blogger
+    license: unknown
+    location_or_object: 台湾台中元保宫凌霄宝殿五楼玉皇殿
+    target_in_frame: 单尊
+    size: [1046, 1600]
+    verified_features: [帝王冕冠及珠旒, 龙纹帝袍, 双手交执金色圭笏, 端坐]
+    notes: 圭笏本身挡到像的口鼻下缘，眼眉和执圭姿势清楚。
+    evidence_urls:
+    - https://www.yuanbao.org.tw/
+  detail:
+  - file: files/yuhuang/detail-1.jpg
+    page_url: https://www.sohu.com/a/788540347_121903115
+    image_url: https://q0.itc.cn/images01/20240626/54b432051d014d1196fd70991b434669.jpeg
+    credit: 搜狐号原文配图（摄影者未署名）
+    source: 搜狐
+    license: unknown
+    location_or_object: 文章所示玉皇大帝像，具体宫庙未标
+    target_in_frame: 单尊
+    size: [2000, 1125]
+    verified_features: [冕冠及珠旒, 双手执金色竖笏, 笏上可见玉皇题字]
+    notes: 冕冠与圭笏的近景；画面在胸以下截断。
+  history: []
+wanglingguan:
+  main:
+    file: files/wanglingguan/main.jpg
+    page_url: https://www.daorussia.org/post/wang-lingguan%E7%8E%8B%E7%81%B5%E5%AE%98-the-celestial-guardian-of-daoism
+    image_url: https://static.wixstatic.com/media/bea4f8_75d0847c988b45eca2ea0fb37c7d057d~mv2.jpeg/v1/fill/w_800%2Ch_1268%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/bea4f8_75d0847c988b45eca2ea0fb37c7d057d~mv2.jpeg
+    credit: Daorussia.org（摄影者未署名）
+    source: Daorussia.org
+    license: unknown
+    location_or_object: 来源页所示王灵官神龛，拍摄宫观未核实
+    target_in_frame: 中央红面武将
+    size: [800, 1268]
+    verified_features: [红面长须, 第三眼, 画面左侧高举节鞭, 画面右侧胸前结诀, 玉枢火府王天君题牌, 武冠甲胄]
+    notes: 供花遮少许座前，来源所示宫观地理位置未核实。
+  detail:
+  - file: files/wanglingguan/detail-1.jpg
+    page_url: https://wantlucky.com/gods-ct/440
+    image_url: https://wantlucky.com/uploads/article/149071fde4bb7f20eb325afb19b93c0e.jpg
+    credit: 旺好運（摄影者未署名）
+    source: 旺好運
+    license: unknown
+    location_or_object: 文章王灵官像，拍摄地点未标
+    target_in_frame: 前景红脸王灵官，身后其他神像虚化
+    size: [1024, 683]
+    verified_features: [额中第三眼, 红脸与武冠, 执鞭及手诀]
+    notes: 高举的鞭梢被原片上缘截掉。
+  history: []
+zhenwu:
+  main:
+    file: files/zhenwu/main.jpg
+    page_url: https://ctinews.com/news/items/rPnvPERkaY
+    image_url: https://storage.ctinews.com/compression/files/default/cut-1712729179-h2MHYRG.webp
+    credit: 钟志鹏摄影
+    source: 中天新闻网
+    license: unknown
+    location_or_object: 台湾高雄莲池潭元帝庙北极玄天上帝像
+    target_in_frame: 单尊
+    size: [960, 1372]
+    verified_features: [长髯武将戴冠, 画面左手拄剑, 赤足, 画面右脚下可见龟壳与卷起的蛇]
+    notes: 由直链原图裁切。户外略有仰角，冠、剑、双足及龟蛇均清楚。这尊采用戴冠武像。
+  detail:
+  - file: files/zhenwu/detail-1.jpg
+    page_url: https://ctinews.com/news/items/rPnvPERkaY
+    image_url: https://storage.ctinews.com/compression/files/default/cut-1712730183-KLvZEiX.webp
+    credit: 钟志鹏摄影
+    source: 中天新闻网
+    license: unknown
+    location_or_object: 台湾桃园新屋深圳玄天宫
+    target_in_frame: 左幅为蛇与托剑侍者，右幅为龟背与赤足
+    size: [1547, 773]
+    verified_features: [裸足, 可辨龟甲纹和龟首, 蛇形, 宝剑]
+    notes: 来源已并排对照两个局部，用于看赤足、龟甲与蛇将细部。
+  history: []
+sanguan:
+  main:
+    file: files/sanguan/main.jpg
+    page_url: https://tcmb.culture.tw/zh-tw/detail?id=161658&indexCode=Culture_Place
+    image_url: https://dcm.s3.hicloud.net.tw/collectionOpen/2020-01-16/b44d81bf-6af0-4764-b3d9-4006edb34723/%E4%B8%89%E6%B9%96%E4%B8%89%E5%85%83%E5%AE%AE03-%E9%96%8B.jpg
+    credit: 国家文化记忆库（图像建档单位见来源）
+    source: 国家文化记忆库
+    license: unknown
+    location_or_object: 台湾苗栗三湖三元宫
+    target_in_frame: 后排三尊大像，观者左为水官，中为天官，右为地官，依像前题牌
+    size: [2000, 1333]
+    verified_features: [相近官冠及长须, 正装三尊同堂, 中尊天官, 左水右地均有题签]
+    notes: 前景也有分灵小像。官笏藏于袍服或不够清楚，靠各尊题牌落实名字。
+  detail: []
+  history: []
+guangong:
+  main:
+    file: files/guangong/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Baling_Qiao_32_Guan_Yu.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/9/9c/Baling_Qiao_32_Guan_Yu.jpg
+    credit: Gary Todd
+    source: Wikimedia Commons
+    license: CC0
+    location_or_object: 河南许昌灞陵桥景区关羽龛
+    target_in_frame: 观者中央长髯坐像；左右较小的是侍者
+    size: [2000, 1333]
+    verified_features: [长髯与武将头冠, 坐姿抚髯, 侧侍分立]
+    notes: 灞陵桥龛所陈关羽组像，面色受造像材质影响。长刀特征不如独立的武庙造像清楚。
+  detail:
+  - file: files/guangong/detail-1.jpg
+    page_url: https://www.thenewslens.com/article/241609
+    image_url: https://bucket-image.inkmaginecms.com/version/desktop/1/image/2024/09/2b08a58f-6a36-4c9b-9930-4733e22cb5be.jpg
+    credit: 关键评论网（原摄影者见来源）
+    source: The News Lens 关键评论网
+    license: unknown
+    location_or_object: 来源文章中的关公庙内神龛
+    target_in_frame: 中央戴绿色头巾的红脸关公；左右为随侍
+    size: [1000, 600]
+    verified_features: [红脸黑长髯, 绿色头巾, 背后伴黑面武将和捧物侍者]
+    notes: 补典型彩塑的脸色与头巾。
+  history: []
+zhaogongming:
+  main:
+    file: files/zhaogongming/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/4/4b/%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE%E5%BA%B7%E8%B6%99%E4%BA%8C%E5%B8%A5.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北大龙峒保安宫康赵二帅
+    target_in_frame: 观者右侧骑虎、扬鞭者为赵元帅；左侧骑蹄兽为康元帅
+    size: [1609, 2000]
+    verified_features: [武冠与虬髯, 抬手举节鞭, 身下骑虎, 虎头圆耳与宽掌长尾]
+    notes: 由直链原图裁切。深色雕像与花纹背景相近，虎纹不明显；题名未逐尊标站位，依坐骑及持物定位。
+  detail:
+  - file: files/zhaogongming/detail-1.jpg
+    page_url: https://n.yam.com/Article/20240422447039
+    image_url: https://enews.tw/photo/original/linecontent/1656/0a16761149166a9ee1888f879cd60c31.jpeg
+    credit: 杨登嵙供图，张毓函报道
+    source: 蕃新闻（转载 eNews 新闻网）
+    license: unknown
+    location_or_object: 台湾新闻中的武财神供像，拍摄宫庙未注明
+    target_in_frame: 神龛中央黑脸骑虎武将
+    size: [1844, 1694]
+    verified_features: [黑脸虬髯和金甲武冠, 画面左手持节状硬鞭, 画面右手托金色方块, 橙白虎首与尾, 座前塑元宝]
+    notes: 由直链原图裁切。新闻标为中路武财神；未注明实际安座地点。
+  - file: files/zhaogongming/detail-2.jpg
+    page_url: https://4travel.jp/overseas/area/asia/taiwan/taipei/dihua_st_tpe/temples
+    image_url: https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/19/85/03/650x450_19850379.jpg?updated_at=1737454705
+    credit: 4travel.jp 游记（摄影者未核实）
+    source: 4travel.jp
+    license: unknown
+    location_or_object: 台湾台北迪化街景点页面所示五路财神供龛
+    target_in_frame: 中央骑黑虎大像；两旁另有小像
+    size: [650, 450]
+    verified_features: [黑面武将, 跨黑虎, 画面左举鞭, 前有“玄坛元帅”题牌]
+    notes: 仅 650 px，画面能读出黄色题牌；来源页集合多个地点，具体宫观未核实。
+  history:
+  - file: files/zhaogongming/history-1.jpg
+    page_url: https://clevelandart.org/art/2004.1.12
+    image_url: https://openaccess-cdn.clevelandart.org/2004.1.12/2004.1.12_print.jpg
+    credit: The Cleveland Museum of Art（图像发布机构；摄影者未载）
+    source: 克利夫兰艺术博物馆
+    license: CC0
+    location_or_object: 克利夫兰艺术博物馆《道释人物画册：道教神众行列》第十二开，藏品号 2004.1.12
+    target_in_frame: 观者左下方横持节鞭的一尊
+    size: [2000, 1789]
+    verified_features: [武将冠甲, 长须, 横持节鞭, 另一手环状物]
+    notes: 南宋画册。用馆方定名定位；这张线描没有呈现明确黑面及骑虎。
+wencaishen:
+  main:
+    file: files/wencaishen/main.jpg
+    page_url: https://96iching.com/article_detail.php?id=140
+    image_url: https://96iching.com/management/upload/images/%E6%88%AA%E5%9C%96%202025-10-18%20%E4%B8%8A%E5%8D%8811_12_42.png
+    credit: 王老师帮帮我（摄影者未署名）
+    source: 王老师帮帮我
+    license: unknown
+    location_or_object: 台湾文财神比干供像；原文列出多庙，未标本像所在宫庙
+    target_in_frame: 座前明题“比干财神”的中央红面长须像
+    size: [1013, 1200]
+    verified_features: [文官冠, 长髯文袍, 手托金元宝, 座款“比干财神”]
+    notes: 题款可确认单尊；原文未交代拍摄的宫庙。
+  detail:
+  - file: files/wencaishen/detail-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/0/0b/%E6%96%87%E8%B2%A1%E7%A5%9E%E6%AF%94%E5%B9%B2%E5%BB%9F_04_%E7%A5%9E%E6%98%8E%E5%BB%B3.jpg
+    credit: 舟集 Toadboat
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾澎湖文财神比干庙神明厅
+    target_in_frame: 后排中央最高、手执笏板的大像；前排数尊为其他供像
+    size: [1893, 1505]
+    verified_features: [冠帽, 长须文袍, 双手执笏板, 主龛中央位置]
+    notes: 由直链原图裁切。同一庙的近照图注明确指出这尊是文财神比干；像前小像挡住其下半身。
+    evidence_urls:
+    - https://twtemple.pixnet.net/blog/posts/16099080137
+  history:
+  - file: files/wencaishen/history-1.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/c/c1/%E7%A6%84%E4%B8%B0%E6%81%90%E9%BE%99%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B8%85-1967%E5%B9%B4%E7%90%85%E4%BA%95%E4%BF%9D%E6%8A%A4%E6%80%A7%E5%BE%81%E9%9B%86-%E6%96%87%E8%B4%A2%E7%A5%9E%E8%8C%83%E8%A0%A1%E9%80%A0%E5%83%8F.jpg
+    credit: 瑞丽江的河水
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 云南禄丰恐龙博物馆，琅井征集文财神范蠡造像
+    target_in_frame: 单尊
+    size: [330, 616]
+    verified_features: [文官冠, 文官袍服, 长须坐相]
+    notes: 本轮沿用上一轮本地预览（prev/thumbs/wencaishen/02.jpg），原图请求遇到 429；以下直链指向来源原图。文财神的范蠡版本；身份依展陈说明区分。
+chenghuang:
+  main:
+    file: files/chenghuang/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/3/34/%E5%98%89%E7%BE%A9%E5%9F%8E%E9%9A%8D%E5%BB%9F_%E7%B6%8F%E9%9D%96%E4%BE%AF_%E5%85%A7%E6%AE%BF%E7%A5%9E%E5%83%8F.jpg
+    credit: Guan Zhen Chen
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾嘉义城隍庙内殿绥靖侯
+    target_in_frame: 主龛后排最高的绥靖侯，前方有数尊分列小像
+    size: [1126, 2000]
+    verified_features: [文官冠, 深色脸和长髯, 端坐正龛, 双手捧竖笏, 官袍]
+    notes: 笏板竖到面部前，神袍和小神像遮住座下；双手和冠可见。
+  detail: []
+  history: []
+tudi:
+  main:
+    file: files/tudi/main.jpg
+    page_url: https://cushow.org.tw/?act=menuinfo&ml_id=20240202005
+    image_url: https://cushow.org.tw/upload_files/web/uploadfile/2024020616/original/240206163704681537.jpg
+    credit: 高雄市鼓寿宫
+    source: 高雄市鼓寿宫官网
+    license: unknown
+    location_or_object: 台湾高雄鼓寿宫福德正神龛
+    target_in_frame: 后排中央最高的白须坐像，前排另有小像
+    size: [1100, 733]
+    verified_features: [笑面白长须, 冠帽, 画面左侧执杖, 福德正神供龛]
+    notes: 原图长边 1100 px。其他持物受小像和神袍遮挡。
+  detail:
+  - file: files/tudi/detail-1.jpg
+    page_url: https://musecat6.pixnet.net/blog/posts/10339284510
+    image_url: https://pimg.1px.tw/musecat6/1485500758-2163401474.jpg
+    credit: 金佛园神佛像居家艺术（musecat6）
+    source: 痞客邦
+    license: unknown
+    location_or_object: 金佛园神像工艺展示中的土地公
+    target_in_frame: 单尊
+    size: [450, 800]
+    verified_features: [笑面白长须, 员外式冠帽, 画面左侧执龙拐, 画面右侧托元宝]
+    notes: 工艺展示，近景用来看持物，带署名水印。
+  history: []
+mazu:
+  main:
+    file: files/mazu/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Mazu_statue_at_Huiju_Temple,_Kunshan,_2021.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/4/4a/Mazu_statue_at_Huiju_Temple%2C_Kunshan%2C_2021.jpg
+    credit: Marcushsu
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 江苏昆山慧聚寺
+    target_in_frame: 正中黑面妈祖
+    size: [1500, 2000]
+    verified_features: [妈祖冕冠, 冠前珠旒, 神衣绣龙, 正面端坐]
+    notes: 此图为主尊近摄，千里眼、顺风耳不在画面内；轿或槛下未入镜。
+  detail:
+  - file: files/mazu/detail-1.jpg
+    page_url: https://newsmedia.today/%E5%8C%97%E6%B8%AF%E6%9C%9D%E5%A4%A9%E5%AE%AE%E6%8E%A8%E5%87%BA%E5%AA%BD%E7%A5%96%E5%90%8C%E8%A1%8C-%E6%84%9F%E5%8B%95%E4%B9%8B%E6%97%85-%E4%BB%A5%E5%AE%AE%E5%BB%9F%E6%96%87%E5%8C%96/
+    image_url: https://storage.googleapis.com/stateless-newsmedia-today/2026/01/0a7c2263-1-3-1024x768.jpg
+    credit: 新闻来源配图（摄影者未署名）
+    source: 新闻媒体
+    license: unknown
+    location_or_object: 台湾云林北港朝天宫妈祖相关活动会场
+    target_in_frame: 中央为妈祖；观者左为顺风耳，右为千里眼，见背后题字
+    size: [1024, 768]
+    verified_features: [主尊妈祖冠, 顺风耳与千里眼两侧配置, 标明两位随侍的背板]
+    notes: 活动陈设，适合对照同组角色；主尊有玻璃反光。
+  history: []
+zaojun:
+  main:
+    file: files/zaojun/main.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg
+    image_url: https://upload.wikimedia.org/wikipedia/commons/c/ca/%E6%9D%BE%E5%B1%B1%E5%A5%89%E5%A4%A9%E5%AE%AE%E5%8F%B8%E5%91%BD%E7%9C%9F%E5%90%9B_20250124.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台湾台北松山奉天宫司命真君龛
+    target_in_frame: 红匾“司命真君”正下方的中央小像
+    size: [1500, 2000]
+    verified_features: [司命真君龛匾, 着官服式神袍, 正龛中央坐姿]
+    notes: 神袍覆手，手势和是否持如意无法辨认。
+  detail:
+  - file: files/zaojun/detail-1.jpg
+    page_url: https://jp.ftg.org.tw/autopage_detail/13/399
+    image_url: https://jp.ftg.org.tw/upload/autopage/202211241133444j32i.png
+    credit: 松山奉天宫
+    source: 松山奉天宫官网
+    license: unknown
+    location_or_object: 台湾台北松山奉天宫一楼右厢的司命真君
+    target_in_frame: 单尊
+    size: [620, 620]
+    verified_features: [红脸, 华丽官冠, 披绣袍与绶带, 坐像轮廓]
+    notes: 庙方去背图。神袍仍挡住双手，主要用于看冠、面和衣服。
+  history: []

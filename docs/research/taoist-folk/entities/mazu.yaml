@@ -1,0 +1,84 @@
+id: "mazu"
+name: "妈祖"
+aliases: ["天上圣母","天后","天妃","湄洲娘妈"]
+tradition: "folk"
+category: "民间神"
+priority: "P0"
+summary: "源自福建湄洲的海上守护女神，也护佑地方。"
+identity: |
+  妈祖信仰源自福建莆田湄洲，相传原型为当地林氏女子，常称林默或林默娘。相传她帮助渔民或海上遇险者，后来沿海航运和移民把信仰传播到台湾等地。历代封号有夫人、天妃、天后等。今天宫庙里通常可由女神冠服与两位护将辨认。
+recognition:
+  head: "常戴妈祖冠或冕冠，有垂旒或前方珠帘的样式。"
+  face_body: "端庄女神，神像面色可呈不同深浅。"
+  hands: "常坐扶椅、置膝或持如意。新港奉天宫研究所列样本中，多由自身右手（观者左侧）持如意，按该批样本记录。"
+  attributes: ["妈祖冠","如意（部分像）"]
+  mount: "无"
+  posture: "常坐"
+  dress: "女神礼服，以袍纹、玉带装饰。"
+  key_tells: ["主龛常见端坐女神、冠前珠帘","两侧护将可见远望遮眉和侧耳听","找天上圣母、天后宫或妈祖题签"]
+variants:
+  - name: "官式侍将"
+    notes: "有些清代官祀宫庙的千里眼、顺风耳穿官服，未必是青脸红脸的武将。"
+  - name: "新港奉天宫样式"
+    notes: "部分像具妈祖髻、冕冠、蟒袍、玉带且执如意。"
+  - name: "千里眼、顺风耳陪祀"
+    notes: "两将守在妈祖龛两侧，常见千里眼青绿面、作遮眉远望，顺风耳红面、作侧耳听；台中乐成宫有这组配色。台湾与日本庙宇的调查摘要指出，千里眼常在龙边（妈祖自身左，即观者右侧），顺风耳常在虎边（妈祖自身右，即观者左侧）；亦有两将互换或另用脸色的例子。"
+where_found:
+  - hall: "天后宫、妈祖庙或主祀天上圣母的宫殿"
+    position: "正殿主龛常居中，护将分列两侧。例湄洲祖庙、彰化南瑶宫。"
+groups: ["妈祖与千里眼顺风耳"]
+roles: "护航、护渔，也扩展为保护社区的女神。"
+folk_prayers: "民俗说法：渔民及海上旅客祈求航行平安；部分信众参加进香、绕境和诞辰祭典。"
+confusions:
+  - with: "西王母"
+    how_to_tell: "二者都可能着华丽冠服，妈祖重点找千里眼、顺风耳与天上圣母题签。"
+  - with: "观音"
+    how_to_tell: "庙中共祀时要看女神冠式、侍者和题字，不能只凭坐相。"
+cross_tradition: "沿海民间信仰的妈祖也被纳入道教式祭仪和部分宫观的神殿。"
+trivia:
+  - text: "新港奉天宫的造像研究把一批硬身妈祖像的工艺与泉州派木雕传统相联系。"
+    source: "s3"
+disputes: []
+sources:
+  - id: "s1"
+    title: "中国非物质文化遗产数字博物馆：妈祖信俗"
+    url: "https://www.ihchina.cn/mazuxinsu.html"
+    tier: "A"
+    supports: ["identity","where_found","roles","folk_prayers"]
+  - id: "s2"
+    title: "台湾文献馆藏天上圣母、千里眼、顺风耳神像"
+    url: "https://www.th.gov.tw/Epaper_Content/237/8184/"
+    tier: "A"
+    supports: ["identity","recognition","groups","where_found"]
+  - id: "s3"
+    title: "李建纬〈女神的容颜：新港奉天宫妈祖神像造形研究〉"
+    url: "https://www.th.gov.tw/News_Content/128/4007/"
+    tier: "A"
+    supports: ["recognition","variants","where_found"]
+  - id: "s4"
+    title: "台湾历史博物馆藏彰化南瑶宫妈祖神像及神龛明信片"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.008.0940"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s5"
+    title: "台湾历史博物馆藏木雕千里眼、顺风耳像组"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.001.0221"
+    tier: "A"
+    supports: ["variants","recognition"]
+  - id: s6
+    title: "台湾云嘉南滨海国家风景区管理处《千里眼与顺风耳》"
+    url: "https://www.swcoast-nsa.gov.tw/zh-tw/diary/detail/10097"
+    tier: A
+    supports: ["variants","where_found"]
+  - id: s7
+    title: "台中乐成宫《千里眼、顺风耳》造像图录"
+    url: "https://www.lecheng.org.tw/ArtMuseum/GodIdol.aspx?selectID=1318"
+    tier: B
+    supports: ["variants","recognition.key_tells"]
+  - id: s8
+    title: "刘进锭《妈祖庙千里眼与顺风耳神像形式之研究》调查摘要"
+    url: "https://jincheeliu.blogspot.com/"
+    tier: B
+    supports: ["variants","where_found"]
+confidence: "high"
+open_questions: []

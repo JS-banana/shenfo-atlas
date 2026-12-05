@@ -1,0 +1,71 @@
+id: "xukongzang"
+name: "虚空藏菩萨"
+aliases: ["虚空藏","虚空孕菩萨","阿迦舍檗婆"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "象征福德与智慧广大如虚空的菩萨。"
+identity: |
+  虚空藏是大乘佛教菩萨，其名常被解释为福德、智慧广大无尽。《虚空藏菩萨经》叙述他以宝珠等示现、济助众生。在密教中，他是胎藏界曼荼罗虚空藏院主尊，也有其他图式。今天的生肖说法把他配给牛、虎，这属于后起的民俗配对。
+recognition:
+  head: "某些密教主尊图式用五佛冠；单体常见菩萨冠髻。"
+  face_body: "可作端庄青年菩萨相；肤色依画法而异。"
+  hands: "胎藏界虚空藏院的一式为自身右手（观者左侧）执剑，自身左手（观者右侧）执莲，莲上有宝珠，见《佛光大辞典》。另有执白拂与莲珠的图式。"
+  attributes: ["莲上如意宝珠","剑","白拂（见不同图式）"]
+  mount: "无"
+  posture: "莲台坐或立，依图式。"
+  dress: "天衣、璎珞。"
+  key_tells: ["找莲上宝珠或如意宝珠","密教造像可同见剑、白拂等持物","五尊同坛时找五大虚空藏题签"]
+variants:
+  - name: "虚空藏院主尊"
+    notes: "可执发焰的剑与托珠莲花。"
+  - name: "释迦院胁侍图式"
+    notes: "可执白拂与莲上宝珠；不可把不同图式合成一个固定形象。"
+where_found:
+  - hall: "密教曼荼罗或专题供奉"
+    position: "虚空藏院为图像学位置，不预设在普通汉地寺院的殿位。"
+  - hall: "大毘卢寺真言殿"
+    position: "台北文山区大毘卢寺真言殿（四楼）供奉五大虚空藏菩萨，为密教成组供奉的当代个案。"
+groups: ["胎藏界曼荼罗虚空藏院"]
+roles: "以福德和智慧、济助修持者见称；密教中有特定修持系统。"
+folk_prayers: "民俗说法。有人祈求增长记忆或智慧；现代生肖配对也常引用此尊。"
+confusions:
+  - with: "文殊菩萨"
+    how_to_tell: "二者都可执剑；狮、经卷比较指向文殊，莲上宝珠较符合一类虚空藏，仍须看题签。"
+cross_tradition: null
+trivia: []
+disputes:
+  - topic: "唐安国寺出土像定名"
+    views:
+      - view: "辞典沿通行名把石像列作虚空藏，同时记录有学者据剑与梵箧辨作文殊。"
+        source: "s3"
+      - view: "辞典列举持剑加莲珠、持拂加莲珠等不同虚空藏图式；持剑不能独立定名。"
+        source: "s2"
+sources:
+  - id: "s1"
+    title: "《虚空藏菩萨经》（大正藏 T0405，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T13n0405"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "《佛光大辞典》〈虚空藏菩萨〉"
+    url: "https://w.fodian.cc/f05/76859.html"
+    tier: "A"
+    supports: ["identity","recognition","variants","where_found","groups","disputes"]
+  - id: "s3"
+    title: "佛光山《世界佛教美术图说大辞典》〈虚空藏菩萨像〉，安国寺出土像"
+    url: "https://www.fgstranslation.org/EBA/searchDisplayC.php?entryNum=06604000"
+    tier: "A"
+    supports: ["recognition","disputes"]
+  - id: "s4"
+    title: "日本曹洞宗梅宗寺《干支の守り本尊・八尊仏》"
+    url: "https://baisouji.com/hassonbutsu.html"
+    tier: "B"
+    supports: ["folk_prayers"]
+  - id: s5
+    title: "台湾大毘卢寺《佛殿介绍》"
+    url: "https://abtemple.org/index.php?information_id=9&route=information/information&store=2"
+    tier: B
+    supports: ["where_found"]
+confidence: "medium"
+open_questions: ["仍缺大陆汉传寺院及台湾第二处有题签的当代供像，单尊、五尊的陈设不能互推。","建议复核安国寺石像原始发掘报告和馆方现行定名。"]

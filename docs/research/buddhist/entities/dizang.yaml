@@ -1,0 +1,78 @@
+id: "dizang"
+name: "地藏菩萨"
+aliases: ["地藏王菩萨","地藏王","地藏"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P0"
+summary: "以大愿济度众生的菩萨，常见僧相、锡杖和宝珠。"
+identity: |
+  地藏是大乘佛教菩萨，《地藏菩萨本愿经》突出其济度苦难众生的愿力，亡者和幽冥世界是其中显著主题。汉地图像常让地藏呈僧人相，可与十王同组。九华山传统将新罗来华僧人金地藏视为其化身，并发展出地藏与道明、闵公的组合。金地藏的僧传属于历史资料，化身属于信仰解释。
+recognition:
+  head: "常作剃发僧相，也可戴五佛冠或类似毗卢帽的冠帽。"
+  face_body: "面相安详，常作僧相；金身和彩塑均见。"
+  hands: "常一手执锡杖、一手托宝珠，手位随造像变化，持物也可能缺省。"
+  attributes: ["锡杖","如意宝珠"]
+  mount: "通常无；九华山传统可见谛听作座前或身旁瑞兽。"
+  posture: "可立，也常在莲座端坐。"
+  dress: "僧衣、袈裟；部分配冠。"
+  key_tells: ["看剃发或戴僧冠的僧装","找锡杖和宝珠","同坛有十王、道明闵公或座前瑞兽时对地藏题签"]
+variants:
+  - name: "僧形地藏"
+    notes: "剃发、僧衣，可持锡杖和宝珠。"
+  - name: "戴冠地藏"
+    notes: "仍可穿僧衣、持杖珠。"
+  - name: "地藏三尊"
+    notes: "地藏居中，道明与闵公在两侧，形象与九华山信仰有关。"
+where_found:
+  - hall: "地藏殿或地藏阁"
+    position: "主尊，可能伴道明、闵公。"
+  - hall: "十王或超荐有关殿堂"
+    position: "地藏可居中，十王列于周围；智化寺等存早期图像证据。"
+  - hall: "大雄宝殿的娑婆三圣坛"
+    position: "香港东林念佛堂现供释迦牟尼、观音、地藏三尊，释迦居中，地藏与观音分侍两侧，可用僧形、锡杖或神位辨认地藏。"
+groups: ["地藏三尊","地藏与十王","娑婆三圣（个别寺院）"]
+roles: "佛教传统中以大愿救度受苦者，汉地礼仪常用于追思、超荐和劝善。"
+folk_prayers: "民俗说法。常为亡亲追思或祈愿，也有人为在世亲属祈平安；各寺礼仪由寺院解释。"
+confusions:
+  - with: "一般罗汉或祖师"
+    how_to_tell: "同是光头僧相，锡杖配宝珠以及十王、闵公和道明更能指向地藏。"
+  - with: "阎罗王"
+    how_to_tell: "地藏常是僧相；十王常作官员装束，可成组随地藏出现。"
+cross_tradition: null
+trivia:
+  - text: "九华山地藏三尊的两位随侍与当地金地藏信仰的形成相关。"
+    source: "s3"
+disputes: []
+sources:
+  - id: "s1"
+    title: "《地藏菩萨本愿经》（大正藏 T0412，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T13n0412"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s2"
+    title: "慈山寺佛教艺术博物馆《地藏菩萨立像》"
+    url: "https://www.tszshanmuseum.org/cn/collection/item/%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%90%A8%E7%AB%8B%E5%83%8F/23"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s3"
+    title: "故宫博物院刊载《九华山“地藏三尊”图像的形成》"
+    url: "https://www.dpm.org.cn/journal/246978.html?_list=1"
+    tier: "A"
+    supports: ["identity","variants","where_found","groups","trivia"]
+  - id: "s4"
+    title: "芝加哥大学东亚艺术中心，智化寺地藏与十王壁画"
+    url: "https://caeacollections.lib.uchicago.edu/view/557/dizang-bodhisattva-with-the-ten-kings-of-hell-mural-from-zhihua-hall-zhihuadian-hall-of-transforming-wisdom-dizang?limit=25&offset=416&q=facet%2Cmetadata.WORK_Material1.en.keyword%2Cequals%2Cwood&sort=-year.WORK_Year.en.keyword&sort=title.keyword"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s5"
+    title: "北京市文物局《大觉寺寺庙建筑布局和艺术（上）》"
+    url: "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731295/index.html"
+    tier: "A"
+    supports: ["where_found"]
+  - id: "s6"
+    title: "香港东林念佛堂《大雄宝殿》，娑婆三圣个案"
+    url: "https://www.tunglum.org.hk/post/_%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF"
+    tier: "B"
+    supports: ["groups"]
+confidence: "high"
+open_questions: []

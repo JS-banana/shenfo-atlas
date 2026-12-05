@@ -1,0 +1,85 @@
+id: "riguang-yueguang"
+name: "日光、月光菩萨"
+aliases: ["日光遍照菩萨","月光遍照菩萨","日光菩萨","月光菩萨"]
+tradition: "buddhist"
+category: "菩萨"
+priority: "P1"
+summary: "药师佛的两位近侍，合为东方三圣。"
+identity: |
+  《药师经》把日光遍照和月光遍照列为东方净琉璃世界的两位菩萨。汉传药师图像常让他们随侍药师佛。太阳、月亮的标记可以分别提示两位身份。两尊的持物有省略、相似或更改的情况，两侧排位在实例中也不同。
+recognition:
+  head: "多戴宝冠，日月可作为局部标记，位置因图像而异。"
+  face_body: "两尊通常同为温和年轻的菩萨相，可能近乎对称。"
+  hands: "可持日轮、月轮，或把圆轮放在莲花上；另有作印或持物对称、须查名牌的像。"
+  attributes: ["日轮（部分日光像）","月轮（部分月光像）"]
+  mount: "无"
+  posture: "可立或坐，依药师坛组合而定。"
+  dress: "菩萨冠饰、天衣、璎珞。"
+  key_tells: ["先找药师佛题签，看两位菩萨是否分侍","日光可持日轮，月光可托半月青莲","圆轮难辨时找日光遍照、月光遍照的名签"]
+variants:
+  - name: "日光菩萨"
+    notes: "可见日轮或日纹，圆轮中有时带太阳象征。"
+  - name: "月光菩萨"
+    notes: "可见月轮或新月纹，一种常见方式是同药师佛、日光菩萨一起供奉。"
+where_found:
+  - hall: "药师殿或大雄宝殿的药师坛"
+    position: "药师佛两侧。山西大同华严寺药师殿合照与分尊图注、嘉义九华山地藏庵六楼药师殿图注均作日光在左、月光在右（观者视角）。"
+  - hall: "药师净土图"
+    position: "广胜下寺壁画的馆方导览按画面介绍，日光在右侧、月光在左侧（观者视角）。"
+  - hall: "浙江天台国清寺药师殿"
+    position: "景区导览可核药师居中，日光持日轮、月光持半月青莲，两尊分侍两侧。"
+groups: ["东方三圣"]
+roles: "协助药师佛在净琉璃世界教化，日月可用来表示遍照。"
+folk_prayers: "民俗说法。随药师佛同礼时常祈健康、康宁；未找到两尊各自固定祈求的共同做法。"
+confusions:
+  - with: "观音与大势至"
+    how_to_tell: "两组都由宝冠菩萨夹一佛；冠上化佛和宝瓶指向西方三圣，日月标记与药师指向东方三圣。"
+cross_tradition: null
+trivia:
+  - text: "广胜下寺元代壁画的两位胁侍都手持圆轮，需辨轮上的具体图像或对照馆方导览。"
+    source: "s2"
+disputes:
+  - topic: "东方三圣两侧排位"
+    views:
+      - view: "嘉义九华山地藏庵图注日光左、月光右（观者视角）。"
+        source: "s4"
+      - view: "大都会艺术博物馆导览说明广胜下寺壁画中日光右、月光左（观者视角），与嘉义九华山地藏庵例不同。"
+        source: "s2"
+sources:
+  - id: "s1"
+    title: "《药师琉璃光如来本愿功德经》（大正藏 T0450，CBETA）"
+    url: "https://cbetaonline.dila.edu.tw/zh/T14n0450"
+    tier: "A"
+    supports: ["identity","groups","roles"]
+  - id: "s2"
+    title: "大都会艺术博物馆《药师佛》，山西广胜下寺元代壁画"
+    url: "https://www.metmuseum.org/zh/art/collection/search/42716"
+    tier: "A"
+    supports: ["recognition","variants","where_found","groups","trivia","disputes"]
+  - id: "s3"
+    title: "慈山寺佛教艺术博物馆《日光菩萨坐像》"
+    url: "https://tszshanmuseum.org/zh/collection/item/%E6%97%A5%E5%85%89%E8%8F%A9%E8%96%A9%E5%9D%90%E5%83%8F/75"
+    tier: "A"
+    supports: ["recognition"]
+  - id: "s4"
+    title: "嘉义九华山地藏庵《六楼药师殿——东方教主药师佛》"
+    url: "https://cydza1717.org.tw/index.php?information_id=42&route=information%2Finformation"
+    tier: "B"
+    supports: ["where_found","disputes"]
+  - id: "s5"
+    title: "台湾承天禅寺《大雄宝殿》"
+    url: "https://www.ctbm.org.tw/service_1/52.htm"
+    tier: "B"
+    supports: ["identity","groups"]
+  - id: s6
+    title: "中国网《大同华严寺药师殿》，殿内合照和分尊图注"
+    url: "https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm"
+    tier: B
+    supports: ["where_found","disputes"]
+  - id: s7
+    title: "天台山景区《药师殿》，国清寺"
+    url: "https://www.ttsly.com.cn/scenicdetail.jspx?id=60"
+    tier: A
+    supports: ["where_found","recognition.attributes"]
+confidence: "medium"
+open_questions: ["已有大陆与台湾当代供奉实例；仍需更广泛的整龛题签照判断两种排位的分布。"]

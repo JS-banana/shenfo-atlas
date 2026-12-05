@@ -1,0 +1,109 @@
+id: "qielan"
+name: "伽蓝菩萨（关羽）"
+aliases: ["伽蓝护法","关公","关羽","关圣帝君"]
+tradition: "buddhist"
+category: "护法"
+priority: "P0"
+summary: "汉传佛寺的护寺神，常塑成三国武将关羽。"
+identity: |
+  伽蓝原指僧众住处或寺院，伽蓝神泛指护持寺院的神祇。汉传寺院中常把三国蜀汉武将关羽尊为伽蓝菩萨。佛教传说把关羽的皈依与隋代智顗、湖北玉泉寺联系起来，讲法有异。道教和民间也奉祀关羽，所用尊号与职能随场合而异。
+recognition:
+  head: "常戴武将冠或巾帽。"
+  face_body: "长髯、长眉细眼，常作红脸；部分泥金或木像不着红。"
+  hands: "可抚髯或按膝，也可自执刀；成组时大刀常由随侍周仓拿，关平可托印。"
+  attributes: ["长髯","青龙偃月刀（本人或侍者）","印（侍者，可见）"]
+  mount: "寺内伽蓝像通常无；跨教题材也可见骑马关公。"
+  posture: "常端坐，另见立像。"
+  dress: "战袍、甲胄；彩塑可见绿袍。"
+  key_tells: ["红脸长髯武将常是关羽","旁有托印和持刀侍者时看关公组合","与持杵年轻武将并列时长髯的一位多为伽蓝"]
+variants:
+  - name: "关羽独像"
+    notes: "可只见长髯武将。"
+  - name: "关平、周仓随侍"
+    notes: "关平太子多捧印，周仓将军多持刀。台史博像组正面照中的周仓在左、关平在右（观者视角），按兜鍪与冠辨定；各寺站位须看本殿题签。"
+  - name: "伽蓝群神或早期护寺人物"
+    notes: "伽蓝可以统称护寺对象，殿名可以用于不同主祀。"
+where_found:
+  - hall: "伽蓝殿"
+    position: "上海玉佛禅寺等实例奉关公为主尊。"
+  - hall: "大雄宝殿"
+    position: "可和韦陀成对置于主坛近前或两侧；台湾寺院调查有实证。"
+  - hall: "武汉归元禅寺韦驮殿"
+    position: "韦驮与关羽伽蓝同在一殿。两侧位置按该殿导览和题签辨认；灵隐寺资料也记大雄宝殿东西两侧安置两位护法的做法。"
+groups: ["韦陀与伽蓝二护法","关羽与关平周仓"]
+roles: "佛寺语境中主要是护持寺院和佛法的武将护法。"
+folk_prayers: "民俗说法。在关帝庙常有人祈平安、事业或商贸顺遂；佛寺伽蓝供奉首先表达护寺。"
+confusions:
+  - with: "韦陀菩萨"
+    how_to_tell: "两尊都可披甲。韦陀多作青年武将、持金刚杵；伽蓝关公多见长髯、红脸或青龙刀。"
+  - with: "关圣帝君（道教与民间）"
+    how_to_tell: "可为同一关羽形象。佛寺护法位、伽蓝殿或与韦陀同坛提示伽蓝；关帝庙或武庙主坛常题关圣帝君，财神殿也可奉武财神关公。"
+cross_tradition: "道教多尊关羽为关圣帝君，民间也称关帝、恩主公或武财神。佛寺的伽蓝关公、道教关圣帝君和民间武财神以同一历史人物为原型，供奉名称和职能由各传统发展。"
+trivia:
+  - text: "部分伽蓝关公坐像空手抚髯，大刀由侧立的周仓持。"
+    source: "s1"
+disputes:
+  - topic: "伽蓝一名的使用范围"
+    views:
+      - view: "现代汉地许多伽蓝殿以关羽为主，玉泉归依是其中一条传说。"
+        source: "s1"
+      - view: "中台禅寺谈到伽蓝护持者并说明其殿所奉关公；伽蓝神这一类称呼所及比一尊关羽广。"
+        source: "s3"
+sources:
+  - id: "s1"
+    title: "新华网《关公与伽蓝殿》"
+    url: "https://www.xinhuanet.com/politics/2017-02/09/c_129471962.htm"
+    tier: "B"
+    supports: ["identity","recognition","variants","where_found","disputes","trivia"]
+  - id: "s2"
+    title: "上海玉佛禅寺《伽蓝殿》"
+    url: "https://www.yufotemple.com/view/160"
+    tier: "B"
+    supports: ["identity","where_found"]
+  - id: "s3"
+    title: "中台禅寺《伽蓝殿》"
+    url: "https://www.ctworld.org.tw/chungtai/tour/b04-gb.htm"
+    tier: "B"
+    supports: ["identity","where_found","disputes"]
+  - id: "s4"
+    title: "《台湾文献》第74卷第1期，大雄宝殿调查例"
+    url: "https://ws.th.gov.tw/002/TH/tjpdf20241015/var/www/html/new_site/05publish/03publishquery/02journal/tj/401074107.pdf#page=26"
+    tier: "A"
+    supports: ["where_found","groups"]
+  - id: "s5"
+    title: "台湾教育部《重编国语辞典修订本》〈关圣帝君〉"
+    url: "https://dict.revised.moe.edu.tw/dictView.jsp?ID=73874&la=0&powerMode=0"
+    tier: "A"
+    supports: ["identity","cross_tradition"]
+  - id: "s6"
+    title: "新北市客家文化典藏资料库《关圣帝君》"
+    url: "https://www.hakka-portal.ntpc.gov.tw/article/%E9%97%9C%E8%81%96%E5%B8%9D%E5%90%9B150955511295318620"
+    tier: "A"
+    supports: ["recognition","cross_tradition","folk_prayers"]
+  - id: "s7"
+    title: "国史馆台湾文献馆《日治初期新竹厅之官庙（二）——关帝庙》"
+    url: "https://www.th.gov.tw/Epaper_Content/236/8199/"
+    tier: "A"
+    supports: ["cross_tradition"]
+  - id: "s8"
+    title: "《中国藏学》〈雍和宫与藏传佛教关公信仰的起源〉"
+    url: "https://ctrc.cbpt.cnki.net/portal/journal/portal/client/paper/a44b32604834c5d793f5e6c1d3f679f1"
+    tier: "A"
+    supports: ["cross_tradition"]
+  - id: s9
+    title: "国立台湾历史博物馆《木雕关圣帝君与关平周仓像组》"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.1128&a=132"
+    tier: A
+    supports: ["variants","where_found"]
+  - id: s10
+    title: "武汉归元禅寺《韦驮殿造像》"
+    url: "https://www.guiyuanchansi.com.cn/bencandy.php?fid=89&id=1203"
+    tier: B
+    supports: ["where_found"]
+  - id: s11
+    title: "杭州灵隐寺《伽蓝菩萨》"
+    url: "https://lingyinsi.org/detail_128_13082.html"
+    tier: B
+    supports: ["where_found","groups"]
+confidence: "high"
+open_questions: []

@@ -1,0 +1,92 @@
+id: "chenghuang"
+name: "城隍"
+aliases: ["城隍爷","城隍尊神","城隍老爷"]
+tradition: "syncretic"
+category: "民间神"
+priority: "P0"
+summary: "守护一城或一行政区域的神，也管阴间审判。"
+identity: |
+  城隍本指城墙与护城壕，城隍信仰后来发展出护城、镇境、理阴的神职。明洪武二年朝廷按行政层级分封，府、州、县等各有爵号；洪武三年又去爵，改称某府、州、县城隍之神。各地有把曾经的忠臣、官员或乡贤当作本地城隍的传说，所以城隍所指的人物随地而变。庙的正殿布置常让人联想到审案的公堂。
+recognition:
+  head: "常戴官帽，可见展翅帽，等级样式依地方。"
+  face_body: "常端坐凝视，作主审官相，可蓄长髯。"
+  hands: "可双手执笏，也有双手藏袖、置膝的造像。"
+  attributes: ["朝笏（部分像）","公案笔印（布景）"]
+  mount: "无"
+  posture: "多坐"
+  dress: "文官袍或蟒袍。"
+  key_tells: ["像公堂的正殿里看主龛","陪祀可见判官、差役","主像常端坐、戴官帽，部分捧笏"]
+variants:
+  - name: "与城隍夫人同祀"
+    notes: "高雄市立历史博物馆有成对木雕。"
+where_found:
+  - hall: "城隍庙正殿"
+    position: "一般看正殿主位；文武判官、范谢将军等是否同殿及其位置依庙而定。"
+groups: ["城隍与司官（部分庙）","城隍与城隍夫人（部分庙）"]
+roles: "所辖城市或行政区域的守护神，地方信仰赋予司法监察与亡魂管理。"
+folk_prayers: "民俗说法：常见祈地方平安、申冤等；历史上也有地方官向城隍祈雨的记载。"
+confusions:
+  - with: "土地公"
+    how_to_tell: "土地公常像和气长者，照看村里等较小范围；城隍更像坐堂的地方官。"
+  - with: "东岳大帝"
+    how_to_tell: "都有冥界职掌，要看东岳、泰山或某地城隍题签。"
+cross_tradition: "道教斋醮及地方祠庙均可出现城隍，地方官祀与民间奉祀交叠。"
+trivia:
+  - text: "唐代缙云县令李阳冰在当地遇旱祈雨的事迹，被记入城隍庙碑；明代金石著录记其以五天为期。"
+    source: "s6"
+disputes:
+  - topic: "李阳冰祈雨的限期"
+    views: [{"view":"《缙云县志》所录碑文和《石墨镌华》都作五日。","source":"s9"},{"view":"光绪《叙州府志》转述同一件事，作七日。","source":"s10"}]
+sources:
+  - id: "s1"
+    title: "台湾文献馆《台湾民俗文物辞典》〈城隍〉"
+    url: "https://dict.th.gov.tw/detailPage.aspx?Ca=282&ID=1208"
+    tier: "A"
+    supports: ["identity","roles","folk_prayers"]
+  - id: "s2"
+    title: "台湾历史博物馆：城隍尊神神禡"
+    url: "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2003.008.0674"
+    tier: "A"
+    supports: ["recognition","roles"]
+  - id: "s3"
+    title: "高雄市立历史博物馆藏：朱漆贴金城隍爷、城隍夫人"
+    url: "https://collections.culture.tw/kmh_collectionsweb/collection.aspx?GID=MNMA"
+    tier: "A"
+    supports: ["recognition","variants"]
+  - id: "s4"
+    title: "台北市观光传播局《台北画刊》：台湾省城隍庙"
+    url: "https://www.travel.taipei/zh-cn/pictorial/article/13757"
+    tier: "A"
+    supports: ["where_found","groups","recognition"]
+  - id: "s5"
+    title: "光绪《琼州府志》卷十五上：引《明史·礼志》城隍条"
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/25/NLC403-312001083582-88901_%E7%93%8A%E5%B7%9E%E5%BA%9C%E5%BF%97_%E6%B8%85%E5%85%89%E7%B7%9216%E5%B9%B4%281890%29_%E5%8D%B7%E4%B8%80%E5%8D%81%E5%85%AD.pdf#page=1"
+    tier: "A"
+    supports: ["identity"]
+  - id: "s6"
+    title: "明赵崡《石墨镌华》卷四〈唐缙云城隍记〉"
+    url: "https://ctext.org/wiki.pl?chapter=986830&if=gb"
+    tier: "A"
+    supports: ["folk_prayers","trivia"]
+  - id: "s7"
+    title: "台北故宫博物院藏：王澍临李阳冰缙云城隍庙碑"
+    url: "https://digitalarchive.npm.gov.tw/Collection/Detail/21619?dep=P"
+    tier: "A"
+    supports: ["trivia"]
+  - id: "s8"
+    title: "中央研究院近代史研究所《节庆、信仰与抗争——明清城隍信仰与城市群众的集体抗议行为》"
+    url: "https://www.mh.sinica.edu.tw/FileUpload/62/%E7%AF%80%E6%85%B6%E3%80%81%E4%BF%A1%E4%BB%B0%E8%88%87%E6%8A%97%E7%88%AD%E2%94%80%E2%94%80%E6%98%8E%E6%B8%85%E5%9F%8E%E9%9A%8D%E4%BF%A1%E4%BB%B0%E8%88%87%E5%9F%8E%E5%B8%82%E7%BE%A4%E7%9C%BE%E7%9A%84%E9%9B%86%E9%AB%94%E6%8A%97%E8%AD%B0%E8%A1%8C%E7%82%BA.pdf#page=24"
+    tier: "A"
+    supports: ["identity","roles"]
+  - id: "s9"
+    title: "《缙云县志》卷十五：李阳冰城隍庙碑文"
+    url: "https://www.shidianguji.com/book/NLG312001074627/chapter/1li975r8fpn3m"
+    tier: "A"
+    supports: ["identity","folk_prayers","trivia"]
+  - id: "s10"
+    title: "光绪《叙州府志》〈坛庙二〉"
+    url: "https://www.shidianguji.com/zh/book/7546134007524622345/chapter/1ldsszyazuucj"
+    tier: "A"
+    supports: ["disputes"]
+confidence: "high"
+open_questions: []
