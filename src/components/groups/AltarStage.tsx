@@ -209,14 +209,19 @@ export default function AltarStage({
       )}
 
       {groupIllustration && (
-        <div className="mt-4 flex justify-center">
-          <GroupPlateFigure
-            illustration={groupIllustration}
-            marks={groupMarks}
-            showMarks={showMarks}
-            compact
-          />
-        </div>
+        <>
+          <div className="mt-4 flex justify-center">
+            <GroupPlateFigure
+              illustration={groupIllustration}
+              marks={groupMarks}
+              showMarks={showMarks}
+              compact
+            />
+          </div>
+          <p className="text-center font-sans text-caption text-muted-foreground">
+            插画只示意形象，左右以下方神牌为准
+          </p>
+        </>
       )}
 
       {activeLayout.type === "order" ? (
