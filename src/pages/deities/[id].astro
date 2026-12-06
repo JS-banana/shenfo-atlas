@@ -233,6 +233,16 @@ const tellsTuple: [string, string, string] = [
   recognition.key_tells[2],
 ];
 
+const downLinks = [
+  ...(confusions.length > 0
+    ? [{ label: "别认错", href: "#section-confusions" }]
+    : []),
+  ...(data.where_found.length > 0
+    ? [{ label: "在哪儿见", href: "#section-where-found" }]
+    : []),
+  { label: "细读", href: "#chapter-ren" },
+];
+
 const chapters = [
   { id: "ren", href: "#chapter-ren", label: "认" },
   { id: "zhi", href: "#chapter-zhi", label: "知" },
@@ -282,6 +292,7 @@ const chapters = [
       marks={sceneMarks}
       illustration={sceneIllustration}
       photo={scenePhoto}
+      downLinks={downLinks}
     />
 
     <ConfusionsSection

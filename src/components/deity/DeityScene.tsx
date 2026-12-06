@@ -53,6 +53,11 @@ export interface ScenePhoto {
   license: string;
 }
 
+export interface DownLink {
+  label: string;
+  href: string;
+}
+
 export interface DeitySceneProps {
   id: string;
   name: string;
@@ -63,6 +68,7 @@ export interface DeitySceneProps {
   marks: readonly SceneMark[];
   illustration?: SceneIllustration;
   photo?: ScenePhoto;
+  downLinks: readonly DownLink[];
 }
 
 type ViewMode = "illustration" | "photo";
@@ -111,6 +117,7 @@ export default function DeityScene({
   marks,
   illustration,
   photo,
+  downLinks,
 }: DeitySceneProps) {
   const [mode, setMode] = useState<ViewMode>(
     illustration ? "illustration" : "photo",
@@ -620,6 +627,31 @@ export default function DeityScene({
               );
             })}
           </ol>
+
+          {downLinks.length > 0 && (
+            <nav
+              aria-label="页内导览"
+              className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 px-2.5 font-sans text-label text-muted-foreground lg:mt-6"
+            >
+              <span>往下看</span>
+              <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                {downLinks.map((link, index) => (
+                  <span
+                    key={link.href}
+                    className="inline-flex items-baseline gap-x-1.5"
+                  >
+                    {index > 0 && <span aria-hidden="true">·</span>}
+                    <a
+                      href={link.href}
+                      className="text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+                    >
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </span>
+            </nav>
+          )}
         </div>
       </div>
     </section>
