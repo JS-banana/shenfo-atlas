@@ -178,6 +178,11 @@ const topics = defineCollection({
     title: text,
     summary: text,
     tradition,
+    figures: z
+      .array(slug)
+      .max(8)
+      .refine((ids) => new Set(ids).size === ids.length, "相关神像不能重复")
+      .optional(),
     zodiac: z
       .record(
         z.enum([

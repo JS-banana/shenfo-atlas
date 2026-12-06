@@ -2,6 +2,13 @@
 title: 一尊像为什么会出现在不同的殿里
 summary: 从关公等造像，看同一位在不同寺观里的称呼与身份。
 tradition: syncretic
+figures:
+  - guangong
+  - qielan
+  - guanyin
+  - kongzi
+  - shijiamouni
+  - daode
 ---
 
 关公在关帝庙受敬为忠义武神，在财神殿可代表商家诚信，在佛寺还可能作为伽蓝护法。一间殿并供三尊，和一个建筑群内佛殿、道观各有所在，都是游客会遇到的空间。认像时把殿名、主神、陪侍和题签一起记下。[台北故宫关公图像研究](https://theme.npm.edu.tw/academic/ChineseArtDownload.ashx?bid=6172&eid=0#page=6) [浑源悬空寺](https://www.hunyuan.gov.cn/hyxrmzfz/sqgllssy/202307/c225082439fa4738b9b0d9e645b96483.shtml) [湖南档案局：南岳大庙](https://sdaj.hunan.gov.cn/sdaj/ggfw/hnts/lyzy/202105/t20210511_16529895.html)

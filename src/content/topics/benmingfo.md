@@ -2,6 +2,15 @@
 title: 本命佛与十二生肖
 summary: 十二生肖与八尊如何配对，这套民俗说法又从何而来。
 tradition: buddhist
+figures:
+  - guanyin
+  - xukongzang
+  - wenshu
+  - puxian
+  - dashizhi
+  - piluzhena
+  - budongmingwang
+  - amituo
 zodiac:
   鼠: { branch: 子, deity_id: guanyin, name: 千手观音 }
   牛: { branch: 丑, deity_id: xukongzang, name: 虚空藏菩萨 }

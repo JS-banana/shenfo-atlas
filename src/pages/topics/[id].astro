@@ -1,96 +1,333 @@
 ---
-import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import TempleAxisSvg from "../../components/home/TempleAxisSvg.astro";
+import { buttonVariants } from "../../components/ui/button";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { traditionNames } from "../../lib/catalog";
+import { requireDeity } from "../../lib/guide-entries";
+import { addTableLabels } from "../../lib/table-labels";
 
 export async function getStaticPaths() {
   const topics = await getCollection("topics");
-  return topics.map((topic) => ({
-    params: { id: topic.id },
-    props: { topic },
-  }));
+  const deities = new Map(
+    (await getCollection("deities")).map((entry) => [entry.id, entry]),
+  );
+
+  return topics.map((topic) => {
+    const figures = (topic.data.figures ?? []).map((figureId) => {
+      const entry = requireDeity(
+        deities,
+        figureId,
+        `专题 ${topic.id} 的 figures`,
+      );
+      if (!entry.data.illustration) {
+        throw new Error(`专题 ${topic.id} 的相关神像缺少插画：${figureId}`);
+      }
+      return {
+        id: entry.id,
+        name: entry.data.name,
+        file: entry.data.illustration.file,
+      };
+    });
+
+    return {
+      params: { id: topic.id },
+      props: { topic, figures },
+    };
+  });
 }
-const { topic } = Astro.props;
+
+const { topic, figures } = Astro.props;
 const { title, summary, tradition } = topic.data;
-const { Content } = await render(topic);
+if (!topic.rendered?.html) {
+  throw new Error(`专题 ${topic.id} 缺少渲染后的正文 HTML`);
+}
+const contentHtml = addTableLabels(topic.rendered.html);
+
+const templeAxis =
+  topic.id === "buddhist-temple-layout"
+    ? { variant: "buddhist-mini" as const, href: "/temples/buddhist/" }
+    : topic.id === "taoist-temple-layout"
+      ? { variant: "taoist-mini" as const, href: "/temples/taoist/" }
+      : undefined;
+const isTempleTypes = topic.id === "temple-types";
+const isBenmingfo = topic.id === "benmingfo";
 ---
 
 <SiteLayout title={title} description={summary}>
-  <article>
+  <article class="pt-6 pb-8 lg:pt-10 lg:pb-12">
     <header>
-      <a href="/#topics"><span aria-hidden="true">←</span> 寺观专题</a>
-      <h1>{title}</h1>
-      <span>{traditionNames[tradition]} · 专题</span>
-      {topic.id === "benmingfo" && (
-        <p class="query">
-          <a href="/benmingfo/">
-            按生肖查本命佛 <span aria-hidden="true">→</span>
+      <p class="apparatus flex items-center gap-1.5">
+        <a
+          href="/#topics"
+          class="text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+        >
+          专题
+        </a>
+        <span aria-hidden="true">·</span>
+        <span>{traditionNames[tradition]}</span>
+      </p>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h1
+          class="font-serif text-title font-bold tracking-[0.04em] text-foreground"
+        >
+          {title}
+        </h1>
+        {isBenmingfo && (
+          <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
+            民俗说法
+          </span>
+        )}
+      </div>
+
+      <p
+        class="mt-3 max-w-[var(--measure)] font-serif text-lead text-muted-foreground"
+      >
+        {summary}
+      </p>
+
+      {isBenmingfo && (
+        <div class="mt-5">
+          <a
+            href="/benmingfo/"
+            class:list={[
+              buttonVariants({ variant: "default", size: "lg" }),
+              "min-h-11 rounded-sm px-4 font-sans text-label text-primary-foreground no-underline active:translate-y-0",
+            ]}
+          >
+            按生肖查本命佛
           </a>
-        </p>
+        </div>
+      )}
+
+      {figures.length > 0 && (
+        <div class="mt-8 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <nav
+            aria-label="文中涉及的主要神像"
+            class="inline-flex min-w-full items-end sm:min-w-0"
+          >
+            {figures.map((figure) => (
+              <a
+                href={`/deities/${figure.id}/`}
+                class="group flex shrink-0 flex-col items-center no-underline focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <span class="flex w-full items-end justify-center border-b border-foreground bg-background px-2.5 pt-1 sm:px-3.5">
+                  <Image
+                    src={figure.file}
+                    alt=""
+                    widths={[160, 280]}
+                    sizes="(min-width: 40rem) 8rem, 6rem"
+                    loading="eager"
+                    class="plate-img h-28 w-auto object-contain object-bottom sm:h-36"
+                  />
+                </span>
+                <span class="mt-2 px-1.5 font-sans text-caption whitespace-nowrap text-muted-foreground transition-colors duration-150 group-hover:text-foreground">
+                  {figure.name}
+                </span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      {templeAxis && (
+        <div class="mt-8 flex flex-wrap items-center gap-6 border-y border-border py-5">
+          <TempleAxisSvg
+            variant={templeAxis.variant}
+            surface="background"
+            class="h-auto max-h-none w-36 shrink-0 sm:w-44"
+          />
+          <a
+            href={templeAxis.href}
+            class="font-serif text-lead text-foreground underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-foreground"
+          >
+            在平面图上走一遍
+          </a>
+        </div>
+      )}
+
+      {isTempleTypes && (
+        <div
+          class="mt-8 flex items-center border-y border-border py-6"
+          aria-hidden="true"
+        >
+          <span class="pt-[0.3em] font-serif text-title font-semibold tracking-[0.3em] text-foreground [writing-mode:vertical-rl] sm:text-display">
+            寺观宫庙
+          </span>
+        </div>
       )}
     </header>
-    <div class="prose"><Content /></div>
+
+    <div class="topic-prose mt-8 break-words" set:html={contentHtml} />
+
+    <footer class="mt-14 max-w-[var(--measure)] border-t border-border pt-6">
+      <a
+        href="/#topics"
+        class="font-sans text-label text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+      >
+        回到专题
+      </a>
+    </footer>
   </article>
 </SiteLayout>
-<style>
-article {
-  max-width: 48rem;
-  margin: 0 auto;
-  overflow-wrap: anywhere;
+
+<style is:global>
+/* Markdown 正文与对照表：限定在 .topic-prose 内，只使用主题 token。 */
+.topic-prose > :not(table) {
+  max-width: var(--measure);
 }
-header {
-  padding-block: clamp(1.5rem, 5vw, 3.5rem) 1.25rem;
-  border-bottom: 2px solid var(--ink);
+.topic-prose p,
+.topic-prose ul,
+.topic-prose ol {
+  margin-block: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.85;
 }
-header a {
+.topic-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.topic-prose ol {
+  list-style: decimal;
+  padding-left: 1.35rem;
+}
+.topic-prose li + li {
+  margin-top: 0.65rem;
+}
+.topic-prose li::marker {
   color: var(--muted-foreground);
-  font-size: 0.9rem;
 }
-h1 {
-  font-size: clamp(2.15rem, 4.7vw, 3.6rem);
-  margin-block: 0.6rem;
+.topic-prose h2 {
+  margin-block: 2.75rem 1rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
 }
-header > span {
-  color: var(--cinnabar);
-  font-size: 0.88rem;
-}
-.query {
-  margin-top: 0.55rem;
-}
-.query a {
-  color: var(--cinnabar);
-}
-.prose :global(p),
-.prose :global(ul),
-.prose :global(ol) {
-  margin-block: 1.1rem;
-}
-.prose :global(h2),
-.prose :global(h3) {
-  margin-block: 2rem 0.7rem;
-}
-.prose :global(table) {
+.topic-prose h2::before {
+  content: "";
   display: block;
-  width: 100%;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: 0.93rem;
-  line-height: 1.65;
+  width: 2rem;
+  height: 1px;
+  margin-bottom: 0.625rem;
+  background: var(--foreground);
 }
-.prose :global(th),
-.prose :global(td) {
-  padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid var(--rule);
-  text-align: start;
-  vertical-align: top;
+.topic-prose h3 {
+  margin-block: 2rem 0.75rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  color: var(--foreground);
 }
-.prose :global(th) {
-  background: var(--paper-deep);
+/* 站外来源链接退到次要字级，避免淹没正文；站内链接保持正文样式。 */
+.topic-prose a[href^="http://"],
+.topic-prose a[href^="https://"] {
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
 }
-.prose :global(td) {
-  min-width: 5em;
+.topic-prose a[href^="http://"]:hover,
+.topic-prose a[href^="https://"]:hover {
+  color: var(--foreground);
+  text-decoration-color: var(--foreground);
 }
-.prose :global(td:last-child) {
-  min-width: 11em;
+
+/* 桌面对照表：允许宽出正文列，无斑马纹、无竖线、无整块底色。 */
+@media (min-width: 48rem) {
+  .topic-prose table {
+    width: 100%;
+    max-width: 60rem;
+    margin-block: 1.75rem 2.25rem;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.75;
+  }
+  .topic-prose th {
+    padding: 0.75rem 1.5rem 0.75rem 0;
+    border-bottom: 1px solid var(--foreground);
+    font-size: var(--text-label);
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-align: start;
+    vertical-align: bottom;
+  }
+  .topic-prose td {
+    padding: 1rem 1.5rem 1rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    vertical-align: top;
+  }
+  .topic-prose th:last-child,
+  .topic-prose td:last-child {
+    padding-right: 0;
+  }
+  .topic-prose th:first-child,
+  .topic-prose td:first-child {
+    min-width: 7.5em;
+  }
+  .topic-prose td:first-child {
+    font-family: var(--font-serif);
+  }
+}
+
+/* 手机对照表：每行折成独立块，首列作标题，其余列前标出表头名。 */
+@media (max-width: 47.999rem) {
+  .topic-prose table,
+  .topic-prose tbody,
+  .topic-prose tr,
+  .topic-prose td {
+    display: block;
+    width: 100%;
+  }
+  .topic-prose table {
+    margin-block: 1.5rem 2rem;
+    border-top: 1px solid var(--foreground);
+  }
+  .topic-prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .topic-prose tr {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic-prose td {
+    padding: 0;
+    border: 0;
+  }
+  .topic-prose td:first-child {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .topic-prose td:not(:first-child) {
+    margin-top: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.75;
+  }
+  .topic-prose td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
 }
 </style>
