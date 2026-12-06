@@ -26,14 +26,16 @@ const popoverId = `cite-pop-${uid}`;
     {source.id}
   </button>
 
-  <div
+  <span
     id={popoverId}
     popover="auto"
     data-cite-popover
-    class="m-0 max-w-xs rounded-md border border-border bg-popover p-3 font-sans text-caption text-popover-foreground shadow-float"
+    class="m-0 max-w-xs rounded-md border border-border bg-popover p-3 font-sans text-caption text-popover-foreground shadow-float [&:popover-open]:block"
   >
-    <p class="text-muted-foreground">出处 {source.id} · {source.tier} 级来源</p>
-    <p class="mt-1 text-label text-foreground">
+    <span class="block text-muted-foreground"
+      >出处 {source.id} · {source.tier} 级来源</span
+    >
+    <span class="mt-1 block text-label text-foreground">
       <a
         href={source.url}
         target="_blank"
@@ -42,6 +44,6 @@ const popoverId = `cite-pop-${uid}`;
       >
         {source.title}
       </a>
-    </p>
-  </div>
+    </span>
+  </span>
 </span>
