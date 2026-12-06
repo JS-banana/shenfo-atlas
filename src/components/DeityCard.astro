@@ -7,11 +7,19 @@ interface Props {
   entry: CollectionEntry<"deities">;
   compact?: boolean;
   member?: string;
+  /** 图版号：图鉴列表里按图录顺序编号。 */
+  number?: number;
+  withSummary?: boolean;
+  /** 只在每个条目最多出现一次的页面打开，重名会让浏览器放弃整次过渡。 */
+  transition?: boolean;
 }
 const {
   entry: { id, data },
   compact = false,
   member,
+  number,
+  withSummary = false,
+  transition = false,
 } = Astro.props;
 const visual = member ? undefined : getMainVisual(data);
 ---
@@ -23,52 +31,55 @@ const visual = member ? undefined : getMainVisual(data);
   {visual && (
     <div class:list={["image", visual.kind]}>
       <Image
+        class:list={{ "plate-img": visual.kind === "illustration" }}
         src={visual.file}
         alt=""
-        widths={compact ? [64, 120] : [200, 360, 560, 720]}
+        widths={compact ? [64, 120] : [240, 360, 480, 640]}
         sizes={
           compact
             ? "3.4rem"
-            : "(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+            : "(min-width: 68rem) 13rem, (min-width: 52rem) 22vw, (min-width: 36rem) 30vw, 46vw"
         }
         loading="lazy"
+        style={transition ? `view-transition-name: plate-${id}` : undefined}
       />
     </div>
   )}
   <div class="copy">
-    <span
-      >{member ? `见${data.name}条目` : data.category}{visual?.kind ===
-        "illustration" && " · AI 生成插画"}</span
-    >
     <h3>{member ?? data.name}</h3>
-    {!compact && <p>{data.summary}</p>}
+    <span class="apparatus">
+      {member
+        ? `见${data.name}条目`
+        : number
+          ? `图 ${number} · ${data.category}`
+          : data.category}
+    </span>
+    {withSummary && !compact && <p>{data.summary}</p>}
   </div>
 </a>
 <style>
 .card {
-  color: var(--ink);
-  text-decoration: none;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
 }
 .image {
   display: grid;
   align-items: center;
   aspect-ratio: 3 / 4;
-  background: var(--paper-deep);
 }
 .image img {
   width: 100%;
   height: auto;
 }
-.illustration {
-  background: var(--illustration-paper);
-}
 .illustration img {
   aspect-ratio: 3 / 4;
   object-fit: contain;
+}
+.photo {
+  background: var(--paper-deep);
 }
 .photo img {
   aspect-ratio: 4 / 3;
@@ -76,27 +87,27 @@ const visual = member ? undefined : getMainVisual(data);
   object-position: center 38%;
 }
 .copy {
-  padding-block: 0.65rem 1.15rem;
+  display: grid;
+  justify-items: center;
+  padding-block: 0.15rem 1rem;
+  text-align: center;
+}
+h3 {
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  letter-spacing: 0.08em;
+}
+p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  text-align: start;
 }
 .text-only {
-  background: var(--paper-deep);
-  border-top: 2px solid var(--rule);
+  border-top: 1px solid var(--rule);
 }
 .text-only .copy {
   padding: 1rem;
-}
-.copy span {
-  color: var(--cinnabar);
-  font-size: 0.8rem;
-}
-h3 {
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  margin-block: 0.13rem 0.4rem;
-}
-p {
-  color: var(--muted);
-  font-size: 0.91rem;
-  line-height: 1.65;
 }
 .compact {
   flex-direction: row;
@@ -108,17 +119,17 @@ p {
   flex: none;
 }
 .compact .copy {
+  justify-items: start;
   padding: 0.5rem 0.2rem;
+  text-align: start;
 }
 .compact h3 {
-  font-size: 1.06rem;
+  font-size: 1.02rem;
 }
 .compact.text-only {
   padding-inline: 0.6rem;
 }
 a:hover h3 {
   color: var(--cinnabar);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 </style>

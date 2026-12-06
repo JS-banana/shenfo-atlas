@@ -2,10 +2,13 @@
 import { getCollection } from "astro:content";
 import DeityCard from "../../components/DeityCard.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { groupDeities } from "../../lib/catalog";
+import { catalogSequence, groupDeities } from "../../lib/catalog";
 
 const entries = await getCollection("deities");
 const divisions = groupDeities(entries);
+const plateNumbers = new Map(
+  catalogSequence(entries).map(({ id }, index) => [id, index + 1]),
+);
 ---
 
 <SiteLayout
@@ -13,20 +16,36 @@ const divisions = groupDeities(entries);
   description="按佛教、道教、民间与跨教浏览寺观里的神像。"
 >
   <header class="heading">
+    <p class="apparatus">图录</p>
     <h1>神像图鉴</h1>
-    <p>按体系浏览 <strong>{entries.length}</strong> 个神像条目</p>
+    <p class="lede">
+      寺观里最常见的 {entries.length} 尊，按佛教、道教、民间与跨教排列。
+    </p>
+    <p class="apparatus">
+      识别插画均为 AI 生成，已逐张对照实物核对冠饰、持物、手印与坐骑。
+    </p>
     <nav aria-label="跳到体系">
-      {divisions.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
+      {divisions.map(({ id, name, entries }) => (
+        <a href={`#${id}`}>
+          {name}
+          <span class="apparatus">{entries.length}</span>
+        </a>
+      ))}
     </nav>
   </header>
   {divisions.map(({ id, name, entries }) => (
-    <section id={id}>
-      <h2>
-        {name} <small>{entries.length} 条</small>
+    <section id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>
+        {name}
+        <span class="apparatus">{entries.length} 尊</span>
       </h2>
       <div class="grid">
         {entries.map((entry) => (
-          <DeityCard entry={entry} />
+          <DeityCard
+            entry={entry}
+            number={plateNumbers.get(entry.id)}
+            transition
+          />
         ))}
       </div>
     </section>
@@ -34,46 +53,46 @@ const divisions = groupDeities(entries);
 </SiteLayout>
 <style>
 .heading {
-  padding-top: clamp(1.8rem, 5vw, 4rem);
+  display: grid;
+  gap: 0.45rem;
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2rem);
 }
-.heading p {
-  margin-top: 0.45rem;
-  color: var(--muted);
-}
-.heading strong {
-  font-weight: 600;
+.lede {
+  max-width: 30em;
+  font-size: 1.12rem;
 }
 nav {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.5rem;
-  margin-top: 0.7rem;
+  gap: 0.3rem 1.6rem;
+  margin-top: 0.8rem;
 }
 nav a {
-  padding-block: 0.45rem;
+  padding-block: 0.4rem;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+nav a span {
+  margin-left: 0.3rem;
 }
 section {
-  margin-top: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
   scroll-margin-top: 1rem;
 }
 h2 {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 0.6rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 2px solid var(--ink);
-}
-small {
-  color: var(--muted);
-  font: 0.85rem var(--sans);
+  gap: 0.9rem;
+  padding-top: 0.9rem;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid var(--ink);
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem clamp(0.85rem, 2vw, 1.65rem);
+  gap: 0.6rem clamp(0.75rem, 2vw, 1.5rem);
 }
-@media (min-width: 38rem) {
+@media (min-width: 36rem) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -81,6 +100,11 @@ small {
 @media (min-width: 52rem) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 68rem) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 </style>
