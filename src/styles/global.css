@@ -120,12 +120,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* 正文和界面用系统无衬线（零下载、暗处扫读清楚）；名字、标题、口诀用宋体。 */
   html {
-    @apply font-serif;
+    @apply font-sans;
   }
   body {
     @apply bg-background text-body text-foreground;
-    font-weight: 430;
     font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
