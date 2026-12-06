@@ -1,7 +1,9 @@
 ---
 import { getImage, Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import ChapterRen from "../../components/deity/ChapterRen.astro";
+import ChapterRen, {
+  type FeatureFindLink,
+} from "../../components/deity/ChapterRen.astro";
 import ChapterTiba from "../../components/deity/ChapterTiba.astro";
 import ChapterZhi from "../../components/deity/ChapterZhi.astro";
 import ConfusionsSection, {
@@ -21,6 +23,9 @@ import {
   traditionNames,
   validateConfusionLinks,
 } from "../../lib/catalog";
+import { featureCropFor, validateFeatureCrops } from "../../lib/feature-crops";
+import { featureGroups, featureHints } from "../../lib/feature-terms";
+import { serializeChoices } from "../../lib/finder-url";
 import { groupsForDeity } from "../../lib/guide-entries";
 import { getPhotoAlt } from "../../lib/main-visual";
 import { parseTopicLinks } from "../../lib/topic-links";
@@ -28,12 +33,30 @@ import { parseTopicLinks } from "../../lib/topic-links";
 export async function getStaticPaths() {
   const entries = await getCollection("deities");
   const groups = await getCollection("groups");
+  const featureCrops = await getCollection("featureCrops");
   const topicIds = new Set((await getCollection("topics")).map(({ id }) => id));
   validateConfusionLinks(entries);
+  validateFeatureCrops(featureCrops, entries);
 
   const sequence = catalogSequence(entries);
   const byId = new Map(sequence.map((entry) => [entry.id, entry]));
   const groupsById = new Map(groups.map((group) => [group.id, group]));
+
+  // 按神像去重生成 480px 宽小圆图底图，所有神像页的“按特征再找”共用同一份优化结果。
+  const cropDeityIds = new Set(featureCrops.map(({ data }) => data.deity_id));
+  const cropImageByDeityId = new Map<string, string>();
+  await Promise.all(
+    Array.from(cropDeityIds, async (deityId) => {
+      const file = byId.get(deityId)?.data.illustration?.file;
+      if (!file) return;
+      const optimized = await getImage({
+        src: file,
+        width: 480,
+        format: "webp",
+      });
+      cropImageByDeityId.set(deityId, optimized.src);
+    }),
+  );
 
   const neighbour = (index: number) => {
     const entry = sequence[(index + sequence.length) % sequence.length];
@@ -121,10 +144,30 @@ export async function getStaticPaths() {
       });
     }
 
+    const featureLinks: FeatureFindLink[] = featureGroups.flatMap((group) =>
+      data.features[group].map((term) => {
+        const cropData = featureCropFor(featureCrops, group, term);
+        const cropSrc = cropData
+          ? cropImageByDeityId.get(cropData.deity_id)
+          : undefined;
+        return {
+          group,
+          term,
+          href: `/find/?f=${serializeChoices([{ group, value: term }])}`,
+          hint: featureHints[term],
+          crop:
+            cropData && cropSrc
+              ? { src: cropSrc, box: cropData.box }
+              : undefined,
+        };
+      }),
+    );
+
     return {
       params: { id },
       props: {
         data,
+        featureLinks,
         variants,
         folkPrayers,
         confusions,
@@ -137,8 +180,17 @@ export async function getStaticPaths() {
   });
 }
 
-const { data, variants, folkPrayers, confusions, altars, plate, prev, next } =
-  Astro.props;
+const {
+  data,
+  featureLinks,
+  variants,
+  folkPrayers,
+  confusions,
+  altars,
+  plate,
+  prev,
+  next,
+} = Astro.props;
 const { id } = Astro.params;
 const { recognition, images, illustration } = data;
 const traditionName = traditionNames[data.tradition];
@@ -330,6 +382,7 @@ const chapters = [
 
     <ChapterRen
       recognition={recognition}
+      featureLinks={featureLinks}
       variants={variants}
       galleryPhotos={galleryPhotos}
     />

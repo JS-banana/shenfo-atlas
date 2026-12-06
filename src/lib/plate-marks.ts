@@ -32,6 +32,17 @@ export interface LabelPosition {
   placement: "below" | "above";
 }
 
+export interface CropBackground {
+  /** CSS background-size 值，保持图片原生纵横比让特征框正好铺满正方形圆框。 */
+  backgroundSize: string;
+  /** CSS background-position 值，将特征框中心对齐到圆框中心并夹紧在图片边界内。 */
+  backgroundPosition: string;
+  sizeX: number;
+  sizeY: number;
+  positionX: number;
+  positionY: number;
+}
+
 const TARGET_HEIGHT_RATIO = 0.55;
 const MAX_WIDTH_RATIO = 0.9;
 const MIN_SCALE = 1;
@@ -194,5 +205,60 @@ export function computeLabelPosition(
     left: round(clamp(chosen.left, 14, 86), 3),
     top: round(clamp(chosen.top, 6, 94), 3),
     placement: useAbove ? "above" : "below",
+  };
+}
+
+/**
+ * 计算将归一化框 [ymin, xmin, ymax, xmax]（0–1000）填满正方形圆框所需的
+ * CSS background-size 与 background-position 百分比。
+ * 保持图片原始宽高比（默认 3/4），并夹紧在图片边界内以免露出边缘空白。
+ */
+export function cropBackground(
+  box: MarkBox,
+  imageAspect = 3 / 4,
+): CropBackground {
+  const aspect = imageAspect > 0 ? imageAspect : 3 / 4;
+  const rect = boxToPercentRect(box);
+  const bw = rect.width / 100;
+  const bh = rect.height / 100;
+
+  if (bw <= 0 || bh <= 0) {
+    const fallbackScaleX = Math.max(1, aspect);
+    const sizeX = round(fallbackScaleX * 100, 3);
+    const sizeY = round((fallbackScaleX / aspect) * 100, 3);
+    return {
+      backgroundSize: `${sizeX}% auto`,
+      backgroundPosition: "50% 50%",
+      sizeX,
+      sizeY,
+      positionX: 50,
+      positionY: 50,
+    };
+  }
+
+  // 取宽、高方向所需缩放的较大值，让框的短边正好对齐圆框直径、长边不留白。
+  const scaleX = Math.max(1 / bw, aspect / bh);
+  const scaleY = scaleX / aspect;
+  const cx = (rect.left + rect.width / 2) / 100;
+  const cy = (rect.top + rect.height / 2) / 100;
+
+  // CSS background-position 百分比 p 使偏移为 (1 - scale) * p，解 (1 - scale) * p + c * scale = 0.5。
+  const posX =
+    scaleX > 1.0001 ? clamp((cx * scaleX - 0.5) / (scaleX - 1), 0, 1) : 0.5;
+  const posY =
+    scaleY > 1.0001 ? clamp((cy * scaleY - 0.5) / (scaleY - 1), 0, 1) : 0.5;
+
+  const sizeX = round(scaleX * 100, 3);
+  const sizeY = round(scaleY * 100, 3);
+  const positionX = round(posX * 100, 3);
+  const positionY = round(posY * 100, 3);
+
+  return {
+    backgroundSize: `${sizeX}% auto`,
+    backgroundPosition: `${positionX}% ${positionY}%`,
+    sizeX,
+    sizeY,
+    positionX,
+    positionY,
   };
 }

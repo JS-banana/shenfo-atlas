@@ -1,16 +1,28 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import type { FeatureGroup } from "../../lib/feature-terms";
+import type { MarkBox } from "../../lib/plate-marks";
 import type { TopicLinkPart } from "../../lib/topic-links";
+import CropCircle from "../finder/CropCircle.astro";
 import TopicLinks from "../TopicLinks.astro";
 import PhotoGallery, { type GalleryPhoto } from "./PhotoGallery";
 
+export interface FeatureFindLink {
+  group: FeatureGroup;
+  term: string;
+  href: string;
+  hint?: string;
+  crop?: { src: string; box: MarkBox };
+}
+
 interface Props {
   recognition: CollectionEntry<"deities">["data"]["recognition"];
+  featureLinks: readonly FeatureFindLink[];
   variants: { name: string; notes: TopicLinkPart[] }[];
   galleryPhotos: GalleryPhoto[];
 }
 
-const { recognition, variants, galleryPhotos } = Astro.props;
+const { recognition, featureLinks, variants, galleryPhotos } = Astro.props;
 const mountIsMinimal = /^(?:无|常见无)/.test(recognition.mount);
 
 const detailItems = [
@@ -111,6 +123,33 @@ const CLAMP_THRESHOLD = 60;
       );
     })}
   </div>
+
+  {featureLinks.length > 0 && (
+    <div class="mt-10">
+      <h3 class="mb-4 font-serif text-lead font-semibold text-foreground">
+        按特征再找
+      </h3>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2.5">
+        {featureLinks.map(({ term, href, hint, crop }) => (
+          <li>
+            <a
+              href={href}
+              title={hint}
+              class="group inline-flex min-h-10 items-center gap-2 rounded-sm pr-1 font-sans text-label text-foreground no-underline transition-colors duration-150 hover:text-seal focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <CropCircle
+                crop={crop}
+                fallbackChar={Array.from(term)[0] ?? ""}
+                size="sm"
+                class="group-hover:border-seal"
+              />
+              <span>{term}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 
   {variants.length > 0 && (
     <div class="mt-10">
