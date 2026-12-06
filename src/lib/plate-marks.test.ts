@@ -5,6 +5,7 @@ import {
   computeLabelPosition,
   computePinAnchor,
   computeZoomTransform,
+  cropBackground,
   type MarkBox,
   projectPoint,
 } from "./plate-marks";
@@ -152,5 +153,58 @@ describe("projectPoint & computeLabelPosition", () => {
     expect(label.placement).toBe("above");
     expect(label.top).toBeGreaterThanOrEqual(6);
     expect(label.top).toBeLessThanOrEqual(94);
+  });
+});
+
+describe("cropBackground", () => {
+  it("正中正方形像素框居中对齐且精确缩放", () => {
+    // 3:4 插画中，宽 0.4（300px）× 高 0.3（300px）居中即为像素正方形
+    const result = cropBackground([350, 300, 650, 700]);
+    expect(result.sizeX).toBe(250);
+    expect(result.sizeY).toBeCloseTo(333.333, 2);
+    expect(result.positionX).toBe(50);
+    expect(result.positionY).toBe(50);
+    expect(result.backgroundSize).toBe("250% auto");
+    expect(result.backgroundPosition).toBe("50% 50%");
+  });
+
+  it("贴左上角与右下角的框定位到 0% 与 100%", () => {
+    const topLeft = cropBackground([0, 0, 375, 500]);
+    expect(topLeft.sizeX).toBe(200);
+    expect(topLeft.positionX).toBe(0);
+    expect(topLeft.positionY).toBe(0);
+
+    const bottomRight = cropBackground([625, 500, 1000, 1000]);
+    expect(bottomRight.sizeX).toBe(200);
+    expect(bottomRight.positionX).toBe(100);
+    expect(bottomRight.positionY).toBe(100);
+  });
+
+  it("非正方形框按短边填满圆框并保持图片宽高比", () => {
+    // 宽 0.8（像素宽 0.6），高 0.2（像素高 0.2），由高度驱动缩放：scaleX = 0.75 / 0.2 = 3.75
+    const result = cropBackground([400, 100, 600, 900]);
+    expect(result.sizeX).toBe(375);
+    expect(result.sizeY).toBe(500);
+    expect(result.positionX).toBe(50);
+    expect(result.positionY).toBe(50);
+  });
+
+  it("靠边非正方形框的偏移被夹紧在 0%–100% 内不露白边", () => {
+    // 紧贴左侧且很扁的框，水平放大倍数远高于水平框宽，防止推成负值
+    const result = cropBackground([400, 0, 500, 600]);
+    expect(result.positionX).toBeGreaterThanOrEqual(0);
+    expect(result.positionX).toBeLessThanOrEqual(100);
+    expect(result.positionY).toBeGreaterThanOrEqual(0);
+    expect(result.positionY).toBeLessThanOrEqual(100);
+  });
+
+  it("文殊青狮真实裁剪框落在合理区间", () => {
+    // feature-crops.yaml: mount-狮子 [465, 55, 920, 560]
+    const result = cropBackground([465, 55, 920, 560]);
+    expect(result.sizeX).toBeCloseTo(198.02, 2);
+    expect(result.positionX).toBeGreaterThan(0);
+    expect(result.positionX).toBeLessThan(20);
+    expect(result.positionY).toBeGreaterThan(75);
+    expect(result.positionY).toBeLessThan(95);
   });
 });
