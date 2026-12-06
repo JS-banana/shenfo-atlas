@@ -11,7 +11,8 @@
   - 细读：神像页三章与题跋、专题文章（页首示意、对照表手机上拆成块）、本命佛十二生肖圆盘、图鉴列表。
 - 全站外框：页眉、手机底部工具条（"现场认一尊"是全站唯一的朱色主按钮）、⌘K 名称搜索（支持别称）、极简页脚、`/about/`（承接原页脚声明）、404、站点图标。
 - 样式：Tailwind v4 加 `src/styles/global.css` 的主题 token，组件用 shadcn/ui（Base UI），交互部分是 React island。
-- 换模型家族的只读代码审查（Codex sol）在 D8 合并后派出，结论写进 `docs/research/review-d.md`。
+- 换模型家族的只读代码审查（Codex sol）已完成，结论和统筹方逐条核实见 `docs/research/review-d.md`；确认的问题在 D9 修完并合并。
+- 插画边缘：真浏览器里插画落在小数像素位置时，边缘一像素不走 darken，会留一圈细亮线；`plate-img` 已用 `clip-path: inset(1px)` 处理。headless 截图看不出这个问题，要用 ego-browser 截图取像素。
 
 ## 已知遗留
 
@@ -25,9 +26,8 @@
 ## 下一步
 
 1. 作者在浏览器里看 D 阶段效果，认可后把 `design/plate-catalogue` 合进 `main`。
-2. 处理代码审查里确认的问题（逻辑交 Codex，界面交 Neon，统筹方验收）。
-3. M5 上线与开源：部署、LICENSE、README、文章回链，上线前再走查一轮。
-4. 可后补：暗殿模式（暗色下插画要另加装裱框）、PWA 离线、殿内方位小图（需要结构化数据）、共用插画按半边分标签。
+2. M5 上线与开源：部署、LICENSE、README、文章回链，上线前再走查一轮。
+3. 可后补：暗殿模式（暗色下插画要另加装裱框）、PWA 离线、殿内方位小图（需要结构化数据）、共用插画按半边分标签。
 
 ## 经验（详见 `docs/agents/dispatch.md`）
 

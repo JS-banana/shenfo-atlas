@@ -108,7 +108,7 @@
 | D7b | 组合列表和详情做成佛坛（观者视角舞台、"标出怎么分"、排法换位），逛寺观做成中轴平面图（吸顶联动） | Neon high | ✅ 验收合并，一次通过；遗留：共用半张插画的两尊标注标签相同（数据层只有一个 label） | `research/d7b/work-order.md` | `src/components/{groups,temples}/`、`src/lib/temple-plan.ts`、`research/d7b/report.md` |
 | D8a | 全站外框：页眉、手机底部工具条（"现场认一尊"主按钮）、名称搜索（⌘K，带别名命中）、极简页脚、关于页（承接页脚声明）、404、站点图标 | Neon high | ✅ 验收合并，一次通过；统筹方补专题页的导航当前态。搜索键盘流程、⌘K、回到触发处在浏览器里实点通过；favicon 只出 PNG（SVG 里的印文字体不可靠） | `research/d8a/work-order.md` | `src/layouts/SiteLayout.astro`、`src/components/search/`、`src/pages/{about,404}.astro`、`public/`、`research/d8a/report.md` |
 | D8b | 专题文章页（页首示意、设计过的对照表、来源外链弱化）、本命佛十二生肖圆盘、图鉴列表改 Tailwind 加吸顶体系切换 | Neon high | ✅ 验收合并，一次通过；专题 frontmatter 新增 `figures`（5 篇填写）；表格 `data-label` 用构建期纯函数注入（Astro 7 默认 Markdown 处理器不接 rehype 插件） | `research/d8b/work-order.md` | `src/pages/{topics/[id],benmingfo,deities/index}.astro`、`src/lib/{table-labels,zodiac-dial}.ts`、`research/d8b/report.md` |
-| D9 | 处理 D 阶段代码审查确认的问题：佛坛排位规则统一（`center` 型不再标左右）、三官插画说明、殿名条不带动整页、出处弹层嵌套、减弱动效、手机不跑 WebGL、平面图裁切与读屏、反查连点 | Codex sol high | 进行中 | `research/review-d.md` | — |
+| D9 | 处理 D 阶段代码审查确认的问题：佛坛排位规则统一（`center` 型不再标左右）、三官插画说明、殿名条不带动整页、出处弹层嵌套、减弱动效、手机不跑 WebGL、平面图裁切与读屏、反查连点 | Codex sol high | ✅ 验收合并，14 项拆成 14 个提交；统筹方浏览器实测：手机首页不建 WebGL、殿名条不带动整页、减弱动效下搜索弹层正常卸载、半张插画各归其位。统筹方另补：`plate-img` 加 `clip-path: inset(1px)` 消除 Chromium 合成时插画边缘的细亮线 | `research/review-d.md` | `src/lib/altar-layout.ts` 等 |
 
 ## 里程碑
 
@@ -117,7 +117,7 @@
 - **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D8 完成并走查（390 与 1280）；换模型家族的代码审查完成（`research/review-d.md`），D9 修复进行中，之后请作者决定是否合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
+- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D8 完成并走查（390 与 1280）；换模型家族的代码审查完成（`research/review-d.md`），D9 修复已合并，等作者决定是否合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
 - **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链（404 页和 favicon 已在 D8a 做完）；上线前做一轮全站走查和换模型家族的代码复审。
 
 ## 决策记录
