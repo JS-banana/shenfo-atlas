@@ -1,0 +1,187 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  data: CollectionEntry<"deities">["data"];
+}
+
+const {
+  data: { sources, images, illustration },
+} = Astro.props;
+
+const grades = [
+  { tier: "A", label: "原典、权威辞书、官方及学术资料" },
+  { tier: "B", label: "百科、寺观官网及权威媒体" },
+  { tier: "C", label: "待交叉核对的线索" },
+] as const;
+
+const groupedSources = grades
+  .map((grade) => ({
+    ...grade,
+    items: sources.filter((source) => source.tier === grade.tier),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const tierCountsText = groupedSources
+  .map((group) => `${group.tier} 级 ${group.items.length}`)
+  .join(" · ");
+
+const photos = images
+  ? [
+      { label: "主图", photo: images.main },
+      ...images.detail.map((photo) => ({ label: "局部图", photo })),
+      ...images.history.map((photo) => ({ label: "文物图", photo })),
+    ]
+  : [];
+---
+
+<section
+  id="chapter-tiba"
+  aria-labelledby="heading-tiba"
+  data-chapter="tiba"
+  class="scroll-mt-16 pt-12 lg:pt-[4.5rem]"
+>
+  <div class="mb-6">
+    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+    <h2
+      id="heading-tiba"
+      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+    >
+      题跋
+    </h2>
+  </div>
+
+  <div class="max-w-[46rem] divide-y divide-border border-y border-border">
+    <details class="group">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 font-sans text-label text-foreground select-none transition-colors duration-150 hover:text-seal [&::-webkit-details-marker]:hidden"
+      >
+        <span> 资料来源 · {sources.length} 条（{tierCountsText}） </span>
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
+        >
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </summary>
+      <div class="space-y-4 pb-5 pt-1 font-sans">
+        {groupedSources.map((group) => (
+          <div>
+            <h3 class="font-sans text-caption font-semibold text-foreground">
+              {group.tier} 级
+              <span class="ml-1.5 font-normal text-muted-foreground">
+                {group.label}
+              </span>
+            </h3>
+            <ul class="mt-2 space-y-1.5 pl-4 text-label">
+              {group.items.map((source) => (
+                <li
+                  id={`source-${source.id}`}
+                  class="list-disc text-foreground marker:text-border"
+                >
+                  <span class="mr-1.5 font-sans text-caption text-muted-foreground">
+                    {source.id}
+                  </span>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {source.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+
+    {photos.length > 0 && (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 font-sans text-label text-foreground select-none transition-colors duration-150 hover:text-seal [&::-webkit-details-marker]:hidden">
+          <span>图片出处 · {photos.length} 张</span>
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </summary>
+        <ul class="space-y-3.5 pb-5 pt-1 font-sans text-label">
+          {photos.map(({ label, photo }) => (
+            <li>
+              <p class="font-medium text-foreground">
+                {label} · {photo.location_or_object}
+              </p>
+              <p class="mt-0.5 text-caption text-muted-foreground">
+                {photo.credit} ·{" "}
+                <a
+                  href={photo.page_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {photo.source}
+                </a>{" "}
+                · {photo.license === "unknown" ? "许可未注明" : photo.license}
+              </p>
+              {photo.notes && (
+                <p class="mt-0.5 text-caption text-muted-foreground">
+                  {photo.notes}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    {illustration && (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 font-sans text-label text-foreground select-none transition-colors duration-150 hover:text-seal [&::-webkit-details-marker]:hidden">
+          <span>关于这张插画</span>
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </summary>
+        <div class="space-y-2 pb-5 pt-1 font-sans text-label text-muted-foreground">
+          <p class="text-foreground">
+            本条目识别插画由 AI 生成，逐项对照实物与文献核对以下特征：
+          </p>
+          <ul class="list-disc space-y-1 pl-4 text-caption marker:text-border">
+            {illustration.verified_features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    )}
+  </div>
+</section>

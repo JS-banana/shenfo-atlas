@@ -1,0 +1,143 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { TopicLinkPart } from "../../lib/topic-links";
+import TopicLinks from "../TopicLinks.astro";
+import PhotoGallery, { type GalleryPhoto } from "./PhotoGallery";
+
+interface Props {
+  recognition: CollectionEntry<"deities">["data"]["recognition"];
+  variants: { name: string; notes: TopicLinkPart[] }[];
+  galleryPhotos: GalleryPhoto[];
+}
+
+const { recognition, variants, galleryPhotos } = Astro.props;
+const mountIsMinimal = /^(?:无|常见无)/.test(recognition.mount);
+
+const detailItems = [
+  { key: "head", label: "冠饰发型", value: recognition.head },
+  { key: "face_body", label: "面相身色", value: recognition.face_body },
+  { key: "hands", label: "手势手印", value: recognition.hands },
+  { key: "attributes", label: "持物", attributes: recognition.attributes },
+  {
+    key: "mount",
+    label: "坐骑",
+    value: recognition.mount,
+    compact: mountIsMinimal,
+  },
+  { key: "posture", label: "姿态", value: recognition.posture },
+  { key: "dress", label: "服饰", value: recognition.dress },
+] as const;
+
+const CLAMP_THRESHOLD = 60;
+---
+
+<section
+  id="chapter-ren"
+  aria-labelledby="heading-ren"
+  data-chapter="ren"
+  class="scroll-mt-16 pt-12 lg:pt-[4.5rem]"
+>
+  <div class="mb-6">
+    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+    <h2
+      id="heading-ren"
+      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+    >
+      认
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
+    {detailItems.map((item) => {
+      if ("attributes" in item) {
+        return (
+          <div class="border-t border-border pt-3">
+            <h3 class="font-sans text-caption font-normal text-muted-foreground">
+              {item.label}
+            </h3>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {item.attributes.map((attr) => (
+                <li class="rounded-sm border border-border px-2.5 py-0.5 font-sans text-label text-foreground">
+                  {attr}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+
+      if ("compact" in item && item.compact) {
+        return (
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border pt-3 md:col-span-2">
+            <span class="font-sans text-caption text-muted-foreground">
+              {item.label}
+            </span>
+            <span class="font-sans text-caption text-muted-foreground">
+              {item.value}
+            </span>
+          </div>
+        );
+      }
+
+      const isLong = item.value.length > CLAMP_THRESHOLD;
+      return (
+        <div class="border-t border-border pt-3">
+          <h3 class="font-sans text-caption font-normal text-muted-foreground">
+            {item.label}
+          </h3>
+          {isLong ? (
+            <div class="mt-1.5" data-clamp-root data-expanded="false">
+              <p
+                data-clamp-text
+                class="line-clamp-3 font-sans text-body text-foreground"
+              >
+                {item.value}
+              </p>
+              <button
+                type="button"
+                data-clamp-toggle
+                aria-expanded="false"
+                class="mt-1.5 font-sans text-caption text-muted-foreground underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-seal"
+              >
+                展开
+              </button>
+            </div>
+          ) : (
+            <p class="mt-1.5 font-sans text-body text-foreground">
+              {item.value}
+            </p>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  {variants.length > 0 && (
+    <div class="mt-10">
+      <h3 class="mb-4 font-serif text-lead font-semibold text-foreground">
+        常见变体
+      </h3>
+      <div class="flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
+        {variants.map(({ name, notes }) => (
+          <article class="w-[17rem] shrink-0 snap-start rounded-sm bg-card p-4 md:w-auto">
+            <h4 class="font-serif text-body font-semibold text-foreground">
+              {name}
+            </h4>
+            <p class="mt-1.5 font-sans text-label text-muted-foreground">
+              <TopicLinks parts={notes} />
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {galleryPhotos.length > 0 && (
+    <div class="mt-10">
+      <h3 class="mb-4 font-serif text-lead font-semibold text-foreground">
+        实拍参考
+      </h3>
+      <PhotoGallery client:visible photos={galleryPhotos} />
+    </div>
+  )}
+</section>

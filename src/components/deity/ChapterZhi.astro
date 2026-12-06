@@ -1,0 +1,193 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { TopicLinkPart } from "../../lib/topic-links";
+import TopicLinks from "../TopicLinks.astro";
+import SourceCite, { type SourceEntry } from "./SourceCite.astro";
+
+interface Props {
+  name: string;
+  traditionName: string;
+  roles?: string;
+  identity: string;
+  folkPrayers?: TopicLinkPart[];
+  crossTradition?: string | null;
+  trivia: CollectionEntry<"deities">["data"]["trivia"];
+  disputes: CollectionEntry<"deities">["data"]["disputes"];
+  sourcesById: ReadonlyMap<string, SourceEntry>;
+}
+
+const {
+  name,
+  traditionName,
+  roles,
+  identity,
+  folkPrayers,
+  crossTradition,
+  trivia,
+  disputes,
+  sourcesById,
+} = Astro.props;
+
+const identityParagraphs = identity
+  .split(/\n{2,}/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const hasSidebar = Boolean(folkPrayers || crossTradition || trivia.length > 0);
+
+function requireSource(id: string): SourceEntry {
+  const entry = sourcesById.get(id);
+  if (!entry) {
+    throw new Error(`引用了未收录的出处 ${id}`);
+  }
+  return entry;
+}
+---
+
+<section
+  id="chapter-zhi"
+  aria-labelledby="heading-zhi"
+  data-chapter="zhi"
+  class="scroll-mt-16 pt-12 lg:pt-[4.5rem]"
+>
+  <div class="mb-6">
+    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+    <h2
+      id="heading-zhi"
+      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+    >
+      知
+    </h2>
+  </div>
+
+  <div
+    class:list={[
+      "grid grid-cols-1 gap-8",
+      hasSidebar &&
+        "lg:grid-cols-[minmax(0,38rem)_minmax(22rem,24rem)] lg:items-start lg:justify-between lg:gap-10 xl:gap-14",
+    ]}
+  >
+    <div class="max-w-[38rem] space-y-4">
+      {roles && (
+        <p class="font-serif text-lead font-semibold text-foreground">
+          {roles}
+        </p>
+      )}
+      {identityParagraphs.map((paragraph) => (
+        <p class="font-sans text-body text-foreground">{paragraph}</p>
+      ))}
+    </div>
+
+    {hasSidebar && (
+      <div class="space-y-5">
+        {folkPrayers && (
+          <div class="rounded-sm bg-card p-5">
+            <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
+              民俗说法
+            </span>
+            <p class="mt-3 font-sans text-body text-foreground">
+              <TopicLinks parts={folkPrayers} />
+            </p>
+          </div>
+        )}
+
+        {crossTradition && (
+          <div class="rounded-sm bg-card p-5">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border pb-3 font-serif text-body font-semibold text-foreground">
+              <span>
+                {traditionName} · {name}
+              </span>
+              <span aria-hidden="true" class="font-sans text-muted-foreground">
+                ⟷
+              </span>
+              <span>道观与民间宫庙</span>
+            </div>
+            <p class="mt-3 font-sans text-body text-foreground">
+              {crossTradition}
+            </p>
+          </div>
+        )}
+
+        {trivia.length > 0 && (
+          <div>
+            <h3 class="mb-3 font-sans text-caption font-medium tracking-[0.16em] text-muted-foreground">
+              冷知识
+            </h3>
+            <div class="space-y-3.5">
+              {trivia.map((item, index) => (
+                <div class="trivia-slip relative rounded-sm bg-card p-5 pl-6">
+                  <p class="font-sans text-body text-foreground">
+                    {item.text}
+                    <SourceCite
+                      source={requireSource(item.source)}
+                      uid={`trivia-${index}`}
+                    />
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+
+  {disputes.length > 0 && (
+    <div class="mt-10">
+      <h3 class="mb-4 font-serif text-lead font-semibold text-foreground">
+        说法不一
+      </h3>
+      <div class="space-y-6">
+        {disputes.map((dispute, disputeIndex) => (
+          <div>
+            <h4 class="mb-3 font-serif text-body font-semibold text-foreground">
+              {dispute.topic}
+            </h4>
+            <div
+              class:list={[
+                "grid grid-cols-1 gap-3.5",
+                dispute.views.length === 2
+                  ? "md:grid-cols-2"
+                  : "md:grid-cols-2 lg:grid-cols-3",
+              ]}
+            >
+              {dispute.views.map(({ view, source }, viewIndex) => (
+                <div class="flex flex-col justify-between gap-3 rounded-sm bg-card p-4">
+                  <p class="font-sans text-body text-foreground">{view}</p>
+                  <div class="flex justify-end">
+                    <SourceCite
+                      source={requireSource(source)}
+                      uid={`dispute-${disputeIndex}-${viewIndex}`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+/* 书页夹条左上角折角，仅用主题纸色与浅灰底色绘制，不引入额外颜色或阴影。 */
+.trivia-slip::before,
+.trivia-slip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.trivia-slip::before {
+  border-style: solid;
+  border-width: 14px 14px 0 0;
+  border-color: var(--background) transparent transparent transparent;
+}
+.trivia-slip::after {
+  border-style: solid;
+  border-width: 0 0 14px 14px;
+  border-color: transparent transparent var(--muted) transparent;
+}
+</style>
