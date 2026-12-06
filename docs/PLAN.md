@@ -106,7 +106,8 @@
 | D7-L | 小圆图数据入库与校验、反查页 URL 状态、名称搜索索引 | Codex sol high | ✅ 验收合并；统筹方把重复 id 拦截从自定义加载器改成全站 `prerenderConflictBehavior: "error"` | `research/d7-logic/work-order.md` | `src/content/feature-crops.yaml`、`src/lib/{feature-crops,finder-url,search-index}.ts`、`/search-index.json` |
 | D7a | 认一尊：小圆图特征、一眼线索、候选带、快速核对抽屉、URL 状态；神像页加"按特征再找" | Neon high | ✅ 验收合并（第一轮被统筹方误杀后重派，一次通过） | `research/d7a/work-order.md` | `src/components/finder/`、`research/d7a/report.md` |
 | D7b | 组合列表和详情做成佛坛（观者视角舞台、"标出怎么分"、排法换位），逛寺观做成中轴平面图（吸顶联动） | Neon high | ✅ 验收合并，一次通过；遗留：共用半张插画的两尊标注标签相同（数据层只有一个 label） | `research/d7b/work-order.md` | `src/components/{groups,temples}/`、`src/lib/temple-plan.ts`、`research/d7b/report.md` |
-| D8 | 关于页（承接页脚声明）、404、favicon、专题与本命佛重排 | Neon | 待派 | — | — |
+| D8a | 全站外框：页眉、手机底部工具条（"现场认一尊"主按钮）、名称搜索（⌘K，带别名命中）、极简页脚、关于页（承接页脚声明）、404、站点图标 | Neon high | 进行中 | `research/d8a/work-order.md` | — |
+| D8b | 专题文章页（页首示意、设计过的对照表、来源外链弱化）、本命佛十二生肖圆盘、图鉴列表改 Tailwind 加吸顶体系切换 | Neon high | 进行中 | `research/d8b/work-order.md` | — |
 
 ## 里程碑
 
@@ -115,7 +116,7 @@
 - **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D2 完成；D3、D4 进行中；之后依次是 D5 神像页、D6 首页、D7 认一尊与组合与动线、D8 其余页面。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
+- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D7b 完成；D8a、D8b 进行中，之后全站走查、交叉审查，再请作者决定是否合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
 - **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链；404 页和 favicon（M2-R1 转来）；上线前做一轮全站走查和换模型家族的代码复审。
 
 ## 决策记录
