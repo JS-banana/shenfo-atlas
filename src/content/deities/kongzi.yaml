@@ -115,6 +115,8 @@ illustration:
   verified_features:
     - "方折儒巾、深色宽袖、长须"
     - "立姿，双手在胸前拱手，观者左侧的手覆在另一手上"
+  marks:
+    - { tell: 2, label: "儒巾宽袍", boxes: [[78, 424, 152, 576], [290, 274, 695, 724]] }
 features:
   mount: []
   attributes: [笏板]

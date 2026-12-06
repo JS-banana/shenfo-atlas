@@ -100,6 +100,8 @@ illustration:
   verified_features:
     - "戴文官帽的无须青年独坐"
     - "双手空手覆于腰前玉带"
+  marks:
+    - { tell: 2, label: "官服灶王", boxes: [[82, 408, 178, 590], [250, 234, 536, 758]] }
 features:
   mount: []
   attributes: [如意, 善恶罐]

@@ -120,6 +120,9 @@ illustration:
   verified_features:
     - "三位戴横翅官冠、各坐一椅"
     - "按观者视角左水官、中天官、右地官，各执一块笏"
+  marks:
+    - { tell: 2, label: "同捧朝笏", boxes: [[420, 184, 548, 816]] }
+    - { tell: 3, label: "中座天官", boxes: [[286, 358, 746, 640]] }
 features:
   mount: []
   attributes: [笏板]

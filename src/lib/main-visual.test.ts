@@ -13,6 +13,7 @@ const illustration = {
   generator: "imagegen",
   generation_report: "docs/research/example.md",
   verified_features: ["骑青狮", "手持直剑"],
+  marks: [],
 };
 const photo = {
   file,

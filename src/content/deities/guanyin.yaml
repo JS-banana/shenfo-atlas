@@ -196,6 +196,9 @@ illustration:
   verified_features:
     - "立于莲座，冠心有端坐化佛"
     - "观者左侧举柳，观者右侧托细颈净瓶"
+  marks:
+    - { tell: 1, label: "冠中化佛", boxes: [[18, 434, 114, 566]] }
+    - { tell: 2, label: "净瓶杨柳", boxes: [[134, 214, 330, 370], [286, 502, 410, 616]] }
 features:
   mount: [龙]
   attributes: [莲花, 瓶, 柳枝]

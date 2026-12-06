@@ -156,6 +156,8 @@ illustration:
   verified_features:
     - "螺发肉髻，着双肩袈裟，结跏趺坐低莲座"
     - "胸前结智拳印"
+  marks:
+    - { tell: 2, label: "胸前智拳印", boxes: [[352, 412, 518, 564]] }
 features:
   mount: []
   attributes: []

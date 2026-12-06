@@ -147,6 +147,8 @@ illustration:
   verified_features:
     - "赤足立于浅绛莲座"
     - "观者左侧垂手向前开掌，观者右侧手托小莲台"
+  marks:
+    - { tell: 1, label: "垂手托莲台", boxes: [[438, 270, 566, 360], [295, 448, 380, 588]] }
 features:
   mount: []
   attributes: [莲台]

@@ -106,6 +106,8 @@ illustration:
   verified_features:
     - "低矮官冠、交领宽袖，直立"
     - "双臂一高一低收拢于身前，双手藏在袖内"
+  marks:
+    - { tell: 2, label: "官冠与袍服", boxes: [[82, 428, 164, 562], [216, 284, 656, 686]] }
 features:
   mount: []
   attributes: []

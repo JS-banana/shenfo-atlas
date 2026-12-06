@@ -114,6 +114,8 @@ illustration:
   verified_features:
     - "戴冕冠，冠前有短珠旒，蓄浓长髯"
     - "着石青帝服端坐，观者左侧的手收于腹前袖中，观者右侧的手空手扶椅"
+  marks:
+    - { tell: 2, label: "冠冕长须", boxes: [[76, 362, 446, 616]] }
 features:
   mount: []
   attributes: [笏板]

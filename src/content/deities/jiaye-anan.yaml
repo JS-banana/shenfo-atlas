@@ -157,6 +157,8 @@ illustration:
   verified_features:
     - "两位剃发僧人并立，各站矮莲座"
     - "观者左侧阿难合掌，观者右侧迦叶拢袖"
+  marks:
+    - { tell: 2, label: "老少面相", boxes: [[102, 246, 224, 376], [100, 612, 228, 744]] }
 features:
   mount: []
   attributes: [经书经盒或书卷]

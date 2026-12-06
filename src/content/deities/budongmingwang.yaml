@@ -129,6 +129,9 @@ illustration:
   verified_features:
     - "怒目坐于磐石，侧辫下垂"
     - "观者左侧握直剑，观者右侧握环索"
+  marks:
+    - { tell: 1, label: "执剑持羂索", boxes: [[140, 204, 622, 326], [430, 738, 636, 862]] }
+    - { tell: 2, label: "磐石岩座", boxes: [[744, 94, 918, 906]] }
 features:
   mount: []
   attributes: [剑, 绳索, 火焰背光]

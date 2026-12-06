@@ -102,6 +102,8 @@ illustration:
   verified_features:
     - "戴短翅上弯的黑幞头，短须素袍，坐木椅"
     - "观者左侧的手空手按膝，观者右侧的手靠扶手垂下"
+  marks:
+    - { tell: 1, label: "文官冠袍", boxes: [[82, 404, 176, 596], [242, 206, 588, 788]] }
 features:
   mount: [马]
   attributes: [笏板]

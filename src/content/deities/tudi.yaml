@@ -95,6 +95,9 @@ illustration:
   verified_features:
     - "白须笑面，戴圆帽坐木椅"
     - "观者左侧抓龙首杖，观者右侧托舟形元宝"
+  marks:
+    - { tell: 1, label: "长须笑脸帽", boxes: [[88, 360, 486, 636]] }
+    - { tell: 2, label: "拐杖与元宝", boxes: [[208, 244, 480, 346], [376, 606, 484, 780]] }
 features:
   mount: []
   attributes: [杖, 如意, 元宝]

@@ -13,6 +13,7 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const tradition = z.enum(["buddhist", "taoist", "folk", "syncretic"]);
 const url = z.url({ protocol: /^https?$/ });
 const strings = z.array(text);
+const permille = z.int().min(0).max(1000);
 const generationReports = import.meta.glob("/docs/**/*.md", { query: "?raw" });
 
 const deities = defineCollection({
@@ -59,6 +60,32 @@ const deities = defineCollection({
         "出图报告须是仓库 docs/ 下现存的 Markdown 文件",
       ),
       verified_features: strings.min(1),
+      // 口诀在插画上的位置，页面用来画朱色圈号和放大局部。坐标是 [ymin, xmin, ymax, xmax]，
+      // 按图片宽高归一化到 0–1000。口诀讲题签、配祀或别的图式时插画上看不到，就不标。
+      marks: z
+        .array(
+          z.object({
+            tell: z.int().min(1).max(3),
+            label: text,
+            boxes: z
+              .array(
+                z
+                  .tuple([permille, permille, permille, permille])
+                  .refine(
+                    ([ymin, xmin, ymax, xmax]) => ymin < ymax && xmin < xmax,
+                    "框须满足 ymin < ymax、xmin < xmax",
+                  ),
+              )
+              .min(1)
+              .max(2),
+          }),
+        )
+        .refine(
+          (marks) =>
+            new Set(marks.map(({ tell }) => tell)).size === marks.length,
+          "同一条口诀只能标一次",
+        )
+        .default([]),
     });
     return sourceReferences.safeExtend({
       id: slug,

@@ -121,6 +121,8 @@ illustration:
   verified_features:
     - "青年无须，戴盔披甲站立"
     - "观者左侧握竖直双头金刚杵，观者右侧空手扶腰"
+  marks:
+    - { tell: 2, label: "青年持金刚杵", boxes: [[10, 406, 198, 600], [244, 196, 898, 330]] }
 features:
   mount: []
   attributes: [杵]

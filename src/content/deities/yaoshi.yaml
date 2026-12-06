@@ -176,6 +176,8 @@ illustration:
   verified_features:
     - "结跏趺坐低莲座"
     - "观者左侧的手在腰膝间向前开掌，观者右侧的手托圆腹带盖药器"
+  marks:
+    - { tell: 1, label: "手托药钵", boxes: [[516, 584, 648, 740]] }
 features:
   mount: []
   attributes: [钵盂]
