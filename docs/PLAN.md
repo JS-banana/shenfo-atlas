@@ -100,8 +100,8 @@
 | D2 | 主题系统：React、Tailwind v4、shadcn/ui（Base UI），纸墨朱映射到语义变量 | Claude | ✅ 完成（同分支） | — | `src/styles/global.css`、`src/components/ui/` |
 | D3 | 口诀标注：49 尊 × 3 条口诀在插画上的区域框 | Neon high | ✅ 完成，叠图逐张核过：147 条里 75 条可在画上指出（119 个框），72 条讲题签、配祀或别的图式，不标 | `research/d3-marks/work-order.md` | `illustration.marks`、`research/d3-marks/report.md` |
 | D4 | 设计独立方案（盲评），用来和 v2 草案对照 | Neon high | ✅ 完成，取舍并入 v2（见 `design/visual-direction.md`"对照"一节） | `research/d4-design-consult-pack.md` | `research/d4-design-consult-neon.md` |
-| D5 | 神像页场景：插画舞台加口诀圈号推近、白描/实拍切换、别认错、在哪儿见（微缩佛坛），细读三章（认、知、题跋） | Neon high | 进行中（`.worktrees/d5-deity-scene`） | `/tmp/wo/d5/wo.md`（验收后存档） | — |
-| D6 | 首页长卷：显影、雾、滚动展卷、三扇门 | Neon | 待派 | — | — |
+| D5 | 神像页场景：插画舞台加口诀圈号推近、白描/实拍切换、别认错、在哪儿见（微缩佛坛），细读三章（认、知、题跋） | Neon high | ✅ 一轮返工后验收合并：卡片改衬纸色消除插画方框、推近改退淡加羽化、大框圈号内移、"知"章两栏；交互（实拍切换、ⓘ、出处角标、图廊大图）在浏览器里实点通过 | `research/d5/work-order.md`、`rework-1.md` | `src/components/deity/`、`research/d5/report*.md` |
+| D6 | 首页长卷：显影、雾、滚动展卷、三扇门、专题封面 | Neon high | 进行中（`.worktrees/d6-home-scroll`） | `/tmp/wo/d6/wo.md`（验收后存档） | — |
 | D7 | 认一尊、组合佛坛、逛寺观平面图 | Neon（界面）+ Codex（逻辑） | 待派 | — | — |
 | D8 | 关于页（承接页脚声明）、404、favicon、专题与本命佛重排 | Neon | 待派 | — | — |
 
