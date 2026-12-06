@@ -1,0 +1,611 @@
+[
+  {
+    "group": "mount",
+    "term": "龙",
+    "deity_id": "yaowang",
+    "box": [525, 590, 835, 960],
+    "caption": "药王座旁盘龙"
+  },
+  {
+    "group": "mount",
+    "term": "虎",
+    "deity_id": "zhaogongming",
+    "box": [480, 50, 915, 555],
+    "caption": "赵公明的黑虎"
+  },
+  {
+    "group": "mount",
+    "term": "马",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "狮子",
+    "deity_id": "wenshu",
+    "box": [465, 55, 920, 560],
+    "caption": "文殊的青狮"
+  },
+  {
+    "group": "mount",
+    "term": "蛇",
+    "deity_id": "zhenwu",
+    "box": [635, 700, 850, 950],
+    "caption": "真武足旁的蛇"
+  },
+  {
+    "group": "mount",
+    "term": "九头狮",
+    "deity_id": "taiyi",
+    "box": [385, 45, 835, 545],
+    "caption": "太乙的九头狮"
+  },
+  {
+    "group": "mount",
+    "term": "白象",
+    "deity_id": "puxian",
+    "box": [465, 60, 950, 580],
+    "caption": "普贤的白象"
+  },
+  {
+    "group": "mount",
+    "term": "龟",
+    "deity_id": "zhenwu",
+    "box": [680, 665, 908, 950],
+    "caption": "真武足旁的龟"
+  },
+  {
+    "group": "mount",
+    "term": "驴",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "猪",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "鼠",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "狐狸",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "兔子",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "三足鸟",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "mount",
+    "term": "座旁瑞兽（谛听）",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "笏板",
+    "deity_id": "chenghuang",
+    "box": [275, 345, 535, 645],
+    "caption": "城隍执的笏板"
+  },
+  {
+    "group": "attributes",
+    "term": "莲花",
+    "deity_id": "dashizhi",
+    "box": [190, 225, 465, 525],
+    "caption": "大势至的莲花"
+  },
+  {
+    "group": "attributes",
+    "term": "经书经盒或书卷",
+    "deity_id": "yuelao",
+    "box": [255, 505, 527, 845],
+    "caption": "月老托的婚簿"
+  },
+  {
+    "group": "attributes",
+    "term": "剑",
+    "deity_id": "xukongzang",
+    "box": [160, 123, 490, 513],
+    "caption": "虚空藏的宝剑"
+  },
+  {
+    "group": "attributes",
+    "term": "如意",
+    "deity_id": "wencaishen",
+    "box": [226, 165, 486, 460],
+    "caption": "文财神的如意"
+  },
+  {
+    "group": "attributes",
+    "term": "杖",
+    "deity_id": "dizang",
+    "box": [5, 120, 365, 540],
+    "caption": "地藏的锡杖"
+  },
+  {
+    "group": "attributes",
+    "term": "宝珠",
+    "deity_id": "yuanshi",
+    "box": [330, 345, 580, 655],
+    "caption": "元始的混元珠"
+  },
+  {
+    "group": "attributes",
+    "term": "钵盂",
+    "deity_id": "yaoshi",
+    "box": [492, 554, 672, 770],
+    "caption": "药师佛的药钵"
+  },
+  {
+    "group": "attributes",
+    "term": "鞭",
+    "deity_id": "wanglingguan",
+    "box": [58, 160, 358, 500],
+    "caption": "王灵官的金鞭"
+  },
+  {
+    "group": "attributes",
+    "term": "杵",
+    "deity_id": "doumu",
+    "box": [245, 345, 420, 555],
+    "caption": "斗姆的金刚杵"
+  },
+  {
+    "group": "attributes",
+    "term": "扇子",
+    "deity_id": "daode",
+    "box": [172, 108, 452, 453],
+    "caption": "道德天尊的扇"
+  },
+  {
+    "group": "attributes",
+    "term": "瓶",
+    "deity_id": "guanyin",
+    "box": [265, 459, 430, 657],
+    "caption": "观音的净瓶"
+  },
+  {
+    "group": "attributes",
+    "term": "元宝",
+    "deity_id": "tudi",
+    "box": [336, 578, 516, 803],
+    "caption": "土地公的元宝"
+  },
+  {
+    "group": "attributes",
+    "term": "印章",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "拂尘",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "偃月刀",
+    "deity_id": "guangong",
+    "box": [0, 20, 410, 500],
+    "caption": "关公的偃月刀"
+  },
+  {
+    "group": "attributes",
+    "term": "乐器",
+    "deity_id": "sidatianwang",
+    "box": [33, 164, 288, 454],
+    "caption": "持国天王琵琶"
+  },
+  {
+    "group": "attributes",
+    "term": "日月轮",
+    "deity_id": "doumu",
+    "box": [0, 175, 500, 815],
+    "caption": "斗姆托日月轮"
+  },
+  {
+    "group": "attributes",
+    "term": "柳枝",
+    "deity_id": "guanyin",
+    "box": [117, 153, 347, 423],
+    "caption": "观音的柳枝"
+  },
+  {
+    "group": "attributes",
+    "term": "绳索",
+    "deity_id": "budongmingwang",
+    "box": [412, 667, 652, 937],
+    "caption": "不动明王绳索"
+  },
+  {
+    "group": "attributes",
+    "term": "葫芦",
+    "deity_id": "jigong",
+    "box": [333, 448, 518, 663],
+    "caption": "济公的葫芦"
+  },
+  {
+    "group": "attributes",
+    "term": "太极图",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "锏",
+    "deity_id": "menshen",
+    "box": [150, 0, 505, 430],
+    "caption": "秦琼的金锏"
+  },
+  {
+    "group": "attributes",
+    "term": "布袋",
+    "deity_id": "mile",
+    "box": [435, 0, 830, 465],
+    "caption": "弥勒的布袋"
+  },
+  {
+    "group": "attributes",
+    "term": "念珠",
+    "deity_id": "mile",
+    "box": [415, 668, 650, 943],
+    "caption": "弥勒的念珠"
+  },
+  {
+    "group": "attributes",
+    "term": "莲台",
+    "deity_id": "amituo",
+    "box": [267, 430, 417, 620],
+    "caption": "阿弥陀佛莲台"
+  },
+  {
+    "group": "attributes",
+    "term": "伞",
+    "deity_id": "sidatianwang",
+    "box": [444, 508, 734, 863],
+    "caption": "多闻天王华伞"
+  },
+  {
+    "group": "attributes",
+    "term": "塔",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "花篮",
+    "deity_id": "baxian",
+    "box": [715, 95, 855, 260],
+    "caption": "蓝采和的花篮"
+  },
+  {
+    "group": "attributes",
+    "term": "桃符",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "蟠桃",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "医针",
+    "deity_id": "yaowang",
+    "box": [245, 269, 380, 429],
+    "caption": "药王捏的医针"
+  },
+  {
+    "group": "attributes",
+    "term": "红线",
+    "deity_id": "yuelao",
+    "box": [220, 240, 485, 580],
+    "caption": "月老拈的红线"
+  },
+  {
+    "group": "attributes",
+    "term": "善恶罐",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "attributes",
+    "term": "火焰背光",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "head",
+    "term": "宝冠",
+    "deity_id": "puxian",
+    "box": [24, 385, 219, 615],
+    "caption": "普贤的宝冠"
+  },
+  {
+    "group": "head",
+    "term": "武将盔",
+    "deity_id": "weituo",
+    "box": [0, 385, 210, 650],
+    "caption": "韦陀的武将盔"
+  },
+  {
+    "group": "head",
+    "term": "道冠",
+    "deity_id": "yuanshi",
+    "box": [9, 415, 149, 585],
+    "caption": "元始的道冠"
+  },
+  {
+    "group": "head",
+    "term": "螺发肉髻",
+    "deity_id": "shijiamouni",
+    "box": [45, 368, 255, 633],
+    "caption": "释迦螺发肉髻"
+  },
+  {
+    "group": "head",
+    "term": "官帽",
+    "deity_id": "chenghuang",
+    "box": [0, 250, 380, 740],
+    "caption": "城隍的官帽"
+  },
+  {
+    "group": "head",
+    "term": "冕冠",
+    "deity_id": "yuhuang",
+    "box": [0, 315, 285, 685],
+    "caption": "玉帝的冕冠"
+  },
+  {
+    "group": "head",
+    "term": "光头僧相",
+    "deity_id": "dizang",
+    "box": [74, 395, 249, 605],
+    "caption": "地藏光头僧相"
+  },
+  {
+    "group": "head",
+    "term": "五佛冠",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "head",
+    "term": "僧帽",
+    "deity_id": "jigong",
+    "box": [55, 414, 210, 604],
+    "caption": "济公戴的僧帽"
+  },
+  {
+    "group": "head",
+    "term": "冠前珠帘",
+    "deity_id": "mazu",
+    "box": [10, 315, 290, 685],
+    "caption": "妈祖冠前珠帘"
+  },
+  {
+    "group": "head",
+    "term": "化佛冠",
+    "deity_id": "guanyin",
+    "box": [3, 365, 223, 635],
+    "caption": "观音的化佛冠"
+  },
+  {
+    "group": "head",
+    "term": "宝瓶冠",
+    "deity_id": "dashizhi",
+    "box": [50, 402, 205, 597],
+    "caption": "大势至宝瓶冠"
+  },
+  {
+    "group": "head",
+    "term": "员外帽",
+    "deity_id": "tudi",
+    "box": [35, 335, 295, 665],
+    "caption": "土地公员外帽"
+  },
+  {
+    "group": "head",
+    "term": "儒巾",
+    "deity_id": "kongzi",
+    "box": [48, 402, 203, 597],
+    "caption": "孔子的儒巾"
+  },
+  {
+    "group": "head",
+    "term": "五个发髻",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "head",
+    "term": "破僧帽",
+    "deity_id": "jigong",
+    "box": [55, 414, 210, 604],
+    "caption": "济公的破僧帽"
+  },
+  {
+    "group": "head",
+    "term": "头侧垂辫",
+    "deity_id": "budongmingwang",
+    "box": [180, 420, 425, 695],
+    "caption": "不动明王侧辫"
+  },
+  {
+    "group": "head",
+    "term": "披发",
+    "deity_id": "zhenwu",
+    "box": [70, 270, 360, 640],
+    "caption": "真武大帝披发"
+  },
+  {
+    "group": "face_body",
+    "term": "红脸",
+    "deity_id": "guangong",
+    "box": [83, 410, 233, 595],
+    "caption": "关公的红脸"
+  },
+  {
+    "group": "face_body",
+    "term": "额上第三眼",
+    "deity_id": "zhunti",
+    "box": [202, 410, 347, 590],
+    "caption": "准提额上三目"
+  },
+  {
+    "group": "face_body",
+    "term": "多臂",
+    "deity_id": "zhunti",
+    "box": [180, 40, 710, 645],
+    "caption": "准提外展多臂"
+  },
+  {
+    "group": "face_body",
+    "term": "黑脸",
+    "deity_id": "zhaogongming",
+    "box": [118, 400, 273, 590],
+    "caption": "赵公明的黑脸"
+  },
+  {
+    "group": "face_body",
+    "term": "多面",
+    "deity_id": "doumu",
+    "box": [38, 329, 303, 669],
+    "caption": "斗姆的三面"
+  },
+  {
+    "group": "face_body",
+    "term": "掌中有眼",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "face_body",
+    "term": "大肚笑相",
+    "deity_id": "mile",
+    "box": [95, 250, 610, 815],
+    "caption": "弥勒大肚笑相"
+  },
+  {
+    "group": "face_body",
+    "term": "龙首",
+    "deity_id": "longwang",
+    "box": [47, 325, 322, 675],
+    "caption": "龙王的龙首"
+  },
+  {
+    "group": "face_body",
+    "term": "一张口一闭口",
+    "deity_id": "jingang-lishi",
+    "box": [50, 210, 500, 790],
+    "caption": "金刚力士哼哈"
+  },
+  {
+    "group": "face_body",
+    "term": "一老一少两僧",
+    "deity_id": "jiaye-anan",
+    "box": [0, 185, 485, 810],
+    "caption": "迦叶阿难老少"
+  },
+  {
+    "group": "hands",
+    "term": "双手合掌",
+    "deity_id": "jiaye-anan",
+    "box": [230, 225, 375, 400],
+    "caption": "阿难双手合掌"
+  },
+  {
+    "group": "hands",
+    "term": "双手合放膝前",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "hands",
+    "term": "双手拱手",
+    "deity_id": "kongzi",
+    "box": [318, 422, 443, 577],
+    "caption": "孔子双手拱手"
+  },
+  {
+    "group": "hands",
+    "term": "垂手向前摊掌",
+    "deity_id": "amituo",
+    "box": [430, 222, 585, 407],
+    "caption": "阿弥陀佛垂掌"
+  },
+  {
+    "group": "hands",
+    "term": "抚胡须",
+    "deity_id": "guangong",
+    "box": [225, 470, 395, 675],
+    "caption": "关公抚长髯"
+  },
+  {
+    "group": "hands",
+    "term": "手指垂下触地",
+    "deity_id": "shijiamouni",
+    "box": [648, 103, 863, 353],
+    "caption": "释迦触地印"
+  },
+  {
+    "group": "hands",
+    "term": "一手握另一手食指",
+    "deity_id": "piluzhena",
+    "box": [335, 380, 530, 615],
+    "caption": "毗卢遮那智拳"
+  },
+  {
+    "group": "hands",
+    "term": "抱婴孩",
+    "deity_id": null,
+    "box": null,
+    "caption": null
+  },
+  {
+    "group": "hands",
+    "term": "扶杵拄地",
+    "deity_id": "weituo",
+    "box": [350, 0, 945, 735],
+    "caption": "韦陀扶杵拄地"
+  }
+]
