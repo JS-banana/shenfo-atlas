@@ -219,6 +219,10 @@ export function initMist(
 
   const resize = () => {
     if (destroyed) return;
+    if (canvas.clientWidth === 0) {
+      stopLoop();
+      return;
+    }
     const rect = stage.getBoundingClientRect();
     stageWidth = Math.max(rect.width, 1);
     const height = Math.max(rect.height, 1);
@@ -232,9 +236,7 @@ export function initMist(
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
-    if (reduceMotionQuery.matches) {
-      drawFrame(0);
-    }
+    syncLoop();
   };
 
   const drawFrame = (elapsedSeconds: number) => {
@@ -273,6 +275,10 @@ export function initMist(
 
   const syncLoop = () => {
     if (destroyed) return;
+    if (canvas.clientWidth === 0) {
+      stopLoop();
+      return;
+    }
     if (reduceMotionQuery.matches) {
       stopLoop();
       drawFrame(0);
@@ -308,30 +314,40 @@ export function initMist(
   };
   reduceMotionQuery.addEventListener("change", onMotionChange);
 
+  const onContextLost = () => {
+    destroy();
+    showFallback();
+  };
+
+  const destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    stopLoop();
+    observer?.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
+    reduceMotionQuery.removeEventListener("change", onMotionChange);
+    canvas.removeEventListener("webglcontextlost", onContextLost);
+    if (buffer) gl.deleteBuffer(buffer);
+    gl.deleteProgram(program);
+  };
+  canvas.addEventListener("webglcontextlost", onContextLost);
+
   resize();
   // 首帧立即绘制，避免等待第一次 rAF
-  drawFrame(0);
-  syncLoop();
+  if (!reduceMotionQuery.matches && canvas.clientWidth > 0) drawFrame(0);
 
   return {
     update(parallaxPx: number, gaps: readonly NormalizedGap[]) {
+      if (destroyed) return;
       parallaxNorm = parallaxPx / Math.max(stageWidth, 1);
       gapCount = Math.min(gaps.length, 2);
       gapCenters = [gaps[0]?.center ?? -10, gaps[1]?.center ?? -10];
       gapWidths = [gaps[0]?.width ?? 0.1, gaps[1]?.width ?? 0.1];
-      if (reduceMotionQuery.matches) {
+      if (reduceMotionQuery.matches && canvas.clientWidth > 0) {
         drawFrame(0);
       }
     },
     resize,
-    destroy() {
-      destroyed = true;
-      stopLoop();
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-      reduceMotionQuery.removeEventListener("change", onMotionChange);
-      if (buffer) gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-    },
+    destroy,
   };
 }

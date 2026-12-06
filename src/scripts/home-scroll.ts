@@ -80,9 +80,7 @@ export function initHomeScroll(root: HTMLElement): () => void {
   let scrollRafId = 0;
   let initialQueryApplied = false;
 
-  const mist: MistController | null = canvas
-    ? initMist(canvas, mistFallback, stage)
-    : null;
+  let mist: MistController | undefined;
 
   function computeOuterTop(): number {
     return root.getBoundingClientRect().top + window.scrollY;
@@ -293,6 +291,10 @@ export function initHomeScroll(root: HTMLElement): () => void {
   function measure() {
     isDesktopSticky = desktopMql.matches && !reducedMql.matches;
     root.dataset.scrollMode = isDesktopSticky ? "sticky" : "native";
+
+    if (!mist && canvas?.clientWidth) {
+      mist = initMist(canvas, mistFallback, stage);
+    }
 
     if (!isDesktopSticky) {
       hidePopover();
