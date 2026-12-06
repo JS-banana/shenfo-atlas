@@ -87,15 +87,14 @@ export function initHomeScroll(root: HTMLElement): () => void {
   }
 
   function revealImage(img: HTMLImageElement, delayMs = 0) {
-    if (img.dataset.reveal === "done" || img.dataset.reveal === "animating") {
-      return;
-    }
+    if (img.dataset.reveal !== "idle") return;
     if (reducedMql.matches) {
       img.dataset.reveal = "done";
       return;
     }
     const startAnimation = () => {
-      if (img.dataset.reveal === "done" || img.dataset.reveal === "animating") {
+      if (reducedMql.matches) {
+        img.dataset.reveal = "done";
         return;
       }
       if (delayMs > 0) {
@@ -112,9 +111,11 @@ export function initHomeScroll(root: HTMLElement): () => void {
       );
     };
 
-    if (img.complete && img.naturalWidth > 0) {
-      startAnimation();
+    if (img.complete) {
+      if (img.naturalWidth > 0) startAnimation();
+      else img.dataset.reveal = "done";
     } else {
+      img.dataset.reveal = "pending";
       img.addEventListener("load", startAnimation, { once: true });
       img.addEventListener(
         "error",
@@ -132,7 +133,7 @@ export function initHomeScroll(root: HTMLElement): () => void {
     const viewLeft = -120;
     for (const link of figureLinks) {
       const img = link.querySelector<HTMLImageElement>("[data-reveal]");
-      if (img?.dataset.reveal !== "pending") continue;
+      if (img?.dataset.reveal !== "idle") continue;
       const rect = link.getBoundingClientRect();
       if (rect.right >= viewLeft && rect.left <= viewRight) {
         revealImage(img, 0);

@@ -117,7 +117,7 @@ const { divisions } = Astro.props;
                             sizes="(min-width: 64rem) 22rem, 13.5rem"
                             loading={fig.globalIndex < 8 ? "eager" : "lazy"}
                             decoding={fig.globalIndex < 8 ? "sync" : "async"}
-                            data-reveal="pending"
+                            data-reveal="idle"
                             style={`view-transition-name: plate-${fig.id}`}
                           />
                         </span>
@@ -434,6 +434,7 @@ if (scrollRoot) {
 }
 
 /* 显影动画：先显墨线（灰阶高对比），再晕开淡彩；名字榜题不参与动画 */
+.figure-img[data-reveal="idle"],
 .figure-img[data-reveal="pending"] {
   opacity: 0;
   filter: grayscale(1) contrast(1.35) brightness(1.06);
