@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import DeityCard from "../components/DeityCard.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { groupDeities } from "../lib/catalog";
+import { validateFeatureCrops } from "../lib/feature-crops";
 import { findDeities } from "../lib/feature-finder";
 import {
   featureGroups,
@@ -14,6 +15,7 @@ import {
 const entries = groupDeities(await getCollection("deities")).flatMap(
   (division) => division.entries,
 );
+validateFeatureCrops(await getCollection("featureCrops"), entries);
 const index = entries.map(({ id, data }) => ({ id, features: data.features }));
 const { counts } = findDeities(index, []);
 const description =

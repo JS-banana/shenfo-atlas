@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { featureTerms } from "./lib/feature-terms";
+import { featureGroups, featureTerms } from "./lib/feature-terms";
 import { sourceReferences } from "./lib/source-references";
 import { hasMarkdownLink } from "./lib/topic-links";
 
@@ -14,6 +14,12 @@ const tradition = z.enum(["buddhist", "taoist", "folk", "syncretic"]);
 const url = z.url({ protocol: /^https?$/ });
 const strings = z.array(text);
 const permille = z.int().min(0).max(1000);
+const imageBox = z
+  .tuple([permille, permille, permille, permille])
+  .refine(
+    ([ymin, xmin, ymax, xmax]) => ymin < ymax && xmin < xmax,
+    "框须满足 ymin < ymax、xmin < xmax",
+  );
 const generationReports = import.meta.glob("/docs/**/*.md", { query: "?raw" });
 
 const deities = defineCollection({
@@ -67,17 +73,7 @@ const deities = defineCollection({
           z.object({
             tell: z.int().min(1).max(3),
             label: text,
-            boxes: z
-              .array(
-                z
-                  .tuple([permille, permille, permille, permille])
-                  .refine(
-                    ([ymin, xmin, ymax, xmax]) => ymin < ymax && xmin < xmax,
-                    "框须满足 ymin < ymax、xmin < xmax",
-                  ),
-              )
-              .min(1)
-              .max(2),
+            boxes: z.array(imageBox).min(1).max(2),
           }),
         )
         .refine(
@@ -152,6 +148,28 @@ const deities = defineCollection({
       illustration: artwork.optional(),
     });
   },
+});
+
+const featureCrops = defineCollection({
+  // 重复 id 由 astro.config.mjs 的 prerenderConflictBehavior: "error" 拦下。
+  loader: file("./src/content/feature-crops.yaml"),
+  schema: z
+    .object({
+      id: text,
+      group: z.enum(featureGroups),
+      term: text,
+      deity_id: slug,
+      box: imageBox,
+      caption: text,
+    })
+    .refine(
+      ({ group, term }) => featureTerms[group].some((value) => value === term),
+      { path: ["term"], message: "词条须属于指定的特征分组" },
+    )
+    .refine(({ id, group, term }) => id === `${group}-${term}`, {
+      path: ["id"],
+      message: "id 须由分组与词条组成（group-term）",
+    }),
 });
 
 const topics = defineCollection({
@@ -297,4 +315,4 @@ const temples = defineCollection({
   }),
 });
 
-export const collections = { deities, topics, groups, temples };
+export const collections = { deities, topics, groups, temples, featureCrops };
