@@ -1,0 +1,47 @@
+---
+import Seal from "../components/Seal.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const description = "地址可能写错了，或者这一页已经搬走。";
+---
+
+<SiteLayout title="未找到页面" description={description}>
+  <section
+    class="mx-auto flex min-h-[55svh] max-w-[38rem] flex-col items-center justify-center py-12 text-center"
+  >
+    <Seal size="md" />
+    <h1
+      class="mt-6 font-serif text-title font-bold tracking-[0.08em] text-foreground"
+    >
+      这里没有供着这尊像
+    </h1>
+    <p class="mt-3 font-sans text-label text-muted-foreground">
+      {description}
+    </p>
+
+    <nav
+      aria-label="页面跳转"
+      class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-label"
+    >
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center text-foreground no-underline transition-colors duration-150 hover:text-seal"
+      >
+        回首页
+      </a>
+      <a
+        href="/find/"
+        class="inline-flex min-h-11 items-center text-foreground no-underline transition-colors duration-150 hover:text-seal"
+      >
+        现场认一尊
+      </a>
+      <a
+        href="/deities/"
+        data-open-search
+        class="inline-flex min-h-11 items-center text-foreground no-underline transition-colors duration-150 hover:text-seal"
+      >
+        按名字搜索
+      </a>
+    </nav>
+  </section>
+</SiteLayout>

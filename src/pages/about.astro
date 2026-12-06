@@ -1,0 +1,323 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { Info } from "lucide-react";
+import MiniAltar, { type MiniAltarMember } from "../components/MiniAltar.astro";
+import Seal from "../components/Seal.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const deities = await getCollection("deities");
+const groups = await getCollection("groups");
+
+const deityById = new Map(deities.map((entry) => [entry.id, entry]));
+
+const guanyin = deityById.get("guanyin");
+const guanyinIllustration = guanyin?.data.illustration;
+if (!guanyin || !guanyinIllustration) {
+  throw new Error("关于页插画示意所需的观音条目或插画缺失");
+}
+
+const illustrationChecks = guanyinIllustration.verified_features.map(
+  (detail, index) => ({
+    number: index + 1,
+    label: guanyinIllustration.marks[index]?.label,
+    detail,
+  }),
+);
+
+const xifang = groups.find((group) => group.id === "xifang-sansheng");
+if (!xifang) {
+  throw new Error("关于页观者视角示意所需的组合条目缺失：xifang-sansheng");
+}
+const firstLayout = xifang.data.arrangements.find(
+  (layout) => "order" in layout,
+);
+const memberByName = new Map(
+  xifang.data.members.map((member) => [member.name, member]),
+);
+const xifangMembers =
+  firstLayout && "order" in firstLayout
+    ? firstLayout.order
+        .map((memberName) => memberByName.get(memberName))
+        .filter((member): member is NonNullable<typeof member> =>
+          Boolean(member),
+        )
+    : xifang.data.members;
+
+const altarMembers: MiniAltarMember[] = xifangMembers.map((member) => ({
+  name: member.name,
+  illustration: member.deity_id
+    ? deityById.get(member.deity_id)?.data.illustration?.file
+    : undefined,
+  isCurrent: true,
+}));
+
+const sourceTiers = [
+  {
+    tier: "A 级",
+    role: "主依据",
+    scope: "佛道原典、权威辞书、官方资料、博物馆藏品与学术研究。",
+    rule: "可作为核心结论的直接依据。",
+  },
+  {
+    tier: "B 级",
+    role: "辅核对",
+    scope: "百科条目、知名寺观官网与权威媒体专题。",
+    rule: "用于交叉补证，须配合 A 级来源使用。",
+  },
+  {
+    tier: "C 级",
+    role: "仅线索",
+    scope: "一般网站、自媒体与论坛帖子。",
+    rule: "只作查找线索，不能单独支撑任何结论。",
+  },
+] as const;
+
+const description =
+  "帮游客认出寺观里的佛、菩萨、道教神仙和民间神祇。了解神佛图鉴的编写立场、AI 识别插画核对方式、来源分级与观者视角。";
+---
+
+<SiteLayout title="关于本站" description={description}>
+  <article class="mx-auto max-w-[38rem] pt-6 pb-4 md:pt-10">
+    <header class="pb-2">
+      <Seal size="lg" />
+      <h1
+        class="mt-5 font-serif text-title font-bold tracking-[0.08em] text-foreground"
+      >
+        关于本站
+      </h1>
+      <p class="mt-3 font-serif text-lead text-foreground">
+        帮游客认出寺观里的佛、菩萨、道教神仙和民间神祇。非盈利，学习用途。
+      </p>
+    </header>
+
+    <div class="mt-14 space-y-16 md:mt-20 md:space-y-20">
+      <section id="stance" aria-labelledby="heading-stance" class="scroll-mt-8">
+        <div class="mb-5">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <p class="apparatus mb-1">立场</p>
+          <h2
+            id="heading-stance"
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            文化科普，不做开运导购
+          </h2>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center gap-3 rounded-lg bg-card px-5 py-4"
+        >
+          <span
+            class="inline-block shrink-0 rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal"
+          >
+            民俗说法
+          </span>
+          <p class="min-w-0 flex-1 font-sans text-label text-muted-foreground">
+            凡属生肖配对、民间祈愿等民俗习惯，页内都以此章单独标出，与经籍和造像考证分开。
+          </p>
+        </div>
+
+        <p class="mt-4 font-sans text-body text-foreground">
+          本站只做造像与宗教文化的平实科普，不宣扬也不贬低任何信仰，不写开运导购。
+        </p>
+      </section>
+
+      <section
+        id="illustrations"
+        aria-labelledby="heading-illustrations"
+        class="scroll-mt-8"
+      >
+        <div class="mb-5">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <p class="apparatus mb-1">插画说明</p>
+          <h2
+            id="heading-illustrations"
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            白描淡彩，逐张核对实物
+          </h2>
+        </div>
+
+        <div
+          class="grid grid-cols-1 items-center gap-5 rounded-lg bg-card p-5 sm:grid-cols-[11rem_minmax(0,1fr)]"
+        >
+          <div class="flex flex-col items-center bg-card">
+            <Image
+              src={guanyinIllustration.file}
+              alt={`${guanyin.data.name}识别插画示例`}
+              widths={[240, 420]}
+              sizes="(min-width: 40rem) 11rem, 50vw"
+              loading="lazy"
+              class="plate-img h-52 w-auto max-w-full object-contain sm:h-56"
+            />
+            <span class="mt-1.5 font-sans text-caption text-muted-foreground">
+              {guanyin.data.name}（示例）
+            </span>
+          </div>
+
+          <div>
+            <p
+              class="font-sans text-caption tracking-[0.14em] text-muted-foreground"
+            >
+              已对照实物核对
+            </p>
+            <ol class="mt-3 space-y-3">
+              {illustrationChecks.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-seal bg-background font-sans text-caption leading-none font-semibold text-seal"
+                  >
+                    {item.number}
+                  </span>
+                  <div class="min-w-0">
+                    {item.label && (
+                      <span class="block font-serif text-body leading-snug font-semibold text-foreground">
+                        {item.label}
+                      </span>
+                    )}
+                    <span class="block font-sans text-label text-muted-foreground">
+                      {item.detail}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <p class="mt-4 font-sans text-body text-foreground">
+          识别插画全部由 AI
+          生成，采用白描淡彩画风，逐张对照真实造像核对冠饰、持物、手印、坐骑与左右手。插画上不放文字，识别标注由网页叠加；实拍照片另行注明出处。
+        </p>
+      </section>
+
+      <section
+        id="sources"
+        aria-labelledby="heading-sources"
+        class="scroll-mt-8"
+      >
+        <div class="mb-5">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <p class="apparatus mb-1">来源与核查</p>
+          <h2
+            id="heading-sources"
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            分级采信，冲突并列写出
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {sourceTiers.map((item) => (
+            <div class="flex flex-col rounded-lg bg-card p-4">
+              <div class="flex items-baseline justify-between gap-2 border-b border-border pb-2">
+                <span class="font-serif text-lead font-semibold text-foreground">
+                  {item.tier}
+                </span>
+                <span class="apparatus">{item.role}</span>
+              </div>
+              <p class="mt-2.5 font-sans text-label text-foreground">
+                {item.scope}
+              </p>
+              <p class="mt-2 font-sans text-caption text-muted-foreground">
+                {item.rule}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-4 font-sans text-body text-foreground">
+          身份、识别特征、常见位置与组合排位等关键结论，至少核对两个独立来源、且至少含一个
+          A
+          级。各方说法有冲突时并列写出；每尊神像页底部的「题跋」里都能查到原始出处。
+        </p>
+      </section>
+
+      <section
+        id="viewpoint"
+        aria-labelledby="heading-viewpoint"
+        class="scroll-mt-8"
+      >
+        <div class="mb-5">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <p class="apparatus mb-1">观者视角</p>
+          <h2
+            id="heading-viewpoint"
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            左右一律按观者视角算
+          </h2>
+        </div>
+
+        <div class="rounded-lg bg-card p-5">
+          <div
+            class="grid grid-cols-3 text-center font-sans text-caption text-muted-foreground"
+          >
+            <span>观者左</span>
+            <span class="border-x border-border">中</span>
+            <span>观者右</span>
+          </div>
+
+          <div class="mt-3">
+            <MiniAltar members={altarMembers} surface="card" size="sm" />
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-2">
+            <svg
+              aria-hidden="true"
+              width="12"
+              height="10"
+              viewBox="0 0 12 10"
+              fill="none"
+              class="shrink-0"
+            >
+              <polygon points="6,0.5 11.2,9.5 0.8,9.5" fill="var(--seal)" />
+            </svg>
+            <span class="font-sans text-caption text-muted-foreground">
+              你站在这里（西方三圣排位示例）
+            </span>
+          </div>
+        </div>
+
+        <p class="mt-4 font-sans text-body text-foreground">
+          全站的左右方位一律指面向神像时观者自己的左与右。遇到按主尊自身分左右的文献，录入时已换算为观者视角并注明依据。
+        </p>
+      </section>
+
+      <section id="images" aria-labelledby="heading-images" class="scroll-mt-8">
+        <div class="mb-5">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <p class="apparatus mb-1">图片来源</p>
+          <h2
+            id="heading-images"
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            实拍逐张留痕，点 ⓘ 可查
+          </h2>
+        </div>
+
+        <div class="flex items-start gap-3.5 rounded-lg bg-card px-5 py-4">
+          <span
+            aria-hidden="true"
+            class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted-foreground"
+          >
+            <Info className="size-4" strokeWidth={1.35} />
+          </span>
+          <div class="min-w-0">
+            <p class="font-sans text-label text-foreground">
+              来源页 · 作者或机构 · 拍摄或藏品信息
+            </p>
+            <p class="mt-1 font-sans text-caption text-muted-foreground">
+              神像页实拍照片旁都有一枚 ⓘ，点开即可看到这三项原始记录。
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-4 font-sans text-body text-foreground">
+          站内使用的实拍照片均逐张登记来源页网址、作者或机构以及拍摄或藏品信息，便于追溯和核对。
+        </p>
+      </section>
+    </div>
+  </article>
+</SiteLayout>
