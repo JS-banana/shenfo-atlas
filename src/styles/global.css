@@ -213,6 +213,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: 覆盖组件动画时长，同时保留弹层卸载所需的动画完成信号。 */
+    animation-duration: 1ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的循环次数。 */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的过渡时长。 */
+    transition-duration: 1ms !important;
+  }
+
   .animate-pin-bloom {
     animation: none;
   }
