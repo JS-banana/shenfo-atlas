@@ -1,16 +1,28 @@
+@import "@fontsource-variable/noto-serif-sc";
+
+/* 视觉方向见 docs/design/visual-direction.md：整站是一张纸，插画画在纸上，朱色只用于印、标注和当前位置。 */
 :root {
   color-scheme: light;
-  --paper: #f9f7ef;
-  --paper-deep: #ede9dc;
-  --illustration-paper: #f7f0e3;
-  --ink: #282a24;
-  --muted: #5d5e52;
-  --rule: #cbc6b7;
-  --cinnabar: #923b29;
+  /* 插画纸底由 scripts/normalize-paper.mjs 对齐到比 --paper 亮 4 级，改这里要同步改脚本。 */
+  --paper: #f4ecde;
+  --paper-deep: #eae0cd;
+  --ink: #2b2621;
+  --muted: #645a50;
+  --rule: #d6c8b1;
+  --cinnabar: #a8362a;
   --serif:
-    "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
-    "PMingLiU", serif;
-  --sans: system-ui, "PingFang SC", "Microsoft Yahei", sans-serif;
+    "Noto Serif SC Variable", "Songti SC", "Noto Serif CJK SC",
+    "Source Han Serif SC", serif;
+  --sans:
+    system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --measure: 38rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 * {
@@ -20,7 +32,12 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem / 1.75 var(--sans);
+  font: 430 1.0625rem / 1.85 var(--serif);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* 首页长卷要铺满视口宽度；clip 不会生成滚动容器，sticky 仍然有效。 */
+  overflow-x: clip;
 }
 h1,
 h2,
@@ -35,29 +52,37 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  line-height: 1.3;
+  line-height: 1.35;
   text-wrap: pretty;
 }
 h1 {
-  font-size: clamp(2.35rem, 5vw, 4.6rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: 0.04em;
 }
 h3 {
-  font-size: 1.23rem;
+  font-size: 1.12rem;
+  font-weight: 650;
 }
 a {
-  color: var(--cinnabar);
-  text-underline-offset: 0.22em;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--cinnabar) 45%, transparent);
   text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
 }
 a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--cinnabar);
+  text-decoration-color: currentColor;
 }
 :focus-visible {
-  outline: 3px solid var(--cinnabar);
-  outline-offset: 4px;
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 3px;
 }
 img {
   display: block;
@@ -65,9 +90,24 @@ img {
 }
 ::selection {
   color: var(--ink);
-  background: #ead4ba;
+  background: #e6cdb2;
 }
 .wrap {
-  width: min(72rem, calc(100% - clamp(2.25rem, 9vw, 8rem)));
+  width: min(76rem, calc(100% - clamp(2.5rem, 8vw, 7rem)));
   margin-inline: auto;
+}
+
+/* 识别插画的纸底比页面亮一点，darken 后纸底消失，只剩墨线和淡彩。
+   祖先元素如果建立了层叠上下文（mask、opacity、transform），要给它铺 --paper 底色，否则纸底会露出来。 */
+.plate-img {
+  mix-blend-mode: darken;
+}
+
+/* 说明文字、出处、导航这类"图录附件"用无衬线，和正文的宋体分开。 */
+.apparatus {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }

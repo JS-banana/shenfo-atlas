@@ -1,4 +1,5 @@
 ---
+import Seal from "../components/Seal.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -21,7 +22,9 @@ const page = Astro.url.pathname;
     <a class="skip" href="#main">跳到正文</a>
     <header>
       <div class="bar wrap">
-        <a class="brand" href="/">神佛图鉴</a>
+        <a class="brand" href="/" aria-label="神佛图鉴首页"
+          ><Seal /><span aria-hidden="true">神佛图鉴</span></a
+        >
         <nav aria-label="主导航">
           <a href="/find/" aria-current={page === "/find/" ? "page" : undefined}
             >认一尊</a
@@ -59,50 +62,66 @@ const page = Astro.url.pathname;
     </header>
     <main id="main" class="wrap" tabindex="-1"><slot /></main>
     <footer class="wrap">
-      <span>神佛图鉴</span><span>中国寺观造像 · 非盈利文化科普</span>
+      <Seal />
+      <p class="title">神佛图鉴</p>
+      <p class="en">A Field Guide to Chinese Temple Deities</p>
+      <p class="apparatus">
+        中国寺观造像图录 · 非盈利文化科普，不宣扬也不贬低信仰<br>
+        识别插画均为 AI 生成，逐张对照实物核对识别特征；实拍与资料注明出处
+      </p>
     </footer>
   </body>
 </html>
 <style>
-header {
-  border-bottom: 1px solid var(--rule);
-}
-.bar,
-footer {
+.bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-.bar {
-  min-height: 4.4rem;
+  min-height: 4.75rem;
 }
 :where(.bar) a {
   color: var(--ink);
   text-decoration: none;
 }
 .brand {
-  font: bold 1.55rem / 1 var(--serif);
-  letter-spacing: 0.1em;
-  border-inline-start: 4px solid var(--cinnabar);
-  padding-inline-start: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font: 650 1.2rem / 1 var(--serif);
+  letter-spacing: 0.22em;
+}
+.brand :global(.seal) {
+  font-size: 0.8rem;
 }
 nav {
   display: flex;
-  gap: 1.2rem;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+  font-family: var(--sans);
 }
 nav a {
+  position: relative;
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   min-height: 44px;
-  padding-inline: 0.15rem;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
 }
 nav a:hover,
-.bar a[aria-current] {
+nav a[aria-current] {
   color: var(--cinnabar);
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
+}
+/* 当前栏目：字下一粒朱点，比下划线安静。 */
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.06em - 2px);
+  bottom: 0.35rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .skip {
   position: absolute;
@@ -116,32 +135,52 @@ nav a:hover,
   transform: none;
 }
 footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-top: clamp(4rem, 10vw, 8rem);
+  padding-block: 3rem 3.5rem;
   border-top: 1px solid var(--rule);
-  margin-top: clamp(3rem, 8vw, 7rem);
-  padding-block: 1.3rem 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  text-align: center;
 }
-footer span:first-child {
-  font-family: var(--serif);
-  font-weight: bold;
+footer :global(.seal) {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+footer .title {
+  font-weight: 650;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+footer .en {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+footer .apparatus {
+  margin-top: 0.8rem;
 }
 @media (max-width: 42rem) {
   .bar {
-    min-height: 3.5rem;
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
-    padding-block: 0.35rem;
+    min-height: 3.75rem;
   }
-  .brand {
-    font-size: 1.24rem;
-    white-space: nowrap;
+  .brand span {
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
   }
   nav {
-    gap: clamp(0.25rem, 1.6vw, 0.7rem);
+    gap: clamp(0.55rem, 3vw, 0.9rem);
   }
   nav a {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+  }
+}
+/* 手机上五个栏目放不下站名，留印章作首页入口。 */
+@media (max-width: 30rem) {
+  .brand span {
+    display: none;
   }
 }
 </style>

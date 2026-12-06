@@ -20,7 +20,7 @@ const { photo, name, primary = false, showCredit = primary } = Astro.props;
     sizes="(min-width: 58rem) 38rem, (min-width: 44rem) 44rem, 92vw"
     loading={primary ? "eager" : "lazy"}
   />
-  <figcaption>
+  <figcaption class="apparatus">
     <strong>{showCredit && "实拍 · "}{photo.location_or_object}</strong
     ><span>{photo.target_in_frame}</span>
     {showCredit && (
@@ -45,10 +45,7 @@ img {
   max-height: 31rem;
 }
 figcaption {
-  font-size: 0.82rem;
-  line-height: 1.55;
-  padding-block: 0.55rem;
-  color: var(--muted);
+  padding-top: 0.55rem;
 }
 figcaption strong {
   color: var(--ink);

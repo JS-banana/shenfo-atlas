@@ -1,0 +1,25 @@
+---
+// 站名印：白文方印，四字按印文习惯从右列读起（神佛 / 图鉴）。用在页眉、页脚和 favicon。
+---
+
+<span class="seal" aria-hidden="true">神佛图鉴</span>
+<style>
+.seal {
+  display: inline-block;
+  flex: none;
+  writing-mode: vertical-rl;
+  /* 竖排里 inline-size 是高度：正好两字一列，四字自然折成右、左两列。 */
+  inline-size: 2em;
+  padding: 0.2em 0.17em;
+  box-sizing: content-box;
+  font: 800 1em / 1.04 var(--serif);
+  letter-spacing: 0;
+  color: var(--paper);
+  background: var(--cinnabar);
+  border-radius: 0.1em;
+  /* 内圈一道纸色细边，读起来像钤印而不是红色方块。 */
+  box-shadow:
+    inset 0 0 0 0.07em var(--cinnabar),
+    inset 0 0 0 0.12em color-mix(in srgb, var(--paper) 70%, transparent);
+}
+</style>

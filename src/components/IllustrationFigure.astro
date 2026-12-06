@@ -5,35 +5,45 @@ import type { ImageMetadata } from "astro";
 interface Props {
   file: ImageMetadata;
   alt: string;
+  caption?: string;
+  /** 和图鉴列表卡片同名，翻到条目页时插画从卡片位置展开。 */
+  transitionName?: string;
 }
-const { file, alt } = Astro.props;
+const {
+  file,
+  alt,
+  caption = "AI 生成识别插画，已对照实物核对",
+  transitionName,
+} = Astro.props;
 ---
 
 <figure>
   <Image
+    class="plate-img"
     src={file}
     alt={alt}
     widths={[360, 640, 960, 1080]}
-    sizes="(min-width: 58rem) 38rem, (min-width: 48rem) 44rem, 92vw"
+    sizes="(min-width: 60rem) 34rem, (min-width: 48rem) 44rem, 92vw"
     loading="eager"
     fetchpriority="high"
+    style={transitionName
+      ? `view-transition-name: ${transitionName}`
+      : undefined}
   />
-  <figcaption>AI 生成插画</figcaption>
+  <figcaption class="apparatus">{caption}</figcaption>
 </figure>
 <style>
 figure {
-  max-width: 33rem;
-  margin-inline: auto;
   width: 100%;
+  min-width: 0;
 }
 img {
   width: 100%;
   height: auto;
-  background: var(--illustration-paper);
+  margin-inline: auto;
 }
 figcaption {
-  color: var(--muted);
-  font-size: 0.82rem;
-  padding-block: 0.4rem;
+  text-align: center;
+  padding-top: 0.5rem;
 }
 </style>
