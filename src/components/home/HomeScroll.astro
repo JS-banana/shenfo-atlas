@@ -19,11 +19,10 @@ export interface ScrollDivision {
 }
 
 interface Props {
-  totalDeities: number;
   divisions: ScrollDivision[];
 }
 
-const { totalDeities, divisions } = Astro.props;
+const { divisions } = Astro.props;
 ---
 
 <a
@@ -49,7 +48,7 @@ const { totalDeities, divisions } = Astro.props;
     ></div>
 
     <div class="scroll-masthead">
-      <p class="apparatus">中国寺观造像图录 · {totalDeities} 尊</p>
+      <p class="apparatus">中国寺观造像图录</p>
       <h1
         class="mt-1 font-serif text-title font-bold tracking-[0.06em] text-foreground"
       >
@@ -85,7 +84,10 @@ const { totalDeities, divisions } = Astro.props;
               <div class="segment-intro" aria-hidden="true">
                 <span class="intro-desktop-title">{division.shortTitle}</span>
                 <span class="intro-desktop-count apparatus">
-                  {division.figures.length} 尊
+                  <span class="[text-combine-upright:all]">
+                    {division.figures.length}
+                  </span>
+                  尊
                 </span>
                 <span class="intro-mobile-title">{division.name}</span>
               </div>
