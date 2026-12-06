@@ -36,6 +36,8 @@
   --azure: #70879b;
   --sage: #788c79;
   --gilt: #be9f66;
+  /* 首页降级雾的暖灰，与 WebGL 着色器中的色值一致。 */
+  --mist: #cdbea8;
   --radius: 0.1875rem;
   --measure: 38rem;
 
@@ -175,7 +177,7 @@
   }
   ::selection {
     color: var(--foreground);
-    background: #e6cdb2;
+    background: color-mix(in srgb, var(--seal) 18%, var(--background));
   }
 }
 
@@ -190,6 +192,9 @@
    祖先元素如果建立了层叠上下文（mask、opacity、transform、filter），要给它铺背景色，否则纸底会露出来。 */
 @utility plate-img {
   mix-blend-mode: darken;
+  /* 插画落在小数像素位置时，Chromium 合成图片边缘那一像素不走 darken，留下一圈细亮线。
+     裁掉最外一圈纸边（只有纸色）即可消掉。 */
+  clip-path: inset(1px);
 }
 
 /* 说明、出处、计数这类"图录附件"用无衬线，和正文的宋体分开。 */
@@ -213,6 +218,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: 覆盖组件动画时长，同时保留弹层卸载所需的动画完成信号。 */
+    animation-duration: 1ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的循环次数。 */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的过渡时长。 */
+    transition-duration: 1ms !important;
+  }
+
   .animate-pin-bloom {
     animation: none;
   }

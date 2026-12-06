@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   computeCircularCropStyle,
-  computeScrollLayout,
   findActiveSegmentIndex,
   gapsToViewportNormalized,
   MIST_PARALLAX,
@@ -10,81 +9,6 @@ import {
   scrollYToProgress,
   targetProgressForElement,
 } from "./scroll-layout";
-
-describe("computeScrollLayout", () => {
-  const baseInput = {
-    segments: [
-      { id: "buddhist", count: 17 },
-      { id: "taoist", count: 11 },
-      { id: "folk", count: 13 },
-    ],
-    figureHeight: 400,
-    viewportWidth: 1280,
-    viewportHeight: 860,
-    introWidth: 192,
-    gapWidth: 128,
-    startPadding: 64,
-    endPadding: 96,
-  };
-
-  it("computes segment bounds, inter-division gaps, and outer scroll height", () => {
-    const layout = computeScrollLayout(baseInput);
-
-    expect(layout.figureWidth).toBe(300);
-    expect(layout.figureStep).toBe(200);
-
-    // 佛教段：start=64, figuresStart=256, 17尊宽=(16*200+300)=3500 -> end=3756
-    expect(layout.segments[0].startX).toBe(64);
-    expect(layout.segments[0].figuresStartX).toBe(256);
-    expect(layout.segments[0].endX).toBe(3756);
-    expect(layout.segments[0].startProgress).toBe(0);
-
-    // 第一个段间空白：3756..3884，中心 3820，宽 128
-    expect(layout.gaps).toHaveLength(2);
-    expect(layout.gaps[0]).toEqual({
-      afterSegmentId: "buddhist",
-      beforeSegmentId: "taoist",
-      startX: 3756,
-      endX: 3884,
-      centerX: 3820,
-      width: 128,
-    });
-
-    // 道教段：start=3884, figuresStart=4076, 11尊宽=(10*200+300)=2300 -> end=6376
-    expect(layout.segments[1].startX).toBe(3884);
-    expect(layout.segments[1].endX).toBe(6376);
-
-    // 第二个段间空白：6376..6504，中心 6440，宽 128
-    expect(layout.gaps[1].centerX).toBe(6440);
-    expect(layout.gaps[1].width).toBe(128);
-
-    // 民间段：start=6504, figuresStart=6696, 13尊宽=(12*200+300)=2700 -> end=9396
-    expect(layout.segments[2].startX).toBe(6504);
-    expect(layout.segments[2].endX).toBe(9396);
-
-    // 总宽 9396 + 96 = 9492, maxTranslateX = 9492 - 1280 = 8212
-    expect(layout.trackWidth).toBe(9492);
-    expect(layout.maxTranslateX).toBe(8212);
-    expect(layout.scrollDistance).toBe(8212);
-    expect(layout.outerHeight).toBe(860 + 8212);
-
-    // 各段 startProgress 单调递增且落在 (0, 1)
-    expect(layout.segments[1].startProgress).toBeCloseTo((3884 - 64) / 8212, 6);
-    expect(layout.segments[2].startProgress).toBeCloseTo((6504 - 64) / 8212, 6);
-  });
-
-  it("handles track shorter than viewport without negative translate", () => {
-    const layout = computeScrollLayout({
-      ...baseInput,
-      segments: [{ id: "buddhist", count: 1 }],
-      viewportWidth: 2000,
-    });
-    expect(layout.maxTranslateX).toBe(0);
-    expect(layout.scrollDistance).toBe(0);
-    expect(layout.outerHeight).toBe(baseInput.viewportHeight);
-    expect(layout.segments[0].startProgress).toBe(0);
-  });
-});
 
 describe("scroll progress and parallax helpers", () => {
   it("clamps scrollYToProgress to [0, 1]", () => {

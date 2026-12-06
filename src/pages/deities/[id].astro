@@ -18,6 +18,7 @@ import WhereFoundSection, {
   type MiniAltarGroup,
 } from "../../components/deity/WhereFoundSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { layoutAltar } from "../../lib/altar-layout";
 import {
   catalogSequence,
   traditionNames,
@@ -108,25 +109,13 @@ export async function getStaticPaths() {
       const group = groupsById.get(mention.id);
       if (!group) continue;
 
-      const orderedLayout = group.data.arrangements.find(
-        (layout) => "order" in layout,
-      );
-      const memberByName = new Map(
-        group.data.members.map((member) => [member.name, member]),
-      );
-      const orderedMembers =
-        orderedLayout && "order" in orderedLayout
-          ? orderedLayout.order
-              .map((memberName) => memberByName.get(memberName))
-              .filter((member): member is NonNullable<typeof member> =>
-                Boolean(member),
-              )
-          : group.data.members;
+      const altar = layoutAltar(group.data.members, group.data.arrangements);
 
       altars.push({
         id: group.id,
         name: group.data.name,
-        members: orderedMembers.map((member) => {
+        kind: altar.kind,
+        members: altar.members.map((member) => {
           const target = member.deity_id
             ? byId.get(member.deity_id)
             : undefined;
@@ -138,6 +127,7 @@ export async function getStaticPaths() {
           return {
             name: member.name,
             illustration,
+            illustrationHalf: member.illustration_half,
             isCurrent: member.deity_id === id,
           };
         }),

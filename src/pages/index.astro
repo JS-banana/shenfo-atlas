@@ -13,6 +13,7 @@ import HomeTopics, {
 } from "../components/home/HomeTopics.astro";
 import type { MiniAltarMember } from "../components/MiniAltar.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { layoutAltar } from "../lib/altar-layout";
 import { groupDeities, traditionNames } from "../lib/catalog";
 import { computeCircularCropStyle } from "../lib/scroll-layout";
 
@@ -99,20 +100,10 @@ const featureCrops: FeatureCropItem[] = await Promise.all(
 // 「看组合」西方三圣微缩佛坛（按观者视角顺序）。
 const xifang = groups.find((group) => group.id === "xifang-sansheng");
 if (!xifang) throw new Error("首页所需的组合条目缺失：xifang-sansheng");
-const orderedLayout = xifang.data.arrangements.find(
-  (layout) => "order" in layout,
+const { members: xifangMembers } = layoutAltar(
+  xifang.data.members,
+  xifang.data.arrangements,
 );
-const memberByName = new Map(
-  xifang.data.members.map((member) => [member.name, member]),
-);
-const xifangMembers =
-  orderedLayout && "order" in orderedLayout
-    ? orderedLayout.order
-        .map((memberName) => memberByName.get(memberName))
-        .filter((member): member is NonNullable<typeof member> =>
-          Boolean(member),
-        )
-    : xifang.data.members;
 
 const altarMembers: MiniAltarMember[] = xifangMembers.map((member) => ({
   name: member.name,

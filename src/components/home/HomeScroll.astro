@@ -117,7 +117,7 @@ const { divisions } = Astro.props;
                             sizes="(min-width: 64rem) 22rem, 13.5rem"
                             loading={fig.globalIndex < 8 ? "eager" : "lazy"}
                             decoding={fig.globalIndex < 8 ? "sync" : "async"}
-                            data-reveal="pending"
+                            data-reveal="idle"
                             style={`view-transition-name: plate-${fig.id}`}
                           />
                         </span>
@@ -241,17 +241,17 @@ if (scrollRoot) {
   background:
     radial-gradient(
       ellipse 52% 45% at 32% 72%,
-      color-mix(in srgb, #cdbea8 30%, transparent),
+      color-mix(in srgb, var(--mist) 30%, transparent),
       transparent 72%
     ),
     radial-gradient(
       ellipse 48% 40% at 74% 68%,
-      color-mix(in srgb, #cdbea8 28%, transparent),
+      color-mix(in srgb, var(--mist) 28%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 110% 24% at 50% 100%,
-      color-mix(in srgb, #cdbea8 26%, transparent),
+      color-mix(in srgb, var(--mist) 26%, transparent),
       transparent 75%
     );
 }
@@ -434,6 +434,7 @@ if (scrollRoot) {
 }
 
 /* 显影动画：先显墨线（灰阶高对比），再晕开淡彩；名字榜题不参与动画 */
+.figure-img[data-reveal="idle"],
 .figure-img[data-reveal="pending"] {
   opacity: 0;
   filter: grayscale(1) contrast(1.35) brightness(1.06);

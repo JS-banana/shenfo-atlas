@@ -234,7 +234,13 @@ export function computeTemplePlanLayout(
   const entryTriangle = `${centerX},${triTop} ${centerX - 5},${triBottom} ${centerX + 5},${triBottom}`;
   const entryLabelX = centerX + 12;
   const entryLabelY = triBottom - 0.5;
-  const viewBoxHeight = Math.ceil(axisLineBottom + entryHeight + 6);
+  const sideBottom = placedSideHalls.reduce(
+    (bottom, hall) => Math.max(bottom, hall.y + hall.height),
+    0,
+  );
+  const viewBoxHeight = Math.ceil(
+    Math.max(axisLineBottom + entryHeight, sideBottom) + 6,
+  );
 
   return {
     viewBoxWidth,

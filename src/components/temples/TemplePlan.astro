@@ -16,8 +16,9 @@ const layout = computeTemplePlanLayout(axis, sideHalls);
 ---
 
 <figure class="temple-plan flex flex-col items-center">
+  <!-- biome-ignore lint/a11y/useSemanticElements: SVG 须保留殿名链接，fieldset 无法作为 SVG 根元素。 -->
   <svg
-    role="img"
+    role="group"
     aria-label={`${templeName}中轴平面图，山门在下、由下往上进殿，两侧为配殿与专殿`}
     viewBox={`0 0 ${layout.viewBoxWidth} ${layout.viewBoxHeight}`}
     fill="none"

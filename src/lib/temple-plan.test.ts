@@ -88,4 +88,18 @@ describe("computeTemplePlanLayout", () => {
       expect(side.y + side.height).toBeLessThanOrEqual(layout.viewBoxHeight);
     }
   });
+
+  it("一段中轴、五座配殿时，最下方的配殿保留画布下边距", () => {
+    const layout = computeTemplePlanLayout(
+      [[{ name: "山门" }]],
+      ["伽蓝殿", "祖师殿", "观音殿", "地藏殿", "弥陀殿"].map((name) => ({
+        name,
+      })),
+    );
+
+    const bottom = Math.max(
+      ...layout.sideHalls.map(({ y, height }) => y + height),
+    );
+    expect(layout.viewBoxHeight).toBe(bottom + 6);
+  });
 });

@@ -145,10 +145,8 @@ export default function DeityScene({
       const tell = parseTellFromHash(window.location.hash, validTellSet);
       if (tell !== null) {
         setMode("illustration");
-        setActiveTell(tell);
-      } else if (/^#tell-[1-3]$/.test(window.location.hash)) {
-        setActiveTell(null);
       }
+      setActiveTell(tell);
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
