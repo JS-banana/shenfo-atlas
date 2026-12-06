@@ -192,6 +192,9 @@
    祖先元素如果建立了层叠上下文（mask、opacity、transform、filter），要给它铺背景色，否则纸底会露出来。 */
 @utility plate-img {
   mix-blend-mode: darken;
+  /* 插画落在小数像素位置时，Chromium 合成图片边缘那一像素不走 darken，留下一圈细亮线。
+     裁掉最外一圈纸边（只有纸色）即可消掉。 */
+  clip-path: inset(1px);
 }
 
 /* 说明、出处、计数这类"图录附件"用无衬线，和正文的宋体分开。 */
