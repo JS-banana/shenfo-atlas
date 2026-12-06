@@ -1,4 +1,5 @@
 ---
+import type { AltarLayoutKind } from "../../lib/altar-layout";
 import MiniAltar, { type MiniAltarMember } from "../MiniAltar.astro";
 
 export type { MiniAltarMember };
@@ -11,6 +12,7 @@ export interface WhereFoundPlace {
 export interface MiniAltarGroup {
   id: string;
   name: string;
+  kind: AltarLayoutKind;
   members: MiniAltarMember[];
 }
 
@@ -70,10 +72,14 @@ const { places, altars } = Astro.props;
   {altars.length > 0 && (
     <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
       {altars.map((altar) => {
-        const viewpointLabel =
-          altar.members.length === 3
-            ? "观者左 ｜ 中 ｜ 观者右"
-            : "观者视角，从左到右";
+        const viewpointLabels = {
+          order:
+            altar.members.length === 3
+              ? "观者左 ｜ 中 ｜ 观者右"
+              : "观者视角，从左到右",
+          center: "中尊居中，两侧左右待核",
+          none: "排位因寺而异",
+        };
         return (
           <a
             href={`/groups/${altar.id}/`}
@@ -84,7 +90,7 @@ const { places, altars } = Astro.props;
                 {altar.name}
               </h3>
               <span class="font-sans text-caption text-muted-foreground">
-                {viewpointLabel}
+                {viewpointLabels[altar.kind]}
               </span>
             </div>
 

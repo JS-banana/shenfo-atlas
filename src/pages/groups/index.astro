@@ -5,6 +5,7 @@ import MiniAltar, {
   type MiniAltarMember,
 } from "../../components/MiniAltar.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { layoutAltar } from "../../lib/altar-layout";
 import { firstSentence } from "../../lib/altar-stage";
 import { traditionNames } from "../../lib/catalog";
 import { requireDeity } from "../../lib/guide-entries";
@@ -26,44 +27,23 @@ const groupCards = rawGroups.map(({ id, data }) => {
       ).data.illustration
     : undefined;
 
-  const memberByName = new Map(
-    data.members.map((member) => {
-      const entry = member.deity_id
-        ? requireDeity(
-            deityEntries,
-            member.deity_id,
-            `groups/${id}.yaml 中的成员「${member.name}」`,
-          )
-        : undefined;
-      return [
-        member.name,
-        {
-          name: member.name,
-          illustration:
-            member.deity_id === data.illustration_entry
-              ? undefined
-              : entry?.data.illustration?.file,
-          illustrationHalf: member.illustration_half,
-        } satisfies MiniAltarMember,
-      ];
-    }),
-  );
-
-  // 成员按第一种 order 排法；没有明确 order 就按 members 原顺序。
-  const firstOrdered = data.arrangements.find(
-    (layout): layout is Extract<typeof layout, { order: string[] }> =>
-      "order" in layout,
-  );
-  const orderedNames = firstOrdered
-    ? firstOrdered.order
-    : data.members.map((member) => member.name);
-
-  const altarMembers: MiniAltarMember[] = orderedNames.map((name) => {
-    const found = memberByName.get(name);
-    if (!found) {
-      throw new Error(`groups/${id}.yaml 排位引用了未知成员「${name}」`);
-    }
-    return found;
+  const altar = layoutAltar(data.members, data.arrangements);
+  const altarMembers: MiniAltarMember[] = altar.members.map((member) => {
+    const entry = member.deity_id
+      ? requireDeity(
+          deityEntries,
+          member.deity_id,
+          `groups/${id}.yaml 中的成员「${member.name}」`,
+        )
+      : undefined;
+    return {
+      name: member.name,
+      illustration:
+        member.deity_id === data.illustration_entry
+          ? undefined
+          : entry?.data.illustration?.file,
+      illustrationHalf: member.illustration_half,
+    };
   });
 
   return {
