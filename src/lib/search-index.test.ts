@@ -117,3 +117,17 @@ test("最多返回排序后的前八条", () => {
     "entry-6",
   ]);
 });
+
+test("传入缩略图映射时仅给有图的条目输出 thumb 并透传给搜索结果", () => {
+  const index = buildSearchIndex(
+    [deity("guanyin", "观音菩萨", ["南海观音"]), deity("plain", "观音无图")],
+    new Map([["guanyin", "/_astro/guanyin-thumb.webp"]]),
+  );
+  expect(index.find(({ id }) => id === "guanyin")?.thumb).toBe(
+    "/_astro/guanyin-thumb.webp",
+  );
+  expect("thumb" in (index.find(({ id }) => id === "plain") ?? {})).toBe(false);
+  expect(searchDeities(index, "南海观音")[0]?.thumb).toBe(
+    "/_astro/guanyin-thumb.webp",
+  );
+});

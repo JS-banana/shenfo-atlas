@@ -1,8 +1,13 @@
 ---
-// 站名印：白文方印，四字按印文习惯从右列读起（神佛 / 图鉴）。用在页眉、页脚和 favicon。
+// 站名印：白文方印，四字按印文习惯从右列读起（神佛 / 图鉴）。用在页眉、页脚、关于页、404 和站点图标。
+interface Props {
+  size?: "sm" | "md" | "lg";
+}
+
+const { size = "md" } = Astro.props;
 ---
 
-<span class="seal" aria-hidden="true">神佛图鉴</span>
+<span class:list={["seal", `seal-${size}`]} aria-hidden="true">神佛图鉴</span>
 <style>
 .seal {
   display: inline-block;
@@ -12,14 +17,23 @@
   inline-size: 2em;
   padding: 0.2em 0.17em;
   box-sizing: content-box;
-  font: 800 1em / 1.04 var(--serif);
+  font: 800 1rem / 1.04 var(--font-serif);
   letter-spacing: 0;
-  color: var(--paper);
-  background: var(--cinnabar);
+  color: var(--background);
+  background: var(--seal);
   border-radius: 0.1em;
   /* 内圈一道纸色细边，读起来像钤印而不是红色方块。 */
   box-shadow:
-    inset 0 0 0 0.07em var(--cinnabar),
-    inset 0 0 0 0.12em color-mix(in srgb, var(--paper) 70%, transparent);
+    inset 0 0 0 0.07em var(--seal),
+    inset 0 0 0 0.12em color-mix(in srgb, var(--background) 70%, transparent);
+}
+.seal-sm {
+  font-size: 0.8rem;
+}
+.seal-md {
+  font-size: 1rem;
+}
+.seal-lg {
+  font-size: 1.25rem;
 }
 </style>

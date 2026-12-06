@@ -10,22 +10,27 @@ type SearchSource = {
   id: string;
   data: SearchFields & Pick<DeityData, "priority">;
 };
-export type SearchIndexEntry = { id: string } & SearchFields;
+export type SearchIndexEntry = { id: string; thumb?: string } & SearchFields;
 export type SearchResult = SearchIndexEntry & {
   match: { type: "name" } | { type: "alias"; alias: string };
 };
 
 export function buildSearchIndex(
   entries: readonly SearchSource[],
+  thumbs?: ReadonlyMap<string, string>,
 ): SearchIndexEntry[] {
   return catalogSequence([...entries]).map(
-    ({ id, data: { name, aliases, category, tradition } }) => ({
-      id,
-      name,
-      aliases: [...aliases],
-      category,
-      tradition,
-    }),
+    ({ id, data: { name, aliases, category, tradition } }) => {
+      const thumb = thumbs?.get(id);
+      return {
+        id,
+        name,
+        aliases: [...aliases],
+        category,
+        tradition,
+        ...(thumb ? { thumb } : {}),
+      };
+    },
   );
 }
 
