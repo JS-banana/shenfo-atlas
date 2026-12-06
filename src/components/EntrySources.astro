@@ -63,40 +63,43 @@ const photos = images
   </section>
 )}
 <style>
-section {
-  margin-top: 2.5rem;
-}
 h2 {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.35rem;
-  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.9rem;
 }
 h3 {
-  color: var(--cinnabar);
-  font-size: 1.1rem;
+  font: 600 0.8125rem / 1.6 var(--sans);
+  letter-spacing: 0.04em;
 }
 h3 span {
   margin-left: 0.35rem;
-  font: 0.85rem var(--sans);
+  font-weight: 400;
   color: var(--muted);
 }
 .grade + .grade {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
 }
 ul {
-  margin: 0.6rem 0 0;
-  padding-left: 1.25rem;
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font: 0.875rem / 1.65 var(--sans);
 }
 li {
-  margin-block: 0.4rem;
-  font-size: 0.94rem;
+  margin-block: 0.3rem;
+}
+li::marker {
+  color: var(--rule);
 }
 .credits {
   list-style: none;
   padding: 0;
 }
 .credits li + li {
-  margin-top: 1rem;
+  margin-top: 0.9rem;
+}
+.credits strong {
+  font-weight: 600;
 }
 .credits p {
   color: var(--muted);

@@ -1,11 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import EntrySources from "../../components/EntrySources.astro";
 import IllustrationFigure from "../../components/IllustrationFigure.astro";
 import PhotoFigure from "../../components/PhotoFigure.astro";
 import TopicLinks from "../../components/TopicLinks.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { traditionNames, validateConfusionLinks } from "../../lib/catalog";
+import {
+  catalogSequence,
+  traditionNames,
+  validateConfusionLinks,
+} from "../../lib/catalog";
 import { groupsForDeity } from "../../lib/guide-entries";
 import { getMainVisual } from "../../lib/main-visual";
 import { parseTopicLinks } from "../../lib/topic-links";
@@ -15,7 +20,12 @@ export async function getStaticPaths() {
   const groups = await getCollection("groups");
   const topicIds = new Set((await getCollection("topics")).map(({ id }) => id));
   validateConfusionLinks(entries);
-  return entries.map(({ id, data }) => {
+  const sequence = catalogSequence(entries);
+  const neighbour = (index: number) => {
+    const entry = sequence[(index + sequence.length) % sequence.length];
+    return { id: entry.id, name: entry.data.name, data: entry.data };
+  };
+  return sequence.map(({ id, data }, index) => {
     function parse(text: string, field: string) {
       try {
         return parseTopicLinks(text, topicIds);
@@ -42,12 +52,17 @@ export async function getStaticPaths() {
         variants,
         folkPrayers,
         groupMentions: groupsForDeity(groups, id, data.groups),
+        plate: { number: index + 1, total: sequence.length },
+        prev: neighbour(index - 1),
+        next: neighbour(index + 1),
       },
     };
   });
 }
 
-const { data, variants, folkPrayers, groupMentions } = Astro.props;
+const { data, variants, folkPrayers, groupMentions, plate, prev, next } =
+  Astro.props;
+const { id } = Astro.params;
 const { recognition, images } = data;
 const visual = getMainVisual(data);
 const sourceTitles = new Map(data.sources.map(({ id, title }) => [id, title]));
@@ -64,30 +79,37 @@ const details = [
 
 <SiteLayout title={data.name} description={data.summary}>
   <article>
-    <header class="entry-heading">
-      <a href="/deities/"><span aria-hidden="true">←</span> 神像图鉴</a>
-      <h1>{data.name}</h1>
-      {data.aliases.length > 0 && <p>又称{data.aliases.join("、")}</p>}
-      <span>{traditionNames[data.tradition]} · {data.category}</span>
-    </header>
+    <nav class="plate-nav apparatus" aria-label="图版翻页">
+      <a href="/deities/">图录</a>
+      <span>图 {plate.number} / {plate.total}</span>
+      <a href={`/deities/${prev.id}/`} rel="prev"
+        ><span aria-hidden="true">‹</span> {prev.name}</a
+      >
+      <a href={`/deities/${next.id}/`} rel="next"
+        >{next.name} <span aria-hidden="true">›</span></a
+      >
+    </nav>
     <div
-      class:list={[
-        "recognition",
-        {
-          "with-visual": visual,
-          "with-illustration": visual?.kind === "illustration",
-        },
-      ]}
+      class:list={["plate", { "with-photo-only": visual?.kind === "photo" }]}
     >
+      <header class="title">
+        <h1>{data.name}</h1>
+        {data.aliases.length > 0 && (
+          <p class="aliases">又称{data.aliases.join("、")}</p>
+        )}
+        <p class="kind apparatus">
+          {traditionNames[data.tradition]} · {data.category}
+        </p>
+      </header>
       {visual && (
-        <div class="visuals">
+        <div class="figure">
           {visual.kind === "illustration" ? (
-            <>
-              <IllustrationFigure file={visual.file} alt={visual.alt} />
-              {images && (
-                <PhotoFigure name={data.name} photo={images.main} showCredit />
-              )}
-            </>
+            <IllustrationFigure
+              file={visual.file}
+              alt={visual.alt}
+              caption={`图 ${plate.number} · AI 生成识别插画，已对照实物核对`}
+              transitionName={`plate-${id}`}
+            />
           ) : (
             <PhotoFigure name={data.name} photo={visual.photo} primary />
           )}
@@ -98,9 +120,21 @@ const details = [
         <section class="tells" aria-labelledby="tells">
           <h2 id="tells">识别口诀</h2>
           <ol>
-            {recognition.key_tells.map((tell) => <li>{tell}</li>)}
+            {recognition.key_tells.map((tell, index) => (
+              <li>
+                <span class="mark" aria-hidden="true">
+                  {index + 1}
+                </span>
+                {tell}
+              </li>
+            ))}
           </ol>
         </section>
+        {visual?.kind === "illustration" && images && (
+          <div class="compare">
+            <PhotoFigure name={data.name} photo={images.main} showCredit />
+          </div>
+        )}
       </div>
     </div>
     <div class="reading">
@@ -241,146 +275,292 @@ const details = [
       )}
       <EntrySources data={data} />
     </div>
+    <nav class="pager" aria-label="前后图版">
+      {[
+        { rel: "prev", label: "前一尊", entry: prev },
+        { rel: "next", label: "后一尊", entry: next },
+      ].map(({ rel, label, entry }) => (
+        <a
+          class:list={["pager-link", rel]}
+          href={`/deities/${entry.id}/`}
+          rel={rel}
+        >
+          {entry.data.illustration && (
+            <Image
+              class="plate-img"
+              src={entry.data.illustration.file}
+              alt=""
+              widths={[96, 192]}
+              sizes="4.5rem"
+              loading="lazy"
+            />
+          )}
+          <span>
+            <span class="apparatus">{label}</span>
+            <strong>{entry.name}</strong>
+          </span>
+        </a>
+      ))}
+    </nav>
   </article>
 </SiteLayout>
 <style>
 article {
-  max-width: 64rem;
-  margin-inline: auto;
+  padding-top: clamp(0.5rem, 2vw, 1.25rem);
 }
-.entry-heading {
-  padding-block: clamp(1.1rem, 3vw, 2.25rem) 1rem;
+.plate-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.4rem;
 }
-.entry-heading a {
-  color: var(--muted);
-  font-size: 0.9rem;
+.plate-nav a {
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+.plate-nav a:first-child {
+  margin-right: auto;
+}
+.plate {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: clamp(0.5rem, 2vw, 1.5rem);
+}
+.title {
+  display: grid;
+  gap: 0.25rem;
 }
 h1 {
-  margin-block: 0.5rem 0.3rem;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  letter-spacing: 0.12em;
 }
-.entry-heading p {
+.aliases {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
 }
-.entry-heading > span {
-  display: inline-block;
-  margin-top: 0.25rem;
-  color: var(--cinnabar);
-  font-size: 0.9rem;
+.figure :global(img) {
+  width: auto;
+  max-height: min(50svh, 40rem);
 }
-.recognition {
-  display: grid;
-  align-items: start;
-  gap: 0.6rem;
-}
-.visuals {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
+/* 手机上先给口诀：游客站在殿里，看完插画最想知道怎么对照。 */
 .first-look {
-  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
 }
 .summary {
-  font-size: 1.12rem;
-  line-height: 1.6;
-  margin: 0.3rem 0 0.85rem;
+  order: 1;
+  margin-top: 1.4rem;
+}
+.compare {
+  order: 2;
+}
+.summary {
+  font-size: 1.18rem;
+  line-height: 1.75;
 }
 .tells {
-  background: var(--paper-deep);
-  padding: 1rem 1.15rem;
-  border-inline-start: 4px solid var(--cinnabar);
+  margin-top: 0.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ink);
 }
 .tells h2 {
-  color: var(--cinnabar);
-  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 0.7rem;
 }
 .tells ol {
   margin: 0;
-  padding-left: 1.5em;
+  padding: 0;
+  list-style: none;
 }
 .tells li {
-  font-family: var(--serif);
-  font-size: 1.13rem;
-  font-weight: 600;
-  line-height: 1.55;
-  padding-inline-start: 0.2rem;
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  align-items: baseline;
+  font-size: 1.22rem;
+  font-weight: 620;
+  line-height: 1.6;
 }
 .tells li + li {
-  margin-top: 0.55rem;
+  margin-top: 0.7rem;
 }
-.tells li::marker {
+/* 朱色圈号，之后插画上的热点标注用同一个记号。 */
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--cinnabar);
+  border-radius: 50%;
   color: var(--cinnabar);
+  font: 600 0.78rem / 1 var(--sans);
+  transform: translateY(-0.12em);
+}
+.compare {
+  margin-top: 2rem;
+}
+.compare :global(img) {
+  max-height: 22rem;
+}
+@media (min-width: 60rem) {
+  .plate {
+    grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  /* 宽屏上名字竖排，贴在插画右侧，像画上的题签。 */
+  .title {
+    grid-column: 2;
+    grid-row: 1;
+    writing-mode: vertical-rl;
+    align-content: start;
+    gap: 0.6rem;
+    padding-top: 0.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 3.6vw, 3.4rem);
+    letter-spacing: 0.22em;
+  }
+  .aliases {
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+  }
+  .kind {
+    letter-spacing: 0.2em;
+  }
+  .figure :global(img) {
+    max-height: min(80svh, 50rem);
+  }
+  /* 插画收窄到自身宽度并靠右，让竖排题签贴着画。 */
+  .figure :global(figure) {
+    width: fit-content;
+    margin-left: auto;
+  }
+  .first-look {
+    grid-column: 3;
+    grid-row: 1;
+    padding-top: 0.6rem;
+  }
+  .summary {
+    order: 0;
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  .tells {
+    margin-top: 1.6rem;
+  }
 }
 .reading {
-  max-width: 44rem;
-  margin-inline: auto;
+  max-width: calc(9rem + 3rem + var(--measure));
+  margin: clamp(3rem, 8vw, 6rem) auto 0;
 }
-.reading section {
-  margin-top: clamp(1.8rem, 5vw, 3rem);
+.reading > :global(section) {
+  margin-top: clamp(2.2rem, 5vw, 3.2rem);
 }
 .reading h2 {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.25rem;
-  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.9rem;
 }
 .reading h2 small {
-  font: 0.85rem var(--sans);
+  margin-left: 0.4rem;
+  font: 0.8rem var(--sans);
+  letter-spacing: 0.04em;
   color: var(--cinnabar);
 }
 .reading h3 {
-  margin-block: 1rem 0.6rem;
+  margin-block: 1.2rem 0.5rem;
 }
 :where(.reading dl > div) + div,
 .reading p + p {
-  margin-top: 0.78rem;
+  margin-top: 0.75rem;
 }
 dt {
-  font-weight: 600;
+  font-weight: 620;
+}
+dd {
+  color: color-mix(in srgb, var(--ink) 88%, var(--paper));
 }
 .details > div {
   display: grid;
-  grid-template-columns: 4.5em 1fr;
-  gap: 0.9rem;
+  grid-template-columns: 5em 1fr;
+  gap: 1rem;
 }
 .details dt {
   color: var(--muted);
+  font-weight: 500;
 }
 .reading :global(figure) {
-  margin-top: 1.1rem;
+  margin-top: 1.3rem;
+}
+.reading :global(figure img) {
+  width: auto;
+  max-height: 26rem;
 }
 .groups {
   margin-top: 1rem;
   color: var(--muted);
 }
 .cite {
-  font-size: 0.83rem;
+  font: 0.78rem var(--sans);
   white-space: nowrap;
+  color: var(--muted);
 }
-@media (max-width: 44rem) {
-  /* Keep the first tell in view without squeezing the full-height illustration. */
-  .with-illustration .first-look {
+/* 宽屏上节标题悬在左栏，正文保持一栏可读的宽度。 */
+@media (min-width: 52rem) {
+  /* 来源和图片出处由 EntrySources 渲染，用 :global 让它们和本页各节同一版式。 */
+  .reading > :global(section) {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, var(--measure));
+    column-gap: 3rem;
+  }
+  .reading > :global(section) > :global(*) {
+    grid-column: 2;
+  }
+  /* 只给标题定在第 1 行，其余内容自动从右栏第 1 行往下排。 */
+  .reading > :global(section) > :global(h2) {
+    grid-column: 1;
     grid-row: 1;
+    margin: 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--ink);
   }
 }
-@media (max-width: 44rem) and (max-height: 46rem) {
-  .with-visual .first-look {
-    grid-row: 1;
-  }
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid var(--rule);
 }
-@media (min-width: 58rem) {
-  .with-visual {
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  .tells {
-    padding: 1.4rem;
-  }
-  .tells li {
-    font-size: 1.3rem;
-  }
-  .summary {
-    margin: 0 0 1.15rem;
-  }
+.pager-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  text-decoration: none;
+}
+.pager .next {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.pager :global(img) {
+  width: 4.5rem;
+  height: auto;
+}
+.pager span {
+  display: grid;
+}
+.pager strong {
+  font-weight: 620;
+  letter-spacing: 0.08em;
+}
+.pager-link:hover strong {
+  color: var(--cinnabar);
 }
 </style>
