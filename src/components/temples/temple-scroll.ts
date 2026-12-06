@@ -8,8 +8,9 @@ export function initTemplePlanSync() {
   const planLinks = Array.from(
     document.querySelectorAll<Element>("[data-plan-hall]"),
   );
+  const strip = document.querySelector<HTMLElement>("[data-mobile-strip]");
   const stripLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>("[data-strip-target]"),
+    strip?.querySelectorAll<HTMLAnchorElement>("[data-strip-target]") ?? [],
   );
 
   if (hallCards.length === 0 || planLinks.length === 0) return;
@@ -47,11 +48,16 @@ export function initTemplePlanSync() {
       link.dataset.active = active ? "true" : "false";
       if (active) {
         link.setAttribute("aria-current", "location");
-        link.scrollIntoView({
-          inline: "nearest",
-          block: "nearest",
-          behavior: "auto",
-        });
+        if (strip?.clientWidth) {
+          const left = strip.getBoundingClientRect().left + strip.clientLeft;
+          const right = left + strip.clientWidth;
+          const linkRect = link.getBoundingClientRect();
+          if (linkRect.left < left) {
+            strip.scrollLeft += linkRect.left - left;
+          } else if (linkRect.right > right) {
+            strip.scrollLeft += linkRect.right - right;
+          }
+        }
       } else {
         link.removeAttribute("aria-current");
       }
