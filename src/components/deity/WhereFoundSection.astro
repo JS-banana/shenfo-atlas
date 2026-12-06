@@ -1,0 +1,167 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface WhereFoundPlace {
+  hall: string;
+  position: string;
+}
+
+export interface MiniAltarMember {
+  name: string;
+  illustration?: ImageMetadata;
+  isCurrent: boolean;
+}
+
+export interface MiniAltarGroup {
+  id: string;
+  name: string;
+  members: MiniAltarMember[];
+}
+
+interface Props {
+  places: WhereFoundPlace[];
+  altars: MiniAltarGroup[];
+}
+
+const { places, altars } = Astro.props;
+---
+
+<section aria-labelledby="section-where-found" class="mt-12 lg:mt-[4.5rem]">
+  <div class="mb-6">
+    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+    <h2
+      id="section-where-found"
+      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+    >
+      在哪儿见
+    </h2>
+  </div>
+
+  <ul class="divide-y divide-border/70 border-y border-border/70">
+    {places.map((place) => (
+      <li class="flex items-start gap-3.5 py-3.5">
+        <svg
+          aria-hidden="true"
+          width="28"
+          height="20"
+          viewBox="0 0 28 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mt-1 shrink-0 text-foreground"
+        >
+          {/* 一条屋脊线加两条微翘檐角，表达殿宇意象 */}
+          <path d="M8 5.5H20" />
+          <path d="M8 5.5C6.2 8.2 4.2 10 2 11" />
+          <path d="M20 5.5C21.8 8.2 23.8 10 26 11" />
+          <path d="M4.5 11.5H23.5" />
+          <path d="M7.5 11.5V17.5M20.5 11.5V17.5M5 17.5H23" />
+        </svg>
+        <div class="min-w-0">
+          <p class="font-serif text-body font-semibold text-foreground">
+            {place.hall}
+          </p>
+          <p class="mt-0.5 font-sans text-label text-muted-foreground">
+            {place.position}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {altars.length > 0 && (
+    <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {altars.map((altar) => {
+        const viewpointLabel =
+          altar.members.length === 3
+            ? "观者左 ｜ 中 ｜ 观者右"
+            : "观者视角，从左到右";
+        return (
+          <a
+            href={`/groups/${altar.id}/`}
+            class="group block rounded-sm border border-border/70 bg-card p-5 no-underline transition-colors duration-150 hover:border-foreground/40"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-lead font-semibold text-foreground transition-colors duration-150 group-hover:text-seal">
+                {altar.name}
+              </h3>
+              <span class="font-sans text-caption text-muted-foreground">
+                {viewpointLabel}
+              </span>
+            </div>
+
+            <div class="mt-5">
+              {/* 成员小插画立在 1px 墨色坛基线上；非本尊降透明时垫 bg-card，避免 plate-img 露出纸底框。 */}
+              <div
+                class="grid items-end gap-2 border-b border-foreground px-2"
+                style={`grid-template-columns: repeat(${altar.members.length}, minmax(0, 1fr))`}
+              >
+                {altar.members.map((member) => (
+                  <div class="flex justify-center">
+                    {member.illustration ? (
+                      <div
+                        class:list={[
+                          "bg-card",
+                          { "opacity-45": !member.isCurrent },
+                        ]}
+                      >
+                        <Image
+                          src={member.illustration}
+                          alt=""
+                          widths={[160, 280]}
+                          sizes="8rem"
+                          loading="lazy"
+                          class="plate-img h-28 w-auto max-w-full object-contain sm:h-32"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        class:list={[
+                          "flex h-24 w-12 items-center justify-center rounded-t-sm border border-b-0 border-border bg-background/60 px-1.5 py-2.5 sm:h-28 sm:w-14",
+                          member.isCurrent
+                            ? "border-foreground/60"
+                            : "opacity-45",
+                        ]}
+                      >
+                        <span class="font-serif text-caption tracking-wider text-foreground [writing-mode:vertical-rl]">
+                          {member.name}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {altar.members.some((member) => member.illustration) && (
+                <div
+                  class="mt-2.5 grid gap-2 px-2"
+                  style={`grid-template-columns: repeat(${altar.members.length}, minmax(0, 1fr))`}
+                >
+                  {altar.members.map((member) => (
+                    <div class="flex justify-center">
+                      {member.illustration && (
+                        <span
+                          class:list={[
+                            "font-sans text-caption tracking-wider [writing-mode:vertical-rl]",
+                            member.isCurrent
+                              ? "font-semibold text-foreground"
+                              : "text-muted-foreground",
+                          ]}
+                        >
+                          {member.name}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  )}
+</section>

@@ -1,0 +1,47 @@
+---
+export interface SourceEntry {
+  id: string;
+  title: string;
+  url: string;
+  tier: "A" | "B" | "C";
+}
+
+interface Props {
+  source: SourceEntry;
+  uid: string;
+}
+
+const { source, uid } = Astro.props;
+const popoverId = `cite-pop-${uid}`;
+---
+
+<span class="inline-block align-baseline">
+  <button
+    type="button"
+    popovertarget={popoverId}
+    data-cite-trigger={popoverId}
+    aria-label={`查看出处 ${source.id}：${source.title}`}
+    class="ml-1 inline-flex items-center rounded-sm border border-border bg-background px-1.5 py-0 font-sans text-caption leading-snug text-muted-foreground transition-colors duration-150 hover:border-seal hover:text-seal"
+  >
+    {source.id}
+  </button>
+
+  <div
+    id={popoverId}
+    popover="auto"
+    data-cite-popover
+    class="m-0 max-w-xs rounded-md border border-border bg-popover p-3 font-sans text-caption text-popover-foreground shadow-float"
+  >
+    <p class="text-muted-foreground">出处 {source.id} · {source.tier} 级来源</p>
+    <p class="mt-1 text-label text-foreground">
+      <a
+        href={source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-foreground underline decoration-seal/45 underline-offset-4 hover:text-seal"
+      >
+        {source.title}
+      </a>
+    </p>
+  </div>
+</span>

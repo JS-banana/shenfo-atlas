@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface ConfusionCardItem {
+  withName: string;
+  withId?: string;
+  howToTell: string;
+  targetIllustration?: ImageMetadata;
+}
+
+interface Props {
+  currentName: string;
+  currentIllustration?: ImageMetadata;
+  items: ConfusionCardItem[];
+}
+
+const { currentName, currentIllustration, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section aria-labelledby="section-confusions" class="mt-12 lg:mt-[4.5rem]">
+    <div class="mb-6">
+      <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+      <h2
+        id="section-confusions"
+        class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+      >
+        别认错
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {items.map((item) =>
+        item.withId ? (
+          <article class="flex flex-col justify-between gap-4 rounded-sm bg-card p-5">
+            <div class="grid grid-cols-2 items-end gap-3 border-b border-border/60 pb-4">
+              <div class="flex flex-col items-center">
+                {currentIllustration ? (
+                  <Image
+                    src={currentIllustration}
+                    alt={`${currentName}识别插画`}
+                    widths={[240, 420]}
+                    sizes="(min-width: 48rem) 11rem, 40vw"
+                    loading="lazy"
+                    class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
+                  />
+                ) : (
+                  <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
+                    {currentName}
+                  </div>
+                )}
+                <span class="mt-1.5 font-sans text-caption text-muted-foreground">
+                  {currentName}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center">
+                {item.targetIllustration ? (
+                  <Image
+                    src={item.targetIllustration}
+                    alt={`${item.withName}识别插画`}
+                    widths={[240, 420]}
+                    sizes="(min-width: 48rem) 11rem, 40vw"
+                    loading="lazy"
+                    class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
+                  />
+                ) : (
+                  <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
+                    {item.withName}
+                  </div>
+                )}
+                <span class="mt-1.5 font-sans text-caption text-muted-foreground">
+                  {item.withName}
+                </span>
+              </div>
+            </div>
+
+            <p class="font-sans text-body text-foreground">{item.howToTell}</p>
+
+            <div class="flex justify-end">
+              <a
+                href={`/deities/${item.withId}/`}
+                class="font-sans text-label text-foreground no-underline transition-colors duration-150 hover:text-seal"
+              >
+                去看{item.withName} →
+              </a>
+            </div>
+          </article>
+        ) : (
+          <article class="flex flex-col gap-2 rounded-sm bg-card p-5">
+            <h3 class="font-serif text-lead font-semibold text-foreground">
+              {item.withName}
+            </h3>
+            <p class="font-sans text-body text-foreground">{item.howToTell}</p>
+          </article>
+        ),
+      )}
+    </div>
+  </section>
+)}
