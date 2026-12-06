@@ -23,7 +23,7 @@ import {
   featureHints,
   featureTerms,
 } from "@/lib/feature-terms";
-import { parseChoices, serializeChoices } from "@/lib/finder-url";
+import { parseChoices, searchWithChoices } from "@/lib/finder-url";
 import { cn } from "@/lib/utils";
 
 export interface FeatureFinderProps {
@@ -60,17 +60,16 @@ function firstChar(term: string): string {
 
 function syncUrlWithChoices(choices: readonly FeatureChoice[]): void {
   if (typeof window === "undefined") return;
-  const serialized = serializeChoices(choices);
-  const nextUrl = serialized
-    ? `${window.location.pathname}?f=${serialized}${window.location.hash}`
-    : `${window.location.pathname}${window.location.hash}`;
-  window.history.replaceState(null, "", nextUrl);
+  const url = new URL(window.location.href);
+  url.search = searchWithChoices(url.search, choices);
+  window.history.replaceState(window.history.state, "", url);
 }
 
 export default function FeatureFinder({ entries, crops }: FeatureFinderProps) {
   const [selected, setSelected] = useState<FeatureChoice[]>([]);
   const [activeGroup, setActiveGroup] = useState<FeatureGroup>("mount");
   const [activeDeityId, setActiveDeityId] = useState<string | null>(null);
+  const selectedRef = useRef<FeatureChoice[]>([]);
   const triggerRef = useRef<HTMLElement | null>(null);
   const transitionCountRef = useRef(0);
   const hintPrefix = useId();
@@ -79,6 +78,7 @@ export default function FeatureFinder({ entries, crops }: FeatureFinderProps) {
   useEffect(() => {
     const syncFromLocation = () => {
       const initial = parseChoices(window.location.search);
+      selectedRef.current = initial;
       setSelected(initial);
       if (initial.length > 0) {
         setActiveGroup(initial[0].group);
@@ -90,6 +90,8 @@ export default function FeatureFinder({ entries, crops }: FeatureFinderProps) {
   }, []);
 
   const updateSelection = useCallback((next: FeatureChoice[]) => {
+    // 截图阶段会延迟提交，连点时仍需以最新选择为准。
+    selectedRef.current = next;
     syncUrlWithChoices(next);
 
     const canTransition =
@@ -106,15 +108,16 @@ export default function FeatureFinder({ entries, crops }: FeatureFinderProps) {
     document.documentElement.dataset.finderTransition = "true";
     const transition = document.startViewTransition(() => {
       flushSync(() => {
-        setSelected(next);
+        setSelected(selectedRef.current);
       });
     });
-    void transition.finished.finally(() => {
+    const finish = () => {
       transitionCountRef.current -= 1;
       if (transitionCountRef.current <= 0) {
         delete document.documentElement.dataset.finderTransition;
       }
-    });
+    };
+    void transition.finished.then(finish, finish);
   }, []);
 
   const selectedKeys = useMemo(
@@ -143,22 +146,23 @@ export default function FeatureFinder({ entries, crops }: FeatureFinderProps) {
 
   const toggleChoice = useCallback(
     (group: FeatureGroup, value: string) => {
+      const current = selectedRef.current;
       const key = choiceKey(group, value);
-      const exists = selected.some(
+      const exists = current.some(
         (item) => choiceKey(item.group, item.value) === key,
       );
       const next = exists
-        ? selected.filter((item) => choiceKey(item.group, item.value) !== key)
-        : [...selected, { group, value }];
+        ? current.filter((item) => choiceKey(item.group, item.value) !== key)
+        : [...current, { group, value }];
       updateSelection(next);
     },
-    [selected, updateSelection],
+    [updateSelection],
   );
 
   const clearAll = useCallback(() => {
-    if (selected.length === 0) return;
+    if (selectedRef.current.length === 0) return;
     updateSelection([]);
-  }, [selected.length, updateSelection]);
+  }, [updateSelection]);
 
   const activeDeity = useMemo(
     () =>

@@ -20,6 +20,19 @@ export function serializeChoices(choices: readonly FeatureChoice[]) {
     .join(",");
 }
 
+export function searchWithChoices(
+  search: string,
+  choices: readonly FeatureChoice[],
+): string {
+  const params = new URLSearchParams(search);
+  params.delete("f");
+  const serialized = serializeChoices(choices);
+  // 词条已经转义，直接拼入以免 URLSearchParams 再编码其中的百分号。
+  return [params.toString(), serialized && `f=${serialized}`]
+    .filter(Boolean)
+    .join("&");
+}
+
 export function parseChoices(search: string): FeatureChoice[] {
   const raw = search.match(/(?:^\??|&)f=([^&]*)/)?.[1];
   // 兼容 URLSearchParams.set 对分隔符的外层编码；词内逗号须在拆项后解码。

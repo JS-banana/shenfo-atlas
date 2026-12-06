@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { parseChoices, serializeChoices } from "./finder-url";
+import {
+  parseChoices,
+  searchWithChoices,
+  serializeChoices,
+} from "./finder-url";
 
 const diting = { group: "mount", value: "座旁瑞兽（谛听）" } as const;
 const lion = { group: "mount", value: "狮子" } as const;
@@ -44,4 +48,21 @@ test("没有选择时往返为空", () => {
   for (const search of ["", "?", "?f", "?f=", "?other=1", "?f=,,,"]) {
     expect(parseChoices(search)).toEqual([]);
   }
+});
+
+test("更新和清空选择时保留其他查询参数和锚点", () => {
+  const url = new URL(
+    "https://example.test/find/?search=%E8%99%8E&tag=a&f=old&tag=b&f=stale#main",
+  );
+  url.search = searchWithChoices(url.search, [lion, sword]);
+  expect(url.searchParams.get("search")).toBe("虎");
+  expect(url.searchParams.getAll("tag")).toEqual(["a", "b"]);
+  expect(url.search).toContain(`&f=${serializeChoices([lion, sword])}`);
+  expect(url.searchParams.getAll("f")).toHaveLength(1);
+  expect(parseChoices(url.search)).toEqual([lion, sword]);
+  expect(url.hash).toBe("#main");
+
+  url.search = searchWithChoices(url.search, []);
+  expect(url.search).toBe("?search=%E8%99%8E&tag=a&tag=b");
+  expect(url.hash).toBe("#main");
 });
