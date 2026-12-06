@@ -36,6 +36,8 @@
   --azure: #70879b;
   --sage: #788c79;
   --gilt: #be9f66;
+  /* 首页降级雾的暖灰，与 WebGL 着色器中的色值一致。 */
+  --mist: #cdbea8;
   --radius: 0.1875rem;
   --measure: 38rem;
 
@@ -175,7 +177,7 @@
   }
   ::selection {
     color: var(--foreground);
-    background: #e6cdb2;
+    background: color-mix(in srgb, var(--seal) 18%, var(--background));
   }
 }
 
