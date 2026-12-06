@@ -52,7 +52,12 @@ const navItems = [
     current: templesCurrent,
     desktopOnly: true,
   },
-  { href: "/#topics", label: "专题", current: undefined, desktopOnly: false },
+  {
+    href: "/#topics",
+    label: "专题",
+    current: page.startsWith("/topics/") ? "location" : undefined,
+    desktopOnly: false,
+  },
 ] as const;
 ---
 
