@@ -1,13 +1,28 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
+import HomeDoors, {
+  type FeatureCropItem,
+} from "../components/home/HomeDoors.astro";
+import HomeScroll, {
+  type ScrollDivision,
+} from "../components/home/HomeScroll.astro";
+import HomeTopics, {
+  type HomeTopicCard,
+  type TopicCover,
+} from "../components/home/HomeTopics.astro";
+import type { MiniAltarMember } from "../components/MiniAltar.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { catalogSequence, traditionNames } from "../lib/catalog";
+import { groupDeities, traditionNames } from "../lib/catalog";
+import { computeCircularCropStyle } from "../lib/scroll-layout";
 
 const deities = await getCollection("deities");
-const topics = (await getCollection("topics")).sort((a, b) =>
-  a.id.localeCompare(b.id, "en"),
-);
+const groups = await getCollection("groups");
+const topics = await getCollection("topics");
+
+const deityById = new Map(deities.map((entry) => [entry.id, entry]));
+const topicById = new Map(topics.map((entry) => [entry.id, entry]));
+
 // 长卷只放单尊：群像插画里人物缩得很小，混进队列会打断节奏。
 const groupPlates = new Set([
   "baxian",
@@ -19,335 +34,186 @@ const groupPlates = new Set([
   "sanguan",
   "sidatianwang",
 ]);
-const procession = catalogSequence(deities).flatMap(({ id, data }) =>
-  data.illustration && !groupPlates.has(id)
-    ? [{ id, name: data.name, file: data.illustration.file }]
-    : [],
+
+const divisionShortTitles: Record<string, string> = {
+  buddhist: "佛",
+  taoist: "道",
+  folk: "民间",
+};
+
+let globalIndex = 0;
+const divisions: ScrollDivision[] = groupDeities(deities).map((division) => ({
+  id: division.id,
+  name: division.name,
+  shortTitle: divisionShortTitles[division.id] ?? division.name,
+  figures: division.entries.flatMap(({ id, data }) => {
+    if (!data.illustration || groupPlates.has(id)) return [];
+    return [
+      {
+        id,
+        name: data.name,
+        categoryLabel: `${traditionNames[data.tradition]} · ${data.category}`,
+        firstTell: data.recognition.key_tells[0],
+        file: data.illustration.file,
+        globalIndex: globalIndex++,
+      },
+    ];
+  }),
+}));
+
+function requireIllustration(id: string) {
+  const file = deityById.get(id)?.data.illustration?.file;
+  if (!file) throw new Error(`首页所需的神像插画缺失：${id}`);
+  return file;
+}
+
+// 「认一尊」三枚圆形局部图：文殊第 1 条（骑青狮）、观音第 1 条（冠中化佛）、赵公明第 1 条首框（黑脸虬髯）。
+const cropSpecs = [
+  { id: "wenshu", tell: 1, fitRatio: 0.88 },
+  { id: "guanyin", tell: 1, fitRatio: 0.65 },
+  { id: "zhaogongming", tell: 1, fitRatio: 0.78 },
+] as const;
+
+const featureCrops: FeatureCropItem[] = await Promise.all(
+  cropSpecs.map(async ({ id, tell, fitRatio }) => {
+    const entry = deityById.get(id);
+    const illustration = entry?.data.illustration;
+    const mark = illustration?.marks.find((item) => item.tell === tell);
+    if (!illustration || !mark) {
+      throw new Error(`首页圆形局部图缺少标注框：${id} tell ${tell}`);
+    }
+    const optimized = await getImage({
+      src: illustration.file,
+      width: 900,
+      format: "webp",
+    });
+    const aspect = illustration.file.width / illustration.file.height;
+    return {
+      label: mark.label,
+      src: optimized.src,
+      crop: computeCircularCropStyle(mark.boxes[0], aspect, fitRatio),
+    };
+  }),
 );
-const ways = [
+
+// 「看组合」西方三圣微缩佛坛（按观者视角顺序）。
+const xifang = groups.find((group) => group.id === "xifang-sansheng");
+if (!xifang) throw new Error("首页所需的组合条目缺失：xifang-sansheng");
+const orderedLayout = xifang.data.arrangements.find(
+  (layout) => "order" in layout,
+);
+const memberByName = new Map(
+  xifang.data.members.map((member) => [member.name, member]),
+);
+const xifangMembers =
+  orderedLayout && "order" in orderedLayout
+    ? orderedLayout.order
+        .map((memberName) => memberByName.get(memberName))
+        .filter((member): member is NonNullable<typeof member> =>
+          Boolean(member),
+        )
+    : xifang.data.members;
+
+const altarMembers: MiniAltarMember[] = xifangMembers.map((member) => ({
+  name: member.name,
+  illustration: member.deity_id
+    ? deityById.get(member.deity_id)?.data.illustration?.file
+    : undefined,
+  isCurrent: true,
+}));
+
+// 专题固定顺序与封面配置。
+const topicConfigs: readonly {
+  id: string;
+  cover: TopicCover;
+  isFolkLore?: boolean;
+}[] = [
   {
-    href: "/find/",
-    title: "认一尊",
-    text: "看见狮子、宝剑、净瓶？点下看到的特征，筛出可能是谁。",
+    id: "buddha-vs-bodhisattva",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("shijiamouni"),
+        requireIllustration("guanyin"),
+        requireIllustration("weituo"),
+      ],
+    },
   },
   {
-    href: "/groups/",
-    title: "看组合",
-    text: "三尊并排分不清？按观者视角看排位和各自的标志。",
+    id: "buddha-groups",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("yaoshi"),
+        requireIllustration("shijiamouni"),
+        requireIllustration("amituo"),
+      ],
+    },
   },
   {
-    href: "/temples/buddhist/",
-    title: "逛寺观",
-    text: "从山门往里走，每一座殿里通常供着谁。",
+    id: "buddhist-temple-layout",
+    cover: { kind: "svg-buddhist" },
+  },
+  {
+    id: "taoist-temple-layout",
+    cover: { kind: "svg-taoist" },
+  },
+  {
+    id: "caishen",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("zhaogongming"),
+        requireIllustration("wencaishen"),
+        requireIllustration("guangong"),
+      ],
+    },
+  },
+  {
+    id: "syncretism",
+    cover: {
+      kind: "figures",
+      files: [requireIllustration("guangong"), requireIllustration("qielan")],
+    },
+  },
+  {
+    id: "temple-types",
+    cover: { kind: "text", chars: "寺观宫庙" },
+  },
+  {
+    id: "benmingfo",
+    isFolkLore: true,
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("wenshu"),
+        requireIllustration("puxian"),
+        requireIllustration("xukongzang"),
+      ],
+    },
   },
 ];
+
+const topicCards: HomeTopicCard[] = topicConfigs.map(
+  ({ id, cover, isFolkLore }) => {
+    const entry = topicById.get(id);
+    if (!entry) throw new Error(`首页所需的专题条目缺失：${id}`);
+    return {
+      id,
+      title: entry.data.title,
+      summary: entry.data.summary,
+      traditionLabel: traditionNames[entry.data.tradition],
+      isFolkLore,
+      cover,
+    };
+  },
+);
+
 const description = "从冠饰、持物、手印与坐骑入手，在寺观里认出眼前的神像。";
 ---
 
 <SiteLayout title="神佛图鉴" description={description}>
-  <section class="masthead">
-    <p class="apparatus">中国寺观造像图录 · {deities.length} 尊</p>
-    <h1>这尊是谁？</h1>
-    <p class="lede">
-      站在殿里抬头看见一尊像。从冠饰、持物、手印和坐骑，认出这是哪一尊。
-    </p>
-  </section>
-
-  <section class="procession" aria-label="神像长卷">
-    <div class="track" id="procession">
-      {procession.map(({ id, name, file }, index) => (
-        <a class="figure" href={`/deities/${id}/`}>
-          <Image
-            class="plate-img"
-            src={file}
-            alt=""
-            widths={[240, 400, 600]}
-            sizes="(min-width: 60rem) 18rem, 11.5rem"
-            loading={index < 6 ? "eager" : "lazy"}
-            style={`view-transition-name: plate-${id}`}
-          />
-          <span class="name">{name}</span>
-        </a>
-      ))}
-    </div>
-    <div class="controls">
-      <p class="apparatus">
-        {procession.length} 尊单像，按佛、道、民间排成一卷。点一尊翻到它的图版。
-      </p>
-      <button type="button" data-scroll="-1" aria-controls="procession">
-        <span aria-hidden="true">‹</span><span class="sr">往前看</span>
-      </button>
-      <button type="button" data-scroll="1" aria-controls="procession">
-        <span aria-hidden="true">›</span><span class="sr">往后看</span>
-      </button>
-    </div>
-  </section>
-
-  <section class="ways" aria-label="三种认法">
-    {ways.map(({ href, title, text }, index) => (
-      <a class="way" href={href}>
-        <span class="no" aria-hidden="true">
-          {"一二三"[index]}
-        </span>
-        <h2 class="way-title">{title}</h2>
-        <p>{text}</p>
-      </a>
-    ))}
-  </section>
-  <p class="aside">
-    想知道自己的生肖对应哪一尊？<a href="/benmingfo/">查本命佛</a
-    ><span class="apparatus">（民俗说法）</span>
-  </p>
-
-  <section id="topics" class="contents" aria-labelledby="topic-title">
-    <h2 id="topic-title">专题</h2>
-    <ol>
-      {topics.map(({ id, data }) => (
-        <li>
-          <a class="topic-link" href={`/topics/${id}/`}>
-            <span class="topic">{data.title}</span>
-            <span class="leader" aria-hidden="true" />
-            <span class="apparatus">{traditionNames[data.tradition]}</span>
-          </a>
-          <p>{data.summary}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <HomeScroll divisions={divisions} />
+  <HomeDoors crops={featureCrops} altarMembers={altarMembers} />
+  <HomeTopics topics={topicCards} />
 </SiteLayout>
-
-<script>
-const track = document.getElementById("procession");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-for (const button of document.querySelectorAll<HTMLButtonElement>(
-  "[data-scroll]",
-)) {
-  button.addEventListener("click", () => {
-    track?.scrollBy({
-      left: Number(button.dataset.scroll) * track.clientWidth * 0.75,
-      behavior: reduceMotion.matches ? "auto" : "smooth",
-    });
-  });
-}
-</script>
-
-<style>
-.masthead {
-  display: grid;
-  gap: 0.5rem;
-  padding-top: clamp(1.5rem, 5vw, 3.5rem);
-}
-h1 {
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
-  letter-spacing: 0.1em;
-}
-.lede {
-  max-width: 26em;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  color: color-mix(in srgb, var(--ink) 85%, var(--paper));
-}
-
-/* 长卷：单像按图录顺序排成一列，图框互相叠压，纸底 darken 后只见人物，像一幅横向展开的群像卷。 */
-.procession {
-  --h: clamp(15rem, 30vw, 24rem);
-  margin-top: clamp(1rem, 3vw, 2rem);
-}
-.track {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  /* 铺满视口宽，首尊与正文左缘对齐。 */
-  margin-inline: calc(50% - 50vw);
-  padding-inline: max(1.25rem, calc(50vw - 38rem));
-  padding-bottom: 0.5rem;
-  /* mask 会建立层叠上下文，必须铺纸色，插画的 darken 才有东西可混。 */
-  background: var(--paper);
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 max(1.25rem, calc(50vw - 38rem)),
-    #000 calc(100% - 4rem),
-    transparent
-  );
-}
-.track::-webkit-scrollbar {
-  display: none;
-}
-.figure {
-  flex: none;
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  width: calc(var(--h) * 0.75);
-  text-decoration: none;
-  color: var(--muted-foreground);
-}
-.figure + .figure {
-  margin-left: calc(var(--h) * -0.3);
-}
-.figure img {
-  width: 100%;
-  height: auto;
-  transition: opacity 0.3s;
-}
-/* 名字竖排在脚下，像壁画里的榜题。 */
-.name {
-  writing-mode: vertical-rl;
-  margin-top: -0.4rem;
-  font-size: 0.875rem;
-  letter-spacing: 0.22em;
-  transition: color 0.3s;
-}
-.figure:hover .name,
-.figure:focus-visible .name {
-  color: var(--cinnabar);
-}
-@media (hover: hover) {
-  .track:has(.figure:hover) .figure:not(:hover) img {
-    opacity: 0.45;
-  }
-}
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-.controls p {
-  margin-right: auto;
-}
-.controls button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font: 1.3rem / 1 var(--serif);
-  cursor: pointer;
-}
-.controls button:hover {
-  border-color: var(--cinnabar);
-  color: var(--cinnabar);
-}
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* 三种认法：三栏之间一道竖线，像古籍的界栏。 */
-.ways {
-  display: grid;
-  margin-top: clamp(3.5rem, 8vw, 6rem);
-  border-top: 1px solid var(--ink);
-}
-.way {
-  display: grid;
-  align-content: start;
-  grid-template-columns: 2rem 1fr;
-  column-gap: 0.5rem;
-  padding: 1.4rem 0 1.6rem;
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-}
-.way .no {
-  grid-row: span 2;
-  color: var(--cinnabar);
-  font-size: 1rem;
-  line-height: 2.1;
-}
-.way-title {
-  font-size: 1.5rem;
-  letter-spacing: 0.16em;
-}
-.way p {
-  margin-top: 0.3rem;
-  color: var(--muted-foreground);
-  font-size: 0.98rem;
-}
-.way:hover .way-title {
-  color: var(--cinnabar);
-}
-.aside {
-  margin-top: 1.2rem;
-  color: var(--muted-foreground);
-  font-size: 0.98rem;
-}
-@media (min-width: 52rem) {
-  .ways {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .way {
-    padding: 1.6rem 2rem 2rem;
-    border-bottom: 0;
-  }
-  .way:first-child {
-    padding-left: 0;
-  }
-  .way + .way {
-    border-left: 1px solid var(--rule);
-  }
-  .aside {
-    border-top: 1px solid var(--rule);
-    padding-top: 1.2rem;
-    margin-top: 0;
-  }
-}
-
-/* 专题按目录排：题目、引线、体系。 */
-.contents {
-  margin-top: clamp(4rem, 9vw, 7rem);
-}
-.contents h2 {
-  padding-top: 0.9rem;
-  margin-bottom: 0.6rem;
-  border-top: 1px solid var(--ink);
-}
-.contents ol {
-  display: grid;
-  column-gap: 4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.contents li {
-  padding-block: 0.9rem;
-}
-.topic-link {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  text-decoration: none;
-}
-.topic {
-  font-size: 1.12rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.leader {
-  flex: 1;
-  min-width: 1.5rem;
-  border-bottom: 1px dotted var(--rule);
-  transform: translateY(-0.3em);
-}
-.topic-link:hover .topic {
-  color: var(--cinnabar);
-}
-.contents p {
-  margin-top: 0.15rem;
-  color: var(--muted-foreground);
-  font-size: 0.94rem;
-}
-@media (min-width: 52rem) {
-  .contents ol {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>
