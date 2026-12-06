@@ -1,22 +1,113 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @import "@fontsource-variable/noto-serif-sc";
 
-/* 视觉方向见 docs/design/visual-direction.md：整站是一张纸，插画画在纸上，朱色只用于印、标注和当前位置。 */
+/* 只在显式加 .dark 时启用暗色；本站是纸本质感，不跟随系统暗色。 */
+@custom-variant dark (&:is(.dark *));
+
+/* 主题见 docs/design/visual-direction.md「主题系统」：纸、墨、朱，映射到 shadcn 语义变量。
+   插画纸底由 scripts/normalize-paper.mjs 对齐到 #F8F0E2；承载插画的表面每个颜色通道都不能比它亮，
+   否则 darken 叠色后会露出插画的纸底方框。 */
 :root {
   color-scheme: light;
-  /* 插画纸底由 scripts/normalize-paper.mjs 对齐到比 --paper 亮 4 级，改这里要同步改脚本。 */
-  --paper: #f4ecde;
-  --paper-deep: #eae0cd;
-  --ink: #2b2621;
-  --muted: #645a50;
-  --rule: #d6c8b1;
-  --cinnabar: #a8362a;
-  --serif:
+  --background: #f4ecde;
+  --foreground: #2b2621;
+  --card: #f7efe1;
+  --card-foreground: #2b2621;
+  --popover: #f7efe1;
+  --popover-foreground: #2b2621;
+  --primary: #2b2621;
+  --primary-foreground: #f4ecde;
+  --secondary: #eae0cd;
+  --secondary-foreground: #2b2621;
+  --muted: #eae0cd;
+  --muted-foreground: #645a50;
+  --accent: #eae0cd;
+  --accent-foreground: #2b2621;
+  --destructive: #a8362a;
+  --border: #d6c8b1;
+  --input: #d6c8b1;
+  --ring: #a8362a;
+  /* 朱：只用于印、圈号与热点、当前位置。 */
+  --seal: #a8362a;
+  /* 取自插画色板，只用在示意图的小记号上，不铺大面积。 */
+  --ochre: #b86551;
+  --azure: #70879b;
+  --sage: #788c79;
+  --gilt: #be9f66;
+  --radius: 0.1875rem;
+  --measure: 38rem;
+
+  /* 旧版页面还在用的别名，对应页面按 v2 改版后删除。 */
+  --paper: var(--background);
+  --paper-deep: var(--muted);
+  --ink: var(--foreground);
+  --rule: var(--border);
+  --cinnabar: var(--seal);
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+}
+
+@theme {
+  --font-serif:
     "Noto Serif SC Variable", "Songti SC", "Noto Serif CJK SC",
     "Source Han Serif SC", serif;
-  --sans:
+  --font-sans:
     system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
-  --measure: 38rem;
+  --font-heading: var(--font-serif);
+
+  /* 字号只用六级，层级靠位置、留白和图形拉开。 */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.6;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.85;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.7;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.35;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.2;
+
+  --ease-ink: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* 浮层（抽屉、弹出层、放大镜）用的纸影；平面元素不加阴影。 */
+  --shadow-float: 0 12px 32px -16px rgb(43 38 33 / 0.28);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-seal: var(--seal);
+  --color-ochre: var(--ochre);
+  --color-azure: var(--azure);
+  --color-sage: var(--sage);
+  --color-gilt: var(--gilt);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -25,89 +116,86 @@
   }
 }
 
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 430 1.0625rem / 1.85 var(--serif);
-  font-kerning: normal;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* 首页长卷要铺满视口宽度；clip 不会生成滚动容器，sticky 仍然有效。 */
-  overflow-x: clip;
-}
-h1,
-h2,
-h3,
-p,
-figure,
-dl,
-dd {
-  margin: 0;
-}
-h1,
-h2,
-h3 {
-  font-family: var(--serif);
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-h1 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-h2 {
-  font-size: clamp(1.3rem, 1.8vw, 1.5rem);
-  font-weight: 650;
-  letter-spacing: 0.04em;
-}
-h3 {
-  font-size: 1.12rem;
-  font-weight: 650;
-}
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, var(--cinnabar) 45%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-}
-a:hover {
-  color: var(--cinnabar);
-  text-decoration-color: currentColor;
-}
-:focus-visible {
-  outline: 2px solid var(--cinnabar);
-  outline-offset: 3px;
-}
-img {
-  display: block;
-  max-width: 100%;
-}
-::selection {
-  color: var(--ink);
-  background: #e6cdb2;
-}
-.wrap {
-  width: min(76rem, calc(100% - clamp(2.5rem, 8vw, 7rem)));
-  margin-inline: auto;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-serif;
+  }
+  body {
+    @apply bg-background text-body text-foreground;
+    font-weight: 430;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* 首页长卷要铺满视口宽度；clip 不会生成滚动容器，sticky 仍然有效。 */
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 650;
+  }
+  /* 只给行文里的链接加下划线；导航、按钮、卡片链接各自定样式。 */
+  :where(p, li, dd, td, figcaption) a {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--seal) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+  :where(p, li, dd, td, figcaption) a:hover {
+    color: var(--seal);
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    color: var(--foreground);
+    background: #e6cdb2;
+  }
 }
 
-/* 识别插画的纸底比页面亮一点，darken 后纸底消失，只剩墨线和淡彩。
-   祖先元素如果建立了层叠上下文（mask、opacity、transform），要给它铺 --paper 底色，否则纸底会露出来。 */
-.plate-img {
+@layer components {
+  .wrap {
+    width: min(76rem, calc(100% - clamp(2.5rem, 8vw, 7rem)));
+    margin-inline: auto;
+  }
+}
+
+/* 识别插画：纸底比页面亮一点，darken 后纸底消失，只剩墨线和淡彩。
+   祖先元素如果建立了层叠上下文（mask、opacity、transform、filter），要给它铺背景色，否则纸底会露出来。 */
+@utility plate-img {
   mix-blend-mode: darken;
 }
 
-/* 说明文字、出处、导航这类"图录附件"用无衬线，和正文的宋体分开。 */
-.apparatus {
-  font-family: var(--sans);
-  font-size: 0.8125rem;
+/* 说明、出处、计数这类"图录附件"用无衬线，和正文的宋体分开。 */
+@utility apparatus {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
   line-height: 1.6;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }

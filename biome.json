@@ -11,7 +11,8 @@
       "*.mjs",
       "*.yml",
       "pnpm-workspace.yaml",
-      "src/**/*.{ts,astro,css}"
+      "src/**/*.{ts,tsx,astro,css}",
+      "!src/components/ui"
     ]
   },
   "formatter": {
@@ -25,6 +26,11 @@
     "experimentalFullSupportEnabled": true,
     "formatter": {
       "enabled": true
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   }
 }
