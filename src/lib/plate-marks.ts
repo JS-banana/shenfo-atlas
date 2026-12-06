@@ -37,6 +37,7 @@ const MAX_WIDTH_RATIO = 0.9;
 const MIN_SCALE = 1;
 const MAX_SCALE = 2.6;
 const MAX_ZOOM_AREA_RATIO = 0.4;
+const LARGE_PIN_BOX_AREA_RATIO = 0.12;
 const PIN_OFFSET_X = 2.4;
 const PIN_OFFSET_Y = -1.4;
 const PIN_MARGIN_X = 5;
@@ -137,18 +138,28 @@ export function computeZoomTransform(
   };
 }
 
-/** 圈号放在第一个框的右上角外侧，避免挡住部位正中；贴边时往图内收。 */
+/**
+ * 圈号位置：大框（面积超过图片 12%）放在框内靠上偏右，避免悬在空白处；
+ * 小框仍放在右上角外侧。两种情况都夹紧在图片范围内。
+ */
 export function computePinAnchor(box: MarkBox): PinAnchor {
-  const [ymin, , , xmax] = box;
+  const [ymin, xmin, ymax, xmax] = box;
+  const width = xmax - xmin;
+  const height = ymax - ymin;
+  const areaRatio = (width * height) / 1_000_000;
+
+  const rawLeft =
+    areaRatio > LARGE_PIN_BOX_AREA_RATIO
+      ? (xmin + 0.78 * width) / 10
+      : xmax / 10 + PIN_OFFSET_X;
+  const rawTop =
+    areaRatio > LARGE_PIN_BOX_AREA_RATIO
+      ? (ymin + 0.12 * height) / 10
+      : ymin / 10 + PIN_OFFSET_Y;
+
   return {
-    left: round(
-      clamp(xmax / 10 + PIN_OFFSET_X, PIN_MARGIN_X, 100 - PIN_MARGIN_X),
-      3,
-    ),
-    top: round(
-      clamp(ymin / 10 + PIN_OFFSET_Y, PIN_MARGIN_Y, 100 - PIN_MARGIN_Y),
-      3,
-    ),
+    left: round(clamp(rawLeft, PIN_MARGIN_X, 100 - PIN_MARGIN_X), 3),
+    top: round(clamp(rawTop, PIN_MARGIN_Y, 100 - PIN_MARGIN_Y), 3),
   };
 }
 

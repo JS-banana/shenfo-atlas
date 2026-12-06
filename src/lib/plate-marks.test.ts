@@ -105,16 +105,34 @@ describe("computeZoomTransform", () => {
 });
 
 describe("computePinAnchor", () => {
-  it("放在框的右上角外侧", () => {
+  it("小框放在右上角外侧", () => {
     const anchor = computePinAnchor([286, 502, 410, 616]);
     expect(anchor.left).toBeGreaterThan(61.6);
     expect(anchor.top).toBeLessThan(28.6);
   });
 
-  it("靠近右上边缘时往图内收，不出图", () => {
-    const anchor = computePinAnchor([5, 820, 120, 990]);
-    expect(anchor.left).toBeLessThanOrEqual(95);
-    expect(anchor.top).toBeGreaterThanOrEqual(4);
+  it("面积恰好 12% 的框仍按小框放在右上角外侧", () => {
+    // 宽 400 × 高 300 = 120000（12%）
+    const anchor = computePinAnchor([200, 300, 500, 700]);
+    expect(anchor.left).toBeCloseTo(72.4, 2);
+    expect(anchor.top).toBeCloseTo(18.6, 2);
+  });
+
+  it("大框（面积超过 12%）放在框内靠上偏右", () => {
+    // 文殊骑青狮：宽 820 × 高 430，面积 35.3%
+    const anchor = computePinAnchor([486, 102, 916, 922]);
+    expect(anchor.left).toBeCloseTo((102 + 0.78 * 820) / 10, 2);
+    expect(anchor.top).toBeCloseTo((486 + 0.12 * 430) / 10, 2);
+  });
+
+  it("靠近右上边缘的小框与大框都夹紧在图片范围内", () => {
+    const smallEdge = computePinAnchor([5, 820, 120, 990]);
+    expect(smallEdge.left).toBeLessThanOrEqual(95);
+    expect(smallEdge.top).toBeGreaterThanOrEqual(4);
+
+    const largeEdge = computePinAnchor([0, 600, 500, 1000]);
+    expect(largeEdge.left).toBeLessThanOrEqual(95);
+    expect(largeEdge.top).toBeGreaterThanOrEqual(4);
   });
 });
 
