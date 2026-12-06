@@ -1,0 +1,138 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { requireDeity } from "../../lib/guide-entries";
+import GuideSources from "../GuideSources.astro";
+
+interface Props {
+  id: string;
+  hall: CollectionEntry<"temples">["data"]["side_halls"][number];
+  entries: Map<string, CollectionEntry<"deities">>;
+  routeId: string;
+  section: "axis" | "side";
+  orderLabel?: string;
+  sharedSegmentNote?: string;
+}
+
+const { id, hall, entries, routeId, section, orderLabel, sharedSegmentNote } =
+  Astro.props;
+
+const resolvedDeities = hall.deities.map(({ deity_id, member }) => {
+  const entry = requireDeity(
+    entries,
+    deity_id,
+    `temples/${routeId}.yaml 中的「${hall.name}」`,
+  );
+  return {
+    id: entry.id,
+    displayName: member ?? entry.data.name,
+    entryNote: member ? `见${entry.data.name}条目` : undefined,
+    illustration: entry.data.illustration?.file,
+  };
+});
+---
+
+<article
+  id={id}
+  data-hall-card={id}
+  data-hall-section={section}
+  class="scroll-mt-20 py-7 first:pt-0 lg:scroll-mt-10 lg:py-9"
+>
+  <header class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    {orderLabel && (
+      <span class="font-serif text-lead font-semibold text-muted-foreground">
+        {orderLabel}
+      </span>
+    )}
+    <h3
+      class="font-serif text-title font-semibold tracking-[0.04em] text-foreground"
+    >
+      {hall.name}
+    </h3>
+    {sharedSegmentNote && (
+      <span class="font-sans text-caption text-muted-foreground">
+        {sharedSegmentNote}
+      </span>
+    )}
+  </header>
+
+  <p class="mt-3 max-w-[38rem] font-sans text-body text-foreground">
+    {hall.position}
+  </p>
+
+  <div class="mt-3 flex max-w-[38rem] items-start gap-2.5">
+    <span
+      class="apparatus mt-0.5 shrink-0 border border-border px-1.5 py-0.5 text-foreground"
+    >
+      现场确认
+    </span>
+    <p class="font-sans text-label text-muted-foreground">
+      {hall.check}
+    </p>
+  </div>
+
+  {resolvedDeities.length > 0 && (
+    <ul class="mt-5 flex flex-wrap items-end gap-x-4 gap-y-5">
+      {resolvedDeities.map((deity) => (
+        <li>
+          <a
+            href={`/deities/${deity.id}/`}
+            class="group flex w-24 flex-col items-center bg-background text-center no-underline"
+          >
+            <div class="flex h-28 w-full items-end justify-center bg-background">
+              {deity.illustration ? (
+                <Image
+                  src={deity.illustration}
+                  alt=""
+                  widths={[160, 260]}
+                  sizes="7rem"
+                  loading="eager"
+                  class="plate-img h-28 w-auto max-w-full object-contain"
+                />
+              ) : (
+                <div class="flex h-24 w-12 items-center justify-center border border-border bg-card px-1.5">
+                  <span class="font-serif text-caption tracking-wider text-foreground [writing-mode:vertical-rl]">
+                    {deity.displayName}
+                  </span>
+                </div>
+              )}
+            </div>
+            <span class="mt-2 font-serif text-label font-semibold leading-snug text-foreground transition-colors duration-150 group-hover:text-seal">
+              {deity.displayName}
+            </span>
+            {deity.entryNote && (
+              <span class="mt-0.5 font-sans text-caption leading-tight text-muted-foreground">
+                {deity.entryNote}
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <details class="group mt-5 max-w-[38rem] border-t border-border pt-2">
+    <summary
+      class="flex cursor-pointer list-none items-center justify-between gap-4 py-1.5 font-sans text-caption text-muted-foreground select-none transition-colors duration-150 hover:text-seal [&::-webkit-details-marker]:hidden"
+    >
+      <span>本殿来源 · {hall.sources.length} 条</span>
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.35"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
+      >
+        <path d="M4 6l4 4 4-4" />
+      </svg>
+    </summary>
+    <div class="pt-1 pb-2">
+      <GuideSources sources={hall.sources} />
+    </div>
+  </details>
+</article>
