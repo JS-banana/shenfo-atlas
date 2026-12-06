@@ -1,75 +1,159 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import MiniAltar, {
+  type MiniAltarMember,
+} from "../../components/MiniAltar.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { firstSentence } from "../../lib/altar-stage";
 import { traditionNames } from "../../lib/catalog";
+import { requireDeity } from "../../lib/guide-entries";
 
-const entries = (await getCollection("groups")).sort((a, b) =>
+const deityEntries = new Map(
+  (await getCollection("deities")).map((entry) => [entry.id, entry]),
+);
+
+const rawGroups = (await getCollection("groups")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name, "zh-Hans"),
 );
+
+const groupCards = rawGroups.map(({ id, data }) => {
+  const groupIllustration = data.illustration_entry
+    ? requireDeity(
+        deityEntries,
+        data.illustration_entry,
+        `groups/${id}.yaml 的整组插画`,
+      ).data.illustration
+    : undefined;
+
+  const memberByName = new Map(
+    data.members.map((member) => {
+      const entry = member.deity_id
+        ? requireDeity(
+            deityEntries,
+            member.deity_id,
+            `groups/${id}.yaml 中的成员「${member.name}」`,
+          )
+        : undefined;
+      return [
+        member.name,
+        {
+          name: member.name,
+          illustration:
+            member.deity_id === data.illustration_entry
+              ? undefined
+              : entry?.data.illustration?.file,
+          illustrationHalf: member.illustration_half,
+        } satisfies MiniAltarMember,
+      ];
+    }),
+  );
+
+  // 成员按第一种 order 排法；没有明确 order 就按 members 原顺序。
+  const firstOrdered = data.arrangements.find(
+    (layout): layout is Extract<typeof layout, { order: string[] }> =>
+      "order" in layout,
+  );
+  const orderedNames = firstOrdered
+    ? firstOrdered.order
+    : data.members.map((member) => member.name);
+
+  const altarMembers: MiniAltarMember[] = orderedNames.map((name) => {
+    const found = memberByName.get(name);
+    if (!found) {
+      throw new Error(`groups/${id}.yaml 排位引用了未知成员「${name}」`);
+    }
+    return found;
+  });
+
+  return {
+    id,
+    data,
+    groupIllustration,
+    altarMembers,
+    leadSentence: firstSentence(data.recognition),
+  };
+});
+
+const sections = (["buddhist", "taoist"] as const).map((tradition) => ({
+  tradition,
+  label: traditionNames[tradition],
+  items: groupCards.filter(({ data }) => data.tradition === tradition),
+}));
 ---
 
 <SiteLayout
   title="组合"
   description="按观者视角看寺观造像排位，用持物、衣冠和题签认出每一尊。"
 >
-  <header>
-    <h1>组合</h1>
-    <p>对照同一座佛坛或神龛，看各尊的排位与持物。</p>
+  <header class="pt-6 pb-4 lg:pt-12 lg:pb-6">
+    <h1
+      class="font-serif text-title font-bold tracking-[0.08em] text-foreground lg:text-display"
+    >
+      组合
+    </h1>
+    <p class="mt-2 max-w-[38rem] font-sans text-body text-muted-foreground">
+      成组造像放在同一座佛坛或神龛里对照；图中左右均按观者视角（面向神像时的左右）。
+    </p>
   </header>
-  {(["buddhist", "taoist"] as const).map((tradition) => (
-    <section>
-      <h2>{traditionNames[tradition]}</h2>
-      <ul>
-        {entries
-          .filter(({ data }) => data.tradition === tradition)
-          .map(({ id, data }) => (
-            <li>
-              <a href={`/groups/${id}/`}>
-                <h3>{data.name}</h3>
-                <p>{data.hall}</p>
-              </a>
-            </li>
-          ))}
-      </ul>
-    </section>
-  ))}
+
+  <div class="space-y-12 pb-6 lg:space-y-16">
+    {sections.map(({ tradition, label, items }) => (
+      <section aria-labelledby={`section-${tradition}`}>
+        <div class="mb-6">
+          <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+          <h2
+            id={`section-${tradition}`}
+            class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+          >
+            {label}
+          </h2>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map(
+            ({ id, data, groupIllustration, altarMembers, leadSentence }) => (
+              <li>
+                <a
+                  href={`/groups/${id}/`}
+                  class="group flex h-full flex-col rounded-none border border-border bg-card p-5 no-underline transition-colors duration-150 hover:border-foreground/50"
+                >
+                  <div class="flex min-h-[12.5rem] items-center justify-center bg-card">
+                    {groupIllustration ? (
+                      <Image
+                        src={groupIllustration.file}
+                        alt=""
+                        widths={[280, 480]}
+                        sizes="(min-width: 64rem) 24vw, 84vw"
+                        loading="lazy"
+                        class="plate-img h-44 w-auto max-w-full object-contain"
+                      />
+                    ) : (
+                      <MiniAltar
+                        members={altarMembers}
+                        surface="card"
+                        size="md"
+                      />
+                    )}
+                  </div>
+
+                  <div class="mt-5 flex flex-1 flex-col border-t border-border pt-4">
+                    <h3 class="font-serif text-title font-semibold tracking-[0.04em] text-foreground transition-colors duration-150 group-hover:text-seal">
+                      {data.name}
+                    </h3>
+                    <p class="mt-1.5 font-sans text-label text-muted-foreground">
+                      {data.hall}
+                    </p>
+                    <p class="mt-2 line-clamp-2 font-sans text-label text-foreground">
+                      {leadSentence}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      </section>
+    ))}
+  </div>
 </SiteLayout>
-<style>
-header {
-  padding-block: clamp(1.8rem, 5vw, 4rem) 1rem;
-}
-header p {
-  margin-top: 0.55rem;
-  color: var(--muted-foreground);
-}
-section {
-  margin-top: 1.5rem;
-}
-h2 {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 0.5rem;
-}
-ul {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 0 2rem;
-  margin: 0;
-  padding: 0;
-}
-li a {
-  display: block;
-  height: 100%;
-  border-bottom: 1px solid var(--rule);
-  padding-block: 1rem;
-  text-decoration: none;
-}
-li a:hover h3 {
-  text-decoration: underline;
-}
-li p {
-  color: var(--muted-foreground);
-  font-size: 0.92rem;
-  margin-top: 0.3rem;
-}
-</style>
