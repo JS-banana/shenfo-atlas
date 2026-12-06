@@ -9,11 +9,11 @@ export type FinderEntry = {
   features: Record<FeatureGroup, readonly string[]>;
 };
 
-type Choice = { group: FeatureGroup; value: string };
+export type FeatureChoice = { group: FeatureGroup; value: string };
 
 export function findDeities<T extends FinderEntry>(
   entries: readonly T[],
-  selected: readonly Choice[],
+  selected: readonly FeatureChoice[],
 ) {
   const matches = entries.filter(({ features }) =>
     selected.every(({ group, value }) => features[group].includes(value)),
