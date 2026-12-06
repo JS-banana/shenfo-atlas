@@ -2,6 +2,15 @@
 title: 看冠饰、服装和手势，辨认佛教造像
 summary: 从冠饰、服装和手势入手，分辨佛、菩萨、罗汉与护法。
 tradition: buddhist
+figures:
+  - shijiamouni
+  - guanyin
+  - wenshu
+  - puxian
+  - dizang
+  - weituo
+  - qielan
+  - budongmingwang
 ---
 
 先看**穿什么**，再看**拿什么**，最后用**同组造像**核对。佛、菩萨和罗汉都可以坐莲台，金色、圆光和慈和面相也会重复出现。甲胄与怒目常见于护法，手中物和所在位置可以进一步分辨。 [中台世界博物馆《佛教造像的三大类型》](https://www.ctwm.org.tw/art/buddhist-art-special/%E4%BD%9B%E6%95%99%E9%80%A0%E5%83%8F%E7%9A%84%E4%B8%89%E5%A4%A7%E9%A1%9E%E5%9E%8B)、[中国国家博物馆《中国古代佛造像》](https://www.chnmuseum.cn/portals/0/web/zt/202307gdfzx/)、[敦煌研究院《莫高窟第202窟》](https://www.dha.ac.cn/info/1425/3633.htm)、[《Religions》论文〈Lute, Sword, Snake, and Parasol〉，四大天王图像定型研究](https://www.mdpi.com/2077-1444/14/6/798)
