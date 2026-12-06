@@ -1,54 +1,5 @@
 import { boxToPercentRect, type MarkBox } from "./plate-marks";
 
-export interface SegmentSpec {
-  id: string;
-  count: number;
-}
-
-export interface ScrollLayoutInput {
-  segments: readonly SegmentSpec[];
-  figureHeight: number;
-  viewportWidth: number;
-  viewportHeight: number;
-  introWidth: number;
-  gapWidth: number;
-  startPadding: number;
-  endPadding: number;
-  /** 纵向滚动距离与横向位移之比，默认 1:1。 */
-  scrollRatio?: number;
-}
-
-export interface SegmentLayout {
-  id: string;
-  count: number;
-  startX: number;
-  figuresStartX: number;
-  endX: number;
-  width: number;
-  /** 将该段引首对准起点留白处所需的归一化滚动进度（0–1）。 */
-  startProgress: number;
-}
-
-export interface GapLayout {
-  afterSegmentId: string;
-  beforeSegmentId: string;
-  startX: number;
-  endX: number;
-  centerX: number;
-  width: number;
-}
-
-export interface ScrollLayout {
-  figureWidth: number;
-  figureStep: number;
-  trackWidth: number;
-  maxTranslateX: number;
-  scrollDistance: number;
-  outerHeight: number;
-  segments: SegmentLayout[];
-  gaps: GapLayout[];
-}
-
 export interface NormalizedGap {
   center: number;
   width: number;
@@ -71,88 +22,6 @@ function round(value: number, digits: number): number {
   const factor = 10 ** digits;
   const rounded = Math.round(value * factor) / factor;
   return Object.is(rounded, -0) ? 0 : rounded;
-}
-
-/**
- * 计算长卷各段起止坐标、段间雾气空白的中心与宽度，以及纵向滚动外层高度。
- * 单尊画幅宽 0.75H，相邻两尊左缘相距 0.5H。
- */
-export function computeScrollLayout(input: ScrollLayoutInput): ScrollLayout {
-  const {
-    segments,
-    figureHeight,
-    viewportWidth,
-    viewportHeight,
-    introWidth,
-    gapWidth,
-    startPadding,
-    endPadding,
-    scrollRatio = 1,
-  } = input;
-
-  const figureWidth = figureHeight * 0.75;
-  const figureStep = figureHeight * 0.5;
-
-  const rawSegments: Omit<SegmentLayout, "startProgress">[] = [];
-  const gaps: GapLayout[] = [];
-  let cursor = startPadding;
-
-  for (let i = 0; i < segments.length; i++) {
-    const seg = segments[i];
-    if (i > 0) {
-      const gapStart = cursor;
-      const gapEnd = cursor + gapWidth;
-      gaps.push({
-        afterSegmentId: segments[i - 1].id,
-        beforeSegmentId: seg.id,
-        startX: gapStart,
-        endX: gapEnd,
-        centerX: gapStart + gapWidth / 2,
-        width: gapWidth,
-      });
-      cursor = gapEnd;
-    }
-
-    const startX = cursor;
-    const figuresStartX = startX + introWidth;
-    const figuresWidth =
-      seg.count > 0 ? (seg.count - 1) * figureStep + figureWidth : 0;
-    const endX = figuresStartX + figuresWidth;
-
-    rawSegments.push({
-      id: seg.id,
-      count: seg.count,
-      startX,
-      figuresStartX,
-      endX,
-      width: endX - startX,
-    });
-    cursor = endX;
-  }
-
-  const trackWidth = cursor + endPadding;
-  const maxTranslateX = Math.max(0, trackWidth - viewportWidth);
-  const scrollDistance = maxTranslateX * Math.max(0, scrollRatio);
-  const outerHeight = viewportHeight + scrollDistance;
-
-  const computedSegments: SegmentLayout[] = rawSegments.map((seg, index) => ({
-    ...seg,
-    startProgress:
-      index === 0 || maxTranslateX <= 0
-        ? 0
-        : clamp((seg.startX - startPadding) / maxTranslateX, 0, 1),
-  }));
-
-  return {
-    figureWidth,
-    figureStep,
-    trackWidth,
-    maxTranslateX,
-    scrollDistance,
-    outerHeight,
-    segments: computedSegments,
-    gaps,
-  };
 }
 
 /** 将纵向滚动位置转为长卷归一化进度 [0, 1]。 */
@@ -185,7 +54,7 @@ export function progressToMistOffset(
 
 /** 将各段空白在长卷上的位置投影到当前视口的归一化水平坐标，供着色器 uniform 使用。 */
 export function gapsToViewportNormalized(
-  gaps: readonly Pick<GapLayout, "centerX" | "width">[],
+  gaps: readonly { centerX: number; width: number }[],
   translateX: number,
   viewportWidth: number,
 ): NormalizedGap[] {
@@ -200,7 +69,7 @@ export function gapsToViewportNormalized(
 
 /** 根据当前视口参考点位置，返回正在浏览的段索引。 */
 export function findActiveSegmentIndex(
-  segments: readonly Pick<SegmentLayout, "startX" | "endX">[],
+  segments: readonly { startX: number; endX: number }[],
   translateX: number,
   viewportWidth: number,
   focusRatio = 0.3,
