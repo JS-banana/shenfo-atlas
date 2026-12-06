@@ -98,9 +98,9 @@
 | M3-C | 本命佛查询页 | Codex sol high | ✅ 完成，一次验收通过并合并（`2ab9108`） | `tasks/m3-c-benmingfo.md` | `src/`、`research/review-m3.md` |
 | D1 | 视觉基础：纸色与插画纸底统一、宋体、印章页眉页脚；首页神像长卷、图鉴列表改图版目录、神像页改图版版式 | Claude | ✅ 完成（`design/plate-catalogue` 分支）；作者评价"还行"，要求改成渐进式三层 | — | `design/visual-direction.md`、`src/` |
 | D2 | 主题系统：React、Tailwind v4、shadcn/ui（Base UI），纸墨朱映射到语义变量 | Claude | ✅ 完成（同分支） | — | `src/styles/global.css`、`src/components/ui/` |
-| D3 | 口诀标注：49 尊 × 3 条口诀在插画上的区域框 | Neon high | 进行中 | `/tmp/wo/marks/wo.md`（验收后存档） | 待定 |
-| D4 | 设计独立方案（盲评），用来和 v2 草案对照 | Neon high | 进行中 | `/tmp/wo/consult/pack.md`（验收后存档） | 待定 |
-| D5 | 神像页场景：相见、辨认、别认错、在哪儿见，加细读四章与题跋 | Neon（界面）+ Codex（数据） | 待派 | — | — |
+| D3 | 口诀标注：49 尊 × 3 条口诀在插画上的区域框 | Neon high | ✅ 完成，叠图逐张核过：147 条里 75 条可在画上指出（119 个框），72 条讲题签、配祀或别的图式，不标 | `research/d3-marks/work-order.md` | `illustration.marks`、`research/d3-marks/report.md` |
+| D4 | 设计独立方案（盲评），用来和 v2 草案对照 | Neon high | ✅ 完成，取舍并入 v2（见 `design/visual-direction.md`"对照"一节） | `research/d4-design-consult-pack.md` | `research/d4-design-consult-neon.md` |
+| D5 | 神像页场景：插画舞台加口诀圈号推近、白描/实拍切换、别认错、在哪儿见（微缩佛坛），细读三章（认、知、题跋） | Neon high | 进行中（`.worktrees/d5-deity-scene`） | `/tmp/wo/d5/wo.md`（验收后存档） | — |
 | D6 | 首页长卷：显影、雾、滚动展卷、三扇门 | Neon | 待派 | — | — |
 | D7 | 认一尊、组合佛坛、逛寺观平面图 | Neon（界面）+ Codex（逻辑） | 待派 | — | — |
 | D8 | 关于页（承接页脚声明）、404、favicon、专题与本命佛重排 | Neon | 待派 | — | — |
