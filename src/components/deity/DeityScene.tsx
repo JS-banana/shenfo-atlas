@@ -1,5 +1,6 @@
 import { Info } from "lucide-react";
 import {
+  type CSSProperties,
   useCallback,
   useEffect,
   useId,
@@ -71,6 +72,16 @@ const IDENTITY_ZOOM: ZoomTransform = {
   tx: 0,
   ty: 0,
   zoomed: false,
+};
+
+// 四边各 6% 宽度由透明渐变为不透明，让推近裁切边缘溶入纸底而不露硬矩形边。
+const STAGE_FEATHER_MASK: CSSProperties = {
+  maskImage:
+    "linear-gradient(to right, transparent, black 6%, black 94%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
+  maskComposite: "intersect",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent, black 6%, black 94%, transparent), linear-gradient(to bottom, transparent, black 6%, black 94%, transparent)",
+  WebkitMaskComposite: "source-in",
 };
 
 function parseTellFromHash(
@@ -281,78 +292,84 @@ export default function DeityScene({
       >
         <div className="relative flex w-full justify-center">
           {showingIllustration && illustration ? (
-            /* 舞台与内部缩放层都铺 bg-background，防止 transform/overflow 层叠上下文让 plate-img 露出纸底方框。 */
-            <div className="relative aspect-[3/4] h-[min(42svh,22rem)] max-w-full overflow-hidden bg-background sm:h-[min(46svh,26rem)] lg:h-[min(84svh,54rem)]">
+            /* 外层、四边羽化裁切容器与内部缩放层都铺 bg-background，保证 plate-img 溶入纸底且边缘不露矩形框。 */
+            <div className="relative aspect-[3/4] h-[min(42svh,22rem)] max-w-full bg-background sm:h-[min(46svh,26rem)] lg:h-[min(84svh,54rem)]">
               <div
-                className="absolute inset-0 origin-center bg-background transition-transform duration-[420ms] ease-[var(--ease-ink)] motion-reduce:transition-none"
-                style={{
-                  transform: `translate(${zoom.tx}%, ${zoom.ty}%) scale(${zoom.scale})`,
-                }}
+                className="absolute inset-0 overflow-hidden bg-background"
+                style={STAGE_FEATHER_MASK}
               >
-                <img
-                  src={illustration.src}
-                  srcSet={illustration.srcSet}
-                  sizes="(min-width: 64rem) 42vw, 88vw"
-                  width={illustration.width}
-                  height={illustration.height}
-                  alt={illustration.alt}
-                  loading="eager"
-                  fetchPriority="high"
-                  draggable={false}
-                  className="plate-img h-full w-full object-contain select-none"
-                  style={{ viewTransitionName: `plate-${id}` }}
-                />
+                <div
+                  className="absolute inset-0 origin-center bg-background transition-transform duration-[420ms] ease-[var(--ease-ink)] motion-reduce:transition-none"
+                  style={{
+                    transform: `translate(${zoom.tx}%, ${zoom.ty}%) scale(${zoom.scale})`,
+                  }}
+                >
+                  <img
+                    src={illustration.src}
+                    srcSet={illustration.srcSet}
+                    sizes="(min-width: 64rem) 42vw, 88vw"
+                    width={illustration.width}
+                    height={illustration.height}
+                    alt={illustration.alt}
+                    loading="eager"
+                    fetchPriority="high"
+                    draggable={false}
+                    className="plate-img h-full w-full object-contain select-none"
+                    style={{ viewTransitionName: `plate-${id}` }}
+                  />
 
-                {activeMark && (
-                  <svg
-                    aria-hidden="true"
-                    viewBox={`0 0 ${svgWidth} 1000`}
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  >
-                    <defs>
-                      <radialGradient id={`spot-grad-${uid}`}>
-                        <stop offset="0%" stopColor="black" />
-                        <stop offset="68%" stopColor="black" />
-                        <stop offset="100%" stopColor="white" />
-                      </radialGradient>
-                      <mask id={`spot-mask-${uid}`}>
-                        <rect width={svgWidth} height={1000} fill="white" />
-                        {activeEllipses.map((ellipse) => (
-                          <ellipse
-                            key={`mask-${ellipse.key}`}
-                            cx={ellipse.cx}
-                            cy={ellipse.cy}
-                            rx={ellipse.maskRx}
-                            ry={ellipse.maskRy}
-                            fill={`url(#spot-grad-${uid})`}
-                          />
-                        ))}
-                      </mask>
-                    </defs>
+                  {activeMark && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox={`0 0 ${svgWidth} 1000`}
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    >
+                      <defs>
+                        <radialGradient id={`spot-grad-${uid}`}>
+                          <stop offset="0%" stopColor="black" />
+                          <stop offset="68%" stopColor="black" />
+                          <stop offset="100%" stopColor="white" />
+                        </radialGradient>
+                        <mask id={`spot-mask-${uid}`}>
+                          <rect width={svgWidth} height={1000} fill="white" />
+                          {activeEllipses.map((ellipse) => (
+                            <ellipse
+                              key={`mask-${ellipse.key}`}
+                              cx={ellipse.cx}
+                              cy={ellipse.cy}
+                              rx={ellipse.maskRx}
+                              ry={ellipse.maskRy}
+                              fill={`url(#spot-grad-${uid})`}
+                            />
+                          ))}
+                        </mask>
+                      </defs>
 
-                    <rect
-                      width={svgWidth}
-                      height={1000}
-                      fill="var(--foreground)"
-                      fillOpacity="0.15"
-                      mask={`url(#spot-mask-${uid})`}
-                    />
-
-                    {activeEllipses.map((ellipse) => (
-                      <ellipse
-                        key={`ring-${ellipse.key}`}
-                        cx={ellipse.cx}
-                        cy={ellipse.cy}
-                        rx={ellipse.rx}
-                        ry={ellipse.ry}
-                        fill="none"
-                        stroke="var(--seal)"
-                        strokeWidth={1.5 / zoom.scale}
-                        vectorEffect="non-scaling-stroke"
+                      {/* 选中部位之外朝纸色退淡约 55%，避免在纸面上出现暗色矩形。 */}
+                      <rect
+                        width={svgWidth}
+                        height={1000}
+                        fill="var(--background)"
+                        fillOpacity="0.55"
+                        mask={`url(#spot-mask-${uid})`}
                       />
-                    ))}
-                  </svg>
-                )}
+
+                      {activeEllipses.map((ellipse) => (
+                        <ellipse
+                          key={`ring-${ellipse.key}`}
+                          cx={ellipse.cx}
+                          cy={ellipse.cy}
+                          rx={ellipse.rx}
+                          ry={ellipse.ry}
+                          fill="none"
+                          stroke="var(--seal)"
+                          strokeWidth={1.5 / zoom.scale}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      ))}
+                    </svg>
+                  )}
+                </div>
               </div>
 
               {activeMark && (
