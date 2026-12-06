@@ -20,7 +20,7 @@
 ## 材质
 
 - 一张纸：页面纸色 `#F4ECDE`。插画纸底由 `scripts/normalize-paper.mjs` 对齐到 `#F8F0E2`，页面上加 `plate-img`（`mix-blend-mode: darken`），纸底就和页面融成一体。
-- **任何承载插画的表面，每个颜色通道都不能比 `#F8F0E2` 亮**，否则会露出插画纸底的方框。卡片、抽屉、弹层都按这条取色。插画的祖先元素如果建立了层叠上下文（`mask`、`opacity`、`transform`、`filter`），要给它铺背景色。
+- **承载插画的表面要比插画纸底深出余量**：插画纸底对齐时允许 ±2 级误差，所以表面每个通道至少比 `#F8F0E2` 暗 4 级，否则会露出插画纸底的方框（D5 验收时卡片用 `#F7EFE1` 就露过框）。卡片因此用比页面略深的衬纸色 `#EEE5D5`，像装裱时托在画下的那层。插画的祖先元素如果建立了层叠上下文（`mask`、`opacity`、`transform`、`filter`），要给它铺背景色。
 - 墨、朱、纸三色为主。朱色只用于印、圈号与热点、当前位置和选中态，以及全站唯一的主按钮"现场认一尊"。
 - 插画画面之外不另画场景插画。纸纹、雾气、线条可以用 CSS、SVG、WebGL 程序生成。
 - 实拍照片是另一种东西：保持矩形，垫 `muted` 底，说明用无衬线字，出处收进 ⓘ。
@@ -32,7 +32,8 @@
 | shadcn 变量 | 值 | 用途 |
 | :-- | :-- | :-- |
 | `background` / `foreground` | `#F4ECDE` / `#2B2621` | 纸、墨 |
-| `card` / `popover` | `#F7EFE1` | 稍亮的纸笺，可以承载插画 |
+| `card` | `#EEE5D5` | 衬纸：比页面略深，承载插画和分组内容 |
+| `popover` | `#F7EFE1` | 浮起的纸笺，不承载插画 |
 | `muted` / `muted-foreground` | `#EAE0CD` / `#645A50` | 衬底、次要文字 |
 | `accent` / `accent-foreground` | `#EAE0CD` / `#2B2621` | hover 底色 |
 | `primary` / `primary-foreground` | `#2B2621` / `#F4ECDE` | 墨色按钮 |
