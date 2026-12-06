@@ -8,12 +8,12 @@
 
 /* 主题见 docs/design/visual-direction.md「主题系统」：纸、墨、朱，映射到 shadcn 语义变量。
    插画纸底由 scripts/normalize-paper.mjs 对齐到 #F8F0E2；承载插画的表面每个颜色通道都不能比它亮，
-   否则 darken 叠色后会露出插画的纸底方框。 */
+   否则 darken 叠色后会露出插画的纸底方框。卡片用比页面略深的衬纸色，插画纸底在任何卡片上都会被 darken 吃掉。 */
 :root {
   color-scheme: light;
   --background: #f4ecde;
   --foreground: #2b2621;
-  --card: #f7efe1;
+  --card: #eee5d5;
   --card-foreground: #2b2621;
   --popover: #f7efe1;
   --popover-foreground: #2b2621;
