@@ -2,7 +2,7 @@
 
 英文名：Shenfo Atlas — A Field Guide to Chinese Temple Deities（仓库名 `shenfo-atlas`）
 
-> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线。作者看过初版后决定先做 **D 质感打磨**（视觉方向见 `design/visual-direction.md`），再做 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
+> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线。作者看过初版后决定先做 **D 质感打磨**：D1「图录」做完后，作者要求改成渐进式三层体验（远观、近看、细读），并用 Tailwind + shadcn/ui 建主题系统，现按 v2「展卷」推进（`design/visual-direction.md`）；之后再做 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
 
 ## 定位
 
@@ -57,12 +57,12 @@
 | :-- | :-- | :-- |
 | 作者 | 方向拍板、画风选择、实拍照片、终审 | |
 | Claude（统筹） | 拆任务、写派活单、验收、抽检关键事实、维护本文件；视觉设计 | 审美由 Claude 把握（作者 2026-12-06 决定）：视觉基础和样板页由 Claude 亲自写，其余开发照规范派出 |
-| Codex `gpt-6.2-sol` | 资料采集、内容整理、开发主力 | 常规 high，复杂切片 xhigh |
+| Codex `gpt-6.2-sol` | 资料采集、内容整理；D 阶段起负责逻辑代码（schema、数据处理、脚本、筛选逻辑、测试） | 常规 high，复杂切片 xhigh；作者评价视觉一般，不派界面 |
 | Codex `gpt-6.2-astra` | 难度高的切片：信息架构、视觉设计、疑难事实裁决 | 按需使用 |
 | Codex 生图 | 识别插画批量生成 | 画风由作者定 |
 | GLM-5.4（经 pi） | 中文内容独立复核（挑疑点）、文案润色 | 订阅额度 |
 | DeepSeek（API + 联网搜索） | 有争议或缺 A 级来源的条目，补充中文来源 | 按量付费，只用在疑点上 |
-| Gemini Neon（经 agy） | 视觉参考、截图评审 | 只作参考，不负责定审美 |
+| Gemini Neon（经 agy） | 设计参考与独立方案、界面开发（页面、组件、动效、WebGL）、看图标注 | `gemini-4-neon-high`；按 Claude 给的视觉规格做，审美由 Claude 定 |
 
 ## 任务流程
 
@@ -96,7 +96,14 @@
 | M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | ✅ 完成，三轮返工后验收并合并（`d106159`），87 词 | `tasks/m3-a-feature-finder.md` | `src/`、`research/review-m3.md` |
 | M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | ✅ 完成，一轮小返工后验收合并（`6ceb755`） | `tasks/m3-b-groups-layouts.md` | `src/`、`research/review-m3.md` |
 | M3-C | 本命佛查询页 | Codex sol high | ✅ 完成，一次验收通过并合并（`2ab9108`） | `tasks/m3-c-benmingfo.md` | `src/`、`research/review-m3.md` |
-| D1 | 视觉基础：纸色与插画纸底统一、宋体、印章页眉页脚；首页神像长卷、图鉴列表改图版目录、神像页改图版版式 | Claude | ✅ 完成，在 `design/plate-catalogue` 分支，待作者看效果后合并 | — | `design/visual-direction.md`、`src/` |
+| D1 | 视觉基础：纸色与插画纸底统一、宋体、印章页眉页脚；首页神像长卷、图鉴列表改图版目录、神像页改图版版式 | Claude | ✅ 完成（`design/plate-catalogue` 分支）；作者评价"还行"，要求改成渐进式三层 | — | `design/visual-direction.md`、`src/` |
+| D2 | 主题系统：React、Tailwind v4、shadcn/ui（Base UI），纸墨朱映射到语义变量 | Claude | ✅ 完成（同分支） | — | `src/styles/global.css`、`src/components/ui/` |
+| D3 | 口诀标注：49 尊 × 3 条口诀在插画上的区域框 | Neon high | 进行中 | `/tmp/wo/marks/wo.md`（验收后存档） | 待定 |
+| D4 | 设计独立方案（盲评），用来和 v2 草案对照 | Neon high | 进行中 | `/tmp/wo/consult/pack.md`（验收后存档） | 待定 |
+| D5 | 神像页场景：相见、辨认、别认错、在哪儿见，加细读四章与题跋 | Neon（界面）+ Codex（数据） | 待派 | — | — |
+| D6 | 首页长卷：显影、雾、滚动展卷、三扇门 | Neon | 待派 | — | — |
+| D7 | 认一尊、组合佛坛、逛寺观平面图 | Neon（界面）+ Codex（逻辑） | 待派 | — | — |
+| D8 | 关于页（承接页脚声明）、404、favicon、专题与本命佛重排 | Neon | 待派 | — | — |
 
 ## 里程碑
 
@@ -105,7 +112,7 @@
 - **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **D 质感打磨**（进行中）：按 `design/visual-direction.md` 逐页改版。D1 视觉基础与三个核心页已完成；后续依次是组合页佛坛、逛寺观中轴线平面图、其余页面与 404/favicon、插画热点标注、细节打磨。
+- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D2 完成；D3、D4 进行中；之后依次是 D5 神像页、D6 首页、D7 认一尊与组合与动线、D8 其余页面。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
 - **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链；404 页和 favicon（M2-R1 转来）；上线前做一轮全站走查和换模型家族的代码复审。
 
 ## 决策记录
@@ -124,6 +131,9 @@
 | 2026-12-05 | 看过 S1 试画后，不再单独画 Q 版封面图；列表卡片和神像页都用 A 白描淡彩识别插画。M4 只画识别插画（39 张） | 作者选定：识别插画更真实，Q 版太卡通 |
 | 2026-12-06 | 先做质感打磨再上线；视觉方向定为「图录」：一张纸、墨、朱，插画不装框，首页神像长卷、神像页做成图版 | 作者看过初版后认为 AI 模板味重、缺少美感；审美交给 Claude 把握 |
 | 2026-12-06 | 插画纸底用 `scripts/normalize-paper.mjs` 统一到 `#F8F0E2`，页面用 `mix-blend-mode: darken` 叠在 `#F4ECDE` 纸色上 | 生成器纸底颜色各张漂几级，直接放在页面上会露出一块块色差方框 |
+| 2026-12-06 | 视觉方向升级为 v2「展卷」：远观（画面、动效、WebGL）→ 近看（场景，插画上标注口诀、示意图）→ 细读（结构化档案，四章加题跋）；页脚声明、来源、图片出处默认折叠或弱化 | 作者要求能用画面表达的优先用画面，信息渐进展开，避免"一眼全是大小文字" |
+| 2026-12-06 | 样式改用 Tailwind v4，组件用 shadcn/ui（Base UI，React islands），主题 token 集中在 `global.css` | 作者要求建立主题系统，不在页面里手写大段 CSS |
+| 2026-12-06 | D 阶段分工：Claude 定视觉规格和验收，Neon 做界面与看图标注，Codex 做逻辑 | 作者评价 Neon 视觉能力可以、Codex 写逻辑可以但视觉一般 |
 | 2026-12-06 | 正文和标题用思源宋体（`@fontsource-variable/noto-serif-sc`，按 unicode-range 分片加载），说明和导航用系统无衬线 | 系统宋体在 Windows 上会退化成 SimSun，各平台字形不一致 |
 
 ## 暂不做（以及什么时候再加）
