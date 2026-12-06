@@ -104,8 +104,8 @@
 | D6 | 首页长卷：显影、雾、滚动展卷、三扇门、专题封面 | Neon high | ✅ 验收合并；统筹方补三处小改（专题体系章改墨色、竖排数字直立、题头去掉总数）；抽出共用 `MiniAltar` | `research/d6/work-order.md` | `src/components/home/`、`src/scripts/{mist,home-scroll}.ts`、`src/lib/scroll-layout.ts` |
 | D7-C | 特征小圆图标注：87 个特征词各选一张最清楚的插画框出部位 | Neon high | ✅ 完成，裁成圆图逐张核过：66 条有图，21 条插画没画出（如谛听、九尾狐、火焰背光） | `research/d7-feature-crops/work-order.md` | `research/d7-feature-crops/crops.json` |
 | D7-L | 小圆图数据入库与校验、反查页 URL 状态、名称搜索索引 | Codex sol high | ✅ 验收合并；统筹方把重复 id 拦截从自定义加载器改成全站 `prerenderConflictBehavior: "error"` | `research/d7-logic/work-order.md` | `src/content/feature-crops.yaml`、`src/lib/{feature-crops,finder-url,search-index}.ts`、`/search-index.json` |
-| D7a | 认一尊：小圆图特征、一眼线索、候选带、快速核对抽屉、URL 状态；神像页加"按特征再找" | Neon high | 进行中（`.worktrees/d7a-finder`） | `/tmp/wo/d7a/wo.md`（验收后存档） | — |
-| D7b | 组合列表和详情做成佛坛，逛寺观做成中轴平面图 | Neon | 待派（等 D6 抽出 `MiniAltar`） | — | — |
+| D7a | 认一尊：小圆图特征、一眼线索、候选带、快速核对抽屉、URL 状态；神像页加"按特征再找" | Neon high | 进行中（`.worktrees/d7a-finder`；第一轮被统筹方 `pkill` 误杀，已重派） | `/tmp/wo/d7a/wo.md`（验收后存档） | — |
+| D7b | 组合列表和详情做成佛坛（观者视角舞台、"标出怎么分"、排法换位），逛寺观做成中轴平面图（吸顶联动） | Neon high | 进行中（`.worktrees/d7b-altars-plans`） | `/tmp/wo/d7b/wo.md`（验收后存档） | — |
 | D8 | 关于页（承接页脚声明）、404、favicon、专题与本命佛重排 | Neon | 待派 | — | — |
 
 ## 里程碑
