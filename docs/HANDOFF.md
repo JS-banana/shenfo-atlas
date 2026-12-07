@@ -1,18 +1,17 @@
-# 交接（2026-12-06，D 质感打磨 D1–D8 完成）
+# 交接（2026-12-07，M5 上线）
 
 新会话从这里开始。先读 `AGENTS.md`（会自动加载）、`docs/PLAN.md`（任务看板、决策记录）、`docs/design/visual-direction.md`（视觉规范 v2「展卷」，改页面必须照它）、`docs/agents/dispatch.md`（派活和验收方法），再按下面的"下一步"推进。
 
 ## 当前状态
 
-- 阶段：M0–M4 完成；D 质感打磨 D1–D8 全部验收合并，都在 `design/plate-catalogue` 分支（本地提交，未推送），等作者看过再合进 `main`。`pnpm verify` 通过（lint、typecheck、Vitest、build）。
-- 三层体验已成形：
-  - 远观：首页长卷（滚动展卷、WebGL 雾、显影）、三扇门、专题封面。
-  - 近看：神像页插画舞台（口诀圈号推近、白描/实拍切换）、认一尊（特征小圆图、候选带、快速核对抽屉）、组合佛坛（观者视角、"标出怎么分"、排法换位）、逛寺观中轴平面图。
-  - 细读：神像页三章与题跋、专题文章（页首示意、对照表手机上拆成块）、本命佛十二生肖圆盘、图鉴列表。
-- 全站外框：页眉、手机底部工具条（"现场认一尊"是全站唯一的朱色主按钮）、⌘K 名称搜索（支持别称）、极简页脚、`/about/`（承接原页脚声明）、404、站点图标。
-- 样式：Tailwind v4 加 `src/styles/global.css` 的主题 token，组件用 shadcn/ui（Base UI），交互部分是 React island。
-- 换模型家族的只读代码审查（Codex sol）已完成，结论和统筹方逐条核实见 `docs/research/review-d.md`；确认的问题在 D9 修完并合并。
-- 插画边缘：真浏览器里插画落在小数像素位置时，边缘一像素不走 darken，会留一圈细亮线；`plate-img` 已用 `clip-path: inset(1px)` 处理。headless 截图看不出这个问题，要用 ego-browser 截图取像素。
+- 阶段：M0–M4、D 质感打磨完成并合入 `main`；M5 已上线，只剩文章回链。
+- 线上：https://shenfo.laifuyou.com（Cloudflare Pages 项目 `shenfo-atlas`，DNS 是 `laifuyou.com` 下的 CNAME `shenfo` → `shenfo-atlas.pages.dev`，走代理）。
+- 仓库：https://github.com/JS-banana/shenfo-atlas（公开，主页填网站地址，`origin` 用 SSH）。
+- 发布：推送 `main` → GitHub Actions（`.github/workflows/deploy.yml`）跑 `pnpm verify` → `wrangler pages deploy dist --branch=main`。PR 只校验不部署。仓库 Secrets：`CLOUDFLARE_API_TOKEN`（用户级 Token，只有账号内 Pages 写权限，名为 "shenfo-atlas GitHub Actions Pages deploy"）、`CLOUDFLARE_ACCOUNT_ID`。
+- 本地紧急发布：`pnpm build && wrangler pages deploy dist --project-name=shenfo-atlas --branch=main`（本机 wrangler 已用 OAuth 登录同一账号）。
+- 缓存：`public/_headers` 让 `/_astro/*` 一年 immutable，HTML 走 Pages 默认（每次回源校验）。
+- 许可：代码 MIT；内容只在 README 底部说明，不另立正式许可。
+- 三层体验、全站外框、样式体系同上一版交接：远观（首页长卷）、近看（神像场景、认一尊、组合、逛寺观）、细读（三章与题跋、专题、本命佛、图鉴列表）；⌘K 搜索、手机底部工具条、`/about/`、404、站点图标。
 
 ## 已知遗留
 
@@ -25,9 +24,8 @@
 
 ## 下一步
 
-1. 作者在浏览器里看 D 阶段效果，认可后把 `design/plate-catalogue` 合进 `main`。
-2. M5 上线与开源：部署、LICENSE、README、文章回链，上线前再走查一轮。
-3. 可后补：暗殿模式（暗色下插画要另加装裱框）、PWA 离线、殿内方位小图（需要结构化数据）、共用插画按半边分标签。
+1. 文章《逛寺庙与中国人不养闲神》发布后，网站（`/about/` 或相关专题）和文章互相加链接。文章 C3 已按保守说法改过草稿（`/Users/sunss/myself/posts/drafts/逛寺庙与中国人不养闲神/正文.md`），配面部特写前要用馆方高清图核对唇上是否为髭须。
+2. 可后补：暗殿模式（暗色下插画要另加装裱框）、PWA 离线、殿内方位小图（需要结构化数据）、共用插画按半边分标签、站点 canonical/OG（要用时再在 `astro.config` 加 `site`）。
 
 ## 经验（详见 `docs/agents/dispatch.md`）
 
@@ -36,10 +34,8 @@
 - 停预览服务用 `pnpm exec astro preview stop` 或按端口杀，不要 `pkill -f`（会误杀派出去的 Agent）。
 - 截图用 Playwright CLI 加 `--wait-for-timeout`，多张时串行跑（并行跑 `pnpm dlx` 会静默失败）；要点击就用 ego-browser。整页截图里懒加载的图片会是空白，看局部用视口截图。
 - 作者常开着 `pnpm dev`（4321 端口），切分支会直接反映到作者的预览里。
+- Cloudflare 操作用官方 `cf` CLI（先 `cf cli search "<要做的事>"` 找命令，查询里不写域名、账号等标识）；它的 OAuth 登录建不了账号级 Token（403），用户级 Token（`cf user tokens create`）可以。Token 值直接管道给 `gh secret set`，不打印。
 
 ## 等作者决定的事
 
-- D 阶段效果是否认可（认可后合并 `design/plate-catalogue`）。
-- 部署平台（候选 Vercel / Cloudflare Pages / GitHub Pages）。
-- 内容许可（代码已定 MIT）。实拍里有不少"授权未标明"的馆藏和网络图片，选内容许可时要把图片和文字分开考虑；关于页暂不写授权条款。
-- 文章《逛寺庙与中国人不养闲神》的 C3《引路菩萨图》说法要不要调整（依据见 `docs/research/review-m0.md` A2 一节）。
+- 暂无。GitHub Pages 镜像暂不做（原因见 `docs/PLAN.md` 决策记录），以后要做就另开子域名。
