@@ -131,6 +131,9 @@ illustration:
   verified_features:
     - "戴官帽、留长髯"
     - "观者左侧握短云头如意，观者右侧托舟形元宝"
+  marks:
+    - { tell: 1, label: "文官帽官袍", boxes: [[80, 296, 212, 706], [476, 194, 842, 806]] }
+    - { tell: 2, label: "如意与元宝", boxes: [[244, 220, 468, 404], [354, 602, 458, 768]] }
 features:
   mount: []
   attributes: [如意, 经书经盒或书卷, 元宝, 笏板]

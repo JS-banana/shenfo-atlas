@@ -143,6 +143,8 @@ illustration:
   verified_features:
     - "光头笑相，袒胸露腹坐石台"
     - "观者左侧握布袋，观者右侧在膝边捻珠"
+  marks:
+    - { tell: 1, label: "笑脸大肚布袋", boxes: [[128, 340, 588, 722], [466, 12, 814, 288]] }
 features:
   mount: []
   attributes: [布袋, 念珠]

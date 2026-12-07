@@ -1,5 +1,9 @@
 import { expect, test } from "vitest";
-import { groupDeities, validateConfusionLinks } from "./catalog";
+import {
+  catalogSequence,
+  groupDeities,
+  validateConfusionLinks,
+} from "./catalog";
 
 test("三个分区按体系归档，区内按类别、优先级和 id 排序", () => {
   const entries = [
@@ -66,6 +70,30 @@ test("三个分区按体系归档，区内按类别、优先级和 id 排序", (
     ["佛教", ["g", "f", "j", "i", "h"]],
     ["道教", ["m", "l", "k"]],
     ["民间与跨教", ["d", "e", "b", "z", "c", "a"]],
+  ]);
+});
+
+test("图版顺序把三个分区首尾相接", () => {
+  const entries = [
+    {
+      id: "t",
+      data: { tradition: "taoist", category: "天尊", priority: "P0" },
+    },
+    { id: "f", data: { tradition: "folk", category: "先贤", priority: "P0" } },
+    {
+      id: "b",
+      data: { tradition: "buddhist", category: "菩萨", priority: "P0" },
+    },
+    {
+      id: "a",
+      data: { tradition: "buddhist", category: "佛", priority: "P0" },
+    },
+  ] as const;
+  expect(catalogSequence([...entries]).map(({ id }) => id)).toEqual([
+    "a",
+    "b",
+    "t",
+    "f",
   ]);
 });
 

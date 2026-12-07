@@ -1,181 +1,210 @@
 ---
-import { Image } from "astro:assets";
-import { getCollection, getEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import { getCollection } from "astro:content";
+import HomeDoors, {
+  type FeatureCropItem,
+} from "../components/home/HomeDoors.astro";
+import HomeScroll, {
+  type ScrollDivision,
+} from "../components/home/HomeScroll.astro";
+import HomeTopics, {
+  type HomeTopicCard,
+  type TopicCover,
+} from "../components/home/HomeTopics.astro";
+import type { MiniAltarMember } from "../components/MiniAltar.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { traditionNames } from "../lib/catalog";
-import { getMainVisual } from "../lib/main-visual";
+import { layoutAltar } from "../lib/altar-layout";
+import { groupDeities, traditionNames } from "../lib/catalog";
+import { computeCircularCropStyle } from "../lib/scroll-layout";
 
-const topics = (await getCollection("topics")).sort((a, b) =>
-  a.id.localeCompare(b.id, "en"),
+const deities = await getCollection("deities");
+const groups = await getCollection("groups");
+const topics = await getCollection("topics");
+
+const deityById = new Map(deities.map((entry) => [entry.id, entry]));
+const topicById = new Map(topics.map((entry) => [entry.id, entry]));
+
+// 长卷只放单尊：群像插画里人物缩得很小，混进队列会打断节奏。
+const groupPlates = new Set([
+  "baxian",
+  "jiaye-anan",
+  "jingang-lishi",
+  "luohan",
+  "menshen",
+  "riguang-yueguang",
+  "sanguan",
+  "sidatianwang",
+]);
+
+const divisionShortTitles: Record<string, string> = {
+  buddhist: "佛",
+  taoist: "道",
+  folk: "民间",
+};
+
+let globalIndex = 0;
+const divisions: ScrollDivision[] = groupDeities(deities).map((division) => ({
+  id: division.id,
+  name: division.name,
+  shortTitle: divisionShortTitles[division.id] ?? division.name,
+  figures: division.entries.flatMap(({ id, data }) => {
+    if (!data.illustration || groupPlates.has(id)) return [];
+    return [
+      {
+        id,
+        name: data.name,
+        categoryLabel: `${traditionNames[data.tradition]} · ${data.category}`,
+        firstTell: data.recognition.key_tells[0],
+        file: data.illustration.file,
+        globalIndex: globalIndex++,
+      },
+    ];
+  }),
+}));
+
+function requireIllustration(id: string) {
+  const file = deityById.get(id)?.data.illustration?.file;
+  if (!file) throw new Error(`首页所需的神像插画缺失：${id}`);
+  return file;
+}
+
+// 「认一尊」三枚圆形局部图：文殊第 1 条（骑青狮）、观音第 1 条（冠中化佛）、赵公明第 1 条首框（黑脸虬髯）。
+const cropSpecs = [
+  { id: "wenshu", tell: 1, fitRatio: 0.88 },
+  { id: "guanyin", tell: 1, fitRatio: 0.65 },
+  { id: "zhaogongming", tell: 1, fitRatio: 0.78 },
+] as const;
+
+const featureCrops: FeatureCropItem[] = await Promise.all(
+  cropSpecs.map(async ({ id, tell, fitRatio }) => {
+    const entry = deityById.get(id);
+    const illustration = entry?.data.illustration;
+    const mark = illustration?.marks.find((item) => item.tell === tell);
+    if (!illustration || !mark) {
+      throw new Error(`首页圆形局部图缺少标注框：${id} tell ${tell}`);
+    }
+    const optimized = await getImage({
+      src: illustration.file,
+      width: 900,
+      format: "webp",
+    });
+    const aspect = illustration.file.width / illustration.file.height;
+    return {
+      label: mark.label,
+      src: optimized.src,
+      crop: computeCircularCropStyle(mark.boxes[0], aspect, fitRatio),
+    };
+  }),
 );
-const featured = await getEntry("deities", "amituo");
-const visual = getMainVisual(featured?.data);
-const description = "从冠饰、持物与手势入手，在寺观里认出眼前的神像。";
+
+// 「看组合」西方三圣微缩佛坛（按观者视角顺序）。
+const xifang = groups.find((group) => group.id === "xifang-sansheng");
+if (!xifang) throw new Error("首页所需的组合条目缺失：xifang-sansheng");
+const { members: xifangMembers } = layoutAltar(
+  xifang.data.members,
+  xifang.data.arrangements,
+);
+
+const altarMembers: MiniAltarMember[] = xifangMembers.map((member) => ({
+  name: member.name,
+  illustration: member.deity_id
+    ? deityById.get(member.deity_id)?.data.illustration?.file
+    : undefined,
+  isCurrent: true,
+}));
+
+// 专题固定顺序与封面配置。
+const topicConfigs: readonly {
+  id: string;
+  cover: TopicCover;
+  isFolkLore?: boolean;
+}[] = [
+  {
+    id: "buddha-vs-bodhisattva",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("shijiamouni"),
+        requireIllustration("guanyin"),
+        requireIllustration("weituo"),
+      ],
+    },
+  },
+  {
+    id: "buddha-groups",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("yaoshi"),
+        requireIllustration("shijiamouni"),
+        requireIllustration("amituo"),
+      ],
+    },
+  },
+  {
+    id: "buddhist-temple-layout",
+    cover: { kind: "svg-buddhist" },
+  },
+  {
+    id: "taoist-temple-layout",
+    cover: { kind: "svg-taoist" },
+  },
+  {
+    id: "caishen",
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("zhaogongming"),
+        requireIllustration("wencaishen"),
+        requireIllustration("guangong"),
+      ],
+    },
+  },
+  {
+    id: "syncretism",
+    cover: {
+      kind: "figures",
+      files: [requireIllustration("guangong"), requireIllustration("qielan")],
+    },
+  },
+  {
+    id: "temple-types",
+    cover: { kind: "text", chars: "寺观宫庙" },
+  },
+  {
+    id: "benmingfo",
+    isFolkLore: true,
+    cover: {
+      kind: "figures",
+      files: [
+        requireIllustration("wenshu"),
+        requireIllustration("puxian"),
+        requireIllustration("xukongzang"),
+      ],
+    },
+  },
+];
+
+const topicCards: HomeTopicCard[] = topicConfigs.map(
+  ({ id, cover, isFolkLore }) => {
+    const entry = topicById.get(id);
+    if (!entry) throw new Error(`首页所需的专题条目缺失：${id}`);
+    return {
+      id,
+      title: entry.data.title,
+      summary: entry.data.summary,
+      traditionLabel: traditionNames[entry.data.tradition],
+      isFolkLore,
+      cover,
+    };
+  },
+);
+
+const description = "从冠饰、持物、手印与坐骑入手，在寺观里认出眼前的神像。";
 ---
 
 <SiteLayout title="神佛图鉴" description={description}>
-  <section class="opening">
-    <div class="intro">
-      <h1>这尊是谁？</h1>
-      <p>{description}</p>
-      <a class="enter" href="/deities/"
-        >进入神像图鉴 <span aria-hidden="true">→</span></a
-      >
-      <nav class="guide-links" aria-label="图鉴导览">
-        <a href="/find/">认一尊</a>
-        <a href="/groups/">组合</a>
-        <a href="/temples/buddhist/">逛寺观</a>
-        <a href="/benmingfo/">本命佛</a>
-      </nav>
-    </div>
-    {featured && visual && (
-      <figure class={visual.kind}>
-        <a href={`/deities/${featured.id}/`}>
-          <Image
-            src={visual.file}
-            widths={[400, 720, 1060, 1440]}
-            sizes={
-              visual.kind === "illustration"
-                ? "(min-width: 27rem) 24rem, 92vw"
-                : "(min-width: 72rem) 40rem, (min-width: 48rem) 50vw, 92vw"
-            }
-            alt={visual.alt}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </a>
-        <figcaption>
-          <strong>
-            {visual.kind === "illustration"
-              ? "AI 生成插画"
-              : visual.photo.location_or_object}
-          </strong>
-          <a href={`/deities/${featured.id}/`}>
-            {featured.data.name} <span aria-hidden="true">↗</span>
-          </a>
-        </figcaption>
-      </figure>
-    )}
-  </section>
-  <section id="topics" aria-labelledby="topic-title">
-    <h2 id="topic-title">寺观专题</h2>
-    <ul class="topics">
-      {topics.map(({ id, data }) => (
-        <li>
-          <a href={`/topics/${id}/`}>
-            <span>{traditionNames[data.tradition]}</span>
-            <h3>{data.title}</h3>
-            <p>{data.summary}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <HomeScroll divisions={divisions} />
+  <HomeDoors crops={featureCrops} altarMembers={altarMembers} />
+  <HomeTopics topics={topicCards} />
 </SiteLayout>
-<style>
-.opening {
-  display: grid;
-  gap: clamp(1.6rem, 4vw, 4rem);
-  align-items: center;
-  padding-block: clamp(2rem, 5vw, 4.5rem);
-}
-h1 {
-  font-size: clamp(3.35rem, 6.2vw, 5.7rem);
-  line-height: 1.16;
-}
-.intro p {
-  font-size: clamp(1.03rem, 1.6vw, 1.27rem);
-  max-width: 22em;
-  color: var(--muted);
-  margin-block: 0.9rem 1.45rem;
-}
-.enter {
-  display: inline-flex;
-  gap: 1.65rem;
-  align-items: center;
-  padding: 0.7rem 1.2rem;
-  background: var(--cinnabar);
-  color: var(--paper);
-  text-decoration: none;
-}
-.enter:hover {
-  background: #743022;
-}
-.guide-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.3rem;
-  margin-top: 0.4rem;
-}
-.guide-links a {
-  padding-block: 0.55rem;
-}
-figure {
-  border-bottom: 1px solid var(--rule);
-}
-figure img {
-  width: 100%;
-  height: auto;
-}
-.illustration {
-  width: min(100%, 24rem);
-  margin-inline: auto;
-}
-figcaption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-block: 0.55rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-figcaption strong {
-  font-weight: 500;
-}
-#topics {
-  padding-top: 1rem;
-}
-h2 {
-  padding-bottom: 0.8rem;
-  border-bottom: 2px solid var(--ink);
-}
-.topics {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  column-gap: 3.5rem;
-}
-.topics li {
-  border-bottom: 1px solid var(--rule);
-}
-.topics a {
-  display: block;
-  padding: 1rem 0 1.2rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-.topics span {
-  font-size: 0.8rem;
-  color: var(--cinnabar);
-}
-.topics h3 {
-  margin: 0.2rem 0 0.35rem;
-}
-.topics a:hover h3 {
-  text-decoration: underline;
-}
-.topics p {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-@media (min-width: 48rem) {
-  .opening {
-    grid-template-columns: 1fr 1.25fr;
-  }
-  .topics {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>

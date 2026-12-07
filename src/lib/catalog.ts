@@ -55,6 +55,11 @@ export function groupDeities<T extends CatalogEntry>(entries: T[]) {
   });
 }
 
+// 图版编号和"前一尊 / 后一尊"都沿用图鉴列表的排列顺序。
+export function catalogSequence<T extends CatalogEntry>(entries: T[]) {
+  return groupDeities(entries).flatMap((division) => division.entries);
+}
+
 // 集合加载完再核对，删除目标文件时也能查出旧条目里的悬空链接。
 export function validateConfusionLinks(
   entries: { id: string; data: { confusions: { with_id?: string }[] } }[],

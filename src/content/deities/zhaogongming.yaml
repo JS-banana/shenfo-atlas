@@ -141,6 +141,9 @@ illustration:
   verified_features:
     - "黑褐脸、浓虬髯的武将骑黑虎"
     - "观者左侧握深铁节鞭，观者右侧托金元宝"
+  marks:
+    - { tell: 1, label: "黑脸虬髯黑虎", boxes: [[146, 398, 340, 582], [496, 90, 908, 916]] }
+    - { tell: 2, label: "铁鞭与元宝", boxes: [[80, 248, 346, 332], [306, 616, 408, 774]] }
 features:
   mount: [虎]
   attributes: [鞭, 元宝]

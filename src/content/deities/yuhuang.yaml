@@ -127,6 +127,9 @@ illustration:
   verified_features:
     - "戴平冕短珠旒、穿龙衣端坐"
     - "双手执同一块竖圭"
+  marks:
+    - { tell: 1, label: "冕冠与圭笏", boxes: [[78, 348, 176, 646], [300, 422, 518, 574]] }
+    - { tell: 2, label: "长须帝王服", boxes: [[176, 424, 355, 574], [520, 170, 880, 826]] }
 features:
   mount: []
   attributes: [笏板]

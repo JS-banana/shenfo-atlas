@@ -1,0 +1,95 @@
+---
+import type { CircularCropStyle } from "../../lib/scroll-layout";
+import MiniAltar, { type MiniAltarMember } from "../MiniAltar.astro";
+import TempleAxisSvg from "./TempleAxisSvg.astro";
+
+export interface FeatureCropItem {
+  label: string;
+  src: string;
+  crop: CircularCropStyle;
+}
+
+interface Props {
+  crops: FeatureCropItem[];
+  altarMembers: MiniAltarMember[];
+}
+
+const { crops, altarMembers } = Astro.props;
+---
+
+<section
+  id="three-doors"
+  aria-label="三种认法"
+  class="mt-12 border-y border-border md:mt-16"
+>
+  <div
+    class="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0"
+  >
+    <a
+      href="/find/"
+      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10 md:first:pl-0"
+    >
+      <div
+        class="flex h-44 items-center justify-center gap-2.5"
+        aria-hidden="true"
+      >
+        {crops.map(({ src, crop }) => (
+          <span
+            class="size-[5.5rem] shrink-0 rounded-full border border-border bg-card bg-no-repeat"
+            style={`background-image: url("${src}"); background-size: ${crop.sizeX}% ${crop.sizeY}%; background-position: ${crop.posX}% ${crop.posY}%; background-blend-mode: darken;`}
+          />
+        ))}
+      </div>
+      <h2
+        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
+      >
+        认一尊
+      </h2>
+      <p class="mt-2 font-sans text-label text-muted-foreground">
+        看到狮子、宝冠、黑虎？点下看到的特征，筛出可能是谁。
+      </p>
+    </a>
+
+    <a
+      href="/groups/"
+      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10"
+    >
+      <div class="flex h-44 items-center justify-center" aria-hidden="true">
+        <div class="w-full max-w-[16rem]">
+          <MiniAltar
+            members={altarMembers}
+            surface="background"
+            size="sm"
+            showNames={false}
+            viewpointLabel="观者左 ｜ 中 ｜ 观者右"
+          />
+        </div>
+      </div>
+      <h2
+        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
+      >
+        看组合
+      </h2>
+      <p class="mt-2 font-sans text-label text-muted-foreground">
+        三尊并排分不清？按观者视角看排位。
+      </p>
+    </a>
+
+    <a
+      href="/temples/buddhist/"
+      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10 md:last:pr-0"
+    >
+      <div class="flex h-44 items-center justify-center" aria-hidden="true">
+        <TempleAxisSvg variant="door" surface="background" />
+      </div>
+      <h2
+        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
+      >
+        逛寺观
+      </h2>
+      <p class="mt-2 font-sans text-label text-muted-foreground">
+        从山门往里走，每座殿里通常供着谁。
+      </p>
+    </a>
+  </div>
+</section>

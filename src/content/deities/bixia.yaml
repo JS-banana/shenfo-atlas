@@ -89,6 +89,8 @@ illustration:
     - "单髻，山形法冠有三个不等高的冠峰"
     - "宽袖长裙，端坐低台"
     - "双手收在腹前布帛下"
+  marks:
+    - { tell: 2, label: "高冠女像", boxes: [[74, 412, 298, 586]] }
 features:
   mount: []
   attributes: [笏板]

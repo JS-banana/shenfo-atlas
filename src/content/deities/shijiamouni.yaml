@@ -107,6 +107,9 @@ illustration:
   verified_features:
     - "结跏趺坐莲座"
     - "观者左侧的手由膝外下垂，观者右侧的手空手仰掌置腿上"
+  marks:
+    - { tell: 1, label: "触地印", boxes: [[610, 174, 842, 282]] }
+    - { tell: 2, label: "肉髻佛衣端坐", boxes: [[78, 390, 208, 608], [308, 108, 838, 886]] }
 features:
   mount: []
   attributes: [钵盂]

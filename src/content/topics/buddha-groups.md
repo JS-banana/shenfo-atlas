@@ -2,6 +2,15 @@
 title: 三尊像并排，怎么认
 summary: 从佛衣、持物和两侧胁侍，辨认常见的三尊组合。
 tradition: buddhist
+figures:
+  - amituo
+  - shijiamouni
+  - yaoshi
+  - randeng
+  - mile
+  - piluzhena
+  - puxian
+  - wenshu
 ---
 
 迎着神龛看，先数有几尊佛，再看两侧的人和持物。三尊都穿佛衣时优先找题签。两侧是剃发僧人，就看老少；两侧戴冠挂璎珞，就看冠中央、持物或坐骑。下表统一按面向像时的左—中—右（观者视角）。殿宇坐向不同，左右也可能不同。

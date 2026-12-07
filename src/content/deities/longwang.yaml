@@ -118,6 +118,9 @@ illustration:
   verified_features:
     - "龙首人身，可见龙吻、双角和细须"
     - "着龙纹袍端坐，双手空手扶膝"
+  marks:
+    - { tell: 2, label: "龙首与龙纹", boxes: [[74, 350, 316, 650], [608, 416, 816, 580]] }
+    - { tell: 3, label: "帝王端坐姿", boxes: [[424, 140, 922, 856]] }
 features:
   mount: [龙]
   attributes: [笏板]

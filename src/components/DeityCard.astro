@@ -7,118 +7,95 @@ interface Props {
   entry: CollectionEntry<"deities">;
   compact?: boolean;
   member?: string;
+  /** 图版号：图鉴列表里按图录顺序编号。 */
+  number?: number;
+  withSummary?: boolean;
+  /** 只在每个条目最多出现一次的页面打开，重名会让浏览器放弃整次过渡。 */
+  transition?: boolean;
+  /** 首屏卡片可设为 true 以避免懒加载空白。 */
+  eager?: boolean;
 }
+
 const {
   entry: { id, data },
   compact = false,
   member,
+  number,
+  withSummary = false,
+  transition = false,
+  eager = false,
 } = Astro.props;
+
 const visual = member ? undefined : getMainVisual(data);
+const plateLabel =
+  number !== undefined ? `图 ${String(number).padStart(2, "0")}` : undefined;
 ---
 
 <a
-  class:list={["card", { "text-only": !visual, compact }]}
   href={`/deities/${id}/`}
+  class:list={[
+    "group flex h-full min-w-0 rounded-sm bg-card text-foreground no-underline transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring",
+    compact
+      ? "flex-row items-center gap-2.5 p-2 text-left"
+      : "flex-col p-2.5 text-center",
+    !visual && !compact && "justify-center border-t border-border py-6",
+  ]}
 >
+  {plateLabel && !compact && (
+    <span class="apparatus self-start tabular-nums">{plateLabel}</span>
+  )}
+
   {visual && (
-    <div class:list={["image", visual.kind]}>
+    /* 将 view-transition-name 挂在铺了 bg-card 的插画容器上，避免 isolation 隔断 plate-img 的 darken 混合。 */
+    <div
+      class:list={[
+        "flex items-center justify-center",
+        compact ? "w-14 shrink-0" : "w-full",
+        visual.kind === "illustration"
+          ? "aspect-[3/4] bg-card"
+          : "aspect-[3/4] bg-muted",
+      ]}
+      style={transition ? `view-transition-name: plate-${id}` : undefined}
+    >
       <Image
         src={visual.file}
         alt=""
-        widths={compact ? [64, 120] : [200, 360, 560, 720]}
+        widths={compact ? [64, 120] : [240, 360, 480, 640]}
         sizes={
           compact
-            ? "3.4rem"
-            : "(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 38rem) 30vw, 46vw"
+            ? "3.5rem"
+            : "(min-width: 68rem) 13rem, (min-width: 52rem) 22vw, (min-width: 36rem) 30vw, 46vw"
         }
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        class:list={
+          visual.kind === "illustration"
+            ? "plate-img h-full w-full object-contain"
+            : "aspect-[4/3] w-full object-cover object-[center_38%]"
+        }
       />
     </div>
   )}
-  <div class="copy">
-    <span
-      >{member ? `见${data.name}条目` : data.category}{visual?.kind ===
-        "illustration" && " · AI 生成插画"}</span
+
+  <div
+    class:list={[
+      "flex min-w-0 flex-col",
+      compact ? "items-start" : "mt-2 items-center pb-1",
+    ]}
+  >
+    <h3
+      class:list={[
+        "font-serif text-body leading-snug font-semibold tracking-[0.06em] text-foreground transition-opacity duration-150 group-hover:opacity-75",
+      ]}
     >
-    <h3>{member ?? data.name}</h3>
-    {!compact && <p>{data.summary}</p>}
+      {member ?? data.name}
+    </h3>
+    <span class="apparatus mt-0.5">
+      {member ? `见${data.name}条目` : data.category}
+    </span>
+    {withSummary && !compact && (
+      <p class="mt-2 text-left font-sans text-label text-muted-foreground">
+        {data.summary}
+      </p>
+    )}
   </div>
 </a>
-<style>
-.card {
-  color: var(--ink);
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border-bottom: 1px solid var(--rule);
-}
-.image {
-  display: grid;
-  align-items: center;
-  aspect-ratio: 3 / 4;
-  background: var(--paper-deep);
-}
-.image img {
-  width: 100%;
-  height: auto;
-}
-.illustration {
-  background: var(--illustration-paper);
-}
-.illustration img {
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-}
-.photo img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 38%;
-}
-.copy {
-  padding-block: 0.65rem 1.15rem;
-}
-.text-only {
-  background: var(--paper-deep);
-  border-top: 2px solid var(--rule);
-}
-.text-only .copy {
-  padding: 1rem;
-}
-.copy span {
-  color: var(--cinnabar);
-  font-size: 0.8rem;
-}
-h3 {
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  margin-block: 0.13rem 0.4rem;
-}
-p {
-  color: var(--muted);
-  font-size: 0.91rem;
-  line-height: 1.65;
-}
-.compact {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.6rem;
-}
-.compact .image {
-  width: 3.4rem;
-  flex: none;
-}
-.compact .copy {
-  padding: 0.5rem 0.2rem;
-}
-.compact h3 {
-  font-size: 1.06rem;
-}
-.compact.text-only {
-  padding-inline: 0.6rem;
-}
-a:hover h3 {
-  color: var(--cinnabar);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-</style>

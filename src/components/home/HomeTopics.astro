@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import TempleAxisSvg from "./TempleAxisSvg.astro";
+
+export type TopicCover =
+  | { kind: "figures"; files: ImageMetadata[] }
+  | { kind: "svg-buddhist" }
+  | { kind: "svg-taoist" }
+  | { kind: "text"; chars: string };
+
+export interface HomeTopicCard {
+  id: string;
+  title: string;
+  summary: string;
+  traditionLabel: string;
+  isFolkLore?: boolean;
+  cover: TopicCover;
+}
+
+interface Props {
+  topics: HomeTopicCard[];
+}
+
+const { topics } = Astro.props;
+---
+
+<section
+  id="topics"
+  aria-labelledby="topics-heading"
+  class="mt-14 scroll-mt-8 md:mt-20"
+>
+  <div class="mb-6">
+    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+    <h2
+      id="topics-heading"
+      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+    >
+      专题
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+    {topics.map((topic) => (
+      <a
+        href={`/topics/${topic.id}/`}
+        class="group flex flex-row overflow-hidden rounded-sm bg-card no-underline sm:flex-col"
+      >
+        <div
+          class="relative flex aspect-square w-28 shrink-0 items-center justify-center bg-card sm:aspect-[4/3] sm:w-full"
+          aria-hidden="true"
+        >
+          {topic.cover.kind === "figures" && (
+            <div class="flex h-full w-full items-center justify-center px-2 py-2 sm:items-end sm:px-4 sm:pt-4 sm:pb-3">
+              <div class="flex w-full items-end justify-center border-b border-border/90 px-1">
+                {topic.cover.files.map((file) => (
+                  <Image
+                    src={file}
+                    alt=""
+                    widths={[140, 240]}
+                    sizes="(min-width: 64rem) 6rem, 3rem"
+                    loading="lazy"
+                    class:list={[
+                      "plate-img h-[5.5rem] w-auto min-w-0 object-contain object-bottom sm:h-32",
+                      topic.cover.kind === "figures" &&
+                        topic.cover.files.length >= 3 &&
+                        "-mx-1.5 sm:-mx-2",
+                    ]}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {topic.cover.kind === "svg-buddhist" && (
+            <div class="flex h-full w-full items-center justify-center p-2.5 sm:p-4">
+              <TempleAxisSvg variant="buddhist-mini" surface="card" />
+            </div>
+          )}
+
+          {topic.cover.kind === "svg-taoist" && (
+            <div class="flex h-full w-full items-center justify-center p-2.5 sm:p-4">
+              <TempleAxisSvg variant="taoist-mini" surface="card" />
+            </div>
+          )}
+
+          {topic.cover.kind === "text" && (
+            <span class="pt-[0.3em] font-serif text-lead font-semibold tracking-[0.3em] text-foreground [writing-mode:vertical-rl] sm:text-title">
+              {topic.cover.chars}
+            </span>
+          )}
+        </div>
+
+        <div class="flex min-w-0 flex-1 flex-col justify-center p-3.5 sm:justify-start sm:p-4">
+          <div class="flex flex-wrap items-center gap-1.5">
+            {/* 体系章用墨色：一排卡片全是朱印会冲淡朱色，朱色只留给"民俗说法"。 */}
+            <span class="inline-block rounded-sm border border-border px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-muted-foreground">
+              {topic.traditionLabel}
+            </span>
+            {topic.isFolkLore && (
+              <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
+                民俗说法
+              </span>
+            )}
+          </div>
+          <h3 class="mt-2 font-serif text-body font-semibold text-foreground transition-colors duration-150 group-hover:text-seal">
+            {topic.title}
+          </h3>
+          <p class="mt-1 line-clamp-2 font-sans text-label text-muted-foreground">
+            {topic.summary}
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

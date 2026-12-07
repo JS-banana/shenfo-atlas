@@ -104,6 +104,9 @@ illustration:
   verified_features:
     - "戴宝冠的坐像"
     - "观者左侧握直剑，观者右侧握莲茎，莲瓣托住圆珠"
+  marks:
+    - { tell: 1, label: "莲上宝珠", boxes: [[242, 598, 348, 778]] }
+    - { tell: 2, label: "手持宝剑", boxes: [[176, 256, 476, 364]] }
 features:
   mount: []
   attributes: [剑, 莲花, 宝珠, 拂尘]

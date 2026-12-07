@@ -121,6 +121,8 @@ illustration:
   verified_features:
     - "立姿，冠架中央嵌浅色小瓶"
     - "观者左侧持长茎莲花，观者右侧举空掌"
+  marks:
+    - { tell: 1, label: "冠中宝瓶", boxes: [[82, 434, 166, 566]] }
 features:
   mount: []
   attributes: [莲花, 瓶, 宝珠]

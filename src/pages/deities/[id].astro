@@ -1,21 +1,74 @@
 ---
+import { getImage, Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import EntrySources from "../../components/EntrySources.astro";
-import IllustrationFigure from "../../components/IllustrationFigure.astro";
-import PhotoFigure from "../../components/PhotoFigure.astro";
-import TopicLinks from "../../components/TopicLinks.astro";
+import ChapterRen, {
+  type FeatureFindLink,
+} from "../../components/deity/ChapterRen.astro";
+import ChapterTiba from "../../components/deity/ChapterTiba.astro";
+import ChapterZhi from "../../components/deity/ChapterZhi.astro";
+import ConfusionsSection, {
+  type ConfusionCardItem,
+} from "../../components/deity/ConfusionsSection.astro";
+import DeityScene, {
+  type SceneIllustration,
+  type ScenePhoto,
+} from "../../components/deity/DeityScene";
+import type { GalleryPhoto } from "../../components/deity/PhotoGallery";
+import WhereFoundSection, {
+  type MiniAltarGroup,
+} from "../../components/deity/WhereFoundSection.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { traditionNames, validateConfusionLinks } from "../../lib/catalog";
+import { layoutAltar } from "../../lib/altar-layout";
+import {
+  catalogSequence,
+  traditionNames,
+  validateConfusionLinks,
+} from "../../lib/catalog";
+import { featureCropFor, validateFeatureCrops } from "../../lib/feature-crops";
+import { featureGroups, featureHints } from "../../lib/feature-terms";
+import { serializeChoices } from "../../lib/finder-url";
 import { groupsForDeity } from "../../lib/guide-entries";
-import { getMainVisual } from "../../lib/main-visual";
+import { getPhotoAlt } from "../../lib/main-visual";
 import { parseTopicLinks } from "../../lib/topic-links";
 
 export async function getStaticPaths() {
   const entries = await getCollection("deities");
   const groups = await getCollection("groups");
+  const featureCrops = await getCollection("featureCrops");
   const topicIds = new Set((await getCollection("topics")).map(({ id }) => id));
   validateConfusionLinks(entries);
-  return entries.map(({ id, data }) => {
+  validateFeatureCrops(featureCrops, entries);
+
+  const sequence = catalogSequence(entries);
+  const byId = new Map(sequence.map((entry) => [entry.id, entry]));
+  const groupsById = new Map(groups.map((group) => [group.id, group]));
+
+  // 按神像去重生成 480px 宽小圆图底图，所有神像页的“按特征再找”共用同一份优化结果。
+  const cropDeityIds = new Set(featureCrops.map(({ data }) => data.deity_id));
+  const cropImageByDeityId = new Map<string, string>();
+  await Promise.all(
+    Array.from(cropDeityIds, async (deityId) => {
+      const file = byId.get(deityId)?.data.illustration?.file;
+      if (!file) return;
+      const optimized = await getImage({
+        src: file,
+        width: 480,
+        format: "webp",
+      });
+      cropImageByDeityId.set(deityId, optimized.src);
+    }),
+  );
+
+  const neighbour = (index: number) => {
+    const entry = sequence[(index + sequence.length) % sequence.length];
+    return {
+      id: entry.id,
+      name: entry.data.name,
+      illustration: entry.data.illustration?.file,
+    };
+  };
+
+  return sequence.map(({ id, data }, index) => {
     function parse(text: string, field: string) {
       try {
         return parseTopicLinks(text, topicIds);
@@ -25,362 +78,455 @@ export async function getStaticPaths() {
         });
       }
     }
-    const variants = data.variants.map(({ name, notes }, index) => ({
+
+    const variants = data.variants.map(({ name, notes }, variantIndex) => ({
       name,
-      notes: parse(notes, `variants[${index}].notes`),
+      notes: parse(notes, `variants[${variantIndex}].notes`),
     }));
+
     const folkPrayers = data.folk_prayers
       ? parse(
           data.folk_prayers.replace(/^民俗说法[。：]\s*/, ""),
           "folk_prayers",
         )
       : undefined;
+
+    const confusions: ConfusionCardItem[] = data.confusions.map(
+      ({ with: withName, with_id, how_to_tell }) => ({
+        withName,
+        withId: with_id,
+        howToTell: how_to_tell,
+        targetIllustration: with_id
+          ? byId.get(with_id)?.data.illustration?.file
+          : undefined,
+      }),
+    );
+
+    const groupMentions = groupsForDeity(groups, id, data.groups);
+    const altars: MiniAltarGroup[] = [];
+    for (const mention of groupMentions) {
+      if (!mention.id) continue;
+      const group = groupsById.get(mention.id);
+      if (!group) continue;
+
+      const altar = layoutAltar(group.data.members, group.data.arrangements);
+
+      altars.push({
+        id: group.id,
+        name: group.data.name,
+        kind: altar.kind,
+        members: altar.members.map((member) => {
+          const target = member.deity_id
+            ? byId.get(member.deity_id)
+            : undefined;
+          // 整组共用插画（如四大天王）不能当作单尊像重复排四张，改为名字占位。
+          const illustration =
+            member.deity_id === group.data.illustration_entry
+              ? undefined
+              : target?.data.illustration?.file;
+          return {
+            name: member.name,
+            illustration,
+            illustrationHalf: member.illustration_half,
+            isCurrent: member.deity_id === id,
+          };
+        }),
+      });
+    }
+
+    const featureLinks: FeatureFindLink[] = featureGroups.flatMap((group) =>
+      data.features[group].map((term) => {
+        const cropData = featureCropFor(featureCrops, group, term);
+        const cropSrc = cropData
+          ? cropImageByDeityId.get(cropData.deity_id)
+          : undefined;
+        return {
+          group,
+          term,
+          href: `/find/?f=${serializeChoices([{ group, value: term }])}`,
+          hint: featureHints[term],
+          crop:
+            cropData && cropSrc
+              ? { src: cropSrc, box: cropData.box }
+              : undefined,
+        };
+      }),
+    );
+
     return {
       params: { id },
       props: {
         data,
+        featureLinks,
         variants,
         folkPrayers,
-        groupMentions: groupsForDeity(groups, id, data.groups),
+        confusions,
+        altars,
+        plate: { number: index + 1, total: sequence.length },
+        prev: neighbour(index - 1),
+        next: neighbour(index + 1),
       },
     };
   });
 }
 
-const { data, variants, folkPrayers, groupMentions } = Astro.props;
-const { recognition, images } = data;
-const visual = getMainVisual(data);
-const sourceTitles = new Map(data.sources.map(({ id, title }) => [id, title]));
-const details = [
-  ["冠饰发型", recognition.head],
-  ["面相身色", recognition.face_body],
-  ["手势手印", recognition.hands],
-  ["持物", recognition.attributes.join("、")],
-  ["坐骑", recognition.mount],
-  ["姿态", recognition.posture],
-  ["服饰", recognition.dress],
+const {
+  data,
+  featureLinks,
+  variants,
+  folkPrayers,
+  confusions,
+  altars,
+  plate,
+  prev,
+  next,
+} = Astro.props;
+const { id } = Astro.params;
+const { recognition, images, illustration } = data;
+const traditionName = traditionNames[data.tradition];
+const traditionLabel = `${traditionName} · ${data.category}`;
+const sourcesById = new Map(data.sources.map((source) => [source.id, source]));
+
+// 为 React island 预生成优化后的图片 URL/srcSet，避免将整份条目或原始资产对象传给浏览器。
+const sceneIllustration: SceneIllustration | undefined = illustration
+  ? await (async () => {
+      const optimized = await getImage({
+        src: illustration.file,
+        widths: [480, 760, 1080],
+        format: "webp",
+      });
+      return {
+        src: optimized.src,
+        srcSet: optimized.srcSet.attribute,
+        width: illustration.file.width,
+        height: illustration.file.height,
+        alt: `${data.name}，${illustration.verified_features.join("；")}。`,
+        verifiedFeatures: illustration.verified_features,
+      };
+    })()
+  : undefined;
+
+const scenePhoto: ScenePhoto | undefined = images
+  ? await (async () => {
+      const main = images.main;
+      const optimized = await getImage({
+        src: main.file,
+        widths: [480, 960, 1280],
+        format: "webp",
+      });
+      return {
+        src: optimized.src,
+        srcSet: optimized.srcSet.attribute,
+        width: main.file.width,
+        height: main.file.height,
+        alt: getPhotoAlt(data.name, main),
+        locationOrObject: main.location_or_object,
+        targetInFrame: main.target_in_frame,
+        credit: main.credit,
+        source: main.source,
+        pageUrl: main.page_url,
+        license: main.license,
+      };
+    })()
+  : undefined;
+
+const rawPhotos = images
+  ? [
+      { kindLabel: "主图", photo: images.main },
+      ...images.detail.map((photo) => ({ kindLabel: "局部图", photo })),
+      ...images.history.map((photo) => ({ kindLabel: "文物图", photo })),
+    ]
+  : [];
+
+const galleryPhotos: GalleryPhoto[] = await Promise.all(
+  rawPhotos.map(async ({ kindLabel, photo }) => {
+    const [thumb, full] = await Promise.all([
+      getImage({ src: photo.file, widths: [360, 640], format: "webp" }),
+      getImage({ src: photo.file, widths: [960, 1440], format: "webp" }),
+    ]);
+    return {
+      kindLabel,
+      thumbSrc: thumb.src,
+      thumbSrcSet: thumb.srcSet.attribute,
+      fullSrc: full.src,
+      fullSrcSet: full.srcSet.attribute,
+      width: photo.file.width,
+      height: photo.file.height,
+      alt: getPhotoAlt(data.name, photo),
+      locationOrObject: photo.location_or_object,
+      targetInFrame: photo.target_in_frame,
+      notes: photo.notes,
+      credit: photo.credit,
+      source: photo.source,
+      pageUrl: photo.page_url,
+      license: photo.license,
+    };
+  }),
+);
+
+const sceneMarks = (illustration?.marks ?? []).map((mark) => ({
+  tell: mark.tell as 1 | 2 | 3,
+  label: mark.label,
+  boxes: mark.boxes,
+}));
+const tellsTuple: [string, string, string] = [
+  recognition.key_tells[0],
+  recognition.key_tells[1],
+  recognition.key_tells[2],
 ];
+
+const downLinks = [
+  ...(confusions.length > 0
+    ? [{ label: "别认错", href: "#section-confusions" }]
+    : []),
+  ...(data.where_found.length > 0
+    ? [{ label: "在哪儿见", href: "#section-where-found" }]
+    : []),
+  { label: "细读", href: "#chapter-ren" },
+];
+
+const chapters = [
+  { id: "ren", href: "#chapter-ren", label: "认" },
+  { id: "zhi", href: "#chapter-zhi", label: "知" },
+  { id: "tiba", href: "#chapter-tiba", label: "题跋" },
+] as const;
 ---
 
 <SiteLayout title={data.name} description={data.summary}>
-  <article>
-    <header class="entry-heading">
-      <a href="/deities/"><span aria-hidden="true">←</span> 神像图鉴</a>
-      <h1>{data.name}</h1>
-      {data.aliases.length > 0 && <p>又称{data.aliases.join("、")}</p>}
-      <span>{traditionNames[data.tradition]} · {data.category}</span>
-    </header>
-    <div
-      class:list={[
-        "recognition",
-        {
-          "with-visual": visual,
-          "with-illustration": visual?.kind === "illustration",
-        },
-      ]}
+  <article class="pt-1 lg:pt-3">
+    <nav
+      aria-label="图版翻页"
+      class="mb-3 flex items-center justify-between gap-2 font-sans text-caption text-muted-foreground lg:mb-5"
     >
-      {visual && (
-        <div class="visuals">
-          {visual.kind === "illustration" ? (
-            <>
-              <IllustrationFigure file={visual.file} alt={visual.alt} />
-              {images && (
-                <PhotoFigure name={data.name} photo={images.main} showCredit />
-              )}
-            </>
-          ) : (
-            <PhotoFigure name={data.name} photo={visual.photo} primary />
-          )}
-        </div>
-      )}
-      <div class="first-look">
-        <p class="summary">{data.summary}</p>
-        <section class="tells" aria-labelledby="tells">
-          <h2 id="tells">识别口诀</h2>
-          <ol>
-            {recognition.key_tells.map((tell) => <li>{tell}</li>)}
-          </ol>
-        </section>
+      <a
+        href="/deities/"
+        class="shrink-0 py-1.5 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+      >
+        ← 图鉴
+      </a>
+      <span class="shrink-0"> 图 {plate.number} / {plate.total} </span>
+      <div class="flex min-w-0 items-center gap-3">
+        <a
+          href={`/deities/${prev.id}/`}
+          rel="prev"
+          class="truncate py-1.5 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          <span aria-hidden="true">‹</span> {prev.name}
+        </a>
+        <a
+          href={`/deities/${next.id}/`}
+          rel="next"
+          class="truncate py-1.5 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          {next.name} <span aria-hidden="true">›</span>
+        </a>
       </div>
-    </div>
-    <div class="reading">
-      <section>
-        <h2>识别细节</h2>
-        <dl class="details">
-          {details.map(([label, value]) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {images?.detail.map((photo) => (
-          <PhotoFigure name={data.name} photo={photo} />
+    </nav>
+
+    <DeityScene
+      client:load
+      id={id}
+      name={data.name}
+      aliases={data.aliases}
+      traditionLabel={traditionLabel}
+      summary={data.summary}
+      tells={tellsTuple}
+      marks={sceneMarks}
+      illustration={sceneIllustration}
+      photo={scenePhoto}
+      downLinks={downLinks}
+    />
+
+    <ConfusionsSection
+      currentName={data.name}
+      currentIllustration={illustration?.file}
+      items={confusions}
+    />
+
+    <WhereFoundSection places={data.where_found} altars={altars} />
+
+    {/* 细读三章吸顶导览条 */}
+    <nav
+      aria-label="细读章节"
+      data-chapter-nav
+      class="sticky top-0 z-30 mt-12 -mx-4 overflow-x-auto border-y border-border bg-background px-4 sm:mx-0 sm:px-0 lg:mt-[4.5rem]"
+    >
+      <div class="flex items-center gap-7 whitespace-nowrap">
+        {chapters.map((chapter, index) => (
+          <a
+            href={chapter.href}
+            data-chapter-link={chapter.id}
+            data-active={index === 0 ? "true" : "false"}
+            aria-current={index === 0 ? "location" : undefined}
+            class="chapter-tab relative inline-flex min-h-11 items-center font-serif text-label tracking-[0.14em] text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground data-[active=true]:font-semibold data-[active=true]:text-seal"
+          >
+            {chapter.label}
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-0.5 w-5 bg-seal opacity-0 transition-opacity duration-150 [[data-active=true]>&]:opacity-100"
+            />
+          </a>
         ))}
-        {variants.length > 0 && (
-          <div class="variants">
-            <h3>常见变体</h3>
-            <dl>
-              {variants.map(({ name, notes }) => (
-                <div>
-                  <dt>{name}</dt>
-                  <dd>
-                    <TopicLinks parts={notes} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
-      </section>
-      <section>
-        <h2>常见位置与组合</h2>
-        <dl>
-          {data.where_found.map((place) => (
-            <div>
-              <dt>{place.hall}</dt>
-              <dd>{place.position}</dd>
-            </div>
-          ))}
-        </dl>
-        {groupMentions.length > 0 && (
-          <p class="groups">
-            相关组合 ·{" "}
-            {groupMentions.map((group, i) => (
-              <>
-                {i > 0 && "、"}
-                {group.id ? (
-                  <a href={`/groups/${group.id}/`}>{group.name}</a>
-                ) : (
-                  group.name
-                )}
-              </>
-            ))}
-          </p>
-        )}
-      </section>
-      {data.confusions.length > 0 && (
-        <section>
-          <h2>易混对比</h2>
-          <dl>
-            {data.confusions.map(({ with: name, with_id, how_to_tell }) => (
-              <div>
-                <dt>
-                  {with_id ? <a href={`/deities/${with_id}/`}>{name}</a> : name}
-                </dt>
-                <dd>{how_to_tell}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-      <section>
-        <h2>来历</h2>
-        <p>{data.identity}</p>
-        {data.roles && <p>{data.roles}</p>}
-        {images?.history.map((photo) => (
-          <PhotoFigure name={data.name} photo={photo} />
-        ))}
-      </section>
-      {folkPrayers && (
-        <section>
-          <h2>
-            民间祈愿 <small>民俗说法</small>
-          </h2>
-          <p>
-            <TopicLinks parts={folkPrayers} />
-          </p>
-        </section>
-      )}
-      {data.cross_tradition && (
-        <section>
-          <h2>跨教身份</h2>
-          <p>{data.cross_tradition}</p>
-        </section>
-      )}
-      {data.trivia.length > 0 && (
-        <section>
-          <h2>冷知识</h2>
-          {data.trivia.map((item) => (
-            <p>
-              {item.text}{" "}
-              <a
-                class="cite"
-                href={`#source-${item.source}`}
-                aria-label={`出处 ${item.source}，${sourceTitles.get(item.source)}`}
-              >
-                出处 {item.source}
-              </a>
-            </p>
-          ))}
-        </section>
-      )}
-      {data.disputes.length > 0 && (
-        <section>
-          <h2>说法不一</h2>
-          {data.disputes.map(({ topic, views }) => (
-            <div>
-              <h3>{topic}</h3>
-              <ul>
-                {views.map(({ view, source }) => (
-                  <li>
-                    {view}{" "}
-                    <a
-                      class="cite"
-                      href={`#source-${source}`}
-                      aria-label={`出处 ${source}，${sourceTitles.get(source)}`}
-                    >
-                      出处 {source}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-      )}
-      <EntrySources data={data} />
-    </div>
+      </div>
+    </nav>
+
+    <ChapterRen
+      recognition={recognition}
+      featureLinks={featureLinks}
+      variants={variants}
+      galleryPhotos={galleryPhotos}
+    />
+
+    <ChapterZhi
+      name={data.name}
+      traditionName={traditionName}
+      roles={data.roles}
+      identity={data.identity}
+      folkPrayers={folkPrayers}
+      crossTradition={data.cross_tradition}
+      trivia={data.trivia}
+      disputes={data.disputes}
+      sourcesById={sourcesById}
+    />
+
+    <ChapterTiba data={data} />
+
+    <nav
+      aria-label="前后图版"
+      class="mt-16 grid grid-cols-2 gap-4 border-t border-border pt-4 lg:mt-20"
+    >
+      {[
+        { rel: "prev", label: "前一尊", entry: prev },
+        { rel: "next", label: "后一尊", entry: next },
+      ].map(({ rel, label, entry }) => (
+        <a
+          href={`/deities/${entry.id}/`}
+          rel={rel}
+          class:list={[
+            "group flex items-center gap-3 py-2 no-underline",
+            rel === "next" && "flex-row-reverse text-right",
+          ]}
+        >
+          {entry.illustration && (
+            <Image
+              src={entry.illustration}
+              alt=""
+              widths={[96, 192]}
+              sizes="4rem"
+              loading="eager"
+              decoding="async"
+              class="plate-img h-auto w-14 shrink-0 sm:w-16"
+            />
+          )}
+          <span class="grid min-w-0">
+            <span class="font-sans text-caption text-muted-foreground">
+              {label}
+            </span>
+            <strong class="truncate font-serif text-body font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal">
+              {entry.name}
+            </strong>
+          </span>
+        </a>
+      ))}
+    </nav>
   </article>
 </SiteLayout>
-<style>
-article {
-  max-width: 64rem;
-  margin-inline: auto;
-}
-.entry-heading {
-  padding-block: clamp(1.1rem, 3vw, 2.25rem) 1rem;
-}
-.entry-heading a {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-h1 {
-  margin-block: 0.5rem 0.3rem;
-}
-.entry-heading p {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-.entry-heading > span {
-  display: inline-block;
-  margin-top: 0.25rem;
-  color: var(--cinnabar);
-  font-size: 0.9rem;
-}
-.recognition {
-  display: grid;
-  align-items: start;
-  gap: 0.6rem;
-}
-.visuals {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
-.first-look {
-  max-width: 44rem;
-}
-.summary {
-  font-size: 1.12rem;
-  line-height: 1.6;
-  margin: 0.3rem 0 0.85rem;
-}
-.tells {
-  background: var(--paper-deep);
-  padding: 1rem 1.15rem;
-  border-inline-start: 4px solid var(--cinnabar);
-}
-.tells h2 {
-  color: var(--cinnabar);
-  margin-bottom: 0.5rem;
-}
-.tells ol {
-  margin: 0;
-  padding-left: 1.5em;
-}
-.tells li {
-  font-family: var(--serif);
-  font-size: 1.13rem;
-  font-weight: 600;
-  line-height: 1.55;
-  padding-inline-start: 0.2rem;
-}
-.tells li + li {
-  margin-top: 0.55rem;
-}
-.tells li::marker {
-  color: var(--cinnabar);
-}
-.reading {
-  max-width: 44rem;
-  margin-inline: auto;
-}
-.reading section {
-  margin-top: clamp(1.8rem, 5vw, 3rem);
-}
-.reading h2 {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.25rem;
-  margin-bottom: 1rem;
-}
-.reading h2 small {
-  font: 0.85rem var(--sans);
-  color: var(--cinnabar);
-}
-.reading h3 {
-  margin-block: 1rem 0.6rem;
-}
-:where(.reading dl > div) + div,
-.reading p + p {
-  margin-top: 0.78rem;
-}
-dt {
-  font-weight: 600;
-}
-.details > div {
-  display: grid;
-  grid-template-columns: 4.5em 1fr;
-  gap: 0.9rem;
-}
-.details dt {
-  color: var(--muted);
-}
-.reading :global(figure) {
-  margin-top: 1.1rem;
-}
-.groups {
-  margin-top: 1rem;
-  color: var(--muted);
-}
-.cite {
-  font-size: 0.83rem;
-  white-space: nowrap;
-}
-@media (max-width: 44rem) {
-  /* Keep the first tell in view without squeezing the full-height illustration. */
-  .with-illustration .first-look {
-    grid-row: 1;
+
+<script>
+// 1. 章节吸顶条当前项同步（IntersectionObserver）
+const chapterSections = Array.from(
+  document.querySelectorAll<HTMLElement>("section[data-chapter]"),
+);
+const chapterLinks = Array.from(
+  document.querySelectorAll<HTMLAnchorElement>("[data-chapter-link]"),
+);
+
+function setActiveChapter(id: string) {
+  for (const link of chapterLinks) {
+    const active = link.dataset.chapterLink === id;
+    link.dataset.active = active ? "true" : "false";
+    if (active) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
-@media (max-width: 44rem) and (max-height: 46rem) {
-  .with-visual .first-look {
-    grid-row: 1;
+
+if (chapterSections.length > 0 && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      const top = visible[0]?.target as HTMLElement | undefined;
+      if (top?.dataset.chapter) {
+        setActiveChapter(top.dataset.chapter);
+      }
+    },
+    { rootMargin: "-15% 0px -65% 0px", threshold: 0 },
+  );
+  for (const section of chapterSections) {
+    observer.observe(section);
   }
 }
-@media (min-width: 58rem) {
-  .with-visual {
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  .tells {
-    padding: 1.4rem;
-  }
-  .tells li {
-    font-size: 1.3rem;
-  }
-  .summary {
-    margin: 0 0 1.15rem;
-  }
+
+for (const link of chapterLinks) {
+  link.addEventListener("click", () => {
+    if (link.dataset.chapterLink) {
+      setActiveChapter(link.dataset.chapterLink);
+    }
+  });
 }
-</style>
+
+// 2. 识别细节长文 3 行收起/展开
+for (const root of document.querySelectorAll<HTMLElement>(
+  "[data-clamp-root]",
+)) {
+  const text = root.querySelector<HTMLElement>("[data-clamp-text]");
+  const button = root.querySelector<HTMLButtonElement>("[data-clamp-toggle]");
+  if (!text || !button) continue;
+  button.addEventListener("click", () => {
+    const expanded = root.dataset.expanded === "true";
+    const next = !expanded;
+    root.dataset.expanded = String(next);
+    text.classList.toggle("line-clamp-3", !next);
+    button.setAttribute("aria-expanded", String(next));
+    button.textContent = next ? "收起" : "展开";
+  });
+}
+
+// 3. 出处角标原生 popover 贴近触发按钮定位
+function positionCitePopover(popover: HTMLElement) {
+  const trigger = document.querySelector<HTMLElement>(
+    `[data-cite-trigger="${CSS.escape(popover.id)}"]`,
+  );
+  if (!trigger) return;
+  const rect = trigger.getBoundingClientRect();
+  const popRect = popover.getBoundingClientRect();
+  const margin = 12;
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(
+    margin,
+    Math.min(left, window.innerWidth - popRect.width - margin),
+  );
+  let top = rect.bottom + 8;
+  if (top + popRect.height > window.innerHeight - margin) {
+    top = Math.max(margin, rect.top - popRect.height - 8);
+  }
+  popover.style.position = "fixed";
+  popover.style.inset = "auto";
+  popover.style.left = `${Math.round(left)}px`;
+  popover.style.top = `${Math.round(top)}px`;
+}
+
+for (const popover of document.querySelectorAll<HTMLElement>(
+  "[data-cite-popover]",
+)) {
+  popover.addEventListener("toggle", (event) => {
+    if ((event as ToggleEvent).newState === "open") {
+      positionCitePopover(popover);
+    }
+  });
+}
+</script>

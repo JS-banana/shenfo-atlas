@@ -21,13 +21,16 @@
 - 以数据和质量为先，图片来源不限；但每张图都要记录来源页 URL、作者或机构、拍摄或藏品信息，用于追溯和核对。同等质量时优先选开放授权的。
 - AI 图只有一种：识别插画，用 **A 白描淡彩**画风、成人自然比例（样张：`docs/research/style-trial/images/illustration/*.jpg`），B 工笔淡彩备选。神像页主图和图鉴列表卡片都用它，不再单独画 Q 版封面图。
 - 画风规范（色值、比例、类别画法、提示词模板、自查清单）见 `docs/design/art-style.md`，批量出图必须按它来。
+- 网站视觉（纸色、字体、版式、朱色用法、禁用的模板套路）见 `docs/design/visual-direction.md`，改页面必须按它来。
 - AI 生成的图必须对照真实造像核对识别特征（持物、坐骑、冠饰、手印、哪只手），并在页面上标明 AI 生成；图上不放文字，标注用网页热点叠加。
 - 入库前把原图压缩到长边 ≤ 2000px，不提交几 MB 的生成原图。
+- 识别插画入库后跑 `node scripts/normalize-paper.mjs <文件>` 对齐纸底色，否则页面上会露出一块色差方框。
 
 ## 工程约定
 
 - **运行形态**：Astro `output: 'static'`。Node 只在本地开发和构建时需要，产物 `dist/` 是纯静态文件，可部署到任意静态托管；不引入后端、数据库、运行时 API Key。
 - **工具链**：Node ≥ 22，pnpm（在 `package.json` 写 `packageManager`），TypeScript strict，Biome 负责格式化和 lint。
+- **样式与组件**：Tailwind v4 工具类加 `src/styles/global.css` 里的主题 token（颜色、字体、字号、缓动），不在页面里另起一套颜色和字号。通用交互组件用 shadcn/ui，放在 `src/components/ui/`，按上游原样保留、不参与 lint。需要在浏览器里交互的部分写成 React 组件，以 Astro island 挂载；纯展示用 `.astro`。
 - **提交**：Conventional Commits（`feat:` `fix:` `docs:` `chore:` `refactor:` `test:` `content:` 等，描述可用中文）。用 lefthook 在 pre-commit 跑 Biome、在 commit-msg 校验格式。一个提交只做一件事。
 - **检查**：提交前 `pnpm verify`（lint + typecheck + 内容校验 + build）必须通过。内容校验在构建时用 zod 做：缺识别特征、缺来源、图片缺出处的条目要让构建失败。
 - **结构与拆分**：

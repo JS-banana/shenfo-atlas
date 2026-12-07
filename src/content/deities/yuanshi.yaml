@@ -145,6 +145,9 @@ illustration:
   verified_features:
     - "戴道冠、着道袍的长髯长者端坐木椅"
     - "双手合托混元珠"
+  marks:
+    - { tell: 2, label: "双手托圆珠", boxes: [[394, 372, 516, 628]] }
+    - { tell: 3, label: "道冠与道袍", boxes: [[26, 440, 114, 556], [520, 166, 875, 832]] }
 features:
   mount: []
   attributes: [宝珠]

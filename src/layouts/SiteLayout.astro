@@ -1,12 +1,64 @@
 ---
+import { Map as MapIcon, Search } from "lucide-react";
+import Seal from "../components/Seal.astro";
+import SiteSearch from "../components/search/SiteSearch";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description: string;
 }
+
 const { title, description } = Astro.props;
 const page = Astro.url.pathname;
+
+const findCurrent = page === "/find/" ? "page" : undefined;
+const deitiesCurrent =
+  page === "/deities/"
+    ? "page"
+    : page.startsWith("/deities/")
+      ? "location"
+      : undefined;
+const groupsCurrent =
+  page === "/groups/"
+    ? "page"
+    : page.startsWith("/groups/")
+      ? "location"
+      : undefined;
+const templesCurrent =
+  page === "/temples/buddhist/"
+    ? "page"
+    : page.startsWith("/temples/")
+      ? "location"
+      : undefined;
+
+const navItems = [
+  { href: "/find/", label: "认一尊", current: findCurrent, desktopOnly: true },
+  {
+    href: "/deities/",
+    label: "图鉴",
+    current: deitiesCurrent,
+    desktopOnly: false,
+  },
+  {
+    href: "/groups/",
+    label: "组合",
+    current: groupsCurrent,
+    desktopOnly: false,
+  },
+  {
+    href: "/temples/buddhist/",
+    label: "逛寺观",
+    current: templesCurrent,
+    desktopOnly: true,
+  },
+  {
+    href: "/#topics",
+    label: "专题",
+    current: page.startsWith("/topics/") ? "location" : undefined,
+    desktopOnly: false,
+  },
+] as const;
 ---
 
 <!doctype html>
@@ -15,133 +67,180 @@ const page = Astro.url.pathname;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content={description}>
+    <meta name="theme-color" content="#F4ECDE">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <title>{title === "神佛图鉴" ? title : `${title} · 神佛图鉴`}</title>
   </head>
   <body>
-    <a class="skip" href="#main">跳到正文</a>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-popover focus:px-3.5 focus:py-2 focus:font-sans focus:text-label focus:text-foreground focus:no-underline focus:shadow-float"
+    >
+      跳到正文
+    </a>
+
     <header>
-      <div class="bar wrap">
-        <a class="brand" href="/">神佛图鉴</a>
-        <nav aria-label="主导航">
-          <a href="/find/" aria-current={page === "/find/" ? "page" : undefined}
-            >认一尊</a
+      <div
+        class="wrap flex min-h-[3.75rem] items-center justify-between gap-4 md:min-h-[4.75rem]"
+      >
+        <a
+          href="/"
+          aria-label="神佛图鉴首页"
+          class="inline-flex shrink-0 items-center gap-2.5 text-foreground no-underline md:gap-3"
+        >
+          <Seal size="sm" />
+          <span
+            aria-hidden="true"
+            class="hidden font-serif text-body leading-none font-semibold tracking-[0.14em] text-foreground min-[22rem]:inline md:text-lead md:tracking-[0.22em]"
           >
-          <a
-            href="/deities/"
-            aria-current={page === "/deities/"
-              ? "page"
-              : page.startsWith("/deities/")
-                ? "location"
-                : undefined}
-            >图鉴</a
+            神佛图鉴
+          </span>
+        </a>
+
+        <div class="flex items-center gap-4 md:gap-7">
+          <nav
+            aria-label="主导航"
+            class="flex items-center gap-4 font-sans md:gap-7"
           >
-          <a
-            href="/groups/"
-            aria-current={page === "/groups/"
-              ? "page"
-              : page.startsWith("/groups/")
-                ? "location"
-                : undefined}
-            >组合</a
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={item.current}
+                class:list={[
+                  "relative min-h-11 items-center whitespace-nowrap font-sans text-label tracking-[0.06em] no-underline transition-colors duration-150 hover:text-seal md:tracking-[0.12em]",
+                  item.desktopOnly ? "hidden md:inline-flex" : "inline-flex",
+                  item.current ? "text-seal" : "text-foreground",
+                ]}
+              >
+                {item.label}
+                {item.current && (
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute bottom-1.5 left-[calc(50%-0.06em)] size-1 -translate-x-1/2 rounded-full bg-seal"
+                  />
+                )}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            data-open-search
+            aria-haspopup="dialog"
+            class="hidden min-h-11 items-center gap-1.5 whitespace-nowrap font-sans text-label tracking-[0.06em] text-foreground transition-colors duration-150 hover:text-seal md:inline-flex"
           >
-          <a
-            href="/temples/buddhist/"
-            aria-current={page === "/temples/buddhist/"
-              ? "page"
-              : page.startsWith("/temples/")
-                ? "location"
-                : undefined}
-            >逛寺观</a
-          >
-          <a href="/#topics">专题</a>
-        </nav>
+            <Search
+              className="size-4 shrink-0"
+              strokeWidth={1.35}
+              aria-hidden="true"
+            />
+            <span>搜索</span>
+            <kbd
+              data-search-shortcut
+              class="ml-0.5 rounded-lg border border-border px-1.5 py-0.5 font-sans text-caption leading-none tracking-normal text-muted-foreground"
+            >
+              ⌘K
+            </kbd>
+          </button>
+        </div>
       </div>
     </header>
+
     <main id="main" class="wrap" tabindex="-1"><slot /></main>
-    <footer class="wrap">
-      <span>神佛图鉴</span><span>中国寺观造像 · 非盈利文化科普</span>
+
+    <footer
+      class="wrap mt-16 flex flex-col items-center border-t border-border pt-12 pb-[calc(7.25rem+env(safe-area-inset-bottom))] text-center md:mt-28 md:pb-14"
+    >
+      <Seal size="md" />
+      <p
+        class="mt-3 font-serif text-body font-semibold tracking-[0.3em] [text-indent:0.3em] text-foreground"
+      >
+        神佛图鉴
+      </p>
+      <p
+        class="mt-1 font-sans text-caption italic tracking-[0.04em] text-muted-foreground"
+      >
+        A Field Guide to Chinese Temple Deities
+      </p>
+      <nav
+        aria-label="关于与说明"
+        class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-sans text-caption text-muted-foreground"
+      >
+        <a
+          href="/about/"
+          class="py-1 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          关于本站
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="/about/#illustrations"
+          class="py-1 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          插画说明
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="/about/#sources"
+          class="py-1 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          来源与核查
+        </a>
+      </nav>
     </footer>
+
+    <nav
+      aria-label="快捷操作"
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] shadow-float md:hidden"
+    >
+      <div
+        class="mx-auto grid h-[3.75rem] max-w-lg grid-cols-[1fr_minmax(0,1.5fr)_1fr] items-center gap-2 px-3"
+      >
+        <a
+          href="/temples/buddhist/"
+          aria-current={templesCurrent}
+          class:list={[
+            "flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg font-sans text-caption leading-none no-underline transition-colors duration-150",
+            templesCurrent ? "text-seal" : "text-foreground hover:text-seal",
+          ]}
+        >
+          <MapIcon
+            className="size-4 shrink-0"
+            strokeWidth={1.35}
+            aria-hidden="true"
+          />
+          <span>逛寺观</span>
+        </a>
+
+        <a
+          href="/find/"
+          aria-current={findCurrent}
+          class:list={[
+            "flex min-h-11 items-center justify-center rounded-lg bg-seal px-3 font-serif text-label font-semibold tracking-[0.12em] whitespace-nowrap text-background no-underline transition-opacity duration-150 hover:opacity-90",
+            findCurrent &&
+              "shadow-[inset_0_0_0_2px_var(--seal),inset_0_0_0_3px_color-mix(in_srgb,var(--background)_75%,transparent)]",
+          ]}
+        >
+          现场认一尊
+        </a>
+
+        <button
+          type="button"
+          data-open-search
+          aria-haspopup="dialog"
+          class="flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg font-sans text-caption leading-none text-foreground transition-colors duration-150 hover:text-seal"
+        >
+          <Search
+            className="size-4 shrink-0"
+            strokeWidth={1.35}
+            aria-hidden="true"
+          />
+          <span>搜索</span>
+        </button>
+      </div>
+    </nav>
+
+    <SiteSearch client:idle />
   </body>
 </html>
-<style>
-header {
-  border-bottom: 1px solid var(--rule);
-}
-.bar,
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.bar {
-  min-height: 4.4rem;
-}
-:where(.bar) a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.brand {
-  font: bold 1.55rem / 1 var(--serif);
-  letter-spacing: 0.1em;
-  border-inline-start: 4px solid var(--cinnabar);
-  padding-inline-start: 0.55rem;
-}
-nav {
-  display: flex;
-  gap: 1.2rem;
-}
-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 0.15rem;
-  font-size: 0.95rem;
-}
-nav a:hover,
-.bar a[aria-current] {
-  color: var(--cinnabar);
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
-}
-.skip {
-  position: absolute;
-  inset: 0.5rem auto auto 0.5rem;
-  transform: translateY(-200%);
-  background: var(--paper);
-  padding: 0.5rem;
-  z-index: 1;
-}
-.skip:focus {
-  transform: none;
-}
-footer {
-  border-top: 1px solid var(--rule);
-  margin-top: clamp(3rem, 8vw, 7rem);
-  padding-block: 1.3rem 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-footer span:first-child {
-  font-family: var(--serif);
-  font-weight: bold;
-}
-@media (max-width: 42rem) {
-  .bar {
-    min-height: 3.5rem;
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
-    padding-block: 0.35rem;
-  }
-  .brand {
-    font-size: 1.24rem;
-    white-space: nowrap;
-  }
-  nav {
-    gap: clamp(0.25rem, 1.6vw, 0.7rem);
-  }
-  nav a {
-    font-size: 0.9rem;
-  }
-}
-</style>

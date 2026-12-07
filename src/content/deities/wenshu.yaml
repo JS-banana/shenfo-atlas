@@ -122,6 +122,9 @@ illustration:
   verified_features:
     - "骑青狮，戴宝冠"
     - "观者左侧的手结环指手势，观者右侧的手握直刃剑"
+  marks:
+    - { tell: 1, label: "骑青狮", boxes: [[486, 102, 916, 922]] }
+    - { tell: 2, label: "手持宝剑", boxes: [[152, 594, 480, 678]] }
 features:
   mount: [狮子]
   attributes: [剑, 经书经盒或书卷]

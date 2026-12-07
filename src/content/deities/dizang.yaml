@@ -110,6 +110,9 @@ illustration:
   verified_features:
     - "剃发立于莲座"
     - "观者左侧执环首锡杖，观者右侧托珠"
+  marks:
+    - { tell: 1, label: "剃发僧装", boxes: [[102, 338, 465, 698]] }
+    - { tell: 2, label: "锡杖与宝珠", boxes: [[26, 276, 336, 412], [328, 476, 398, 596]] }
 features:
   mount: [座旁瑞兽（谛听）]
   attributes: [杖, 宝珠]

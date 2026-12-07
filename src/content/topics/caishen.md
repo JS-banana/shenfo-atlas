@@ -2,6 +2,10 @@
 title: 在财神殿认财神
 summary: 看官服、铠甲与持物，分辨财神殿里的文财神和武财神。
 tradition: folk
+figures:
+  - wencaishen
+  - zhaogongming
+  - guangong
 ---
 
 先看官服还是铠甲，再找法器和神位。“财神”包括多种民间信仰，商家常把它和营生、交易、人情信用放在一起说。[台湾民俗文物辞典：武财神](https://dict.th.gov.tw/detailPage.aspx?ID=2496) [洛阳民俗博物馆：文武财神木雕](https://www.lymsmuseum.cn/collect/judge/173.html)

@@ -2,85 +2,205 @@
 import { getCollection } from "astro:content";
 import DeityCard from "../../components/DeityCard.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { groupDeities } from "../../lib/catalog";
+import { catalogSequence, groupDeities } from "../../lib/catalog";
 
 const entries = await getCollection("deities");
 const divisions = groupDeities(entries);
+const plateNumbers = new Map(
+  catalogSequence(entries).map(({ id }, index) => [id, index + 1]),
+);
+
+const divisionMarkerClass: Record<string, string> = {
+  buddhist: "bg-ochre",
+  taoist: "bg-azure",
+  folk: "bg-sage",
+};
 ---
 
 <SiteLayout
   title="神像图鉴"
   description="按佛教、道教、民间与跨教浏览寺观里的神像。"
 >
-  <header class="heading">
-    <h1>神像图鉴</h1>
-    <p>按体系浏览 <strong>{entries.length}</strong> 个神像条目</p>
-    <nav aria-label="跳到体系">
-      {divisions.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
-    </nav>
-  </header>
-  {divisions.map(({ id, name, entries }) => (
-    <section id={id}>
-      <h2>
-        {name} <small>{entries.length} 条</small>
-      </h2>
-      <div class="grid">
-        {entries.map((entry) => (
-          <DeityCard entry={entry} />
+  <div class="pt-6 pb-8 lg:pt-10 lg:pb-12">
+    <header>
+      <p class="apparatus">图录</p>
+      <h1
+        class="mt-2 font-serif text-title font-bold tracking-[0.04em] text-foreground"
+      >
+        神像图鉴
+      </h1>
+      <p
+        class="mt-2 max-w-[var(--measure)] font-sans text-body text-muted-foreground"
+      >
+        寺观里最常见的 {entries.length} 尊，按佛教、道教、民间与跨教排列。
+      </p>
+    </header>
+
+    {/* 吸顶体系分段条：点击滚到对应段，滚动时同步当前段。 */}
+    <nav
+      aria-label="跳到体系"
+      data-division-nav
+      class="sticky top-0 z-20 mt-6 -mx-[clamp(1.25rem,4vw,3.5rem)] overflow-x-auto border-y border-border bg-background px-[clamp(1.25rem,4vw,3.5rem)] sm:mx-0 sm:px-0"
+    >
+      <div class="flex items-center whitespace-nowrap">
+        {divisions.map(({ id, name, entries: divisionEntries }, index) => (
+          <>
+            {index > 0 && (
+              <span
+                aria-hidden="true"
+                class="px-3 font-sans text-label text-muted-foreground/60 select-none"
+              >
+                ·
+              </span>
+            )}
+            <a
+              href={`#${id}`}
+              data-division-link={id}
+              data-active={index === 0 ? "true" : "false"}
+              aria-current={index === 0 ? "location" : undefined}
+              class="group relative inline-flex min-h-11 items-baseline gap-1.5 py-2.5 font-sans text-label text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring data-[active=true]:font-medium data-[active=true]:text-seal"
+            >
+              <span>{name}</span>
+              <span class="font-sans text-caption tabular-nums text-muted-foreground group-data-[active=true]:text-seal">
+                {divisionEntries.length}
+              </span>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-seal opacity-0 transition-opacity duration-150 group-data-[active=true]:opacity-100"
+              />
+            </a>
+          </>
         ))}
       </div>
-    </section>
-  ))}
+    </nav>
+
+    {divisions.map(({ id, name, entries: divisionEntries }, divisionIndex) => (
+      <section
+        id={id}
+        data-division-section={id}
+        aria-labelledby={`${id}-title`}
+        class:list={[
+          "scroll-mt-16",
+          divisionIndex === 0 ? "pt-8 lg:pt-10" : "pt-12 lg:pt-16",
+        ]}
+      >
+        <div class="mb-2.5 flex items-center gap-2" aria-hidden="true">
+          <span
+            class:list={[
+              "size-1.5 rounded-full",
+              divisionMarkerClass[id] ?? "bg-foreground",
+            ]}
+          />
+          <span class="h-px w-7 bg-foreground" />
+        </div>
+        <h2
+          id={`${id}-title`}
+          class="mb-5 flex items-baseline gap-3 font-serif text-title font-semibold tracking-[0.04em] text-foreground lg:mb-6"
+        >
+          <span>{name}</span>
+          <span class="apparatus font-normal tabular-nums">
+            {divisionEntries.length} 尊
+          </span>
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3 min-[36rem]:grid-cols-3 min-[52rem]:grid-cols-4 min-[68rem]:grid-cols-5 sm:gap-4">
+          {divisionEntries.map((entry, entryIndex) => (
+            <DeityCard
+              entry={entry}
+              number={plateNumbers.get(entry.id)}
+              transition
+              eager={divisionIndex === 0 && entryIndex < 10}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </SiteLayout>
-<style>
-.heading {
-  padding-top: clamp(1.8rem, 5vw, 4rem);
-}
-.heading p {
-  margin-top: 0.45rem;
-  color: var(--muted);
-}
-.heading strong {
-  font-weight: 600;
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1.5rem;
-  margin-top: 0.7rem;
-}
-nav a {
-  padding-block: 0.45rem;
-}
-section {
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  scroll-margin-top: 1rem;
-}
-h2 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 0.6rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 2px solid var(--ink);
-}
-small {
-  color: var(--muted);
-  font: 0.85rem var(--sans);
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem clamp(0.85rem, 2vw, 1.65rem);
-}
-@media (min-width: 38rem) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+<script>
+const sections = Array.from(
+  document.querySelectorAll<HTMLElement>("[data-division-section]"),
+);
+const links = Array.from(
+  document.querySelectorAll<HTMLAnchorElement>("[data-division-link]"),
+);
+
+if (sections.length > 0 && links.length > 0) {
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let currentId = sections[0].dataset.divisionSection ?? "";
+
+  const setActive = (id: string) => {
+    if (!id) return;
+    currentId = id;
+    for (const link of links) {
+      const active = link.dataset.divisionLink === id;
+      link.dataset.active = active ? "true" : "false";
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  for (const link of links) {
+    link.addEventListener("click", (event) => {
+      const id = link.dataset.divisionLink;
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+      setActive(id);
+      window.history.replaceState(null, "", `#${id}`);
+    });
+  }
+
+  const visible = new Set<HTMLElement>();
+  const syncActiveFromVisible = () => {
+    if (visible.size === 0) return;
+    let chosen: HTMLElement | null = null;
+    let bestTop = Number.POSITIVE_INFINITY;
+    for (const section of visible) {
+      const top = Math.abs(section.getBoundingClientRect().top - 64);
+      if (top < bestTop) {
+        bestTop = top;
+        chosen = section;
+      }
+    }
+    const nextId = chosen?.dataset.divisionSection;
+    if (nextId && nextId !== currentId) {
+      setActive(nextId);
+    }
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) visible.add(el);
+        else visible.delete(el);
+      }
+      syncActiveFromVisible();
+    },
+    {
+      rootMargin: "-64px 0px -65% 0px",
+      threshold: [0, 0.1],
+    },
+  );
+
+  for (const section of sections) {
+    observer.observe(section);
+  }
+
+  const hashId = window.location.hash.slice(1);
+  if (sections.some((section) => section.dataset.divisionSection === hashId)) {
+    setActive(hashId);
+  } else {
+    setActive(currentId);
   }
 }
-@media (min-width: 52rem) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-</style>
+</script>

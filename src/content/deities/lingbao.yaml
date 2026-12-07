@@ -151,6 +151,9 @@ illustration:
   verified_features:
     - "长髯，戴道冠、着道袍端坐木椅"
     - "双手斜捧云头如意"
+  marks:
+    - { tell: 1, label: "双手捧如意", boxes: [[294, 364, 514, 736]] }
+    - { tell: 2, label: "道冠长须道袍", boxes: [[78, 416, 442, 572], [462, 182, 818, 808]] }
 features:
   mount: []
   attributes: [如意, 太极图]

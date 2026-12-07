@@ -1,73 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/noto-serif-sc";
+
+/* 只在显式加 .dark 时启用暗色；本站是纸本质感，不跟随系统暗色。 */
+@custom-variant dark (&:is(.dark *));
+
+/* 主题见 docs/design/visual-direction.md「主题系统」：纸、墨、朱，映射到 shadcn 语义变量。
+   插画纸底由 scripts/normalize-paper.mjs 对齐到 #F8F0E2；承载插画的表面每个颜色通道都不能比它亮，
+   否则 darken 叠色后会露出插画的纸底方框。卡片用比页面略深的衬纸色，插画纸底在任何卡片上都会被 darken 吃掉。 */
 :root {
   color-scheme: light;
-  --paper: #f9f7ef;
-  --paper-deep: #ede9dc;
-  --illustration-paper: #f7f0e3;
-  --ink: #282a24;
-  --muted: #5d5e52;
-  --rule: #cbc6b7;
-  --cinnabar: #923b29;
-  --serif:
-    "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
-    "PMingLiU", serif;
-  --sans: system-ui, "PingFang SC", "Microsoft Yahei", sans-serif;
+  --background: #f4ecde;
+  --foreground: #2b2621;
+  --card: #eee5d5;
+  --card-foreground: #2b2621;
+  --popover: #f7efe1;
+  --popover-foreground: #2b2621;
+  --primary: #2b2621;
+  --primary-foreground: #f4ecde;
+  --secondary: #eae0cd;
+  --secondary-foreground: #2b2621;
+  --muted: #eae0cd;
+  --muted-foreground: #645a50;
+  --accent: #eae0cd;
+  --accent-foreground: #2b2621;
+  --destructive: #a8362a;
+  --border: #d6c8b1;
+  --input: #d6c8b1;
+  --ring: #a8362a;
+  /* 朱：只用于印、圈号与热点、当前位置。 */
+  --seal: #a8362a;
+  /* 取自插画色板，只用在示意图的小记号上，不铺大面积。 */
+  --ochre: #b86551;
+  --azure: #70879b;
+  --sage: #788c79;
+  --gilt: #be9f66;
+  /* 首页降级雾的暖灰，与 WebGL 着色器中的色值一致。 */
+  --mist: #cdbea8;
+  --radius: 0.1875rem;
+  --measure: 38rem;
+
+  /* 旧版页面还在用的别名，对应页面按 v2 改版后删除。 */
+  --paper: var(--background);
+  --paper-deep: var(--muted);
+  --ink: var(--foreground);
+  --rule: var(--border);
+  --cinnabar: var(--seal);
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
 }
 
-* {
-  box-sizing: border-box;
+@theme {
+  --font-serif:
+    "Noto Serif SC Variable", "Songti SC", "Noto Serif CJK SC",
+    "Source Han Serif SC", serif;
+  --font-sans:
+    system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-heading: var(--font-serif);
+
+  /* 字号只用六级，层级靠位置、留白和图形拉开。 */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.6;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.85;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.7;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.35;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.2;
+
+  --ease-ink: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --animate-pin-bloom: pin-bloom 360ms var(--ease-ink) both;
+  /* 浮层（抽屉、弹出层、放大镜）用的纸影；平面元素不加阴影。 */
+  --shadow-float: 0 12px 32px -16px rgb(43 38 33 / 0.28);
 }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 1rem / 1.75 var(--sans);
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-seal: var(--seal);
+  --color-ochre: var(--ochre);
+  --color-azure: var(--azure);
+  --color-sage: var(--sage);
+  --color-gilt: var(--gilt);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
-h1,
-h2,
-h3,
-p,
-figure,
-dl,
-dd {
-  margin: 0;
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
-h1,
-h2,
-h3 {
-  font-family: var(--serif);
-  line-height: 1.3;
-  text-wrap: pretty;
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* 正文和界面用系统无衬线（零下载、暗处扫读清楚）；名字、标题、口诀用宋体。 */
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-body text-foreground;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* 首页长卷要铺满视口宽度；clip 不会生成滚动容器，sticky 仍然有效。 */
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 650;
+  }
+  /* 只给行文里的链接加下划线；导航、按钮、卡片链接各自定样式。 */
+  :where(p, li, dd, td, figcaption) a {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--seal) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+  :where(p, li, dd, td, figcaption) a:hover {
+    color: var(--seal);
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--seal) 18%, var(--background));
+  }
 }
-h1 {
-  font-size: clamp(2.35rem, 5vw, 4.6rem);
+
+@layer components {
+  .wrap {
+    width: min(76rem, calc(100% - clamp(2.5rem, 8vw, 7rem)));
+    margin-inline: auto;
+  }
 }
-h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+
+/* 识别插画：纸底比页面亮一点，darken 后纸底消失，只剩墨线和淡彩。
+   祖先元素如果建立了层叠上下文（mask、opacity、transform、filter），要给它铺背景色，否则纸底会露出来。 */
+@utility plate-img {
+  mix-blend-mode: darken;
+  /* 插画落在小数像素位置时，Chromium 合成图片边缘那一像素不走 darken，留下一圈细亮线。
+     裁掉最外一圈纸边（只有纸色）即可消掉。 */
+  clip-path: inset(1px);
 }
-h3 {
-  font-size: 1.23rem;
+
+/* 说明、出处、计数这类"图录附件"用无衬线，和正文的宋体分开。 */
+@utility apparatus {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
 }
-a {
-  color: var(--cinnabar);
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
+
+@keyframes pin-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
-a:hover {
-  text-decoration-thickness: 2px;
-}
-:focus-visible {
-  outline: 3px solid var(--cinnabar);
-  outline-offset: 4px;
-}
-img {
-  display: block;
-  max-width: 100%;
-}
-::selection {
-  color: var(--ink);
-  background: #ead4ba;
-}
-.wrap {
-  width: min(72rem, calc(100% - clamp(2.25rem, 9vw, 8rem)));
-  margin-inline: auto;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: 覆盖组件动画时长，同时保留弹层卸载所需的动画完成信号。 */
+    animation-duration: 1ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的循环次数。 */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 减弱动效时覆盖组件的过渡时长。 */
+    transition-duration: 1ms !important;
+  }
+
+  .animate-pin-bloom {
+    animation: none;
+  }
 }

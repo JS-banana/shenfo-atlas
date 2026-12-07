@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { featureTerms } from "./lib/feature-terms";
+import { featureGroups, featureTerms } from "./lib/feature-terms";
 import { sourceReferences } from "./lib/source-references";
 import { hasMarkdownLink } from "./lib/topic-links";
 
@@ -13,6 +13,13 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const tradition = z.enum(["buddhist", "taoist", "folk", "syncretic"]);
 const url = z.url({ protocol: /^https?$/ });
 const strings = z.array(text);
+const permille = z.int().min(0).max(1000);
+const imageBox = z
+  .tuple([permille, permille, permille, permille])
+  .refine(
+    ([ymin, xmin, ymax, xmax]) => ymin < ymax && xmin < xmax,
+    "框须满足 ymin < ymax、xmin < xmax",
+  );
 const generationReports = import.meta.glob("/docs/**/*.md", { query: "?raw" });
 
 const deities = defineCollection({
@@ -59,6 +66,22 @@ const deities = defineCollection({
         "出图报告须是仓库 docs/ 下现存的 Markdown 文件",
       ),
       verified_features: strings.min(1),
+      // 口诀在插画上的位置，页面用来画朱色圈号和放大局部。坐标是 [ymin, xmin, ymax, xmax]，
+      // 按图片宽高归一化到 0–1000。口诀讲题签、配祀或别的图式时插画上看不到，就不标。
+      marks: z
+        .array(
+          z.object({
+            tell: z.int().min(1).max(3),
+            label: text,
+            boxes: z.array(imageBox).min(1).max(2),
+          }),
+        )
+        .refine(
+          (marks) =>
+            new Set(marks.map(({ tell }) => tell)).size === marks.length,
+          "同一条口诀只能标一次",
+        )
+        .default([]),
     });
     return sourceReferences.safeExtend({
       id: slug,
@@ -127,12 +150,39 @@ const deities = defineCollection({
   },
 });
 
+const featureCrops = defineCollection({
+  // 重复 id 由 astro.config.mjs 的 prerenderConflictBehavior: "error" 拦下。
+  loader: file("./src/content/feature-crops.yaml"),
+  schema: z
+    .object({
+      id: text,
+      group: z.enum(featureGroups),
+      term: text,
+      deity_id: slug,
+      box: imageBox,
+      caption: text,
+    })
+    .refine(
+      ({ group, term }) => featureTerms[group].some((value) => value === term),
+      { path: ["term"], message: "词条须属于指定的特征分组" },
+    )
+    .refine(({ id, group, term }) => id === `${group}-${term}`, {
+      path: ["id"],
+      message: "id 须由分组与词条组成（group-term）",
+    }),
+});
+
 const topics = defineCollection({
   loader: glob({ base: "./src/content/topics", pattern: "*.md" }),
   schema: z.object({
     title: text,
     summary: text,
     tradition,
+    figures: z
+      .array(slug)
+      .max(8)
+      .refine((ids) => new Set(ids).size === ids.length, "相关神像不能重复")
+      .optional(),
     zodiac: z
       .record(
         z.enum([
@@ -270,4 +320,4 @@ const temples = defineCollection({
   }),
 });
 
-export const collections = { deities, topics, groups, temples };
+export const collections = { deities, topics, groups, temples, featureCrops };

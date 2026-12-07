@@ -1,10 +1,17 @@
 ---
+import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import GroupMember from "../../components/GroupMember.astro";
-import GroupRow from "../../components/GroupRow.astro";
-import GuideSources from "../../components/GuideSources.astro";
-import IllustrationFigure from "../../components/IllustrationFigure.astro";
+import AltarStage, {
+  type StageArrangement,
+  type StageIllustration,
+  type StageMember,
+} from "../../components/groups/AltarStage";
+import GroupNotes, {
+  type MemberLinkItem,
+} from "../../components/groups/GroupNotes.astro";
+import type { MiniAltarMember } from "../../components/MiniAltar.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { type AltarMark, selectPrimaryMark } from "../../lib/altar-stage";
 import { requireDeity } from "../../lib/guide-entries";
 
 export async function getStaticPaths() {
@@ -12,14 +19,15 @@ export async function getStaticPaths() {
     (await getCollection("deities")).map((entry) => [entry.id, entry]),
   );
   return (await getCollection("groups")).map(({ id, data }) => {
-    const groupIllustration = data.illustration_entry
+    const groupEntry = data.illustration_entry
       ? requireDeity(
           entries,
           data.illustration_entry,
           `groups/${id}.yaml 的整组插画`,
-        ).data.illustration
+        )
       : undefined;
-    const members = data.members.map((member) => {
+
+    const resolvedMembers = data.members.map((member, index) => {
       const entry = member.deity_id
         ? requireDeity(
             entries,
@@ -27,22 +35,142 @@ export async function getStaticPaths() {
             `groups/${id}.yaml 中的成员「${member.name}」`,
           )
         : undefined;
+      const isSharedGroupPlate =
+        Boolean(data.illustration_entry) &&
+        member.deity_id === data.illustration_entry;
       return {
-        ...member,
-        illustration:
-          member.deity_id === data.illustration_entry
-            ? undefined
-            : entry?.data.illustration?.file,
+        slotKey: `altar-m-${index}`,
+        name: member.name,
+        deityId: member.deity_id,
+        tell: member.tell,
+        half: member.illustration_half,
+        illustrationMeta: isSharedGroupPlate
+          ? undefined
+          : entry?.data.illustration,
       };
     });
-    return { params: { id }, props: { data, members, groupIllustration } };
+
+    return {
+      params: { id },
+      props: {
+        data,
+        groupEntry,
+        resolvedMembers,
+      },
+    };
   });
 }
-const { data, members, groupIllustration } = Astro.props;
-const byName = Object.fromEntries(
-  members.map((member) => [member.name, member]),
+
+const { data, groupEntry, resolvedMembers } = Astro.props;
+
+async function prepareStageImage(
+  file: ImageMetadata,
+  width: number,
+  alt: string,
+): Promise<StageIllustration> {
+  const optimized = await getImage({ src: file, width, format: "webp" });
+  return {
+    src: optimized.src,
+    width: file.width,
+    height: file.height,
+    alt,
+  };
+}
+
+const groupIllustration: StageIllustration | undefined = groupEntry?.data
+  .illustration
+  ? await prepareStageImage(
+      groupEntry.data.illustration.file,
+      960,
+      `${data.name}成组识别插画。${groupEntry.data.illustration.verified_features.join("。")}。`,
+    )
+  : undefined;
+
+const groupMarks: AltarMark[] = (
+  groupEntry?.data.illustration?.marks ?? []
+).map((mark) => ({
+  tell: mark.tell as 1 | 2 | 3,
+  label: mark.label,
+  boxes: mark.boxes,
+}));
+
+const stageMembers: StageMember[] = await Promise.all(
+  resolvedMembers.map(async (member) => {
+    const illustration = member.illustrationMeta
+      ? await prepareStageImage(
+          member.illustrationMeta.file,
+          member.half ? 960 : 640,
+          `${member.name}识别插画`,
+        )
+      : undefined;
+    const primaryMark = member.illustrationMeta
+      ? selectPrimaryMark(
+          member.illustrationMeta.marks.map((mark) => ({
+            tell: mark.tell as 1 | 2 | 3,
+            label: mark.label,
+            boxes: mark.boxes,
+          })),
+        )
+      : undefined;
+    return {
+      slotKey: member.slotKey,
+      name: member.name,
+      deityId: member.deityId,
+      tell: member.tell,
+      half: member.half,
+      illustration,
+      primaryMark,
+    };
+  }),
 );
-const hasIllustration = members.some((member) => member.illustration);
+
+const stageArrangements: StageArrangement[] = data.arrangements.map((layout) =>
+  "order" in layout
+    ? {
+        type: "order",
+        title: layout.title,
+        order: layout.order,
+        sources: layout.sources,
+      }
+    : {
+        type: "center",
+        title: layout.title,
+        center: layout.center,
+        sources: layout.sources,
+      },
+);
+
+const miniMemberByName = new Map<string, MiniAltarMember>(
+  resolvedMembers.map((member) => [
+    member.name,
+    {
+      name: member.name,
+      illustration: member.illustrationMeta?.file,
+      illustrationHalf: member.half,
+    },
+  ]),
+);
+
+const memberLinks: MemberLinkItem[] = groupEntry
+  ? [
+      {
+        name: groupEntry.data.name,
+        deityId: groupEntry.id,
+        file: groupEntry.data.illustration?.file,
+      },
+    ]
+  : resolvedMembers.map((member) => ({
+      name: member.name,
+      deityId: member.deityId,
+      file: member.illustrationMeta?.file,
+      half: member.half,
+    }));
+
+const hasIllustration = Boolean(
+  groupIllustration ||
+    resolvedMembers.some((member) => member.illustrationMeta),
+);
+
 const sources = [
   ...new Map(
     [...data.arrangements.flatMap((row) => row.sources), ...data.sources].map(
@@ -53,190 +181,64 @@ const sources = [
 ---
 
 <SiteLayout title={data.name} description={data.recognition}>
-  <article class="guide">
-    <header>
-      <a class="back" href="/groups/">← 组合</a>
-      <h1>{data.name}</h1>
-      {data.arrangements.length > 0 && (
-        <p class="viewpoint">观者视角：面向神像时的左右</p>
-      )}
+  <article class="mx-auto max-w-[64rem] pb-8">
+    <header class="pt-4 pb-1 lg:pt-6">
+      <nav
+        aria-label="页面位置"
+        class="flex items-center gap-2 font-sans text-caption text-muted-foreground"
+      >
+        <a
+          href="/groups/"
+          class="text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
+        >
+          组合
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>{data.name}</span>
+      </nav>
+      <h1
+        class="mt-2 font-serif text-title font-bold tracking-[0.08em] text-foreground lg:text-display"
+      >
+        {data.name}
+      </h1>
     </header>
-    {groupIllustration && (
-      <div class="group-art">
-        <IllustrationFigure
-          file={groupIllustration.file}
-          alt={`${data.name}成组识别插画。${groupIllustration.verified_features.join("。")}。`}
-        />
-      </div>
+
+    <AltarStage
+      client:load
+      groupName={data.name}
+      members={stageMembers}
+      arrangements={stageArrangements}
+      groupIllustration={groupIllustration}
+      groupMarks={groupMarks}
+    />
+
+    {hasIllustration && (
+      <p class="apparatus mt-3 text-center">
+        识别插画由 AI 生成，已对照实物核对识别特征
+      </p>
     )}
-    <div
-      class:list={["arrangements", { parallel: data.arrangements.length > 1 }]}
-    >
-      {data.arrangements.length === 0 && (
-        <section class="arrangement">
-          <h2>按持物辨认</h2>
-          <GroupRow members={members} ordered={false} />
-        </section>
-      )}
-      {data.arrangements.map((layout) => (
-        <section class="arrangement">
-          <h2>{layout.title}</h2>
-          {"order" in layout ? (
-            <GroupRow members={layout.order.map((name) => byName[name])} />
-          ) : (
-            <div class="undetermined">
-              <div class="center">
-                <GroupMember member={byName[layout.center]} position="中尊" />
-              </div>
-              <div class="flanks">
-                <h3>分侍两侧 · 左右待核</h3>
-                {members
-                  .filter((member) => member.name !== layout.center)
-                  .map((member) => (
-                    <GroupMember member={member} />
-                  ))}
-              </div>
-            </div>
-          )}
-          {data.arrangements.length > 1 && (
-            <details class="citation">
-              <summary>这组排位的出处</summary>
-              <GuideSources sources={layout.sources} />
-            </details>
-          )}
-        </section>
-      ))}
-    </div>
-    {hasIllustration && <p class="credit">识别插画由 AI 生成</p>}
-    <div class="reading">
-      <section>
-        <h2>常见位置</h2>
-        <p>{data.hall}</p>
-      </section>
-      <section>
-        <h2>现场怎么认</h2>
-        <p>{data.recognition}</p>
-      </section>
-      {data.alternatives.length > 0 && (
-        <section>
-          <h2>另有排法与实例</h2>
-          {data.alternatives.map((example) => (
-            <div class="example">
-              <h3>{example.title}</h3>
-              {example.order && (
-                <GroupRow members={example.order.map((name) => byName[name])} />
-              )}
-              <p>{example.note}</p>
-              <GuideSources sources={example.sources} />
-            </div>
-          ))}
-        </section>
-      )}
-      <section>
-        <h2>来源</h2>
-        <GuideSources sources={sources} />
-      </section>
-    </div>
+
+    <GroupNotes
+      hall={data.hall}
+      recognition={data.recognition}
+      memberLinks={memberLinks}
+      alternatives={data.alternatives}
+      miniMemberByName={miniMemberByName}
+      sources={sources}
+    />
   </article>
 </SiteLayout>
-<style>
-.guide {
-  max-width: 62rem;
-  margin: auto;
-}
-header {
-  padding-block: clamp(1.25rem, 4vw, 2.5rem) 1.1rem;
-}
-.back,
-.credit,
-.citation {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-h1 {
-  margin-block: 0.45rem;
-}
-.viewpoint {
-  color: var(--cinnabar);
-}
-.arrangements {
-  display: grid;
-  gap: 1.35rem;
-}
-.arrangement {
-  border-top: 2px solid var(--ink);
-  padding-top: 0.8rem;
-}
-.arrangement h2 {
-  font-size: clamp(1.05rem, 2vw, 1.4rem);
-  margin-bottom: 0.8rem;
-}
-.group-art {
-  width: min(100%, 18rem);
-  margin: 0 auto 1rem;
-}
-.undetermined {
-  max-width: 32rem;
-  margin-inline: auto;
-}
-.center {
-  width: clamp(7.5rem, 32vw, 13rem);
-  margin-inline: auto;
-}
-.flanks {
-  margin-top: 1rem;
-  border-top: 1px solid var(--rule);
-}
-.flanks h3 {
-  font: 0.85rem var(--sans);
-  color: var(--muted);
-  margin: 0.3rem 0 0.55rem;
-}
-.flanks :global(.member:not(.compact)) {
-  display: grid;
-  grid-template-columns: minmax(3.5rem, 32%) 1fr;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.6rem;
-}
-.flanks :global(.portrait) {
-  height: clamp(5rem, 13vw, 7rem);
-  margin: 0;
-}
-.flanks :global(.member strong) {
-  font-size: 1rem;
-}
-.credit,
-.citation {
-  margin-top: 0.65rem;
-}
-.citation summary {
-  cursor: pointer;
-}
-.reading {
-  max-width: 48rem;
-}
-.reading section {
-  border-top: 1px solid var(--rule);
-  padding-top: 0.9rem;
-  margin-top: 1.5rem;
-}
-.reading h2 {
-  font-size: 1.4rem;
-  margin-bottom: 0.5rem;
-}
-.example + .example {
-  margin-top: 1.1rem;
-}
-.example h3 {
-  margin-bottom: 0.3rem;
-}
-.example :global(.row) {
-  margin-block: 0.65rem;
-}
-@media (min-width: 50rem) {
-  .parallel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+<style is:global>
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(altar-m-0),
+  ::view-transition-group(altar-m-1),
+  ::view-transition-group(altar-m-2),
+  ::view-transition-group(altar-m-3),
+  ::view-transition-group(altar-m-4),
+  ::view-transition-group(altar-m-5) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease-ink);
   }
 }
 </style>

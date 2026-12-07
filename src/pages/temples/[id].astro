@@ -1,137 +1,244 @@
 ---
 import { getCollection } from "astro:content";
 import GuideSources from "../../components/GuideSources.astro";
-import TempleHall from "../../components/TempleHall.astro";
+import TempleHallCard from "../../components/temples/TempleHallCard.astro";
+import TemplePlan from "../../components/temples/TemplePlan.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import {
+  axisHallAnchorId,
+  shortHallName,
+  sideHallAnchorId,
+  toChineseNumeral,
+} from "../../lib/temple-plan";
+
 export async function getStaticPaths() {
   return (await getCollection("temples")).map(({ id, data }) => ({
     params: { id },
     props: { data },
   }));
 }
+
 const { data } = Astro.props;
 const { id } = Astro.params;
 const entries = new Map(
   (await getCollection("deities")).map((entry) => [entry.id, entry]),
 );
+
+const axisItems = data.axis.flatMap((halls, segIndex) =>
+  halls.map((hall, hallIndex) => ({
+    id: axisHallAnchorId(segIndex, hallIndex, halls.length),
+    hall,
+    shortName: shortHallName(hall.name),
+    orderLabel: toChineseNumeral(segIndex + 1),
+    sharedSegmentNote:
+      halls.length > 1 ? "同段并列（常同栋或上下合设）" : undefined,
+  })),
+);
+
+const sideItems = data.side_halls.map((hall, index) => ({
+  id: sideHallAnchorId(index),
+  hall,
+}));
+
+const initialActiveId = axisItems[0]?.id;
 ---
 
 <SiteLayout title={data.name} description={data.summary}>
-  <article>
-    <header>
-      <nav aria-label="选择寺观动线">
+  <div class="pb-10">
+    {/* 顶部：佛寺 / 道观两段切换 + 标题与导语 */}
+    <header class="pt-6 pb-6 lg:pt-10 lg:pb-8">
+      <nav
+        aria-label="选择寺观动线"
+        class="inline-flex items-center gap-6 border-b border-border"
+      >
         <a
           href="/temples/buddhist/"
           aria-current={id === "buddhist" ? "page" : undefined}
-          >佛寺</a
+          class:list={[
+            "relative pb-2.5 font-serif text-lead font-semibold no-underline transition-colors duration-150",
+            id === "buddhist"
+              ? "text-seal after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-seal"
+              : "text-muted-foreground hover:text-foreground",
+          ]}
         >
+          佛寺
+        </a>
         <a
           href="/temples/taoist/"
           aria-current={id === "taoist" ? "page" : undefined}
-          >道观</a
+          class:list={[
+            "relative pb-2.5 font-serif text-lead font-semibold no-underline transition-colors duration-150",
+            id === "taoist"
+              ? "text-seal after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-seal"
+              : "text-muted-foreground hover:text-foreground",
+          ]}
         >
+          道观
+        </a>
       </nav>
-      <h1>{data.name}</h1>
-      <p>{data.summary}</p>
+
+      <h1
+        class="mt-4 font-serif text-title font-bold tracking-[0.06em] text-foreground"
+      >
+        {data.name}
+      </h1>
+      <p class="mt-2 max-w-[38rem] font-sans text-body text-muted-foreground">
+        {data.summary}
+      </p>
     </header>
-    <section>
-      <h2>从山门往里走</h2>
-      <ol class="axis">
-        {data.axis.map((halls, i) => (
-          <li>
-            <span class="stop" aria-hidden="true">
-              {i + 1}
-            </span>
-            {halls.map((hall) => (
-              <TempleHall hall={hall} entries={entries} routeId={id} />
-            ))}
-          </li>
+
+    {/* 主体：桌面左 40% 吸顶平面图 + 右 60% 殿卡；手机平面图在标题下，接吸顶横滑殿名条 */}
+    <div
+      class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,40fr)_minmax(0,60fr)] lg:items-start lg:gap-12"
+    >
+      <aside class="lg:sticky lg:top-8 lg:self-start">
+        <div
+          class="border-y border-border py-4 lg:border lg:bg-background lg:px-4 lg:py-6"
+        >
+          <TemplePlan
+            templeName={data.name}
+            axis={data.axis}
+            sideHalls={data.side_halls}
+            initialActiveId={initialActiveId}
+          />
+        </div>
+      </aside>
+
+      {/* 手机端吸顶横滑殿名条 */}
+      <nav
+        aria-label="中轴与配殿快速跳转"
+        data-mobile-strip
+        class="sticky top-0 z-20 -mx-5 flex items-center gap-1 overflow-x-auto border-y border-border bg-background px-5 py-2 lg:hidden"
+      >
+        {axisItems.map((item) => (
+          <a
+            href={`#${item.id}`}
+            data-strip-target={item.id}
+            data-active={item.id === initialActiveId ? "true" : "false"}
+            class="strip-link shrink-0 px-2.5 py-1.5 font-sans text-label whitespace-nowrap text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+          >
+            {item.shortName}
+          </a>
         ))}
-      </ol>
-    </section>
-    <section>
-      <h2>配殿与专殿</h2>
-      {data.side_halls.map((hall) => (
-        <TempleHall hall={hall} entries={entries} routeId={id} />
-      ))}
-    </section>
-    <section>
-      <h2>动线来源</h2>
-      <GuideSources sources={data.sources} />
-    </section>
-  </article>
+        {sideItems.length > 0 && (
+          <a
+            href="#side-halls"
+            data-strip-target="side-halls"
+            data-active="false"
+            class="strip-link shrink-0 px-2.5 py-1.5 font-sans text-label whitespace-nowrap text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+          >
+            配殿
+          </a>
+        )}
+      </nav>
+
+      {/* 右栏殿卡 */}
+      <div class="min-w-0">
+        <section aria-labelledby="heading-axis">
+          <div class="mb-4">
+            <div class="mb-2 h-px w-8 bg-foreground" aria-hidden="true" />
+            <h2
+              id="heading-axis"
+              class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+            >
+              从山门往里走
+            </h2>
+          </div>
+
+          <div class="divide-y divide-border border-b border-border">
+            {axisItems.map((item) => (
+              <TempleHallCard
+                id={item.id}
+                hall={item.hall}
+                entries={entries}
+                routeId={id}
+                section="axis"
+                orderLabel={item.orderLabel}
+                sharedSegmentNote={item.sharedSegmentNote}
+              />
+            ))}
+          </div>
+        </section>
+
+        {sideItems.length > 0 && (
+          <section
+            id="side-halls"
+            aria-labelledby="heading-side-halls"
+            class="mt-12 scroll-mt-20 lg:mt-16 lg:scroll-mt-10"
+          >
+            <div class="mb-4">
+              <div class="mb-2 h-px w-8 bg-foreground" aria-hidden="true" />
+              <h2
+                id="heading-side-halls"
+                class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+              >
+                配殿与专殿
+              </h2>
+              <p class="mt-1.5 font-sans text-label text-muted-foreground">
+                以下殿堂分设在中轴两侧或侧院，左右与有无随寺观格局而定。
+              </p>
+            </div>
+
+            <div class="divide-y divide-border border-b border-border">
+              {sideItems.map((item) => (
+                <TempleHallCard
+                  id={item.id}
+                  hall={item.hall}
+                  entries={entries}
+                  routeId={id}
+                  section="side"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section aria-labelledby="heading-temple-sources" class="mt-10">
+          <div class="max-w-[38rem] border-y border-border">
+            <details class="group">
+              <summary
+                id="heading-temple-sources"
+                class="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 font-sans text-label text-foreground select-none transition-colors duration-150 hover:text-seal [&::-webkit-details-marker]:hidden"
+              >
+                <span>动线来源 · {data.sources.length} 条</span>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </summary>
+              <div class="pt-1 pb-5">
+                <GuideSources sources={data.sources} />
+              </div>
+            </details>
+          </div>
+          <p class="apparatus mt-3">
+            识别插画由 AI 生成，已对照实物核对识别特征
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
 </SiteLayout>
+
 <style>
-article {
-  max-width: 48rem;
-  margin: auto;
-}
-header {
-  padding-top: clamp(1.25rem, 4vw, 2.5rem);
-}
-header nav {
-  display: inline-flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--rule);
-}
-nav a {
-  text-decoration: none;
-  padding: 0.45rem 0.9rem;
-  color: var(--muted);
-}
-nav a[aria-current] {
-  color: var(--cinnabar);
-  border-bottom: 2px solid currentColor;
-}
-h1 {
-  margin-block: 0.65rem 0.5rem;
-}
-header p {
-  color: var(--muted);
-}
-section {
-  margin-top: clamp(1.5rem, 4vw, 2.6rem);
-}
-h2 {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 0.6rem;
-}
-.axis {
-  padding: 0;
-  margin: 0.55rem 0 0;
-  list-style: none;
-}
-.axis li {
-  position: relative;
-  padding-left: 2.75rem;
-}
-.axis li::before {
-  content: "";
-  position: absolute;
-  left: 0.93rem;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--rule);
-}
-.axis li:first-child::before {
-  top: 1.6rem;
-}
-.axis li:last-child::before {
-  bottom: auto;
-  height: 1.6rem;
-}
-.stop {
-  position: absolute;
-  top: 0.76rem;
-  left: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--cinnabar);
-  width: 1.9rem;
-  height: 1.9rem;
-  color: var(--cinnabar);
-  background: var(--paper);
-  border-radius: 50%;
-  font: 600 1rem var(--serif);
+.strip-link[data-active="true"] {
+  color: var(--seal);
+  font-weight: 600;
 }
 </style>
+
+<script>
+import { initTemplePlanSync } from "../../components/temples/temple-scroll";
+
+initTemplePlanSync();
+</script>

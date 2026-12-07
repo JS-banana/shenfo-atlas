@@ -118,6 +118,8 @@ illustration:
   verified_features:
     - "垂珠冕冠、云纹礼服，端坐扶椅"
     - "观者左侧握云头如意，观者右侧空手搁膝"
+  marks:
+    - { tell: 1, label: "冠前珠帘", boxes: [[26, 330, 270, 668]] }
 features:
   mount: []
   attributes: [如意]

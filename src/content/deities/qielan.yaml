@@ -155,6 +155,8 @@ illustration:
   verified_features:
     - "赭红脸、长髯，披甲端坐"
     - "观者左侧抚髯，观者右侧扶腿，双手空"
+  marks:
+    - { tell: 1, label: "红脸长髯", boxes: [[88, 408, 490, 592]] }
 features:
   mount: [马]
   attributes: [偃月刀, 印章]

@@ -1,0 +1,44 @@
+---
+import { cropBackground, type MarkBox } from "../../lib/plate-marks";
+
+interface Props {
+  crop?: { src: string; box: MarkBox };
+  /** 没有小圆图时，在空圆里显示的词首字。 */
+  fallbackChar: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { crop, fallbackChar, size = "sm", class: className } = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props["size"]>, string> = {
+  sm: "size-8 text-caption",
+  md: "size-11 text-label",
+  lg: "size-14 text-body",
+};
+
+const bg = crop ? cropBackground(crop.box) : undefined;
+---
+
+{crop && bg ? (
+  <span
+    aria-hidden="true"
+    class:list={[
+      "inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-card bg-no-repeat [background-blend-mode:darken] transition-colors duration-150",
+      sizeClasses[size],
+      className,
+    ]}
+    style={`background-image: url("${crop.src}"); background-size: ${bg.backgroundSize}; background-position: ${bg.backgroundPosition};`}
+  />
+) : (
+  <span
+    aria-hidden="true"
+    class:list={[
+      "inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-card font-serif leading-none text-muted-foreground select-none transition-colors duration-150",
+      sizeClasses[size],
+      className,
+    ]}
+  >
+    {fallbackChar}
+  </span>
+)}

@@ -2,7 +2,7 @@
 
 英文名：Shenfo Atlas — A Field Guide to Chinese Temple Deities（仓库名 `shenfo-atlas`）
 
-> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线；下一步 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
+> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线。作者看过初版后决定先做 **D 质感打磨**：D1「图录」做完后，作者要求改成渐进式三层体验（远观、近看、细读），并用 Tailwind + shadcn/ui 建主题系统，现按 v2「展卷」推进（`design/visual-direction.md`）；之后再做 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
 
 ## 定位
 
@@ -56,13 +56,13 @@
 | 角色 | 负责 | 说明 |
 | :-- | :-- | :-- |
 | 作者 | 方向拍板、画风选择、实拍照片、终审 | |
-| Claude（统筹） | 拆任务、写派活单、验收、抽检关键事实、维护本文件 | 不写产品代码，控制用量 |
-| Codex `gpt-6.2-sol` | 资料采集、内容整理、开发主力 | 常规 high，复杂切片 xhigh |
+| Claude（统筹） | 拆任务、写派活单、验收、抽检关键事实、维护本文件；视觉设计 | 审美由 Claude 把握（作者 2026-12-06 决定）：视觉基础和样板页由 Claude 亲自写，其余开发照规范派出 |
+| Codex `gpt-6.2-sol` | 资料采集、内容整理；D 阶段起负责逻辑代码（schema、数据处理、脚本、筛选逻辑、测试） | 常规 high，复杂切片 xhigh；作者评价视觉一般，不派界面 |
 | Codex `gpt-6.2-astra` | 难度高的切片：信息架构、视觉设计、疑难事实裁决 | 按需使用 |
 | Codex 生图 | 识别插画批量生成 | 画风由作者定 |
 | GLM-5.4（经 pi） | 中文内容独立复核（挑疑点）、文案润色 | 订阅额度 |
 | DeepSeek（API + 联网搜索） | 有争议或缺 A 级来源的条目，补充中文来源 | 按量付费，只用在疑点上 |
-| Gemini | 暂不用 | 本周额度紧 |
+| Gemini Neon（经 agy） | 设计参考与独立方案、界面开发（页面、组件、动效、WebGL）、看图标注 | `gemini-4-neon-high`；按 Claude 给的视觉规格做，审美由 Claude 定 |
 
 ## 任务流程
 
@@ -96,6 +96,19 @@
 | M3-A | 特征反查：受控特征词表 + 49 条标注 + `/find/` | Codex astra xhigh | ✅ 完成，三轮返工后验收并合并（`d106159`），87 词 | `tasks/m3-a-feature-finder.md` | `src/`、`research/review-m3.md` |
 | M3-B | 组合排位页 + 佛寺/道观动线页 | Codex astra xhigh | ✅ 完成，一轮小返工后验收合并（`6ceb755`） | `tasks/m3-b-groups-layouts.md` | `src/`、`research/review-m3.md` |
 | M3-C | 本命佛查询页 | Codex sol high | ✅ 完成，一次验收通过并合并（`2ab9108`） | `tasks/m3-c-benmingfo.md` | `src/`、`research/review-m3.md` |
+| D1 | 视觉基础：纸色与插画纸底统一、宋体、印章页眉页脚；首页神像长卷、图鉴列表改图版目录、神像页改图版版式 | Claude | ✅ 完成（`design/plate-catalogue` 分支）；作者评价"还行"，要求改成渐进式三层 | — | `design/visual-direction.md`、`src/` |
+| D2 | 主题系统：React、Tailwind v4、shadcn/ui（Base UI），纸墨朱映射到语义变量 | Claude | ✅ 完成（同分支） | — | `src/styles/global.css`、`src/components/ui/` |
+| D3 | 口诀标注：49 尊 × 3 条口诀在插画上的区域框 | Neon high | ✅ 完成，叠图逐张核过：147 条里 75 条可在画上指出（119 个框），72 条讲题签、配祀或别的图式，不标 | `research/d3-marks/work-order.md` | `illustration.marks`、`research/d3-marks/report.md` |
+| D4 | 设计独立方案（盲评），用来和 v2 草案对照 | Neon high | ✅ 完成，取舍并入 v2（见 `design/visual-direction.md`"对照"一节） | `research/d4-design-consult-pack.md` | `research/d4-design-consult-neon.md` |
+| D5 | 神像页场景：插画舞台加口诀圈号推近、白描/实拍切换、别认错、在哪儿见（微缩佛坛），细读三章（认、知、题跋） | Neon high | ✅ 一轮返工后验收合并：卡片改衬纸色消除插画方框、推近改退淡加羽化、大框圈号内移、"知"章两栏；交互（实拍切换、ⓘ、出处角标、图廊大图）在浏览器里实点通过 | `research/d5/work-order.md`、`rework-1.md` | `src/components/deity/`、`research/d5/report*.md` |
+| D6 | 首页长卷：显影、雾、滚动展卷、三扇门、专题封面 | Neon high | ✅ 验收合并；统筹方补三处小改（专题体系章改墨色、竖排数字直立、题头去掉总数）；抽出共用 `MiniAltar` | `research/d6/work-order.md` | `src/components/home/`、`src/scripts/{mist,home-scroll}.ts`、`src/lib/scroll-layout.ts` |
+| D7-C | 特征小圆图标注：87 个特征词各选一张最清楚的插画框出部位 | Neon high | ✅ 完成，裁成圆图逐张核过：66 条有图，21 条插画没画出（如谛听、九尾狐、火焰背光） | `research/d7-feature-crops/work-order.md` | `research/d7-feature-crops/crops.json` |
+| D7-L | 小圆图数据入库与校验、反查页 URL 状态、名称搜索索引 | Codex sol high | ✅ 验收合并；统筹方把重复 id 拦截从自定义加载器改成全站 `prerenderConflictBehavior: "error"` | `research/d7-logic/work-order.md` | `src/content/feature-crops.yaml`、`src/lib/{feature-crops,finder-url,search-index}.ts`、`/search-index.json` |
+| D7a | 认一尊：小圆图特征、一眼线索、候选带、快速核对抽屉、URL 状态；神像页加"按特征再找" | Neon high | ✅ 验收合并（第一轮被统筹方误杀后重派，一次通过） | `research/d7a/work-order.md` | `src/components/finder/`、`research/d7a/report.md` |
+| D7b | 组合列表和详情做成佛坛（观者视角舞台、"标出怎么分"、排法换位），逛寺观做成中轴平面图（吸顶联动） | Neon high | ✅ 验收合并，一次通过；遗留：共用半张插画的两尊标注标签相同（数据层只有一个 label） | `research/d7b/work-order.md` | `src/components/{groups,temples}/`、`src/lib/temple-plan.ts`、`research/d7b/report.md` |
+| D8a | 全站外框：页眉、手机底部工具条（"现场认一尊"主按钮）、名称搜索（⌘K，带别名命中）、极简页脚、关于页（承接页脚声明）、404、站点图标 | Neon high | ✅ 验收合并，一次通过；统筹方补专题页的导航当前态。搜索键盘流程、⌘K、回到触发处在浏览器里实点通过；favicon 只出 PNG（SVG 里的印文字体不可靠） | `research/d8a/work-order.md` | `src/layouts/SiteLayout.astro`、`src/components/search/`、`src/pages/{about,404}.astro`、`public/`、`research/d8a/report.md` |
+| D8b | 专题文章页（页首示意、设计过的对照表、来源外链弱化）、本命佛十二生肖圆盘、图鉴列表改 Tailwind 加吸顶体系切换 | Neon high | ✅ 验收合并，一次通过；专题 frontmatter 新增 `figures`（5 篇填写）；表格 `data-label` 用构建期纯函数注入（Astro 7 默认 Markdown 处理器不接 rehype 插件） | `research/d8b/work-order.md` | `src/pages/{topics/[id],benmingfo,deities/index}.astro`、`src/lib/{table-labels,zodiac-dial}.ts`、`research/d8b/report.md` |
+| D9 | 处理 D 阶段代码审查确认的问题：佛坛排位规则统一（`center` 型不再标左右）、三官插画说明、殿名条不带动整页、出处弹层嵌套、减弱动效、手机不跑 WebGL、平面图裁切与读屏、反查连点 | Codex sol high | ✅ 验收合并，14 项拆成 14 个提交；统筹方浏览器实测：手机首页不建 WebGL、殿名条不带动整页、减弱动效下搜索弹层正常卸载、半张插画各归其位。统筹方另补：`plate-img` 加 `clip-path: inset(1px)` 消除 Chromium 合成时插画边缘的细亮线 | `research/review-d.md` | `src/lib/altar-layout.ts` 等 |
 
 ## 里程碑
 
@@ -104,7 +117,8 @@
 - **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链；404 页和 favicon（M2-R1 转来）；上线前做一轮全站走查和换模型家族的代码复审。
+- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D8 完成并走查（390 与 1280）；换模型家族的代码审查完成（`research/review-d.md`），D9 修复已合并，等作者决定是否合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
+- **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链（404 页和 favicon 已在 D8a 做完）；上线前做一轮全站走查和换模型家族的代码复审。
 
 ## 决策记录
 
@@ -120,6 +134,12 @@
 | 2026-12-05 | M2-A 合并后，条目以 `src/content/` 为唯一来源，`docs/research/` 转为研究过程记录 | 避免两处维护同一份内容 |
 | 2026-12-05 | 工程化要求：pnpm、Biome、Conventional Commits + lefthook、`pnpm verify`、按职责拆分且不为拆而拆 | 作者提出，细则见 `AGENTS.md` |
 | 2026-12-05 | 看过 S1 试画后，不再单独画 Q 版封面图；列表卡片和神像页都用 A 白描淡彩识别插画。M4 只画识别插画（39 张） | 作者选定：识别插画更真实，Q 版太卡通 |
+| 2026-12-06 | 先做质感打磨再上线；视觉方向定为「图录」：一张纸、墨、朱，插画不装框，首页神像长卷、神像页做成图版 | 作者看过初版后认为 AI 模板味重、缺少美感；审美交给 Claude 把握 |
+| 2026-12-06 | 插画纸底用 `scripts/normalize-paper.mjs` 统一到 `#F8F0E2`，页面用 `mix-blend-mode: darken` 叠在 `#F4ECDE` 纸色上 | 生成器纸底颜色各张漂几级，直接放在页面上会露出一块块色差方框 |
+| 2026-12-06 | 视觉方向升级为 v2「展卷」：远观（画面、动效、WebGL）→ 近看（场景，插画上标注口诀、示意图）→ 细读（结构化档案，四章加题跋）；页脚声明、来源、图片出处默认折叠或弱化 | 作者要求能用画面表达的优先用画面，信息渐进展开，避免"一眼全是大小文字" |
+| 2026-12-06 | 样式改用 Tailwind v4，组件用 shadcn/ui（Base UI，React islands），主题 token 集中在 `global.css` | 作者要求建立主题系统，不在页面里手写大段 CSS |
+| 2026-12-06 | D 阶段分工：Claude 定视觉规格和验收，Neon 做界面与看图标注，Codex 做逻辑 | 作者评价 Neon 视觉能力可以、Codex 写逻辑可以但视觉一般 |
+| 2026-12-06 | 正文和标题用思源宋体（`@fontsource-variable/noto-serif-sc`，按 unicode-range 分片加载），说明和导航用系统无衬线 | 系统宋体在 Windows 上会退化成 SimSun，各平台字形不一致 |
 
 ## 暂不做（以及什么时候再加）
 
