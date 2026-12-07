@@ -45,4 +45,5 @@
 - **产品层面的取舍要写死在派活单里**：M3-A 的反查词表让执行方从原则推导，来回返工三轮（太宽→太严→又太宽），最后由统筹方直接给定词表才收口。词表、排位取舍、展示规则这类决定，派活单直接给结果或给可执行的判断规则。
 - **截图**：沙盒外用 `pnpm dlx playwright@1.64.0 screenshot --browser chromium --viewport-size=390,844 --wait-for-timeout=1500 <url> <文件>`（与本机缓存的 chromium-1248 匹配）；不加等待可能截到图片还没加载的空白。`astro preview` 是单例，换端口前先 `pnpm exec astro preview stop`。要点击交互用 ego-browser。
 - **不要用 `pkill -f <关键词>` 停预览服务**：agy 的派活单整份在命令行参数里，单里写过 `astro preview` 的派活会被一起杀掉（D7a 就这样丢了一轮）。停预览用 `pnpm exec astro preview stop`，或按端口找进程：`lsof -ti tcp:<端口> | xargs kill`。
+- **Codex 沙盒里 Vitest 报 `EPERM … mkdir '…/T/…/ssr'`**：系统临时目录不可写，派活单里让它把本次运行的 `TMPDIR` 指到工作树内（如 `.scratch/tmp`）再跑 `pnpm verify`。
 - `/tmp` 下的工作目录重启会丢，验收通过的产出要及时拷进仓库并提交。

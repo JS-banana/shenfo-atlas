@@ -2,7 +2,7 @@
 
 英文名：Shenfo Atlas — A Field Guide to Chinese Temple Deities（仓库名 `shenfo-atlas`）
 
-> 当前阶段：**M0–M4 已完成**（2026-12-06）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线。作者看过初版后决定先做 **D 质感打磨**：D1「图录」做完后，作者要求改成渐进式三层体验（远观、近看、细读），并用 Tailwind + shadcn/ui 建主题系统，现按 v2「展卷」推进（`design/visual-direction.md`）；之后再做 **M5 上线与开源**（部署平台、内容许可待作者定）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
+> 当前阶段：**M0–M4、D 质感打磨已完成，M5 已上线**（2026-12-07）：49 个条目全部有识别插画，认一尊、组合、逛寺观、本命佛四个入口上线；D 阶段按 v2「展卷」（`design/visual-direction.md`）改版后合入 `main`。网站部署在 Cloudflare Pages（https://shenfo.laifuyou.com），仓库公开在 GitHub（`JS-banana/shenfo-atlas`），推送 `main` 由 GitHub Actions 校验后自动发布。M5 只剩文章回链（等文章发布）。条目以 `src/content/` 为准。本文件由统筹方维护，规划、任务或决策一有变化就同步更新，并同步检查 `AGENTS.md`、`CONTEXT.md` 是否需要跟着改。
 
 ## 定位
 
@@ -10,7 +10,7 @@
 
 - 以图为主、文字为辅，覆盖汉传佛教、道教、民间信仰，重点是今天在中国大陆/台湾寺观里最常见的造像。
 - 文化科普立场：不宣扬也不贬低信仰，不做开运导购；民俗说法标成"民俗说法"。
-- 非盈利、学习用途。纯静态站点，没有后端和数据库；内容和图片维护在仓库里，后续开源。
+- 非盈利、学习用途。纯静态站点，没有后端和数据库；内容和图片维护在仓库里，已在 GitHub 公开（`JS-banana/shenfo-atlas`）。
 - 和文章《逛寺庙与中国人不养闲神》相互导流：文章讲"为什么混着供"，网站讲"这尊是谁"。
 
 ## 用户的三个时刻 → 三个入口
@@ -41,7 +41,7 @@
   2. **实拍图**（寺观造像照片、博物馆文物）：呈现真实样貌和历史演变；
   3. **作者实拍**：最真实，直接入库。
 - **图片来源不限**，但每张都记录来源，方便追溯，被投诉时也能按来源快速下架；同等质量优先开放授权。
-- **授权方案**：代码 MIT；内容许可上线前再定。
+- **授权方案**：代码 MIT（`LICENSE`）；文字、插画、图片不另立正式许可，只在 README 底部说明：文字和识别插画供学习交流、转载注明出处，实拍和馆藏图片版权归原作者或收藏机构，权利人有异议开 issue 处理或撤下。
 
 ## 技术形态
 
@@ -109,6 +109,7 @@
 | D8a | 全站外框：页眉、手机底部工具条（"现场认一尊"主按钮）、名称搜索（⌘K，带别名命中）、极简页脚、关于页（承接页脚声明）、404、站点图标 | Neon high | ✅ 验收合并，一次通过；统筹方补专题页的导航当前态。搜索键盘流程、⌘K、回到触发处在浏览器里实点通过；favicon 只出 PNG（SVG 里的印文字体不可靠） | `research/d8a/work-order.md` | `src/layouts/SiteLayout.astro`、`src/components/search/`、`src/pages/{about,404}.astro`、`public/`、`research/d8a/report.md` |
 | D8b | 专题文章页（页首示意、设计过的对照表、来源外链弱化）、本命佛十二生肖圆盘、图鉴列表改 Tailwind 加吸顶体系切换 | Neon high | ✅ 验收合并，一次通过；专题 frontmatter 新增 `figures`（5 篇填写）；表格 `data-label` 用构建期纯函数注入（Astro 7 默认 Markdown 处理器不接 rehype 插件） | `research/d8b/work-order.md` | `src/pages/{topics/[id],benmingfo,deities/index}.astro`、`src/lib/{table-labels,zodiac-dial}.ts`、`research/d8b/report.md` |
 | D9 | 处理 D 阶段代码审查确认的问题：佛坛排位规则统一（`center` 型不再标左右）、三官插画说明、殿名条不带动整页、出处弹层嵌套、减弱动效、手机不跑 WebGL、平面图裁切与读屏、反查连点 | Codex sol high | ✅ 验收合并，14 项拆成 14 个提交；统筹方浏览器实测：手机首页不建 WebGL、殿名条不带动整页、减弱动效下搜索弹层正常卸载、半张插画各归其位。统筹方另补：`plate-img` 加 `clip-path: inset(1px)` 消除 Chromium 合成时插画边缘的细亮线 | `research/review-d.md` | `src/lib/altar-layout.ts` 等 |
+| M5-A | 开源与上线的仓库侧准备：按 write-readme 方法重写 README（底部放许可与图片说明）、MIT `LICENSE`、`public/_headers`、GitHub Actions 校验并部署 | Codex sol high | ✅ 验收合并；统筹方把 README 的"说明"由三级标题改为二级，并在沙盒外完成 Pages 项目、自定义域名、DNS、CI 专用 Token 与仓库 Secrets、首次部署 | `tasks/m5-a-open-source.md` | `research/m5a/report.md`、`README.md`、`.github/workflows/deploy.yml` |
 
 ## 里程碑
 
@@ -117,8 +118,8 @@
 - **M2 站点骨架**（✅ 完成，含 R1 代码复审）：Astro 初始化、工程化（pnpm、Biome、lefthook、`pnpm verify`）、content schema 与构建校验、神像页、图鉴列表。
 - **M3 核心体验**（✅ 完成）：特征反查、组合排位图、寺观动线、本命佛。拆成 A（特征反查）、B（组合与动线）、C（本命佛）三片，都要改 schema、首页和导航，所以在 M4-I 之后依次串行。
 - **M4 图片入库**（✅ 完成；P1 实拍偏小、准提主实拍有水印，后续换高清图）：按 `design/art-style.md` 批量生成剩余 39 尊的识别插画并人工核对（先 21 个 P0，再 18 个 P1），把 S1 的 10 张识别插画接进 `src/content/`，卡片改用识别插画；补齐缺口实拍图。
-- **D 质感打磨**（进行中）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D8 完成并走查（390 与 1280）；换模型家族的代码审查完成（`research/review-d.md`），D9 修复已合并，等作者决定是否合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
-- **M5 上线与开源**：部署（候选 Vercel / Cloudflare Pages / GitHub Pages）、LICENSE、README、文章回链（404 页和 favicon 已在 D8a 做完）；上线前做一轮全站走查和换模型家族的代码复审。
+- **D 质感打磨**（✅ 完成，2026-12-07 合入 main）：按 `design/visual-direction.md` v2「展卷」逐页改版，远观（首页长卷）、近看（神像场景）、细读（结构化档案）三层。D1–D8 完成并走查（390 与 1280）；换模型家族的代码审查完成（`research/review-d.md`），D9 修复已合并，作者认可后合入 main。Claude 定视觉规格并验收截图，Neon 做界面，Codex 做逻辑。
+- **M5 上线与开源**（✅ 上线，剩文章回链）：Cloudflare Pages 加自定义域名 `shenfo.laifuyou.com`，GitHub Actions 在推送 `main` 时跑 `pnpm verify` 后用 wrangler 发布，PR 只校验；GitHub 公开仓库 `JS-banana/shenfo-atlas`，主页填网站地址；README 重写、MIT `LICENSE`、`/_astro/*` 长期缓存（M5-A）。文章《逛寺庙与中国人不养闲神》发布后，网站和文章互相加链接。
 
 ## 决策记录
 
@@ -140,6 +141,11 @@
 | 2026-12-06 | 样式改用 Tailwind v4，组件用 shadcn/ui（Base UI，React islands），主题 token 集中在 `global.css` | 作者要求建立主题系统，不在页面里手写大段 CSS |
 | 2026-12-06 | D 阶段分工：Claude 定视觉规格和验收，Neon 做界面与看图标注，Codex 做逻辑 | 作者评价 Neon 视觉能力可以、Codex 写逻辑可以但视觉一般 |
 | 2026-12-06 | 正文和标题用思源宋体（`@fontsource-variable/noto-serif-sc`，按 unicode-range 分片加载），说明和导航用系统无衬线 | 系统宋体在 Windows 上会退化成 SimSun，各平台字形不一致 |
+| 2026-12-07 | D 阶段效果认可，`design/plate-catalogue` 合入 `main` | 作者决定 |
+| 2026-12-07 | 部署到 Cloudflare Pages，域名 `shenfo.laifuyou.com`；推送 `main` 由 GitHub Actions 跑 `pnpm verify` 后用 wrangler 直传发布，Token 只给 Pages 写权限 | 作者优先用 Cloudflare CDN、域名也在 Cloudflare；走 Actions 不用在控制台授权 GitHub App，还顺带有了 CI |
+| 2026-12-07 | 暂不做 GitHub Pages 镜像，GitHub 仓库主页填网站地址 | 同一域名只能指向一处；github.io 项目页要加 `/shenfo-atlas/` 前缀，站内根路径链接会全断。以后要镜像就另开子域名 |
+| 2026-12-07 | 内容不另立正式许可，README 底部放一段说明（见"内容与图片"） | 作者决定；实拍里有不少授权未标明的馆藏和网络图片 |
+| 2026-12-07 | 文章 C3《引路菩萨图》改为保守说法：保留"唐代菩萨唇上常画细须"，不再说这幅"一般被认为是观音"，写明馆方只称引路菩萨、观音与地藏两说并存；面部特写须先核高清图 | 作者交由统筹方决定；依据 `research/review-m0.md` M0-A2 一节，馆方说明不认定观音、不提胡须 |
 
 ## 暂不做（以及什么时候再加）
 
