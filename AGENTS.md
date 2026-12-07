@@ -28,7 +28,7 @@
 
 ## 工程约定
 
-- **运行形态**：Astro `output: 'static'`。Node 只在本地开发和构建时需要，产物 `dist/` 是纯静态文件，可部署到任意静态托管；不引入后端、数据库、运行时 API Key。
+- **运行形态**：Astro `output: 'static'`。Node 只在本地开发和构建时需要，产物 `dist/` 是纯静态文件，可部署到任意静态托管；不引入后端、数据库、运行时 API Key。站点托管在 Cloudflare Pages（`https://shenfo.laifuyou.com`），推送到 `main` 后由 GitHub Actions 运行 `pnpm verify`，通过后发布 `dist/`。
 - **工具链**：Node ≥ 22，pnpm（在 `package.json` 写 `packageManager`），TypeScript strict，Biome 负责格式化和 lint。
 - **样式与组件**：Tailwind v4 工具类加 `src/styles/global.css` 里的主题 token（颜色、字体、字号、缓动），不在页面里另起一套颜色和字号。通用交互组件用 shadcn/ui，放在 `src/components/ui/`，按上游原样保留、不参与 lint。需要在浏览器里交互的部分写成 React 组件，以 Astro island 挂载；纯展示用 `.astro`。
 - **提交**：Conventional Commits（`feat:` `fix:` `docs:` `chore:` `refactor:` `test:` `content:` 等，描述可用中文）。用 lefthook 在 pre-commit 跑 Biome、在 commit-msg 校验格式。一个提交只做一件事。
