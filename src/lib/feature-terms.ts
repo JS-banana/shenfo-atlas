@@ -102,6 +102,18 @@ export const featureTerms = {
 export type FeatureGroup = keyof typeof featureTerms;
 export const featureGroups = Object.keys(featureTerms) as FeatureGroup[];
 
+// 首页的局部图和反查页的第一组选项使用同一组线索。
+export const quickCues = [
+  { group: "head", value: "螺发肉髻" },
+  { group: "head", value: "宝冠" },
+  { group: "head", value: "武将盔" },
+  { group: "head", value: "官帽" },
+  { group: "head", value: "道冠" },
+  { group: "mount", value: "狮子" },
+  { group: "mount", value: "白象" },
+  { group: "face_body", value: "多臂" },
+] as const;
+
 export const featureLabels: Record<FeatureGroup, string> = {
   mount: "动物",
   attributes: "持物与身边物件",

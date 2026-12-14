@@ -40,7 +40,7 @@ export default function CropCircle({
     return (
       <span
         aria-hidden="true"
-        className={cn(baseClass, "bg-no-repeat [background-blend-mode:darken]")}
+        className={cn(baseClass, "bg-no-repeat mix-blend-darken")}
         style={{
           backgroundImage: `url("${crop.src}")`,
           backgroundSize,

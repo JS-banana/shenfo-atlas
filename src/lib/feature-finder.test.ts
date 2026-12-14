@@ -1,7 +1,7 @@
 import { parseFrontmatter } from "astro/markdown";
 import { expect, test } from "vitest";
-import { type FinderEntry, findDeities } from "./feature-finder";
-import { featureGroups, featureTerms } from "./feature-terms";
+import { type FinderEntry, findDeities, nextClues } from "./feature-finder";
+import { featureGroups, featureTerms, quickCues } from "./feature-terms";
 
 const sources = import.meta.glob<string>("../content/deities/*.yaml", {
   eager: true,
@@ -25,6 +25,16 @@ test("空选择保留所有条目和原顺序，每个可选词都有候选", ()
   }
 });
 
+test("八个快捷线索各有候选，合计能触达至少四分之三的条目", () => {
+  const reached = new Set<string>();
+  for (const cue of quickCues) {
+    const { matches } = findDeities(entries, [cue]);
+    expect(matches.length, cue.value).toBeGreaterThan(0);
+    for (const entry of matches) reached.add(entry.id);
+  }
+  expect(reached.size / entries.length).toBeGreaterThanOrEqual(0.75);
+});
+
 test("单选后只在当前候选中计数，跨维度选择取交集", () => {
   const lion = { group: "mount", value: "狮子" } as const;
   const { matches, counts } = findDeities(entries, [lion]);
@@ -38,6 +48,21 @@ test("单选后只在当前候选中计数，跨维度选择取交集", () => {
       { group: "attributes", value: "剑" },
     ]).matches.map(({ id }) => id),
   ).toEqual(["wenshu"]);
+});
+
+test("再看一处只推荐可区分候选的线索，不重复同一批结果", () => {
+  const { matches } = findDeities(entries, [{ group: "mount", value: "狮子" }]);
+  const clues = nextClues(matches);
+  expect(clues).toHaveLength(2);
+  expect(clues).toContainEqual({ group: "mount", value: "九头狮" });
+  const ids = clues.map((choice) =>
+    findDeities(matches, [choice]).matches.map(({ id }) => id),
+  );
+  expect(ids).toContainEqual(["wenshu"]);
+  expect(ids).toContainEqual(["taiyi"]);
+  expect(nextClues([])).toEqual([]);
+  expect(nextClues(matches.slice(0, 1))).toEqual([]);
+  expect(nextClues(entries).length).toBeLessThanOrEqual(4);
 });
 
 test("没有共同候选时，再加任何特征都是零尊", () => {

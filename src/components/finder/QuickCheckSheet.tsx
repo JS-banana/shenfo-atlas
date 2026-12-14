@@ -1,5 +1,7 @@
 import { X } from "lucide-react";
 import { type RefObject, useEffect, useState } from "react";
+import PhotoViewer, { type PhotoSlide } from "@/components/deity/PhotoViewer";
+import VisualSwitch, { type ViewMode } from "@/components/deity/VisualSwitch";
 import {
   Sheet,
   SheetClose,
@@ -17,7 +19,8 @@ export interface FinderDeityItem {
   traditionLabel: string;
   summary: string;
   tells: readonly [string, string, string];
-  markedTells: readonly number[];
+  pins: { tell: number; left: number; top: number }[];
+  photos: readonly PhotoSlide[];
   features: Record<FeatureGroup, readonly string[]>;
   image: {
     src: string;
@@ -47,13 +50,60 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
+// 随条目卸载，下一次核对从白描开始；仅切到实拍时请求照片。
+function QuickVisual({ deity }: { deity: FinderDeityItem }) {
+  const [mode, setMode] = useState<ViewMode>("illustration");
+  const [index, setIndex] = useState(0);
+  const { image, photos, pins } = deity;
+  return (
+    <>
+      <div className="mb-2 flex min-h-10 items-center">
+        {photos.length > 0 && (
+          <VisualSwitch count={photos.length} mode={mode} onChange={setMode} />
+        )}
+      </div>
+      {mode === "photo" ? (
+        <PhotoViewer
+          name={deity.name}
+          photos={photos}
+          index={index}
+          onChange={setIndex}
+          compact
+        />
+      ) : (
+        <div
+          className="relative mx-auto h-[min(32svh,18rem)] max-w-full bg-card"
+          style={{ aspectRatio: `${image.width}/${image.height}` }}
+        >
+          <img
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            className="plate-img h-full w-full object-contain select-none"
+          />
+          {pins.map(({ tell, left, top }) => (
+            <span
+              key={tell}
+              aria-hidden="true"
+              className="pointer-events-none absolute flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-seal bg-card text-caption font-medium text-seal"
+              style={{ left: `${left}%`, top: `${top}%` }}
+            >
+              {tell}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function QuickCheckSheet({
   deity,
   onClose,
   finalFocusRef,
 }: QuickCheckSheetProps) {
   const isDesktop = useIsDesktop();
-  const markedSet = new Set(deity?.markedTells ?? []);
 
   return (
     <Sheet
@@ -83,24 +133,17 @@ export default function QuickCheckSheet({
                 <X className="size-5" strokeWidth={1.35} />
               </SheetClose>
 
-              {/* 抽屉与插画容器均铺 bg-card，确保打开位移与透明度过渡中不露出插画纸底方框。 */}
-              <div className="flex justify-center bg-card pt-1">
-                <img
-                  src={deity.image.src}
-                  width={deity.image.width}
-                  height={deity.image.height}
-                  alt={deity.image.alt}
-                  className="plate-img h-[18rem] w-auto max-w-full object-contain select-none"
-                />
-              </div>
+              <QuickVisual key={deity.id} deity={deity} />
 
               <div className="mt-3">
-                <span className="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
-                  {deity.traditionLabel}
-                </span>
-                <SheetTitle className="mt-2 font-serif tracking-[0.06em] data-[slot=sheet-title]:text-title data-[slot=sheet-title]:font-bold data-[slot=sheet-title]:text-foreground">
-                  {deity.name}
-                </SheetTitle>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <SheetTitle className="font-serif tracking-[0.06em] data-[slot=sheet-title]:text-title data-[slot=sheet-title]:font-bold data-[slot=sheet-title]:text-foreground">
+                    {deity.name}
+                  </SheetTitle>
+                  <span className="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
+                    {deity.traditionLabel}
+                  </span>
+                </div>
                 <SheetDescription className="mt-1.5 font-serif data-[slot=sheet-description]:text-body data-[slot=sheet-description]:text-foreground">
                   {deity.summary}
                 </SheetDescription>
@@ -113,17 +156,11 @@ export default function QuickCheckSheet({
                 <ol className="mt-2.5 space-y-2.5">
                   {deity.tells.map((tellText, index) => {
                     const tellNumber = index + 1;
-                    const hasMark = markedSet.has(tellNumber);
                     return (
                       <li key={tellNumber} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
-                          className={cn(
-                            "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-sans text-caption leading-none font-semibold",
-                            hasMark
-                              ? "border-seal bg-seal text-background"
-                              : "border-border bg-transparent font-medium text-muted-foreground",
-                          )}
+                          className="shrink-0 font-serif text-label tabular-nums text-muted-foreground"
                         >
                           {tellNumber}
                         </span>
@@ -149,7 +186,7 @@ export default function QuickCheckSheet({
                 href={`/deities/${deity.id}/`}
                 className="inline-flex min-h-11 flex-1 items-center justify-center rounded-sm bg-foreground px-4 font-sans text-label text-background no-underline transition-colors duration-150 hover:bg-foreground/85 focus-visible:outline-2 focus-visible:outline-ring"
               >
-                看完整图版 →
+                看完整图版
               </a>
             </div>
           </div>

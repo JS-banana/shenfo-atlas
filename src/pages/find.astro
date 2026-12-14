@@ -7,7 +7,8 @@ import type { FinderDeityItem } from "../components/finder/QuickCheckSheet";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { groupDeities, traditionNames } from "../lib/catalog";
 import { validateFeatureCrops } from "../lib/feature-crops";
-import { getMainVisual } from "../lib/main-visual";
+import { getMainVisual, photoSequence } from "../lib/main-visual";
+import { computePinAnchor } from "../lib/plate-marks";
 
 const entries = groupDeities(await getCollection("deities")).flatMap(
   (division) => division.entries,
@@ -41,28 +42,53 @@ await Promise.all(
   }),
 );
 
-const finderEntries: FinderDeityItem[] = entries.map(({ id, data }) => {
-  const image = optimizedByDeityId.get(id);
-  if (!image) {
-    throw new Error(`未生成 ${id} 的反查小图`);
-  }
-  const tells: [string, string, string] = [
-    data.recognition.key_tells[0],
-    data.recognition.key_tells[1],
-    data.recognition.key_tells[2],
-  ];
-  return {
-    id,
-    name: data.name,
-    category: data.category,
-    traditionLabel: `${traditionNames[data.tradition]} · ${data.category}`,
-    summary: data.summary,
-    tells,
-    markedTells: (data.illustration?.marks ?? []).map((mark) => mark.tell),
-    features: data.features,
-    image,
-  };
-});
+const finderEntries: FinderDeityItem[] = await Promise.all(
+  entries.map(async ({ id, data }) => {
+    const image = optimizedByDeityId.get(id);
+    if (!image) {
+      throw new Error(`未生成 ${id} 的反查小图`);
+    }
+    const photos = await Promise.all(
+      photoSequence(data.illustration ? data.images : undefined).map(
+        async ({ kindLabel, photo }) => {
+          const optimized = await getImage({
+            src: photo.file,
+            width: Math.min(photo.file.width, 960),
+            format: "webp",
+          });
+          return {
+            fullSrc: optimized.src,
+            kindLabel,
+            locationOrObject: photo.location_or_object,
+            targetInFrame: photo.target_in_frame,
+            credit: photo.credit,
+            pageUrl: photo.page_url,
+          };
+        },
+      ),
+    );
+    const tells: [string, string, string] = [
+      data.recognition.key_tells[0],
+      data.recognition.key_tells[1],
+      data.recognition.key_tells[2],
+    ];
+    return {
+      id,
+      name: data.name,
+      category: data.category,
+      traditionLabel: `${traditionNames[data.tradition]} · ${data.category}`,
+      summary: data.summary,
+      tells,
+      pins: (data.illustration?.marks ?? []).map(({ tell, boxes }) => ({
+        tell,
+        ...computePinAnchor(boxes[0]),
+      })),
+      photos,
+      features: data.features,
+      image,
+    };
+  }),
+);
 
 const crops: Record<string, FeatureCropVisual> = {};
 for (const { data } of featureCrops) {
@@ -74,12 +100,11 @@ for (const { data } of featureCrops) {
   };
 }
 
-const description =
-  "看到什么就点什么，动物也看脚下、身旁和手里。点开候选神像可核对识别口诀。";
+const description = "先选最显眼的一处，再点候选看大图。";
 ---
 
 <SiteLayout title="认一尊" description={description}>
-  <header class="pt-1 pb-2.5 lg:pt-4 lg:pb-3">
+  <header class="border-t border-border pt-4 pb-5 lg:pt-8 lg:pb-4">
     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <h1
         class="font-serif text-title font-bold tracking-[0.08em] text-foreground lg:text-display"
