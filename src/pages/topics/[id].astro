@@ -7,6 +7,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { traditionNames } from "../../lib/catalog";
 import { requireDeity } from "../../lib/guide-entries";
 import { addTableLabels } from "../../lib/table-labels";
+import { groupTopicSources } from "../../lib/topic-sources";
 
 export async function getStaticPaths() {
   const topics = await getCollection("topics");
@@ -43,7 +44,7 @@ const { title, summary, tradition } = topic.data;
 if (!topic.rendered?.html) {
   throw new Error(`专题 ${topic.id} 缺少渲染后的正文 HTML`);
 }
-const contentHtml = addTableLabels(topic.rendered.html);
+const contentHtml = groupTopicSources(addTableLabels(topic.rendered.html));
 
 const templeAxis =
   topic.id === "buddhist-temple-layout"
@@ -56,57 +57,71 @@ const isBenmingfo = topic.id === "benmingfo";
 ---
 
 <SiteLayout title={title} description={summary}>
-  <article class="pt-6 pb-8 lg:pt-10 lg:pb-12">
-    <header>
-      <p class="apparatus flex items-center gap-1.5">
-        <a
-          href="/#topics"
-          class="text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
-        >
-          专题
-        </a>
-        <span aria-hidden="true">·</span>
-        <span>{traditionNames[tradition]}</span>
-      </p>
+  <article
+    class="mx-auto max-w-[60rem] border-t border-border pt-6 pb-8 lg:pt-10 lg:pb-12"
+  >
+    <header
+      class:list={[
+        "border-b border-border pb-6 lg:pb-8",
+        figures.length <= 4 &&
+          "lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8",
+      ]}
+    >
+      <div>
+        <p class="apparatus flex items-center gap-1.5">
+          <a
+            href="/#topics"
+            class="text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+          >
+            专题
+          </a>
+          <span aria-hidden="true">·</span>
+          <span>{traditionNames[tradition]}</span>
+        </p>
 
-      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h1
-          class="font-serif text-title font-bold tracking-[0.04em] text-foreground"
+        <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1
+            class="font-serif text-title font-bold tracking-[0.04em] text-foreground"
+          >
+            {title}
+          </h1>
+          {isBenmingfo && (
+            <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
+              民俗说法
+            </span>
+          )}
+        </div>
+
+        <p
+          class="mt-3 max-w-[var(--measure)] font-serif text-lead text-muted-foreground"
         >
-          {title}
-        </h1>
+          {summary}
+        </p>
+
         {isBenmingfo && (
-          <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
-            民俗说法
-          </span>
+          <div class="mt-5">
+            <a
+              href="/benmingfo/"
+              class:list={[
+                buttonVariants({ variant: "default", size: "lg" }),
+                "min-h-11 rounded-sm px-4 font-sans text-label text-primary-foreground no-underline active:translate-y-0",
+              ]}
+            >
+              按生肖查本命佛
+            </a>
+          </div>
         )}
       </div>
-
-      <p
-        class="mt-3 max-w-[var(--measure)] font-serif text-lead text-muted-foreground"
-      >
-        {summary}
-      </p>
-
-      {isBenmingfo && (
-        <div class="mt-5">
-          <a
-            href="/benmingfo/"
-            class:list={[
-              buttonVariants({ variant: "default", size: "lg" }),
-              "min-h-11 rounded-sm px-4 font-sans text-label text-primary-foreground no-underline active:translate-y-0",
-            ]}
-          >
-            按生肖查本命佛
-          </a>
-        </div>
-      )}
-
       {figures.length > 0 && (
-        <div class="mt-8 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+        <div
+          class:list={[
+            "mt-5 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0",
+            figures.length <= 4 && "lg:mt-0",
+          ]}
+        >
           <nav
             aria-label="文中涉及的主要神像"
-            class="inline-flex min-w-full items-end sm:min-w-0"
+            class="inline-flex min-w-full items-end justify-center-safe"
           >
             {figures.map((figure) => (
               <a
@@ -133,7 +148,7 @@ const isBenmingfo = topic.id === "benmingfo";
       )}
 
       {templeAxis && (
-        <div class="mt-8 flex flex-wrap items-center gap-6 border-y border-border py-5">
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-4 lg:mt-0">
           <TempleAxisSvg
             variant={templeAxis.variant}
             surface="background"
@@ -149,10 +164,7 @@ const isBenmingfo = topic.id === "benmingfo";
       )}
 
       {isTempleTypes && (
-        <div
-          class="mt-8 flex items-center border-y border-border py-6"
-          aria-hidden="true"
-        >
+        <div class="hidden items-center px-10 lg:flex" aria-hidden="true">
           <span class="pt-[0.3em] font-serif text-title font-semibold tracking-[0.3em] text-foreground [writing-mode:vertical-rl] sm:text-display">
             寺观宫庙
           </span>
@@ -223,21 +235,51 @@ const isBenmingfo = topic.id === "benmingfo";
   font-weight: 600;
   color: var(--foreground);
 }
-/* 站外来源链接退到次要字级，避免淹没正文；站内链接保持正文样式。 */
-.topic-prose a[href^="http://"],
-.topic-prose a[href^="https://"] {
-  font-size: var(--text-caption);
-  line-height: 1.6;
+.topic-prose .source-note {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding-inline: 0.45rem;
+  font: var(--text-caption) / 1.8 var(--font-sans);
   color: var(--muted-foreground);
-  text-decoration-line: underline;
-  text-decoration-color: var(--border);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
+  white-space: nowrap;
 }
-.topic-prose a[href^="http://"]:hover,
-.topic-prose a[href^="https://"]:hover {
+.topic-prose .source-note:hover {
+  border-color: var(--seal);
+  color: var(--seal);
+}
+.topic-prose .source-list {
+  margin: auto;
+  width: min(28rem, 90vw);
+  max-height: 75svh;
+  overflow: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
   color: var(--foreground);
-  text-decoration-color: var(--foreground);
+  box-shadow: var(--shadow-float);
+  font: var(--text-label) / 1.6 var(--font-sans);
+}
+.topic-prose .source-list::backdrop {
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+}
+.topic-prose .source-list button {
+  float: right;
+  min-width: 2.75rem;
+  padding-bottom: 0.75rem;
+  color: var(--muted-foreground);
+}
+.topic-prose .source-list strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  font: 600 var(--text-body) / 1.35 var(--font-serif);
+}
+.topic-prose .source-list a {
+  display: block;
+  clear: both;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
 /* 桌面对照表：允许宽出正文列，无斑马纹、无竖线、无整块底色。 */
