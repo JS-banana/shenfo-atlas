@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import HomeScroll, {
+  type ScrollDivision,
+} from "../components/home/HomeScroll.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { groupDeities, traditionNames } from "../lib/catalog";
+
+// 群像插画里人物缩得很小，长卷只展单像，完整名录留在图鉴。
+const groupPlates = new Set([
+  "baxian",
+  "jiaye-anan",
+  "jingang-lishi",
+  "luohan",
+  "menshen",
+  "riguang-yueguang",
+  "sanguan",
+  "sidatianwang",
+]);
+const shortTitles: Record<string, string> = {
+  buddhist: "佛",
+  taoist: "道",
+  folk: "民间",
+};
+
+let globalIndex = 0;
+const divisions: ScrollDivision[] = groupDeities(
+  await getCollection("deities"),
+).map((division) => ({
+  id: division.id,
+  name: division.name,
+  shortTitle: shortTitles[division.id] ?? division.name,
+  figures: division.entries.flatMap(({ id, data }) => {
+    if (!data.illustration || groupPlates.has(id)) return [];
+    return [
+      {
+        id,
+        name: data.name,
+        categoryLabel: `${traditionNames[data.tradition]} · ${data.category}`,
+        firstTell: data.recognition.key_tells[0],
+        file: data.illustration.file,
+        globalIndex: globalIndex++,
+      },
+    ];
+  }),
+}));
+---
+
+<SiteLayout
+  title="神像长卷"
+  description="沿长卷欣赏佛教、道教、民间与跨教神像的白描淡彩插画。"
+>
+  <HomeScroll divisions={divisions} />
+  <a
+    href="/deities/"
+    class="block border-y border-border py-5 text-center font-serif text-body hover:text-seal"
+  >
+    去图鉴看全部单像与群像
+  </a>
+</SiteLayout>

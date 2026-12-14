@@ -1,0 +1,187 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { ZoomIn, ZoomOut } from "lucide-react";
+import { comparisonPlates } from "../../lib/plate-comparisons";
+
+interface Props {
+  deities: Map<string, CollectionEntry<"deities">>;
+  crops: CollectionEntry<"featureCrops">[];
+}
+const { deities, crops } = Astro.props;
+
+const plates = comparisonPlates(deities, crops);
+---
+
+<fieldset
+  class="comparison min-w-0 border-t border-border"
+  aria-label="易混神像对照"
+>
+  <legend class="sr-only"><h1>神佛图鉴 · 易混神像对照</h1></legend>
+  <div
+    class="switches flex items-center justify-center gap-5 lg:justify-start lg:gap-7"
+  >
+    {plates.map(({ tab }, index) => (
+      <label class="relative inline-flex min-h-11 cursor-pointer items-center gap-2 font-sans text-label tracking-widest text-muted-foreground transition-colors hover:text-foreground has-checked:text-seal has-focus-visible:outline-2 has-focus-visible:outline-ring">
+        <input
+          class="peer sr-only"
+          type="radio"
+          name="compare"
+          value={index}
+          checked={index === 0}
+        />
+        <span
+          class="size-1.5 rounded-full border border-current peer-checked:bg-seal"
+          aria-hidden="true"
+        />
+        {tab}
+      </label>
+    ))}
+  </div>
+  <label
+    class="details group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-foreground/60 px-5 font-sans text-label tracking-widest transition-colors hover:bg-card has-focus-visible:outline-2 has-focus-visible:outline-ring"
+  >
+    <input type="checkbox" class="sr-only" aria-label="放大对照">
+    <span class="inline-flex items-center gap-2 group-has-checked:hidden"
+      ><ZoomIn size={17} strokeWidth={1.35} />放大对照</span
+    >
+    <span class="hidden items-center gap-2 group-has-checked:inline-flex"
+      ><ZoomOut size={17} strokeWidth={1.35} />回到全像</span
+    >
+  </label>
+  {plates.map(({ title, hint, figures }, index) => (
+    <section class="spread" aria-label={title}>
+      <div class="intro text-center lg:text-left">
+        <h2 class="font-serif text-title font-bold tracking-[0.1em] lg:text-display">
+          {title}
+        </h2>
+        <p class="mx-auto mt-2 max-w-[21em] text-pretty font-serif text-label text-muted-foreground lg:mx-0 lg:mt-5 lg:max-w-[18em] lg:text-body">
+          {hint}
+        </p>
+      </div>
+      <div class="plates grid grid-cols-2">
+        {figures.map(({ id, name, file }) => (
+          <a
+            href={`/deities/${id}/`}
+            class="whole group relative flex min-w-0 items-center justify-center no-underline"
+          >
+            <Image
+              src={file}
+              alt=""
+              widths={[320, 480, 640, 800]}
+              sizes="(min-width: 80rem) 24rem, (min-width: 64rem) 30vw, (min-width: 40rem) 18rem, 46vw"
+              loading={index === 0 ? "eager" : "lazy"}
+              class="plate-img h-full w-full object-contain"
+              style={`view-transition-name:plate-${id}`}
+            />
+            <span class="caption absolute top-[8%] inline-flex items-center gap-2 font-serif text-label tracking-[0.18em] transition-colors group-hover:text-seal sm:text-body [writing-mode:vertical-rl]">
+              {name}
+              <span class="h-6 w-px bg-gilt" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+        {figures.map(({ id, name, detail, file, zoom, tell }) => (
+          <a
+            href={`/deities/${id}/#tell-${tell}`}
+            class="closeup group hidden min-w-0 flex-col items-center justify-center gap-4 no-underline lg:gap-6"
+          >
+            <span class="relative aspect-square w-[90%] overflow-hidden rounded-full border border-gilt/70 bg-background transition-colors group-hover:border-seal">
+              <Image
+                src={file}
+                alt=""
+                width={1200}
+                loading="lazy"
+                class="plate-img absolute max-w-none"
+                style={zoom}
+              />
+            </span>
+            <span class="font-serif text-label tracking-wider transition-colors group-hover:text-seal lg:text-lead">
+              {name} · {detail}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</fieldset>
+
+<style>
+/* 原生单选让首屏在脚本加载前也能切换；长短不同的说明不改变图版位置。 */
+.comparison {
+  display: grid;
+  grid-template-areas: "switches" "intro" "plates" "details";
+  justify-items: center;
+  padding-block: 0.5rem 1rem;
+}
+.switches {
+  grid-area: switches;
+}
+.spread {
+  display: none;
+}
+.comparison:has([value="0"]:checked) .spread:nth-of-type(1),
+.comparison:has([value="1"]:checked) .spread:nth-of-type(2),
+.comparison:has([value="2"]:checked) .spread:nth-of-type(3) {
+  display: contents;
+}
+@supports not selector(:has(*)) {
+  .comparison .spread:first-of-type {
+    display: contents;
+  }
+  .comparison .switches,
+  .comparison .details {
+    display: none;
+  }
+}
+.intro {
+  grid-area: intro;
+  margin-top: 0.5rem;
+  min-height: 5.75rem;
+}
+.plates {
+  grid-area: plates;
+  width: min(100%, 36rem);
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 3 / 2;
+}
+.caption {
+  left: 0;
+}
+.plates a:nth-child(2) .caption {
+  left: auto;
+  right: 0;
+}
+.comparison:has(.details :checked) .whole {
+  display: none;
+}
+.comparison:has(.details :checked) .closeup {
+  display: flex;
+}
+.details {
+  grid-area: details;
+  margin-top: 0.75rem;
+}
+@media (min-width: 64rem) {
+  .comparison {
+    grid-template-areas: "switches plates" "intro plates" "details plates";
+    grid-template-columns: 36% 64%;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: start;
+    padding: 1.25rem 0 1.75rem 3%;
+  }
+  .switches {
+    align-self: end;
+  }
+  .intro {
+    margin-block: 1.75rem 2.25rem;
+  }
+  .plates {
+    width: 100%;
+  }
+  .details {
+    width: auto;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+</style>

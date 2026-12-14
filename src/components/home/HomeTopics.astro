@@ -1,115 +1,103 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { type CollectionEntry, getCollection } from "astro:content";
+import { requireDeity } from "../../lib/guide-entries";
 import TempleAxisSvg from "./TempleAxisSvg.astro";
 
-export type TopicCover =
-  | { kind: "figures"; files: ImageMetadata[] }
-  | { kind: "svg-buddhist" }
-  | { kind: "svg-taoist" }
-  | { kind: "text"; chars: string };
-
-export interface HomeTopicCard {
-  id: string;
-  title: string;
-  summary: string;
-  traditionLabel: string;
-  isFolkLore?: boolean;
-  cover: TopicCover;
-}
-
 interface Props {
-  topics: HomeTopicCard[];
+  deities: Map<string, CollectionEntry<"deities">>;
 }
-
-const { topics } = Astro.props;
+const { deities } = Astro.props;
+const topics = new Map(
+  (await getCollection("topics")).map((entry) => [entry.id, entry]),
+);
+const contents = [
+  ["buddha-vs-bodhisattva", "佛和菩萨，怎么看？"],
+  ["buddha-groups", "三尊像并排，怎么认？"],
+  ["buddhist-temple-layout", "佛寺里，绕到佛像背后看什么？"],
+  ["taoist-temple-layout", "道观一定有三清殿吗？"],
+  ["caishen", "财神殿里，哪位是武财神？"],
+  ["syncretism", "关公怎么也进了佛寺？"],
+  ["temple-types", "寺、观、宫、庙，有什么不同？"],
+  ["benmingfo", "十二生肖怎么配本命佛？"],
+].map(([id, title]) => {
+  const entry = topics.get(id);
+  if (!entry) throw new Error(`首页缺少专题：${id}`);
+  const files = (entry.data.figures ?? []).slice(0, 3).map((figure) => {
+    const file = requireDeity(deities, figure, id).data.illustration?.file;
+    if (!file) throw new Error(`专题缺少插画：${figure}`);
+    return file;
+  });
+  return { id, title, files };
+});
 ---
 
 <section
   id="topics"
   aria-labelledby="topics-heading"
-  class="mt-14 scroll-mt-8 md:mt-20"
+  class="mt-10 scroll-mt-6 md:mt-16"
 >
-  <div class="mb-6">
-    <div class="mb-2.5 h-px w-8 bg-foreground" aria-hidden="true" />
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-x-3">
     <h2
       id="topics-heading"
-      class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
+      class="font-serif text-title font-semibold tracking-widest"
     >
       专题
     </h2>
+    <a
+      href="/benmingfo/"
+      class="inline-flex min-h-11 items-center text-label text-muted-foreground underline decoration-border underline-offset-4 hover:text-seal"
+      >按生肖查本命佛（民俗说法）</a
+    >
   </div>
-
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-    {topics.map((topic) => (
+  <div class="grid gap-x-12 md:grid-cols-2">
+    {contents.map(({ id, title, files }) => (
       <a
-        href={`/topics/${topic.id}/`}
-        class="group flex flex-row overflow-hidden rounded-sm bg-card no-underline sm:flex-col"
+        href={`/topics/${id}/`}
+        class="group flex items-center gap-4 border-t border-border py-3 no-underline lg:gap-7 lg:py-4"
       >
         <div
-          class="relative flex aspect-square w-28 shrink-0 items-center justify-center bg-card sm:aspect-[4/3] sm:w-full"
+          class="flex h-20 w-[30%] shrink-0 items-center justify-center bg-card lg:h-24"
           aria-hidden="true"
         >
-          {topic.cover.kind === "figures" && (
-            <div class="flex h-full w-full items-center justify-center px-2 py-2 sm:items-end sm:px-4 sm:pt-4 sm:pb-3">
-              <div class="flex w-full items-end justify-center border-b border-border/90 px-1">
-                {topic.cover.files.map((file) => (
-                  <Image
-                    src={file}
-                    alt=""
-                    widths={[140, 240]}
-                    sizes="(min-width: 64rem) 6rem, 3rem"
-                    loading="lazy"
-                    class:list={[
-                      "plate-img h-[5.5rem] w-auto min-w-0 object-contain object-bottom sm:h-32",
-                      topic.cover.kind === "figures" &&
-                        topic.cover.files.length >= 3 &&
-                        "-mx-1.5 sm:-mx-2",
-                    ]}
-                  />
-                ))}
-              </div>
-            </div>
+          {files.map((file) => (
+            <Image
+              src={file}
+              alt=""
+              widths={[112, 160]}
+              sizes="4rem"
+              loading="lazy"
+              class="plate-img -mx-[3%] h-[90%] w-[36%] object-contain"
+            />
+          ))}
+          {id === "buddhist-temple-layout" && (
+            <TempleAxisSvg
+              variant="buddhist-mini"
+              class="max-h-[90%] max-w-full"
+            />
           )}
-
-          {topic.cover.kind === "svg-buddhist" && (
-            <div class="flex h-full w-full items-center justify-center p-2.5 sm:p-4">
-              <TempleAxisSvg variant="buddhist-mini" surface="card" />
-            </div>
+          {id === "taoist-temple-layout" && (
+            <TempleAxisSvg
+              variant="taoist-mini"
+              class="max-h-[90%] max-w-full"
+            />
           )}
-
-          {topic.cover.kind === "svg-taoist" && (
-            <div class="flex h-full w-full items-center justify-center p-2.5 sm:p-4">
-              <TempleAxisSvg variant="taoist-mini" surface="card" />
-            </div>
-          )}
-
-          {topic.cover.kind === "text" && (
-            <span class="pt-[0.3em] font-serif text-lead font-semibold tracking-[0.3em] text-foreground [writing-mode:vertical-rl] sm:text-title">
-              {topic.cover.chars}
+          {id === "temple-types" && (
+            <span class="font-serif text-body font-semibold tracking-[0.2em]">
+              寺观
+              <br />
+              宫庙
             </span>
           )}
         </div>
-
-        <div class="flex min-w-0 flex-1 flex-col justify-center p-3.5 sm:justify-start sm:p-4">
-          <div class="flex flex-wrap items-center gap-1.5">
-            {/* 体系章用墨色：一排卡片全是朱印会冲淡朱色，朱色只留给"民俗说法"。 */}
-            <span class="inline-block rounded-sm border border-border px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-muted-foreground">
-              {topic.traditionLabel}
+        <h3 class="font-serif text-body font-semibold text-pretty transition-colors group-hover:text-seal lg:text-lead">
+          {title}
+          {id === "benmingfo" && (
+            <span class="mt-1 block w-fit border border-seal px-1 font-sans text-caption font-normal text-seal">
+              民俗说法
             </span>
-            {topic.isFolkLore && (
-              <span class="inline-block rounded-sm border border-seal px-2 py-0.5 font-sans text-caption leading-tight tracking-wider text-seal">
-                民俗说法
-              </span>
-            )}
-          </div>
-          <h3 class="mt-2 font-serif text-body font-semibold text-foreground transition-colors duration-150 group-hover:text-seal">
-            {topic.title}
-          </h3>
-          <p class="mt-1 line-clamp-2 font-sans text-label text-muted-foreground">
-            {topic.summary}
-          </p>
-        </div>
+          )}
+        </h3>
       </a>
     ))}
   </div>

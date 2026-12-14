@@ -26,10 +26,10 @@ const { divisions } = Astro.props;
 ---
 
 <a
-  href="#three-doors"
+  href="/deities/"
   class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:border focus:border-border focus:bg-popover focus:px-3.5 focus:py-2 focus:font-sans focus:text-label focus:text-foreground focus:no-underline focus:shadow-float"
 >
-  跳过长卷
+  跳过长卷，去图鉴
 </a>
 
 <section
@@ -48,14 +48,12 @@ const { divisions } = Astro.props;
     ></div>
 
     <div class="scroll-masthead">
-      <p class="apparatus">中国寺观造像图录</p>
-      <h1
-        class="mt-1 font-serif text-title font-bold tracking-[0.06em] text-foreground"
-      >
-        这尊是谁？
+      <h1 class="font-serif text-title font-bold tracking-[0.06em]">
+        神像长卷
       </h1>
-      <p class="mt-1.5 font-sans text-label text-pretty text-muted-foreground">
-        站在殿里，抬头看见一尊像。从冠饰、持物、手印和坐骑认出它。
+      <p class="mt-1.5 font-sans text-label text-muted-foreground">
+        <span class="swipe-cue">横滑展卷，</span>点像看细节 ·
+        <a class="pointer-events-auto" href="/deities/">全部图鉴</a>
       </p>
     </div>
 
@@ -381,7 +379,7 @@ if (scrollRoot) {
 }
 
 .scroll-figure + .scroll-figure {
-  margin-left: calc(var(--h) * -0.25);
+  margin-left: calc(var(--h) * -0.12);
 }
 
 .figure-link {
@@ -500,12 +498,13 @@ if (scrollRoot) {
     pointer-events: none;
   }
 
-  .mobile-segments {
+  .mobile-segments,
+  .swipe-cue {
     display: none;
   }
 
   .scroll-viewport {
-    --h: clamp(16rem, 54svh, 30rem);
+    --h: clamp(14rem, 54svh, 30rem);
     position: relative;
     height: 100%;
     overflow: visible;
@@ -516,7 +515,7 @@ if (scrollRoot) {
 
   .scroll-track {
     /* 底边对齐在视口高度约 75% 处（首屏含页眉时底部约在 82% 视口高，预留榜题与定位尺） */
-    padding-top: calc(75svh - var(--h));
+    padding-top: calc(min(75svh, 100svh - 13rem) - var(--h));
     padding-left: max(1.5rem, calc(50vw - 38rem));
     padding-right: clamp(4rem, 12vw, 10rem);
   }

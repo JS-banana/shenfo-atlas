@@ -21,26 +21,25 @@ const divisionMarkerClass: Record<string, string> = {
   title="神像图鉴"
   description="按佛教、道教、民间与跨教浏览寺观里的神像。"
 >
-  <div class="pt-6 pb-8 lg:pt-10 lg:pb-12">
-    <header>
-      <p class="apparatus">图录</p>
+  <div class="border-t border-border pt-4 pb-8 lg:pt-8 lg:pb-12">
+    <header class="flex items-center justify-between gap-3">
       <h1
-        class="mt-2 font-serif text-title font-bold tracking-[0.04em] text-foreground"
+        class="font-serif text-title font-bold tracking-[0.04em] lg:text-display"
       >
         神像图鉴
       </h1>
-      <p
-        class="mt-2 max-w-[var(--measure)] font-sans text-body text-muted-foreground"
+      <a
+        href="/scroll/"
+        class="inline-flex min-h-11 items-center gap-2 font-serif text-label underline decoration-border underline-offset-4 hover:text-seal"
+        >展开长卷</a
       >
-        寺观里最常见的 {entries.length} 尊，按佛教、道教、民间与跨教排列。
-      </p>
     </header>
 
     {/* 吸顶体系分段条：点击滚到对应段，滚动时同步当前段。 */}
     <nav
       aria-label="跳到体系"
       data-division-nav
-      class="sticky top-0 z-20 mt-6 -mx-[clamp(1.25rem,4vw,3.5rem)] overflow-x-auto border-y border-border bg-background px-[clamp(1.25rem,4vw,3.5rem)] sm:mx-0 sm:px-0"
+      class="sticky top-0 z-20 mt-4 -mx-[clamp(1.25rem,4vw,3.5rem)] overflow-x-auto border-y border-border bg-background px-[clamp(1.25rem,4vw,3.5rem)] sm:mx-0 sm:px-0"
     >
       <div class="flex items-center whitespace-nowrap">
         {divisions.map(({ id, name, entries: divisionEntries }, index) => (
@@ -81,36 +80,47 @@ const divisionMarkerClass: Record<string, string> = {
         aria-labelledby={`${id}-title`}
         class:list={[
           "scroll-mt-16",
-          divisionIndex === 0 ? "pt-8 lg:pt-10" : "pt-12 lg:pt-16",
+          divisionIndex === 0 ? "pt-3 lg:pt-6" : "pt-10 lg:pt-14",
         ]}
       >
-        <div class="mb-2.5 flex items-center gap-2" aria-hidden="true">
-          <span
-            class:list={[
-              "size-1.5 rounded-full",
-              divisionMarkerClass[id] ?? "bg-foreground",
-            ]}
-          />
-          <span class="h-px w-7 bg-foreground" />
+        <div class="mb-3 flex items-center justify-between gap-2 lg:mb-5">
+          <h2
+            id={`${id}-title`}
+            class="flex items-center gap-2.5 font-serif text-lead font-semibold tracking-wider lg:text-title"
+          >
+            <span
+              aria-hidden="true"
+              class:list={["size-1.5 rounded-full", divisionMarkerClass[id]]}
+            />
+            {name}
+          </h2>
+          <select
+            hidden
+            data-category-filter
+            aria-label={`筛选${name}类别`}
+            class="min-h-11 cursor-pointer bg-background px-1 font-sans text-label text-muted-foreground hover:text-seal"
+          >
+            <option value="">全部类别</option>
+            {Object.entries(
+              Object.groupBy(divisionEntries, (entry) => entry.data.category),
+            ).map(([category, items]) => (
+              <option value={category}>
+                {category} · {items?.length}
+              </option>
+            ))}
+          </select>
         </div>
-        <h2
-          id={`${id}-title`}
-          class="mb-5 flex items-baseline gap-3 font-serif text-title font-semibold tracking-[0.04em] text-foreground lg:mb-6"
-        >
-          <span>{name}</span>
-          <span class="apparatus font-normal tabular-nums">
-            {divisionEntries.length} 尊
-          </span>
-        </h2>
 
         <div class="grid grid-cols-2 gap-3 min-[36rem]:grid-cols-3 min-[52rem]:grid-cols-4 min-[68rem]:grid-cols-5 sm:gap-4">
           {divisionEntries.map((entry, entryIndex) => (
-            <DeityCard
-              entry={entry}
-              number={plateNumbers.get(entry.id)}
-              transition
-              eager={divisionIndex === 0 && entryIndex < 10}
-            />
+            <div data-card-category={entry.data.category}>
+              <DeityCard
+                entry={entry}
+                number={plateNumbers.get(entry.id)}
+                transition
+                eager={divisionIndex === 0 && entryIndex < 6}
+              />
+            </div>
           ))}
         </div>
       </section>
@@ -159,41 +169,35 @@ if (sections.length > 0 && links.length > 0) {
     });
   }
 
-  const visible = new Set<HTMLElement>();
-  const syncActiveFromVisible = () => {
-    if (visible.size === 0) return;
-    let chosen: HTMLElement | null = null;
-    let bestTop = Number.POSITIVE_INFINITY;
-    for (const section of visible) {
-      const top = Math.abs(section.getBoundingClientRect().top - 64);
-      if (top < bestTop) {
-        bestTop = top;
-        chosen = section;
-      }
-    }
-    const nextId = chosen?.dataset.divisionSection;
-    if (nextId && nextId !== currentId) {
-      setActive(nextId);
-    }
-  };
-
+  // 分区首尾相接。上一段穿过吸顶条时切换，类别筛选改变段高时也适用。
   const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const el = entry.target as HTMLElement;
-        if (entry.isIntersecting) visible.add(el);
-        else visible.delete(el);
-      }
-      syncActiveFromVisible();
+    () => {
+      const current = sections.findLast(
+        (section) => section.getBoundingClientRect().top <= 65,
+      );
+      const nextId = current?.dataset.divisionSection;
+      if (nextId && nextId !== currentId) setActive(nextId);
     },
-    {
-      rootMargin: "-64px 0px -65% 0px",
-      threshold: [0, 0.1],
-    },
+    { rootMargin: "-65px 0px 0px" },
   );
 
   for (const section of sections) {
     observer.observe(section);
+    const filter = section.querySelector<HTMLSelectElement>(
+      "[data-category-filter]",
+    );
+    if (!filter) continue;
+    const cards = section.querySelectorAll<HTMLElement>("[data-card-category]");
+    const applyFilter = () => {
+      for (const card of cards) {
+        card.hidden =
+          Boolean(filter.value) && card.dataset.cardCategory !== filter.value;
+      }
+    };
+    filter.hidden = false;
+    filter.addEventListener("change", applyFilter);
+    window.addEventListener("pageshow", applyFilter);
+    applyFilter();
   }
 
   const hashId = window.location.hash.slice(1);

@@ -27,6 +27,8 @@ const {
 } = Astro.props;
 
 const visual = member ? undefined : getMainVisual(data);
+const clue =
+  number === undefined ? undefined : data.illustration?.marks[0]?.label;
 const plateLabel =
   number !== undefined ? `图 ${String(number).padStart(2, "0")}` : undefined;
 ---
@@ -42,7 +44,10 @@ const plateLabel =
   ]}
 >
   {plateLabel && !compact && (
-    <span class="apparatus self-start tabular-nums">{plateLabel}</span>
+    <span class="apparatus flex justify-between gap-1 tabular-nums">
+      <span>{plateLabel}</span>
+      <span>{data.category}</span>
+    </span>
   )}
 
   {visual && (
@@ -90,7 +95,7 @@ const plateLabel =
       {member ?? data.name}
     </h3>
     <span class="apparatus mt-0.5">
-      {member ? `见${data.name}条目` : data.category}
+      {member ? `见${data.name}条目` : plateLabel ? clue : data.category}
     </span>
     {withSummary && !compact && (
       <p class="mt-2 text-left font-sans text-label text-muted-foreground">

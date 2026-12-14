@@ -1,95 +1,163 @@
 ---
-import type { CircularCropStyle } from "../../lib/scroll-layout";
-import MiniAltar, { type MiniAltarMember } from "../MiniAltar.astro";
+import { getImage, Image } from "astro:assets";
+import { type CollectionEntry, getCollection } from "astro:content";
+import { layoutAltar } from "../../lib/altar-layout";
+import { featureCropFor } from "../../lib/feature-crops";
+import { quickCues } from "../../lib/feature-terms";
+import { serializeChoices } from "../../lib/finder-url";
+import { requireDeity } from "../../lib/guide-entries";
+import CropCircle from "../finder/CropCircle.astro";
+import MiniAltar from "../MiniAltar.astro";
 import TempleAxisSvg from "./TempleAxisSvg.astro";
 
-export interface FeatureCropItem {
-  label: string;
-  src: string;
-  crop: CircularCropStyle;
-}
-
 interface Props {
-  crops: FeatureCropItem[];
-  altarMembers: MiniAltarMember[];
+  deities: Map<string, CollectionEntry<"deities">>;
+  crops: CollectionEntry<"featureCrops">[];
 }
+const { deities, crops } = Astro.props;
+function illustration(id: string) {
+  const file = requireDeity(deities, id, "首页导览").data.illustration?.file;
+  if (!file) throw new Error(`首页导览缺少插画：${id}`);
+  return file;
+}
+const cues = await Promise.all(
+  quickCues.map(async (choice) => {
+    const crop = featureCropFor(crops, choice.group, choice.value);
+    if (!crop) throw new Error(`首页缺少「${choice.value}」局部图`);
+    const { src } = await getImage({
+      src: illustration(crop.deity_id),
+      width: 480,
+      format: "webp",
+    });
+    return {
+      name: choice.value,
+      href: `/find/?f=${serializeChoices([choice])}`,
+      crop: { src, box: crop.box },
+    };
+  }),
+);
 
-const { crops, altarMembers } = Astro.props;
+const groups = await getCollection("groups");
+const xifang = groups.find((group) => group.id === "xifang-sansheng");
+if (!xifang) throw new Error("首页缺少组合：xifang-sansheng");
+const altar = layoutAltar(xifang.data.members, xifang.data.arrangements);
+const members = altar.members.map((member) => ({
+  name: member.name,
+  illustration: member.deity_id ? illustration(member.deity_id) : undefined,
+}));
+const scrollPreview = ["amituo", "dizang", "mile", "zhenwu", "mazu"].map(
+  illustration,
+);
 ---
 
 <section
   id="three-doors"
-  aria-label="三种认法"
-  class="mt-12 border-y border-border md:mt-16"
+  aria-labelledby="cues-title"
+  class="border-y border-border py-3 lg:flex lg:items-center lg:gap-10 lg:py-7"
 >
   <div
-    class="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0"
+    class="mb-1 flex shrink-0 items-center justify-between lg:mb-0 lg:block lg:border-r lg:border-border lg:pr-10"
   >
+    <h2
+      id="cues-title"
+      class="font-serif text-lead font-semibold lg:text-title"
+    >
+      看到了什么？
+    </h2>
     <a
       href="/find/"
-      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10 md:first:pl-0"
+      class="inline-flex min-h-11 items-center text-label text-muted-foreground underline decoration-border underline-offset-4 hover:text-seal"
+      >全部特征</a
     >
-      <div
-        class="flex h-44 items-center justify-center gap-2.5"
-        aria-hidden="true"
+  </div>
+  <div class="grid flex-1 grid-cols-4 gap-y-1 sm:grid-cols-8">
+    {cues.map(({ name, href, crop }) => (
+      <a
+        href={href}
+        class="group flex flex-col items-center gap-1.5 py-1 font-sans text-label no-underline transition-colors hover:text-seal"
       >
-        {crops.map(({ src, crop }) => (
-          <span
-            class="size-[5.5rem] shrink-0 rounded-full border border-border bg-card bg-no-repeat"
-            style={`background-image: url("${src}"); background-size: ${crop.sizeX}% ${crop.sizeY}%; background-position: ${crop.posX}% ${crop.posY}%; background-blend-mode: darken;`}
-          />
-        ))}
-      </div>
-      <h2
-        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
-      >
-        认一尊
-      </h2>
-      <p class="mt-2 font-sans text-label text-muted-foreground">
-        看到狮子、宝冠、黑虎？点下看到的特征，筛出可能是谁。
-      </p>
-    </a>
+        <CropCircle
+          crop={crop}
+          size="lg"
+          fallbackChar={name[0]}
+          class="group-hover:border-seal lg:size-16"
+        />
+        {name}
+      </a>
+    ))}
+  </div>
+</section>
 
+<nav
+  aria-label="浏览图鉴和寺观"
+  class="grid divide-y divide-border border-b border-border py-2 md:grid-cols-3 md:divide-x md:divide-y-0 md:py-8"
+>
+  <section
+    class="grid grid-cols-[45%_1fr] items-center gap-4 py-4 md:block md:py-0 md:pr-6 md:text-center"
+  >
     <a
-      href="/groups/"
-      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10"
+      href="/deities/"
+      aria-label="翻图鉴"
+      class="flex h-28 items-center justify-center md:h-40"
     >
-      <div class="flex h-44 items-center justify-center" aria-hidden="true">
-        <div class="w-full max-w-[16rem]">
-          <MiniAltar
-            members={altarMembers}
-            surface="background"
-            size="sm"
-            showNames={false}
-            viewpointLabel="观者左 ｜ 中 ｜ 观者右"
-          />
-        </div>
-      </div>
+      {scrollPreview.map((file) => (
+        <Image
+          src={file}
+          widths={[112, 208]}
+          sizes="(min-width: 48rem) 6rem, 3rem"
+          alt=""
+          loading="lazy"
+          class="plate-img -mx-[4%] h-full w-[27%] object-contain"
+        />
+      ))}
+    </a>
+    <div>
+      <h2 class="font-serif text-lead font-semibold md:mt-3">
+        <a href="/deities/" class="hover:text-seal">翻图鉴</a>
+      </h2>
+      <p class="mt-1 text-label text-muted-foreground">
+        {deities.size} 个条目 · <a href="/scroll/">展开长卷</a>
+      </p>
+    </div>
+  </section>
+  <a
+    href="/groups/"
+    class="group grid grid-cols-[45%_1fr] items-center gap-4 py-4 no-underline md:block md:px-6 md:py-0 md:text-center"
+  >
+    <div
+      aria-hidden="true"
+      class="mx-auto flex h-28 w-full max-w-[16rem] items-center md:h-40 max-md:[&_img]:h-20"
+    >
+      <MiniAltar
+        members={members}
+        surface="background"
+        size="sm"
+        showNames={false}
+      />
+    </div>
+    <div>
       <h2
-        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
+        class="font-serif text-lead font-semibold group-hover:text-seal md:mt-3"
       >
         看组合
       </h2>
-      <p class="mt-2 font-sans text-label text-muted-foreground">
-        三尊并排分不清？按观者视角看排位。
+      <p class="mt-1 text-label text-muted-foreground">
+        {groups.length} 组造像 · 对照排位
       </p>
-    </a>
-
-    <a
-      href="/temples/buddhist/"
-      class="group flex flex-col px-0 py-8 no-underline md:px-7 md:py-10 md:last:pr-0"
-    >
-      <div class="flex h-44 items-center justify-center" aria-hidden="true">
-        <TempleAxisSvg variant="door" surface="background" />
-      </div>
-      <h2
-        class="mt-4 font-serif text-title font-semibold tracking-[0.06em] text-foreground transition-colors duration-150 group-hover:text-seal"
-      >
-        逛寺观
-      </h2>
-      <p class="mt-2 font-sans text-label text-muted-foreground">
-        从山门往里走，每座殿里通常供着谁。
+    </div>
+  </a>
+  <section
+    class="grid grid-cols-[45%_1fr] items-center gap-4 py-4 md:block md:py-0 md:pl-6 md:text-center"
+  >
+    <div class="flex h-28 items-center justify-center md:h-40">
+      <TempleAxisSvg variant="door" class="max-h-full max-w-full" />
+    </div>
+    <div>
+      <h2 class="font-serif text-lead font-semibold md:mt-3">逛寺观</h2>
+      <p class="mt-1 text-label text-muted-foreground">
+        <a class="py-2" href="/temples/buddhist/">佛寺中轴</a> ·
+        <a class="py-2" href="/temples/taoist/">道观中轴</a>
       </p>
-    </a>
-  </div>
-</section>
+    </div>
+  </section>
+</nav>
