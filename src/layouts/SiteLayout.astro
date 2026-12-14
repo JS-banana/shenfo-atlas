@@ -16,7 +16,7 @@ const findCurrent = page === "/find/" ? "page" : undefined;
 const deitiesCurrent =
   page === "/deities/"
     ? "page"
-    : page.startsWith("/deities/")
+    : page.startsWith("/deities/") || page === "/scroll/"
       ? "location"
       : undefined;
 const groupsCurrent =
@@ -55,7 +55,10 @@ const navItems = [
   {
     href: "/#topics",
     label: "专题",
-    current: page.startsWith("/topics/") ? "location" : undefined,
+    current:
+      page.startsWith("/topics/") || page === "/benmingfo/"
+        ? "location"
+        : undefined,
     desktopOnly: false,
   },
 ] as const;
@@ -128,14 +131,16 @@ const navItems = [
             type="button"
             data-open-search
             aria-haspopup="dialog"
-            class="hidden min-h-11 items-center gap-1.5 whitespace-nowrap font-sans text-label tracking-[0.06em] text-foreground transition-colors duration-150 hover:text-seal md:inline-flex"
+            class="hidden min-h-11 items-center gap-2 whitespace-nowrap border-b border-border font-sans text-label tracking-[0.06em] text-muted-foreground transition-colors duration-150 hover:border-seal hover:text-seal md:inline-flex"
           >
             <Search
               className="size-4 shrink-0"
               strokeWidth={1.35}
               aria-hidden="true"
             />
-            <span>搜索</span>
+            <span
+              >搜索<span class="hidden lg:inline">名字、特征或殿名</span></span
+            >
             <kbd
               data-search-shortcut
               class="ml-0.5 rounded-lg border border-border px-1.5 py-0.5 font-sans text-caption leading-none tracking-normal text-muted-foreground"
@@ -178,7 +183,7 @@ const navItems = [
           href="/about/#illustrations"
           class="py-1 text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
         >
-          插画说明
+          AI 插画说明
         </a>
         <span aria-hidden="true">·</span>
         <a
@@ -214,7 +219,7 @@ const navItems = [
         </a>
 
         <a
-          href="/find/"
+          href={findCurrent ? "#finder-results-heading" : "/find/"}
           aria-current={findCurrent}
           class:list={[
             "flex min-h-11 items-center justify-center rounded-lg bg-seal px-3 font-serif text-label font-semibold tracking-[0.12em] whitespace-nowrap text-background no-underline transition-opacity duration-150 hover:opacity-90",
@@ -222,7 +227,7 @@ const navItems = [
               "shadow-[inset_0_0_0_2px_var(--seal),inset_0_0_0_3px_color-mix(in_srgb,var(--background)_75%,transparent)]",
           ]}
         >
-          现场认一尊
+          {findCurrent ? "看候选" : "现场认一尊"}
         </a>
 
         <button
@@ -241,6 +246,6 @@ const navItems = [
       </div>
     </nav>
 
-    <SiteSearch client:idle />
+    <SiteSearch client:load />
   </body>
 </html>

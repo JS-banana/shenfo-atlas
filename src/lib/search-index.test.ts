@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { buildSearchIndex, searchDeities } from "./search-index";
+import {
+  buildGuideIndex,
+  buildSearchIndex,
+  resultHref,
+  searchIndex as searchDeities,
+} from "./search-index";
 
 function deity(id: string, name: string, aliases: string[] = []) {
   return {
@@ -99,6 +104,41 @@ test("名称和查询都忽略空白、大小写，空查询返回空数组", ()
   });
   expect(searchDeities(index, "")).toEqual([]);
   expect(searchDeities(index, "　 \t\n")).toEqual([]);
+});
+
+test("站内索引保留同名组合和神像，也可直达同段殿、配殿、专题和特征", () => {
+  const entries = [
+    ...buildSearchIndex([deity("sanguan", "三官大帝")]),
+    ...buildGuideIndex(
+      [{ id: "sanguan", data: { name: "三官" } }],
+      [
+        {
+          id: "taoist",
+          data: {
+            axis: [
+              [{ name: "山门" }],
+              [{ name: "三清殿／三清阁" }, { name: "四御殿" }],
+            ],
+            side_halls: [{ name: "三官殿" }],
+          },
+        },
+      ],
+      [{ id: "caishen", data: { title: "在财神殿认财神" } }],
+    ),
+  ];
+  const paths = (q: string) => searchDeities(entries, q).map(resultHref);
+  expect(paths("三官")).toEqual([
+    "/groups/sanguan/",
+    "/deities/sanguan/",
+    "/temples/taoist/#hall-side-1",
+  ]);
+  expect(paths("三清阁")).toEqual(["/temples/taoist/#hall-axis-2-1"]);
+  expect(paths("四御殿")).toEqual(["/temples/taoist/#hall-axis-2-2"]);
+  expect(paths("财神")).toEqual(["/topics/caishen/"]);
+  expect(paths("净瓶")).toEqual([
+    `/find/?f=attributes:${encodeURIComponent("瓶")}`,
+  ]);
+  expect(paths("生肖")).toContain("/benmingfo/");
 });
 
 test("最多返回排序后的前八条", () => {

@@ -1,6 +1,6 @@
 import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import { buildSearchIndex } from "../lib/search-index";
+import { buildGuideIndex, buildSearchIndex } from "../lib/search-index";
 
 export async function GET() {
   const deities = await getCollection("deities");
@@ -17,5 +17,10 @@ export async function GET() {
       thumbs.set(id, optimized.src);
     }),
   );
-  return Response.json(buildSearchIndex(deities, thumbs));
+  const guides = buildGuideIndex(
+    await getCollection("groups"),
+    await getCollection("temples"),
+    await getCollection("topics"),
+  );
+  return Response.json([...buildSearchIndex(deities, thumbs), ...guides]);
 }

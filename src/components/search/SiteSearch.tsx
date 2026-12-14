@@ -15,7 +15,11 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { type SearchIndexEntry, searchDeities } from "@/lib/search-index";
+import {
+  resultHref,
+  type SearchIndexEntry,
+  searchIndex,
+} from "@/lib/search-index";
 import { cn } from "@/lib/utils";
 
 let cachedIndex: SearchIndexEntry[] | null = null;
@@ -168,7 +172,7 @@ export default function SiteSearch() {
   const trimmedQuery = query.trim();
   const results = useMemo(() => {
     if (!index || !trimmedQuery) return [];
-    return searchDeities(index, trimmedQuery);
+    return searchIndex(index, trimmedQuery);
   }, [index, trimmedQuery]);
 
   // 键盘切换当前项时确保其滚入可视区。
@@ -198,7 +202,8 @@ export default function SiteSearch() {
       const target = results[activeIndex];
       if (!target) return;
       event.preventDefault();
-      window.location.assign(`/deities/${target.id}/`);
+      handleOpenChange(false);
+      window.location.assign(resultHref(target));
     }
   };
 
@@ -210,7 +215,7 @@ export default function SiteSearch() {
   let liveMessage = "";
   if (open && trimmedQuery) {
     if (loading && !index) {
-      liveMessage = "正在加载神像索引";
+      liveMessage = "正在加载索引";
     } else if (error) {
       liveMessage = "搜索索引加载失败";
     } else if (results.length > 0) {
@@ -232,9 +237,9 @@ export default function SiteSearch() {
           "data-[slot=dialog-content]:md:top-[12vh] data-[slot=dialog-content]:md:left-1/2 data-[slot=dialog-content]:md:max-w-[36rem] data-[slot=dialog-content]:md:-translate-x-1/2 data-[slot=dialog-content]:md:rounded-lg data-[slot=dialog-content]:md:border",
         )}
       >
-        <DialogTitle className="sr-only">按名称搜索神像</DialogTitle>
+        <DialogTitle className="sr-only">搜索神佛图鉴</DialogTitle>
         <DialogDescription className="sr-only">
-          输入神像正式名称或常见别称，用上下方向键选择结果，按回车进入条目。
+          可查神像、特征、组合、殿名和专题，用上下方向键选择，按回车打开。
         </DialogDescription>
 
         <div className="flex items-center gap-2.5 border-b border-border px-4 py-2">
@@ -247,7 +252,7 @@ export default function SiteSearch() {
             ref={inputRef}
             type="search"
             role="combobox"
-            aria-label="搜索神像名称或别称"
+            aria-label="搜索神像、别称、特征、组合、殿名或专题"
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
             aria-controls={listboxId}
@@ -260,7 +265,7 @@ export default function SiteSearch() {
               setActiveIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="名字或别称，如 南海观音、关帝"
+            placeholder="搜名字、特征、组合或殿名"
             className="min-w-0 flex-1 border-0 bg-transparent font-serif text-lead text-foreground placeholder:font-sans placeholder:text-body placeholder:text-muted-foreground focus:outline-none md:placeholder:text-lead [&::-webkit-search-cancel-button]:hidden"
           />
           <DialogClose
@@ -282,18 +287,26 @@ export default function SiteSearch() {
 
         <div className="overflow-y-auto">
           {!trimmedQuery ? (
-            <div className="px-4 py-4 font-sans text-label text-muted-foreground">
-              不知道名字？
-              <a
-                href="/find/"
-                className="ml-1 text-foreground underline decoration-seal/45 underline-offset-4 transition-colors duration-150 hover:text-seal"
-              >
-                按看到的特征找
-              </a>
+            <div className="flex flex-wrap items-center gap-x-4 px-4 py-2 font-sans text-label text-muted-foreground">
+              试试
+              {["南海观音", "红脸", "三清", "天王殿"].map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  className="min-h-11 text-foreground hover:text-seal"
+                  onClick={() => {
+                    setQuery(term);
+                    setActiveIndex(0);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  {term}
+                </button>
+              ))}
             </div>
           ) : loading && !index ? (
             <p className="px-4 py-5 font-sans text-label text-muted-foreground">
-              正在加载神像索引…
+              正在加载索引…
             </p>
           ) : error ? (
             <div className="px-4 py-5 font-sans text-label text-muted-foreground">
@@ -323,7 +336,8 @@ export default function SiteSearch() {
                     ref={(node) => {
                       optionRefs.current[idx] = node;
                     }}
-                    href={`/deities/${item.id}/`}
+                    href={resultHref(item)}
+                    onClick={() => handleOpenChange(false)}
                     role="option"
                     aria-selected={isActive}
                     tabIndex={-1}
@@ -360,7 +374,9 @@ export default function SiteSearch() {
                       </span>
                       {item.match.type === "alias" && (
                         <span className="block truncate font-sans text-caption text-muted-foreground">
-                          {item.match.alias} → {item.name}
+                          {item.href
+                            ? `搜索「${item.match.alias}」`
+                            : `又称 ${item.match.alias}`}
                         </span>
                       )}
                     </span>
