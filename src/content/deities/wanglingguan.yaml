@@ -89,6 +89,15 @@ images:
     size: [1024, 683]
     verified_features: [额中第三眼, 红脸与武冠, 执鞭及手诀]
     notes: 高举的鞭梢被原片上缘截掉。
+  - file: ../../assets/photos/wanglingguan/qingyang.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:王灵官.jpg
+    credit: Shizhao
+    source: Wikimedia Commons
+    license: CC BY-SA 3.0
+    location_or_object: 成都青羊宫王灵官龛
+    target_in_frame: 玻璃龛正中，身着彩甲的长须像
+    verified_features: [怒目, 长须, 彩甲]
+    notes: 玻璃反光，额上细节不易看清。
   history: []
 illustration:
   file: "../../assets/illustrations/wanglingguan.jpg"

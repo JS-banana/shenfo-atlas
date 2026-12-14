@@ -140,7 +140,16 @@ images:
     size: [694, 1197]
     verified_features: [白长须, 长柄扇, 道德大天尊神位]
     notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
-  history: []
+  history:
+  - file: ../../assets/photos/daode/beilin.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:老君像-唐-华清宫朝元阁-西安碑林石刻艺术室.jpg
+    credit: Kcx36
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 西安碑林博物馆华清宫朝元阁老君像
+    target_in_frame: 正中着宽袍的石雕坐像
+    verified_features: [宽袍, 端坐, 莲座形底座]
+    notes: 手部残损，不能凭这张照片推断原有持物。
 illustration:
   file: "../../assets/illustrations/daode.jpg"
   ai_generated: true

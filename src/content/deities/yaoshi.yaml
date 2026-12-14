@@ -156,6 +156,14 @@ images:
     size: [1000, 646]
     verified_features: [中央佛像手托圆形药器, 东方三圣组像]
     notes: 补药师佛的同龛组合。两位胁侍的日月标记不够清楚。
+  - file: ../../assets/photos/yaoshi/baoshan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Hall_of_Bhaisajyaguru_Medicine_Buddha_(藥師佛_Yaoshifo)_in_Baoshan_Temple_(上海寶山淨寺_or_上海寶山寺)_in_Shanghai,_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 上海宝山净寺药师殿
+    target_in_frame: 药师殿匾额下，正中门内的金色坐佛
+    verified_features: [药师殿匾, 中央坐佛, 背后光轮]
   history:
   - file: ../../assets/photos/yaoshi/history-1.jpg
     page_url: https://www.metmuseum.org/art/collection/search/42716

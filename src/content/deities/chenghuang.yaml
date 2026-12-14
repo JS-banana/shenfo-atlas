@@ -105,7 +105,24 @@ images:
     size: [1126, 2000]
     verified_features: [文官冠, 深色脸和长髯, 端坐正龛, 双手捧竖笏, 官袍]
     notes: 笏板竖到面部前，神袍和小神像遮住座下；双手和冠可见。
-  detail: []
+  detail:
+  - file: ../../assets/photos/chenghuang/luodong.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:羅東城隍廟城隍爺神像.jpg
+    evidence_urls: ["https://tcmb.culture.tw/zh-tw/detail?id=282371&indexCode=Culture_Object"]
+    credit: 国家文化记忆库（摄影者未署名）
+    source: Wikimedia Commons
+    license: CC BY 3.0 TW
+    location_or_object: 宜兰罗东城隍庙
+    target_in_frame: 正中案桌后，披橘色披风的黑面长须像
+    verified_features: [官帽, 乌面长须, 案桌后端坐, 小像列在两侧]
+  - file: ../../assets/photos/chenghuang/magong.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:馬公城隍廟．正殿．靈應侯像（城隍爺）.jpg
+    credit: 舟集 Toadboat
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 澎湖马公城隍庙正殿灵应侯像
+    target_in_frame: 正中戴花冠、蓄长须的城隍像
+    verified_features: [冠上红色绒球, 长黑须, 端坐]
   history: []
 illustration:
   file: "../../assets/illustrations/chenghuang.jpg"

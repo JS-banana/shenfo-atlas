@@ -136,7 +136,15 @@ images:
     size: [761, 1197]
     verified_features: [虚拈虚捧, 元始大天尊神位]
     notes: 由直链原图裁切。同一三清造像的另一版照片，有暖色处理。
-  history: []
+  history:
+  - file: ../../assets/photos/yuanshi/lufeng.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:禄丰恐龙博物馆-明-1967年琅井保护性征集-元始天尊造像.jpg
+    credit: 瑞丽江的河水
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 云南禄丰恐龙博物馆元始天尊像
+    target_in_frame: 中央戴冠的长须坐像
+    verified_features: [戴冠, 长须, 宽袍, 手近胸前]
 illustration:
   file: "../../assets/illustrations/yuanshi.jpg"
   ai_generated: true

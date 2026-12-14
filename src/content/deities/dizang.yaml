@@ -101,6 +101,22 @@ images:
     size: [1000, 1310]
     verified_features: [剃发僧相, 锡杖, 手托透明圆形宝珠, 袈裟]
     notes: 近摄可看清锡杖与宝珠组合。
+  - file: ../../assets/photos/dizang/qita.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Ksitigarbha_(地藏;_Dizang)_in_the_Bell_Tower_(鐘樓_or_钟楼)_of_Qita_Temple_(七塔寺)_in_Yingzhou,_Ningbo,_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 浙江宁波七塔寺钟楼
+    target_in_frame: 宝盖下的金色立像，观者左侧可见长锡杖
+    verified_features: [剃发僧相, 锡杖, 掌托圆形物]
+  - file: ../../assets/photos/dizang/miaofeng.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:妙峰山娘娘庙地藏菩萨.JPG
+    credit: Shizhao
+    source: Wikimedia Commons
+    license: CC BY-SA 3.0
+    location_or_object: 北京妙峰山娘娘庙
+    target_in_frame: 莲台上戴冠披红衣的坐像，座前有地藏菩萨题牌
+    verified_features: [戴冠, 双手叠放膝前, 红色袈裟, 莲座]
   history: []
 illustration:
   file: "../../assets/illustrations/dizang.jpg"

@@ -96,7 +96,16 @@ images:
     - 袖臂叠收于身前
     - 衣铭在该图无法通读
     notes: 摄影者标明伏龙观李冰石像，出土衣铭支持身份。展示玻璃有反光，照片上的铭文难以通读。
-  detail: []
+  detail:
+  - file: ../../assets/photos/libing/fangzhi.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:国家方志馆南方丝绸之路分馆-李冰雕像_2024-08-07.jpg
+    credit: Kcx36
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 国家方志馆南方丝绸之路分馆李冰雕像
+    target_in_frame: 庭院里的长袍立像
+    verified_features: [束发, 留须, 交领长袍, 腰间系带]
+    notes: 这是馆内庭院的纪念像，不是伏龙观的东汉石像。
   history: []
 illustration:
   file: "../../assets/illustrations/libing.jpg"

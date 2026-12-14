@@ -111,7 +111,15 @@ images:
     size: [2000, 1500]
     verified_features: [青年武将脸, 盔冠及甲胄, 双手拄长杵, 韦驮尊者牌]
     notes: 两侧有供灯，杵的位置和题牌仍清楚。
-  detail: []
+  detail:
+  - file: ../../assets/photos/weituo/qita.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Skanda_(韋馱_or_韦驮;_Wei_Tuo)_in_the_Hall_of_The_Four_Heavenly_Kings_(天王殿)_of_Qita_Temple_(七塔寺)_in_Yingzhou,_Ningbo,_China.jpg
+    credit: Nyarlathotep1001
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 浙江宁波七塔寺天王殿
+    target_in_frame: 两根龙柱之间合掌的披甲立像
+    verified_features: [盔冠, 甲胄, 胸前合掌]
   history: []
 illustration:
   file: "../../assets/illustrations/weituo.jpg"

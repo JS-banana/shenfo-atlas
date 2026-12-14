@@ -146,7 +146,15 @@ images:
     size: [1080, 1361]
     verified_features: [胸前智拳印, 螺发佛相, 莲座跏趺坐]
     notes: 善化寺五方佛主尊。此例为佛相，无高宝冠；断代有辽晚期及金代说。
-  detail: []
+  detail:
+  - file: ../../assets/photos/piluzhena/longxing.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:20250118_Longxing_Temple_-_Hall_of_Vairocana_03.jpg
+    credit: Windmemories
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 河北正定隆兴寺毗卢殿
+    target_in_frame: 殿中层层叠起的毗卢佛像
+    verified_features: [层叠莲台, 莲瓣小佛, 各层成组佛身]
   history: []
 illustration:
   file: "../../assets/illustrations/piluzhena.jpg"

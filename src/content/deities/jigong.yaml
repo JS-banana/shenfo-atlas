@@ -79,8 +79,24 @@ images:
     - 举起的一手持深色扇状物
     - 下半身被供物遮蔽，葫芦无法确认
     notes: 依据文件标题、寺庙分类和地点定名。构图偏侧，脚及部分持物被供物遮挡。
-  detail: []
-  history: []
+  detail:
+  - file: ../../assets/photos/jigong/hupao.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Daoji.JPG
+    credit: Shizhao
+    source: Wikimedia Commons
+    license: 公有领域（摄影者声明）
+    location_or_object: 杭州虎跑泉济公像，2005 年摄
+    target_in_frame: 正中交腿坐像，胸前挂有白色念珠
+    verified_features: [僧帽, 笑脸, 长串念珠, 交腿坐姿]
+  history:
+  - file: ../../assets/photos/jigong/wenzhou.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:清朱子常黄杨木雕——济公.jpg
+    credit: 三猎
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 温州博物馆藏清代朱子常黄杨木雕《济公》
+    target_in_frame: 石形座上的执扇立像
+    verified_features: [歪头笑相, 僧衣, 破扇]
 illustration:
   file: "../../assets/illustrations/jigong.jpg"
   ai_generated: true

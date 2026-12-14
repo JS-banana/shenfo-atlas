@@ -138,6 +138,14 @@ images:
     size: [1000, 600]
     verified_features: [红脸黑长髯, 绿色头巾, 背后伴黑面武将和捧物侍者]
     notes: 补典型彩塑的脸色与头巾。
+  - file: ../../assets/photos/guangong/yanshui.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:鹽水武廟關公像.jpg
+    credit: 林振宇
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台南盐水武庙
+    target_in_frame: 庙前广场上高大的红脸立像
+    verified_features: [红脸, 长须, 甲胄, 立姿]
   history: []
 illustration:
   file: "../../assets/illustrations/guangong.jpg"

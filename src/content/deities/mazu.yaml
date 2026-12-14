@@ -109,6 +109,14 @@ images:
     size: [1024, 768]
     verified_features: [主尊妈祖冠, 顺风耳与千里眼两侧配置, 标明两位随侍的背板]
     notes: 活动陈设，适合对照同组角色；主尊有玻璃反光。
+  - file: ../../assets/photos/mazu/changhe.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Mazu_in_Hsinchu_Changhe_Temple_20241021.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 新竹长和宫
+    target_in_frame: 金色神龛里戴垂珠冠的坐像
+    verified_features: [冠前垂珠, 绣袍, 正面坐姿]
   history: []
 illustration:
   file: "../../assets/illustrations/mazu.jpg"

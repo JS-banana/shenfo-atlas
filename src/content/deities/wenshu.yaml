@@ -112,7 +112,15 @@ images:
     size: [1500, 2000]
     verified_features: [宝冠, 菩萨天衣披帛, 座下青狮张口露齿]
     notes: 与同殿骑白象的普贤可对照；手持长柄物的器头不易定名。
-  detail: []
+  detail:
+  - file: ../../assets/photos/wenshu/jiutian.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:九天禅院_文殊菩萨.jpg
+    credit: Thyj
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 广东汕头天坛花园九天禅院
+    target_in_frame: 正中金色坐像，青狮头部在观者左侧
+    verified_features: [金身菩萨, 青狮, 尖拱形背光]
   history: []
 illustration:
   file: "../../assets/illustrations/wenshu.jpg"

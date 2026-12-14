@@ -86,6 +86,14 @@ images:
     size: [450, 800]
     verified_features: [笑面白长须, 员外式冠帽, 画面左侧执龙拐, 画面右侧托元宝]
     notes: 工艺展示，近景用来看持物，带署名水印。
+  - file: ../../assets/photos/tudi/lukang.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:鹿港威靈廟西方土地公神像.jpg
+    credit: Outlookxp
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 彰化鹿港威灵庙西方土地公像
+    target_in_frame: 龙纹前正中戴帽、留白须的坐像
+    verified_features: [长白须, 文官冠, 端坐, 龛内牌示]
   history: []
 illustration:
   file: "../../assets/illustrations/tudi.jpg"

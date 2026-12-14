@@ -91,6 +91,14 @@ images:
     size: [620, 620]
     verified_features: [红脸, 华丽官冠, 披绣袍与绶带, 坐像轮廓]
     notes: 庙方去背图。神袍仍挡住双手，主要用于看冠、面和衣服。
+  - file: ../../assets/photos/zaojun/guanghui.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:利澤簡廣惠宮的灶君神像.jpg
+    credit: Outlookxp
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 宜兰利泽简广惠宫
+    target_in_frame: 红色壁龛中央的小像
+    verified_features: [贴墙小龛, 披袍小像, 龛前供器]
   history: []
 illustration:
   file: "../../assets/illustrations/zaojun.jpg"

@@ -91,6 +91,14 @@ images:
     size: [1547, 773]
     verified_features: [裸足, 可辨龟甲纹和龟首, 蛇形, 宝剑]
     notes: 来源已并排对照两个局部，用于看赤足、龟甲与蛇将细部。
+  - file: ../../assets/photos/zhenwu/bangka.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Interior_of_Bangka_Zhenwu_Temple-03.2024-02-12.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北艋舺真武殿
+    target_in_frame: 正龛内披彩绣神袍的长须像
+    verified_features: [黑色长须, 彩绣神袍, 冠饰]
   history: []
 illustration:
   file: "../../assets/illustrations/zhenwu.jpg"

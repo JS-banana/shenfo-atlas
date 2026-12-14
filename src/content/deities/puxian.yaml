@@ -102,7 +102,15 @@ images:
     size: [1500, 2000]
     verified_features: [宝冠, 金身菩萨坐像, 白象卷鼻及外露象牙, 执长柄持物]
     notes: 可认白象，画面不足以数足六牙；与同殿文殊的青狮对照。
-  detail: []
+  detail:
+  - file: ../../assets/photos/puxian/tongxi.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Samantabhadra_in_Tongxi_Temple_of_Changsha.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC0
+    location_or_object: 湖南长沙桐溪寺
+    target_in_frame: 中央骑象的菩萨，象鼻向上卷起
+    verified_features: [象鼻与象牙, 冠饰, 火焰形背光]
   history: []
 illustration:
   file: "../../assets/illustrations/puxian.jpg"

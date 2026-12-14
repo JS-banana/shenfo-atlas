@@ -112,6 +112,14 @@ images:
     evidence_urls:
     - https://hsu042.pixnet.net/blog/posts/16193403311
   detail:
+  - file: ../../assets/photos/mile/fahua.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Maitreya_at_Tainan_Fahua_Temple_20100219.jpg
+    credit: eazytraveler
+    source: Wikimedia Commons
+    license: CC BY 2.0
+    location_or_object: 台南法华寺
+    target_in_frame: 布袋弥勒面部与上身近景
+    verified_features: [光头, 开口笑, 袒露胸腹]
   - file: ../../assets/photos/mile/detail-1.jpg
     page_url: https://www.blisswisdom.org/topic/ceremony/5424-9362
     image_url: https://d3v2d3f6zmz0pr.cloudfront.net/images/9/9362/936202.jpg

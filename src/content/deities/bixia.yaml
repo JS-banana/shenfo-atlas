@@ -78,8 +78,24 @@ images:
     - 宽袖、长裙、端坐和耳饰
     - 腹部巾帛内双手交握，现无可辨圭笏
     notes: 馆方题名、藏号与造型说明吻合。木雕双手仍呈交握状，圭笏已失。
-  detail: []
-  history: []
+  detail:
+  - file: ../../assets/photos/bixia/taishan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:碧霞元君像.jpg
+    credit: Shizhao
+    source: Wikimedia Commons
+    license: CC BY-SA 3.0
+    location_or_object: 泰山碧霞元君像
+    target_in_frame: 正中金色坐像，座前有碧霞元君神位
+    verified_features: [高冠垂饰, 双手合于身前, 座前神位题名]
+  history:
+  - file: ../../assets/photos/bixia/chicago.jpg
+    page_url: https://www.artic.edu/artworks/27507/sovereign-of-the-clouds-of-dawn-bixia-yuanjun
+    credit: 芝加哥艺术博物馆
+    source: Art Institute of Chicago
+    license: CC0
+    location_or_object: 芝加哥艺术博物馆藏明代碧霞元君铜像
+    target_in_frame: 画面中央的戴冠坐像
+    verified_features: [镂空高冠, 两侧垂饰, 宽袖长衣]
 illustration:
   file: "../../assets/illustrations/bixia.jpg"
   ai_generated: true

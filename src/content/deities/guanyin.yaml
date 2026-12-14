@@ -165,6 +165,22 @@ images:
     evidence_urls:
     - https://www.yufotemple.com/cn/view/157
   detail:
+  - file: ../../assets/photos/guanyin/shishuang.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Thousand-armed_Guanyin,_Shishuang_Temple,_20_September_2020.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 3.0
+    location_or_object: 湖南石霜寺千手观音殿
+    target_in_frame: 门框正中，圆形背光前的多臂立像
+    verified_features: [千手观音题额, 多臂呈扇形展开, 圆形背光]
+  - file: ../../assets/photos/guanyin/tongxi.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Thousand-Armed_Thousand-Eyed_Guanyin,_Tongxi_Temple.jpg
+    credit: Huangdan2060
+    source: Wikimedia Commons
+    license: CC BY 4.0
+    location_or_object: 湖南长沙桐溪寺
+    target_in_frame: 窗前的千手观音坐像，主手在胸前合掌
+    verified_features: [层叠冠饰, 胸前合掌, 多臂轮廓, 莲座]
   - file: ../../assets/photos/guanyin/detail-1.jpg
     page_url: https://www.xinhuanet.com/politics/2021-04/12/c_1127321754.htm
     image_url: https://www.xinhuanet.com/politics/2021-04/12/1127321754_16182284923161n.jpg

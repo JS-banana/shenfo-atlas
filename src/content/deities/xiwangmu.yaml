@@ -81,7 +81,23 @@ images:
     - 冠两侧垂饰，凤翅依馆方描述确认
     - 双手交握隐藏在宽袖间
     notes: 馆方定名为瑶池金母。现存冠顶磨损，凤翅据馆方描述辨识。
-  detail: []
+  detail:
+  - file: ../../assets/photos/xiwangmu/songshan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_Queen_Mother_of_the_West_in_Songshan_Cihui_Temple_20250124.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北松山慈惠堂瑶池金母像
+    target_in_frame: 主龛正中后排的大型坐像
+    verified_features: [高冠, 金色衣袍, 正面端坐, 龛前另列小像]
+  - file: ../../assets/photos/xiwangmu/xizhi.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:汐止大尖山聖德宮瑤池金母_20250606.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 新北汐止圣德宫瑶圣殿
+    target_in_frame: 神龛后排中央，前方有多尊小像
+    verified_features: [高冠, 华袍, 神龛两旁有侍立像]
   history: []
 illustration:
   file: "../../assets/illustrations/xiwangmu.jpg"

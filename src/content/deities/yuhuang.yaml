@@ -118,6 +118,14 @@ images:
     size: [2000, 1125]
     verified_features: [冕冠及珠旒, 双手执金色竖笏, 笏上可见玉皇题字]
     notes: 冕冠与圭笏的近景；画面在胸以下截断。
+  - file: ../../assets/photos/yuhuang/songshan.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Statue_of_the_Jade_Emperor_in_Songshan_Fengtian_Temple_20250124.jpg
+    credit: 阿道
+    source: Wikimedia Commons
+    license: CC BY-SA 4.0
+    location_or_object: 台北松山奉天宫
+    target_in_frame: 玉皇在神龛后排中央，前排另有三官
+    verified_features: [主龛玉皇题名, 长须, 前排三官名牌]
   history: []
 illustration:
   file: "../../assets/illustrations/yuhuang.jpg"

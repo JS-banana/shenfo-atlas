@@ -110,7 +110,25 @@ images:
     size: [2000, 1333]
     verified_features: [相近官冠及长须, 正装三尊同堂, 中尊天官, 左水右地均有题签]
     notes: 前景也有分灵小像。官笏藏于袍服或不够清楚，靠各尊题牌落实名字。
-  detail: []
+  detail:
+  - file: ../../assets/photos/sanguan/sanqia.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:三洽水三官宮-三洽水三官宮02-O.jpg
+    evidence_urls: ["https://tcmb.culture.tw/zh-tw/detail?id=161667&indexCode=Culture_Place"]
+    credit: 林煒舒／桃園市政府
+    source: 国家文化记忆库，经 Wikimedia Commons
+    license: CC BY 3.0 TW
+    location_or_object: 桃园龙潭三洽水三官宫
+    target_in_frame: 龙纹壁画前并坐的三尊
+    verified_features: [冠服相似, 长须, 上方有三官大帝匾额]
+  - file: ../../assets/photos/sanguan/jiaoxi.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:礁溪成功新村武聖廟三官大帝與呂祖大仙神像.jpg
+    evidence_urls: ["https://tcmb.culture.tw/zh-tw/detail?id=282323&indexCode=Culture_Object"]
+    credit: 国家文化记忆库（摄影者未署名）
+    source: Wikimedia Commons
+    license: CC BY 3.0 TW
+    location_or_object: 宜兰礁溪成功新村武圣庙
+    target_in_frame: 三官是后排三尊，前方另有吕祖像
+    verified_features: [三尊同龛, 官冠与长须, 龛前有三官与吕祖题牌]
   history: []
 illustration:
   file: "../../assets/illustrations/sanguan.jpg"

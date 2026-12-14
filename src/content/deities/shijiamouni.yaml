@@ -97,7 +97,15 @@ images:
     size: [2000, 1503]
     verified_features: [蓝色螺发与肉髻, 金身披袈裟跏趺坐, 双手相叠结禅定印, 左右各有一位剃发立僧]
     notes: 由直链原图裁切。殿顶有少量逆光，面部和印相清楚。
-  detail: []
+  detail:
+  - file: ../../assets/photos/shijiamouni/lingyin.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Great_statue_of_Sakyamuni_in_the_Mahavira_Hall_of_Lingyin_Temple,_Hangzhou.JPG
+    credit: Pedro Ceinos
+    source: Wikimedia Commons
+    license: CC BY-SA 3.0
+    location_or_object: 杭州灵隐寺大雄宝殿
+    target_in_frame: 观者左侧的金色坐佛，右侧殿柱可作尺度参照
+    verified_features: [金身坐佛, 高大背光, 垂覆的佛衣]
   history: []
 illustration:
   file: "../../assets/illustrations/shijiamouni.jpg"
