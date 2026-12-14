@@ -13,7 +13,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   computeLabelPosition,
   computePinAnchor,
@@ -23,6 +22,9 @@ import {
   type ZoomTransform,
 } from "@/lib/plate-marks";
 import { cn } from "@/lib/utils";
+import type { GalleryPhoto } from "./PhotoGallery";
+import PhotoViewer from "./PhotoViewer";
+import VisualSwitch, { type ViewMode } from "./VisualSwitch";
 
 export interface SceneMark {
   tell: 1 | 2 | 3;
@@ -39,20 +41,6 @@ export interface SceneIllustration {
   verifiedFeatures: readonly string[];
 }
 
-export interface ScenePhoto {
-  src: string;
-  srcSet?: string;
-  width: number;
-  height: number;
-  alt: string;
-  locationOrObject: string;
-  targetInFrame: string;
-  credit: string;
-  source: string;
-  pageUrl: string;
-  license: string;
-}
-
 export interface DownLink {
   label: string;
   href: string;
@@ -67,11 +55,9 @@ export interface DeitySceneProps {
   tells: readonly [string, string, string];
   marks: readonly SceneMark[];
   illustration?: SceneIllustration;
-  photo?: ScenePhoto;
+  photos: readonly GalleryPhoto[];
   downLinks: readonly DownLink[];
 }
-
-type ViewMode = "illustration" | "photo";
 
 const IDENTITY_ZOOM: ZoomTransform = {
   scale: 1,
@@ -116,12 +102,14 @@ export default function DeityScene({
   tells,
   marks,
   illustration,
-  photo,
+  photos,
   downLinks,
 }: DeitySceneProps) {
   const [mode, setMode] = useState<ViewMode>(
     illustration ? "illustration" : "photo",
   );
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const photo = photos[photoIndex];
   const [activeTell, setActiveTell] = useState<1 | 2 | 3 | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, "");
@@ -249,9 +237,7 @@ export default function DeityScene({
     [marks, zoom],
   );
 
-  const handleModeChange = (values: string[]) => {
-    const next = values[0] as ViewMode | undefined;
-    if (!next || next === mode) return;
+  const handleModeChange = (next: ViewMode) => {
     setMode(next);
     if (next === "photo" && activeTell !== null) {
       selectTell(null);
@@ -266,8 +252,17 @@ export default function DeityScene({
   return (
     <section
       aria-label={`${name}近看`}
-      className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 xl:gap-x-12 lg:gap-y-0"
+      className="relative grid grid-cols-1 gap-2.5 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 xl:gap-x-12 lg:gap-y-0"
     >
+      {/* 从下方对照卡跳回同页时，即使正在看实拍，也要有稳定的锚点。 */}
+      {marks.map(({ tell }) => (
+        <span
+          key={tell}
+          id={`tell-${tell}`}
+          aria-hidden="true"
+          className="absolute top-0 scroll-mt-4"
+        />
+      ))}
       {/* 标题与身份：手机在舞台上方，桌面在右栏顶部 */}
       <header className="lg:col-start-2 lg:row-start-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 lg:flex-col lg:items-start lg:gap-y-2.5">
@@ -285,7 +280,7 @@ export default function DeityScene({
           </p>
         )}
 
-        <p className="mt-1.5 line-clamp-2 font-serif text-body text-foreground lg:mt-4 lg:line-clamp-none lg:text-lead">
+        <p className="mt-1.5 font-serif text-body leading-relaxed text-pretty text-foreground lg:mt-4 lg:text-lead">
           {summary}
         </p>
       </header>
@@ -298,7 +293,7 @@ export default function DeityScene({
         <div className="relative flex w-full justify-center">
           {showingIllustration && illustration ? (
             /* 外层、四边羽化裁切容器与内部缩放层都铺 bg-background，保证 plate-img 溶入纸底且边缘不露矩形框。 */
-            <div className="relative aspect-[3/4] h-[min(42svh,22rem)] max-w-full bg-background sm:h-[min(46svh,26rem)] lg:h-[min(84svh,54rem)]">
+            <div className="relative aspect-[3/4] h-[min(35svh,19rem)] max-w-full bg-background sm:h-[min(44svh,26rem)] lg:h-[min(74svh,49rem)]">
               <div
                 className="absolute inset-0 overflow-hidden bg-background"
                 style={STAGE_FEATHER_MASK}
@@ -452,59 +447,23 @@ export default function DeityScene({
               </div>
             </div>
           ) : photo ? (
-            <figure className="w-full max-w-xl">
-              <div className="flex h-[min(42svh,22rem)] w-full items-center justify-center overflow-hidden rounded-sm bg-muted sm:h-[min(46svh,26rem)] lg:h-[min(80svh,50rem)]">
-                <img
-                  src={photo.src}
-                  srcSet={photo.srcSet}
-                  sizes="(min-width: 64rem) 46vw, 92vw"
-                  width={photo.width}
-                  height={photo.height}
-                  alt={photo.alt}
-                  loading="eager"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <figcaption className="mt-2 text-center font-sans text-caption text-muted-foreground">
-                {photo.locationOrObject} · {photo.targetInFrame}
-              </figcaption>
-            </figure>
+            <PhotoViewer
+              name={name}
+              photos={photos}
+              index={photoIndex}
+              onChange={setPhotoIndex}
+            />
           ) : null}
         </div>
 
-        {/* 切换器与 ⓘ：手机在舞台下方一行，桌面贴在舞台左右底角 */}
-        <div
-          className={cn(
-            "mt-2 flex w-full items-center justify-between gap-3 lg:pointer-events-none lg:absolute lg:z-20 lg:mt-0 lg:px-3",
-            showingIllustration
-              ? "lg:bottom-3 lg:w-[min(100%,calc(min(84svh,54rem)*0.75))]"
-              : "lg:bottom-10 lg:max-w-xl",
-          )}
-        >
+        <div className="mt-1.5 flex w-full items-center justify-between gap-3 sm:max-w-xl lg:px-3">
           <div className="lg:pointer-events-auto">
             {showSwitcher && (
-              <ToggleGroup
-                value={[mode]}
-                onValueChange={handleModeChange}
-                aria-label="画面切换"
-                spacing={1}
-                className="rounded-full border border-border bg-background p-0.5"
-              >
-                <ToggleGroupItem
-                  value="illustration"
-                  size="sm"
-                  className="h-7 rounded-full px-3 font-sans text-caption text-muted-foreground transition-colors duration-150 hover:bg-transparent hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground data-[pressed]:bg-primary data-[pressed]:text-primary-foreground"
-                >
-                  白描
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="photo"
-                  size="sm"
-                  className="h-7 rounded-full px-3 font-sans text-caption text-muted-foreground transition-colors duration-150 hover:bg-transparent hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground data-[pressed]:bg-primary data-[pressed]:text-primary-foreground"
-                >
-                  实拍
-                </ToggleGroupItem>
-              </ToggleGroup>
+              <VisualSwitch
+                mode={mode}
+                count={photos.length}
+                onChange={handleModeChange}
+              />
             )}
           </div>
 
@@ -564,10 +523,17 @@ export default function DeityScene({
       {/* 三条识别口诀：手机在舞台与控制条之后，桌面在右栏标题下方 */}
       <div className="lg:col-start-2 lg:row-start-2 lg:mt-8">
         <div className="border-t border-foreground/80 pt-3 lg:pt-4">
-          <h2 className="font-sans text-label font-medium tracking-[0.22em] text-muted-foreground">
-            怎么认
-          </h2>
-          <ol className="mt-2.5 space-y-1.5 lg:mt-3.5 lg:space-y-2">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-body font-semibold tracking-widest lg:text-lead">
+              怎么认
+            </h2>
+            {marks.length > 0 && showingIllustration && (
+              <span className="font-sans text-caption text-muted-foreground">
+                {activeMark ? "点画面回到全像" : "点红圈看局部"}
+              </span>
+            )}
+          </div>
+          <ol className="mt-1 lg:mt-3.5 lg:space-y-2">
             {tells.map((tellText, index) => {
               const tellNumber = (index + 1) as 1 | 2 | 3;
               const mark = marksByTell.get(tellNumber);
@@ -629,9 +595,8 @@ export default function DeityScene({
           {downLinks.length > 0 && (
             <nav
               aria-label="页内导览"
-              className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 px-2.5 font-sans text-label text-muted-foreground lg:mt-6"
+              className="mt-3 border-t border-border pt-2 font-sans text-label text-muted-foreground lg:mt-6 lg:pt-4"
             >
-              <span>往下看</span>
               <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
                 {downLinks.map((link, index) => (
                   <span
@@ -641,7 +606,7 @@ export default function DeityScene({
                     {index > 0 && <span aria-hidden="true">·</span>}
                     <a
                       href={link.href}
-                      className="text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground"
+                      className="inline-flex min-h-10 items-center text-muted-foreground no-underline transition-colors duration-150 hover:text-seal"
                     >
                       {link.label}
                     </a>

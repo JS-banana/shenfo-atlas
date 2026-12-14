@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { getMainVisual } from "./main-visual";
+import { getMainVisual, photoSequence } from "./main-visual";
 
 const file = {
   src: "/statue.jpg",
@@ -44,6 +44,25 @@ test("无插画时选实拍主图", () => {
     file,
     photo,
   });
+});
+
+test("主图、其他实拍和文物图顺序一致，照片与署名始终一起取出", () => {
+  const detail = { ...photo, credit: "现场摄影者" };
+  const history = { ...photo, credit: "藏品机构" };
+  const sequence = photoSequence({
+    ...images,
+    detail: [detail],
+    history: [history],
+  });
+  expect(
+    sequence.map(({ kindLabel, photo }) => [kindLabel, photo.credit]),
+  ).toEqual([
+    ["主图", "示例"],
+    ["实拍", "现场摄影者"],
+    ["文物图", "藏品机构"],
+  ]);
+  expect(photoSequence(images)).toHaveLength(1);
+  expect(photoSequence(undefined)).toEqual([]);
 });
 
 test("无图或首页推荐条目缺失时没有主视觉", () => {

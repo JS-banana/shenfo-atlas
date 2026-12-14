@@ -11,7 +11,6 @@ import ConfusionsSection, {
 } from "../../components/deity/ConfusionsSection.astro";
 import DeityScene, {
   type SceneIllustration,
-  type ScenePhoto,
 } from "../../components/deity/DeityScene";
 import type { GalleryPhoto } from "../../components/deity/PhotoGallery";
 import WhereFoundSection, {
@@ -28,7 +27,8 @@ import { featureCropFor, validateFeatureCrops } from "../../lib/feature-crops";
 import { featureGroups, featureHints } from "../../lib/feature-terms";
 import { serializeChoices } from "../../lib/finder-url";
 import { groupsForDeity } from "../../lib/guide-entries";
-import { getPhotoAlt } from "../../lib/main-visual";
+import { getPhotoAlt, photoSequence } from "../../lib/main-visual";
+import { comparisonFor, comparisonPlates } from "../../lib/plate-comparisons";
 import { parseTopicLinks } from "../../lib/topic-links";
 
 export async function getStaticPaths() {
@@ -42,6 +42,7 @@ export async function getStaticPaths() {
   const sequence = catalogSequence(entries);
   const byId = new Map(sequence.map((entry) => [entry.id, entry]));
   const groupsById = new Map(groups.map((group) => [group.id, group]));
+  const comparisons = comparisonPlates(byId, featureCrops);
 
   // 按神像去重生成 480px 宽小圆图底图，所有神像页的“按特征再找”共用同一份优化结果。
   const cropDeityIds = new Set(featureCrops.map(({ data }) => data.deity_id));
@@ -96,6 +97,7 @@ export async function getStaticPaths() {
         withName,
         withId: with_id,
         howToTell: how_to_tell,
+        closeups: comparisonFor(comparisons, id, with_id),
         targetIllustration: with_id
           ? byId.get(with_id)?.data.illustration?.file
           : undefined,
@@ -206,43 +208,13 @@ const sceneIllustration: SceneIllustration | undefined = illustration
     })()
   : undefined;
 
-const scenePhoto: ScenePhoto | undefined = images
-  ? await (async () => {
-      const main = images.main;
-      const optimized = await getImage({
-        src: main.file,
-        widths: [480, 960, 1280],
-        format: "webp",
-      });
-      return {
-        src: optimized.src,
-        srcSet: optimized.srcSet.attribute,
-        width: main.file.width,
-        height: main.file.height,
-        alt: getPhotoAlt(data.name, main),
-        locationOrObject: main.location_or_object,
-        targetInFrame: main.target_in_frame,
-        credit: main.credit,
-        source: main.source,
-        pageUrl: main.page_url,
-        license: main.license,
-      };
-    })()
-  : undefined;
-
-const rawPhotos = images
-  ? [
-      { kindLabel: "主图", photo: images.main },
-      ...images.detail.map((photo) => ({ kindLabel: "局部图", photo })),
-      ...images.history.map((photo) => ({ kindLabel: "文物图", photo })),
-    ]
-  : [];
+const rawPhotos = photoSequence(images);
 
 const galleryPhotos: GalleryPhoto[] = await Promise.all(
   rawPhotos.map(async ({ kindLabel, photo }) => {
     const [thumb, full] = await Promise.all([
       getImage({ src: photo.file, widths: [360, 640], format: "webp" }),
-      getImage({ src: photo.file, widths: [960, 1440], format: "webp" }),
+      getImage({ src: photo.file, widths: [480, 960, 1440], format: "webp" }),
     ]);
     return {
       kindLabel,
@@ -282,21 +254,23 @@ const downLinks = [
   ...(data.where_found.length > 0
     ? [{ label: "在哪儿见", href: "#section-where-found" }]
     : []),
-  { label: "细读", href: "#chapter-ren" },
+  { label: "识别细节", href: "#chapter-ren" },
+  { label: "来历与职司", href: "#chapter-zhi" },
+  { label: "出处", href: "#chapter-tiba" },
 ];
 
 const chapters = [
-  { id: "ren", href: "#chapter-ren", label: "认" },
-  { id: "zhi", href: "#chapter-zhi", label: "知" },
-  { id: "tiba", href: "#chapter-tiba", label: "题跋" },
+  { id: "ren", href: "#chapter-ren", label: "识别细节" },
+  { id: "zhi", href: "#chapter-zhi", label: "来历与职司" },
+  { id: "tiba", href: "#chapter-tiba", label: "资料出处" },
 ] as const;
 ---
 
 <SiteLayout title={data.name} description={data.summary}>
-  <article class="pt-1 lg:pt-3">
+  <article class="border-t border-border pt-3">
     <nav
       aria-label="图版翻页"
-      class="mb-3 flex items-center justify-between gap-2 font-sans text-caption text-muted-foreground lg:mb-5"
+      class="mb-5 hidden items-center justify-between gap-2 font-sans text-caption text-muted-foreground lg:flex"
     >
       <a
         href="/deities/"
@@ -333,7 +307,7 @@ const chapters = [
       tells={tellsTuple}
       marks={sceneMarks}
       illustration={sceneIllustration}
-      photo={scenePhoto}
+      photos={galleryPhotos}
       downLinks={downLinks}
     />
 
@@ -351,7 +325,9 @@ const chapters = [
       data-chapter-nav
       class="sticky top-0 z-30 mt-12 -mx-4 overflow-x-auto border-y border-border bg-background px-4 sm:mx-0 sm:px-0 lg:mt-[4.5rem]"
     >
-      <div class="flex items-center gap-7 whitespace-nowrap">
+      <div
+        class="flex items-center justify-between gap-3 whitespace-nowrap sm:justify-start sm:gap-7"
+      >
         {chapters.map((chapter, index) => (
           <a
             href={chapter.href}
@@ -378,8 +354,6 @@ const chapters = [
     />
 
     <ChapterZhi
-      name={data.name}
-      traditionName={traditionName}
       roles={data.roles}
       identity={data.identity}
       folkPrayers={folkPrayers}
@@ -433,7 +407,7 @@ const chapters = [
 </SiteLayout>
 
 <script>
-// 1. 章节吸顶条当前项同步（IntersectionObserver）
+// 1. 章节吸顶条当前项同步
 const chapterSections = Array.from(
   document.querySelectorAll<HTMLElement>("section[data-chapter]"),
 );
@@ -454,17 +428,15 @@ function setActiveChapter(id: string) {
 }
 
 if (chapterSections.length > 0 && "IntersectionObserver" in window) {
+  // rootMargin 的百分比按宽度计算，宽屏会把观察区挤成负高度。
   const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      const top = visible[0]?.target as HTMLElement | undefined;
-      if (top?.dataset.chapter) {
-        setActiveChapter(top.dataset.chapter);
-      }
+    () => {
+      const current = chapterSections.findLast(
+        (section) => section.getBoundingClientRect().top <= 96,
+      );
+      if (current?.dataset.chapter) setActiveChapter(current.dataset.chapter);
     },
-    { rootMargin: "-15% 0px -65% 0px", threshold: 0 },
+    { rootMargin: "-96px 0px 0px", threshold: 0 },
   );
   for (const section of chapterSections) {
     observer.observe(section);

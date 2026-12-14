@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { photoSequence } from "../../lib/main-visual";
 
 interface Props {
   data: CollectionEntry<"deities">["data"];
@@ -26,13 +27,7 @@ const tierCountsText = groupedSources
   .map((group) => `${group.tier} 级 ${group.items.length}`)
   .join(" · ");
 
-const photos = images
-  ? [
-      { label: "主图", photo: images.main },
-      ...images.detail.map((photo) => ({ label: "局部图", photo })),
-      ...images.history.map((photo) => ({ label: "文物图", photo })),
-    ]
-  : [];
+const photos = photoSequence(images);
 ---
 
 <section
@@ -47,7 +42,7 @@ const photos = images
       id="heading-tiba"
       class="font-serif text-title font-semibold tracking-[0.06em] text-foreground"
     >
-      题跋
+      资料出处
     </h2>
   </div>
 
@@ -125,10 +120,10 @@ const photos = images
           </svg>
         </summary>
         <ul class="space-y-3.5 pb-5 pt-1 font-sans text-label">
-          {photos.map(({ label, photo }) => (
+          {photos.map(({ kindLabel, photo }) => (
             <li>
               <p class="font-medium text-foreground">
-                {label} · {photo.location_or_object}
+                {kindLabel} · {photo.location_or_object}
               </p>
               <p class="mt-0.5 text-caption text-muted-foreground">
                 {photo.credit} ·{" "}

@@ -9,13 +9,13 @@
   group: mount
   term: "虎"
   deity_id: zhaogongming
-  box: [480, 50, 915, 555]
+  box: [475, 62, 753, 411]
   caption: "赵公明的黑虎"
 - id: "mount-狮子"
   group: mount
   term: "狮子"
   deity_id: wenshu
-  box: [465, 55, 920, 560]
+  box: [470, 87, 752, 468]
   caption: "文殊的青狮"
 - id: "mount-蛇"
   group: mount
@@ -33,7 +33,7 @@
   group: mount
   term: "白象"
   deity_id: puxian
-  box: [465, 60, 950, 580]
+  box: [465, 72, 823, 470]
   caption: "普贤的白象"
 - id: "mount-龟"
   group: mount
@@ -267,7 +267,7 @@
   group: head
   term: "宝瓶冠"
   deity_id: dashizhi
-  box: [50, 402, 205, 597]
+  box: [65, 367, 285, 633]
   caption: "大势至宝瓶冠"
 - id: "head-员外帽"
   group: head

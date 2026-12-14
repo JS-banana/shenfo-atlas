@@ -8,21 +8,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-export interface GalleryPhoto {
-  kindLabel: string;
+import type { PhotoSlide } from "./PhotoViewer";
+
+export interface GalleryPhoto extends PhotoSlide {
   thumbSrc: string;
   thumbSrcSet?: string;
-  fullSrc: string;
-  fullSrcSet?: string;
   width: number;
   height: number;
   alt: string;
-  locationOrObject: string;
-  targetInFrame: string;
   notes?: string;
-  credit: string;
   source: string;
-  pageUrl: string;
   license: string;
 }
 

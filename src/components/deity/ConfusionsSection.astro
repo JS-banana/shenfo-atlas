@@ -1,12 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import type { ComparisonFigures } from "../../lib/plate-comparisons";
 
 export interface ConfusionCardItem {
   withName: string;
   withId?: string;
   howToTell: string;
   targetIllustration?: ImageMetadata;
+  closeups?: ComparisonFigures;
 }
 
 interface Props {
@@ -35,45 +37,70 @@ const { currentName, currentIllustration, items } = Astro.props;
         item.withId ? (
           <article class="flex flex-col justify-between gap-4 rounded-sm bg-card p-5">
             <div class="grid grid-cols-2 items-end gap-3 border-b border-border/60 pb-4">
-              <div class="flex flex-col items-center">
-                {currentIllustration ? (
-                  <Image
-                    src={currentIllustration}
-                    alt={`${currentName}识别插画`}
-                    widths={[240, 420]}
-                    sizes="(min-width: 48rem) 11rem, 40vw"
-                    loading="lazy"
-                    class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
-                  />
-                ) : (
-                  <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
-                    {currentName}
+              {item.closeups ? (
+                item.closeups.map(({ id, file, name, detail, zoom, tell }) => (
+                  <a
+                    href={`/deities/${id}/#tell-${tell}`}
+                    class="group flex flex-col items-center gap-2 text-center no-underline hover:text-seal"
+                  >
+                    <span class="relative aspect-square w-full max-w-48 overflow-hidden rounded-full border border-gilt/70 bg-card group-hover:border-seal">
+                      <Image
+                        src={file}
+                        alt=""
+                        width={1200}
+                        loading="lazy"
+                        class="plate-img absolute max-w-none"
+                        style={zoom}
+                      />
+                    </span>
+                    <span class="font-serif text-label font-medium">
+                      {name} · {detail}
+                    </span>
+                  </a>
+                ))
+              ) : (
+                <>
+                  <div class="flex flex-col items-center">
+                    {currentIllustration ? (
+                      <Image
+                        src={currentIllustration}
+                        alt={`${currentName}识别插画`}
+                        widths={[240, 420]}
+                        sizes="(min-width: 48rem) 11rem, 40vw"
+                        loading="lazy"
+                        class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
+                      />
+                    ) : (
+                      <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
+                        {currentName}
+                      </div>
+                    )}
+                    <span class="mt-1.5 font-sans text-caption text-muted-foreground">
+                      {currentName}
+                    </span>
                   </div>
-                )}
-                <span class="mt-1.5 font-sans text-caption text-muted-foreground">
-                  {currentName}
-                </span>
-              </div>
 
-              <div class="flex flex-col items-center">
-                {item.targetIllustration ? (
-                  <Image
-                    src={item.targetIllustration}
-                    alt={`${item.withName}识别插画`}
-                    widths={[240, 420]}
-                    sizes="(min-width: 48rem) 11rem, 40vw"
-                    loading="lazy"
-                    class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
-                  />
-                ) : (
-                  <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
-                    {item.withName}
+                  <div class="flex flex-col items-center">
+                    {item.targetIllustration ? (
+                      <Image
+                        src={item.targetIllustration}
+                        alt={`${item.withName}识别插画`}
+                        widths={[240, 420]}
+                        sizes="(min-width: 48rem) 11rem, 40vw"
+                        loading="lazy"
+                        class="plate-img h-44 w-auto max-w-full object-contain sm:h-52"
+                      />
+                    ) : (
+                      <div class="flex h-44 w-full items-center justify-center rounded-sm border border-border bg-background/50 px-3 font-serif text-label text-muted-foreground sm:h-52">
+                        {item.withName}
+                      </div>
+                    )}
+                    <span class="mt-1.5 font-sans text-caption text-muted-foreground">
+                      {item.withName}
+                    </span>
                   </div>
-                )}
-                <span class="mt-1.5 font-sans text-caption text-muted-foreground">
-                  {item.withName}
-                </span>
-              </div>
+                </>
+              )}
             </div>
 
             <p class="font-sans text-body text-foreground">{item.howToTell}</p>
