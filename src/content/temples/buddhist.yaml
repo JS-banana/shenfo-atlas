@@ -1,5 +1,5 @@
 name: 佛寺典型动线
-summary: 从山门进天王殿，再到大雄宝殿。法堂与藏经处多在后部，有时上下合设。实际次序随地形、宗派和寺院规模而变。
+summary: 汉传佛寺布局示意，殿堂次序和位置因寺而异。
 sources:
   - title: 佛光山人间佛教研究院刊载的汉传寺院中轴配置研究
     url: https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-BJ010/bj010603822.pdf#page=7
@@ -7,8 +7,8 @@ sources:
     url: https://chiculture.org.hk/en/node/1522
 axis:
   - - name: 山门／山门殿
-      position: 入口若设二金刚，常在门洞两侧各立一尊。
-      check: 先看有无成对怒目的武士。有的山门仅作入口，有的与天王殿合在一栋。
+      position: 门洞两边若各立一尊怒目的武士，可能就是二金刚。
+      check: 有的山门仅作入口，有的与天王殿合在一栋。
       deities:
         - deity_id: jingang-lishi
       sources:
@@ -19,7 +19,8 @@ axis:
         - title: 中国文化研究院《佛寺的建筑布局有规定》
           url: https://chiculture.org.hk/en/node/1522
   - - name: 天王殿
-      position: 入殿正中多见布袋弥勒，两侧列四大天王。绕到弥勒背后，常能看到朝向内院的韦陀。
+      groups: [sidatianwang]
+      position: 正中多见布袋弥勒，两侧是四大天王。绕到弥勒背后，常能看见韦陀。
       check: 主尊也可能戴天冠。认四天王要看琵琶、剑、蛇龙、伞或塔。韦陀在有些寺院与伽蓝同在主殿前。
       deities:
         - deity_id: mile
@@ -37,7 +38,8 @@ axis:
         - title: 香港慈山寺《参观导览图》
           url: https://www.tszshan.org/home/new/uploads/map3.pdf#page=1
   - - name: 大雄宝殿
-      position: 释迦常在主坛中央，近旁可立二弟子或文殊、普贤。山墙两侧可列罗汉，绕到主坛背面有时能看见海岛观音。
+      groups: [yifo-er-dizi, hengsanshi, shusanshi, sanshen]
+      position: 释迦身旁常见两位弟子或文殊、普贤。再看两壁的罗汉，坛背有时还藏着海岛观音。
       check: 先读主坛题名。横三世可见阿弥陀、释迦、药师，竖三世可见燃灯、释迦、弥勒，三身佛可见毗卢遮那居中。也有主殿只供一尊佛。
       deities:
         - deity_id: shijiamouni
@@ -109,8 +111,8 @@ side_halls:
       - title: 中国佛教协会编《中国佛教》第二辑《中国佛教仪轨制度》转载
         url: https://book.bfnn.org/books2/1105.htm
   - name: 观音殿／观音阁
-    position: 侧院或侧阁内，观音可居主位。
-    check: 找冠中小佛、净瓶或多臂，再用殿匾确认。
+    position: 先看宝冠中央有没有小佛，再找手中的净瓶。
+    check: 观音也有多臂的造像。主祀观音的殿或阁可设在侧院。
     deities:
       - deity_id: guanyin
     sources:
@@ -133,6 +135,7 @@ side_halls:
       - title: 芝加哥大学东亚艺术中心，智化寺地藏与十王壁画
         url: https://caeacollections.lib.uchicago.edu/view/557/dizang-bodhisattva-with-the-ten-kings-of-hell-mural-from-zhihua-hall-zhihuadian-hall-of-transforming-wisdom-dizang?limit=25&offset=416&q=facet%2Cmetadata.WORK_Material1.en.keyword%2Cequals%2Cwood&sort=-year.WORK_Year.en.keyword&sort=title.keyword
   - name: 弥陀殿／净土佛殿
+    groups: [xifang-sansheng]
     position: 主坛可供阿弥陀佛，或与观音、大势至同供。
     check: 先读中尊题签，再看两侧宝冠上的小佛与宝瓶。
     deities:
@@ -145,6 +148,7 @@ side_halls:
       - title: 美浓雷音禅寺西方三圣正面照
         url: https://commons.wikimedia.org/wiki/File:Chinese_temple_bouddha.jpg
   - name: 药师殿
+    groups: [dongfang-sansheng]
     position: 药师佛可独供，或配日光、月光菩萨。
     check: 用药器、日月轮和题签辨认。大同华严寺的两侧像仍须现场核对。
     deities:
@@ -158,7 +162,7 @@ side_halls:
       - title: 中国网大同华严寺药师殿
         url: https://guoqing.china.com.cn/2020-01/08/content_75590153_0.htm
   - name: 文殊殿
-    position: 独立殿阁可单供文殊，五台山佛寺可先看殿名和龛签。
+    position: 文殊也可单独供奉，座下常见青狮。
     check: 看狮、剑和题名。若旁边还有普贤，要再核中尊与整坛。
     deities:
       - deity_id: wenshu
@@ -168,8 +172,8 @@ side_halls:
       - title: 生态中国网《中国五台山：凭什么被称为“清凉世界”？》
         url: https://www.eco.gov.cn/news_info/1143.html
   - name: 普贤殿
-    position: 峨眉山等佛寺的专殿内，普贤可居主位。
-    check: 找白象坐骑，再看匾额或题签。
+    position: 认普贤，先找座下那头白象。
+    check: 峨眉山等佛寺设有专殿。若没有坐骑，可看匾额或题签。
     deities:
       - deity_id: puxian
     sources:

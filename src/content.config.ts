@@ -305,6 +305,7 @@ const hall = z.object({
   name: text,
   position: text,
   check: text,
+  groups: z.array(slug).optional(),
   deities: z.array(z.strictObject({ deity_id: slug, member: text.optional() })),
   sources: guideSources,
 });

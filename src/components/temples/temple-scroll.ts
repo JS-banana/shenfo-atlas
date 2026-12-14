@@ -39,12 +39,8 @@ export function initTemplePlanSync() {
       else link.removeAttribute("aria-current");
     }
 
-    const card = hallCards.find((el) => el.dataset.hallCard === hallId);
-    const stripTarget =
-      card?.dataset.hallSection === "side" ? "side-halls" : hallId;
-
     for (const link of stripLinks) {
-      const active = link.dataset.stripTarget === stripTarget;
+      const active = link.dataset.stripTarget === hallId;
       link.dataset.active = active ? "true" : "false";
       if (active) {
         link.setAttribute("aria-current", "location");
@@ -74,11 +70,6 @@ export function initTemplePlanSync() {
     });
     if (target.dataset.hallCard) {
       setActive(target.dataset.hallCard);
-    } else if (targetId === "side-halls") {
-      const firstSide = hallCards.find(
-        (el) => el.dataset.hallSection === "side",
-      );
-      if (firstSide?.dataset.hallCard) setActive(firstSide.dataset.hallCard);
     }
     window.history.replaceState(null, "", `#${targetId}`);
   };
@@ -97,38 +88,16 @@ export function initTemplePlanSync() {
     });
   }
 
-  const visibleSet = new Set<HTMLElement>();
-  const pickTopmostVisible = () => {
-    if (visibleSet.size === 0) return;
-    let chosen: HTMLElement | null = null;
-    let bestDistance = Number.POSITIVE_INFINITY;
-    const anchorY = window.innerHeight * 0.22;
-    for (const el of visibleSet) {
-      const rect = el.getBoundingClientRect();
-      const distance = Math.abs(rect.top - anchorY);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        chosen = el;
-      }
-    }
-    if (chosen?.dataset.hallCard && chosen.dataset.hallCard !== currentId) {
-      setActive(chosen.dataset.hallCard);
-    }
-  };
-
+  // 顶部避开手机的殿名条。按殿卡的底边判定，详注展开后也能跟随。
   const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const el = entry.target as HTMLElement;
-        if (entry.isIntersecting) visibleSet.add(el);
-        else visibleSet.delete(el);
-      }
-      pickTopmostVisible();
+    () => {
+      const current =
+        hallCards.find((card) => card.getBoundingClientRect().bottom > 96) ??
+        hallCards.at(-1);
+      const id = current?.dataset.hallCard;
+      if (id && id !== currentId) setActive(id);
     },
-    {
-      rootMargin: "-12% 0px -55% 0px",
-      threshold: [0, 0.25, 0.5],
-    },
+    { rootMargin: "-96px 0px 0px" },
   );
 
   for (const card of hallCards) {

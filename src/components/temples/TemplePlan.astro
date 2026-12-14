@@ -10,172 +10,151 @@ interface Props {
   sideHalls: readonly PlanHallInput[];
   initialActiveId?: string;
 }
-
 const { templeName, axis, sideHalls, initialActiveId } = Astro.props;
-const layout = computeTemplePlanLayout(axis, sideHalls);
+const plan = computeTemplePlanLayout(axis, sideHalls);
+// 同层并列的名称共用一道屋脊，避免把同栋上下层画成两座独立的殿。
+const buildings = [
+  ...plan.axisSegments.map((segment) => ({ ...segment, side: false })),
+  ...plan.sideHalls.map((hall) => ({
+    ...hall,
+    cells: [hall],
+    isMain: false,
+    side: true,
+  })),
+];
 ---
 
-<figure class="temple-plan flex flex-col items-center">
-  <!-- biome-ignore lint/a11y/useSemanticElements: SVG 须保留殿名链接，fieldset 无法作为 SVG 根元素。 -->
+<figure class="flex justify-center">
+  <!-- biome-ignore lint/a11y/useSemanticElements: SVG 内有可聚焦的殿名链接。 -->
   <svg
     role="group"
-    aria-label={`${templeName}中轴平面图，山门在下、由下往上进殿，两侧为配殿与专殿`}
-    viewBox={`0 0 ${layout.viewBoxWidth} ${layout.viewBoxHeight}`}
+    aria-label={`${templeName}示意图，山门在下，沿中轴向上，两侧是配殿与专殿`}
+    viewBox={`0 17 ${plan.viewBoxWidth} ${plan.viewBoxHeight - 17}`}
     fill="none"
-    class="h-auto max-h-[18rem] w-full max-w-[23rem] text-foreground lg:max-h-[calc(100svh-9rem)] lg:max-w-[24rem]"
+    class="h-auto max-h-[16rem] w-full max-w-[22rem] lg:max-h-[calc(100svh-14rem)] lg:max-w-[28rem]"
   >
-    {/* 配殿说明文字（对应视觉 text-caption 比例） */}
-    <text
-      x={layout.sideNoteX}
-      y={layout.sideNoteY}
-      text-anchor="middle"
-      fill="var(--muted-foreground)"
-      font-size="10.5"
-      font-family="var(--font-sans)"
-    >
-      配殿与专殿，位置因寺而异
-    </text>
-
-    {/* 贯穿中轴的细竖线 */}
-    <line
-      x1={layout.centerX}
-      y1={layout.axisLineTop}
-      x2={layout.centerX}
-      y2={layout.axisLineBottom}
-      stroke="var(--muted-foreground)"
-      stroke-opacity="0.45"
-      stroke-width="1.15"
+    <path
+      d={`M${plan.centerX} ${plan.axisLineTop}V${plan.axisLineBottom}`}
+      stroke="var(--gilt)"
+      stroke-width="1"
+      stroke-dasharray="2 3"
     />
-
-    {/* 两侧配殿与专殿 */}
-    {layout.sideHalls.map((hall) => {
-      const isActive = hall.id === initialActiveId;
+    {buildings.map(({ x, y, width: w, height: h, cells, side, isMain }) => {
+      const roof = side ? 7 : isMain ? 13 : 10;
+      const eave = w / 6;
+      const base = h - 2;
       return (
-        <a
-          href={`#${hall.id}`}
-          data-plan-hall={hall.id}
-          data-active={isActive ? "true" : "false"}
-          aria-label={hall.fullName}
-          class="plan-hall focus:outline-none"
+        <g
+          transform={`translate(${x} ${y})`}
+          class:list={["building", side && "side"]}
         >
-          <rect
-            x={hall.x}
-            y={hall.y}
-            width={hall.width}
-            height={hall.height}
-            stroke-width="1.25"
-            class="plan-rect"
-          />
-          <text
-            x={hall.x + hall.width / 2}
-            y={hall.y + hall.height / 2 + 3.5}
-            text-anchor="middle"
-            font-size="9.5"
-            font-family="var(--font-sans)"
-            class="plan-label"
+          <g
+            stroke="currentColor"
+            stroke-width="0.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            pointer-events="none"
           >
-            {hall.label}
-          </text>
-        </a>
-      );
-    })}
-
-    {/* 中轴各段殿宇 */}
-    {layout.axisSegments.map((segment) => (
-      <g>
-        {segment.cells.map((cell) => {
-          const isActive = cell.id === initialActiveId;
-          return (
+            <path
+              d={`M4 ${roof + 1}H${w - 4}V${base}H4Z`}
+              fill="var(--background)"
+            />
+            <path
+              d={`M0 ${roof - 2}Q${eave - 2} ${roof - 1} ${eave} 0H${w - eave}Q${w - eave + 2} ${roof - 1} ${w} ${roof - 2}L${w - 2} ${roof + 1}H2Z`}
+              class="roof"
+            />
+            <path
+              d={`M${eave - 2} -1H${w - eave + 2}M2 ${h}H${w - 2}M7 ${roof + 2}V${base}M${w - 7} ${roof + 2}V${base}`}
+            />
+            {Array.from({ length: Math.floor(w / 6) }, (_, i) => {
+              const t = (i + 1) / (Math.floor(w / 6) + 1);
+              return (
+                <path
+                  d={`M${eave + t * (w - 2 * eave)} 1L${5 + t * (w - 10)} ${roof - 1}`}
+                  stroke-width="0.45"
+                  opacity="0.65"
+                />
+              );
+            })}
+            {!side && <path d={`M${w / 2 - 9} ${h + 2}h18m-20 2h22`} />}
+          </g>
+          {cells.map((cell, i) => (
             <a
               href={`#${cell.id}`}
               data-plan-hall={cell.id}
-              data-active={isActive ? "true" : "false"}
+              data-active={cell.id === initialActiveId ? "true" : "false"}
               aria-label={cell.fullName}
               class="plan-hall focus:outline-none"
             >
               <rect
-                x={cell.x}
-                y={cell.y}
+                x={cell.x - x}
+                y="-3"
                 width={cell.width}
-                height={cell.height}
-                stroke-width="1.25"
-                class="plan-rect"
+                height={h + 6}
+                fill="transparent"
               />
+              {i > 0 && (
+                <path
+                  d={`M${cell.x - x} ${roof + 1}V${base}`}
+                  stroke="currentColor"
+                  stroke-width="0.8"
+                />
+              )}
               <text
-                x={cell.x + cell.width / 2}
-                y={cell.y + cell.height / 2 + (cell.isMain ? 4 : 3.5)}
+                x={cell.x - x + cell.width / 2}
+                y={(roof + base) / 2 + 4}
                 text-anchor="middle"
-                font-size={cell.isMain ? "11.5" : "10"}
-                font-family={
-                  cell.isMain ? "var(--font-serif)" : "var(--font-sans)"
-                }
-                font-weight={cell.isMain ? "600" : "400"}
-                class="plan-label"
+                font-size={side ? 10 : isMain ? 12 : 11}
+                font-family="var(--font-serif)"
+                font-weight="600"
               >
                 {cell.label}
               </text>
             </a>
-          );
-        })}
-
-        {/* 同段多殿时用一条外轮廓与中间细分隔线表现同栋或上下层 */}
-        {segment.cells.length > 1 && (
-          <rect
-            x={segment.x}
-            y={segment.y}
-            width={segment.width}
-            height={segment.height}
-            fill="none"
-            stroke="var(--foreground)"
-            stroke-width="1.25"
-            pointer-events="none"
-          />
-        )}
-      </g>
-    ))}
-
-    {/* 山门入口朱色小三角与“由此入” */}
-    <polygon points={layout.entryTriangle} fill="var(--seal)" />
+          ))}
+        </g>
+      );
+    })}
+    <polygon points={plan.entryTriangle} fill="var(--seal)" />
     <text
-      x={layout.entryLabelX}
-      y={layout.entryLabelY}
+      x={plan.entryLabelX}
+      y={plan.entryLabelY}
       fill="var(--muted-foreground)"
       font-size="10.5"
-      font-family="var(--font-sans)"
     >
-      由此入
+      入口
     </text>
   </svg>
 </figure>
 
 <style>
+.building {
+  color: var(--muted-foreground);
+}
+.side {
+  color: color-mix(in srgb, var(--muted-foreground) 65%, var(--border));
+}
+.roof {
+  fill: var(--card);
+}
 .plan-hall {
+  fill: var(--foreground);
   cursor: pointer;
 }
-.plan-rect {
-  fill: var(--background);
-  stroke: var(--foreground);
-  transition:
-    fill 150ms var(--ease-ink),
-    stroke 150ms var(--ease-ink);
+.side .plan-hall {
+  fill: var(--muted-foreground);
 }
-.plan-label {
-  fill: var(--foreground);
-  transition: fill 150ms var(--ease-ink);
+.building:has(.plan-hall:is(:focus-visible, :hover, [data-active="true"])) {
+  color: var(--seal);
 }
-.plan-hall:hover .plan-rect {
-  fill: var(--card);
+.building:has(.plan-hall[data-active="true"]) .roof {
+  fill: color-mix(in srgb, var(--seal) 18%, var(--background));
 }
-.plan-hall:focus-visible .plan-rect {
-  stroke: var(--ring);
-  stroke-width: 1.75;
-}
-.plan-hall[data-active="true"] .plan-rect {
-  fill: var(--card);
-  stroke: var(--seal);
-  stroke-width: 1.5;
-}
-.plan-hall[data-active="true"] .plan-label {
+.building .plan-hall:is(:focus-visible, :hover, [data-active="true"]) {
   fill: var(--seal);
+}
+.plan-hall:focus-visible rect {
+  stroke: var(--ring);
+  stroke-dasharray: 2 2;
 }
 </style>

@@ -1,5 +1,5 @@
 name: 道观典型动线
-summary: 这条中轴取自以北京白云观为代表的一类宫观。先看入口护法，再看主殿和后部楼阁。祖师宫、真武庙和小道观的主祀与走法各有不同。
+summary: 中轴以北京白云观为例，配殿位置因观而异。
 sources:
   - title: 道教文化中心：道教建筑
     url: https://zh.daoinfo.org/index.php?mobileaction=toggle_view_desktop&title=%E9%81%93%E6%95%99%E5%BB%BA%E7%AF%89&variant=zh-hans
@@ -9,7 +9,7 @@ sources:
     url: https://www.wdsdjxh.com/detail.php?id=293
 axis:
   - - name: 山门
-      position: 先看观名、入口导览和门扇。宫庙正门的两扇门上可各绘一位门神。
+      position: 门神常画在门扇上，一扇一位。
       check: 门扇也可能只写神名。护法像可在门内，也可另设一殿。
       deities:
         - deity_id: menshen
@@ -23,8 +23,8 @@ axis:
         - title: 台湾内政部门宗教文化地图：鹿港南靖宫
           url: https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=303
   - - name: 灵官殿／护法殿
-      position: 入口护法殿常供王灵官，位在前部。
-      check: 看额上第三眼、武甲和鞭，再核匾上写的是灵官殿还是护法殿。
+      position: 王灵官常是红脸，额上还有第三只眼。
+      check: 进山门后常先到这里。也可看甲胄和殿匾，核对护法的名号。
       deities:
         - deity_id: wanglingguan
       sources:
@@ -33,8 +33,8 @@ axis:
         - title: 紫金县政府：紫金观
           url: https://www.zijin.gov.cn/xq/yzzj8/zjg/
   - - name: 玉皇殿
-      position: 以白云观这一类中轴为例，过灵官殿后可到玉皇殿，主祀玉皇。
-      check: 看冕冠、圭笏和神位。天公庙也可奉牌位，另一些宫观的中殿则有不同主祀。
+      position: 玉皇大帝头戴冕冠，手捧圭笏，一身帝王装束。
+      check: 北京白云观过灵官殿后到玉皇殿。别处的中殿未必主祀玉皇，天公庙也可能只奉牌位。
       deities:
         - deity_id: yuhuang
       sources:
@@ -45,7 +45,8 @@ axis:
         - title: 紫金县政府：紫金观
           url: https://www.zijin.gov.cn/xq/yzzj8/zjg/
   - - name: 三清殿／三清阁
-      position: 在中轴后部可见三清同龛，元始天尊居中。
+      groups: [sanqing]
+      position: 三清同龛，先认居中的元始天尊。
       check: 先看中座和两侧的宝珠、如意、扇，再读题签。北京白云观三清阁与四御殿同栋，三清在上层。
       deities:
         - deity_id: yuanshi
@@ -71,6 +72,7 @@ axis:
           url: https://www11.ihp.sinica.edu.tw/storage/w2_file/3031IDIxVGb.pdf#page=30
 side_halls:
   - name: 三官殿
+    groups: [sanguan]
     position: 三官可在中路旁另殿合供，中座常见天官。
     check: 天官、地官、水官多戴冠捧笏，读神牌才能确定两侧。
     deities:
@@ -85,8 +87,8 @@ side_halls:
       - title: 桃园市政府典藏《三湖三元宫》，正殿名牌合照
         url: https://tcmb.culture.tw/zh-tw/detail?id=161658&indexCode=Culture_Place
   - name: 财神殿
-    position: 配殿可奉赵公明、关帝或文财神。
-    check: 可看赵公明的黑虎、钢鞭，关公的长髯、大刀。认文财神还要看题名。
+    position: 黑虎旁找赵公明，红脸长髯看关公，穿官袍的可能是文财神。
+    check: 武财神也有不带坐骑的造像。要分清是哪一位文财神，得看神位上的名字。
     deities:
       - deity_id: zhaogongming
       - deity_id: guangong
@@ -97,8 +99,8 @@ side_halls:
       - title: 洛阳民俗博物馆：文武财神木雕
         url: https://www.lymsmuseum.cn/collect/judge/173.html
   - name: 太岁殿／斗姆殿
-    position: 有些宫观将斗姆与六十太岁合祀。
-    check: 多臂持日月可提示斗姆。读题名，留意与多臂菩萨的区别。
+    position: 多臂像手托日月，可能是斗姆元君。
+    check: 有些宫观将斗姆与六十太岁合祀。与多臂菩萨难分时，看神位题名。
     deities:
       - deity_id: doumu
     sources:
@@ -107,8 +109,8 @@ side_halls:
       - title: 指南宫：斗姆元君
         url: https://www.chih-nan-temple.org/?act=menuinfo&cmd=detail&mi_id=20221020005&ml_id=20221018006
   - name: 救苦殿
-    position: 中轴旁的救苦殿可供太乙救苦天尊。
-    check: 找九头狮，再核殿匾与尊名。
+    position: 看莲座下，九头狮是认太乙救苦天尊的线索。
+    check: 救苦殿可设在中轴旁，坐骑看不清时看殿匾与尊名。
     deities:
       - deity_id: taiyi
     sources:
@@ -131,8 +133,8 @@ side_halls:
       - title: 北京白云观，殿堂细目与所引地方资料
         url: https://zh.wikipedia.org/wiki/%E7%99%BD%E4%BA%91%E8%A7%82
   - name: 吕祖殿／纯阳殿
-    position: 吕洞宾可在专殿独奉。永乐宫纯阳殿另有表现其生平的壁画。
-    check: 找吕祖题名。这里可只供吕洞宾一位，八仙群像或暗八仙也会用在建筑装饰上。
+    position: 吕祖就是八仙中的吕洞宾，也有单独供奉他的殿。
+    check: 永乐宫纯阳殿有表现吕洞宾生平的壁画。建筑装饰上还可见八仙群像或暗八仙。
     deities:
       - deity_id: baxian
         member: 吕洞宾
