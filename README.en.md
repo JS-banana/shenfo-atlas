@@ -16,11 +16,11 @@
 
 | Guide | What it helps you do |
 | :-- | :-- |
-| **Feature Finder** | Identify unfamiliar statues by attributes, crowns, mudras, or mounts (87 visual traits) |
-| **Catalog & Scroll** | 49 Buddhist, Taoist, and folk deities with annotated *baimiao* plates and 129 real photos |
-| **Altar Groups** | 11 standard seating charts (Three Buddhas, Three Pure Ones, etc.), strictly viewer's left/right |
-| **Temple Layouts** | Clickable roof-ridge axis maps for typical Buddhist monasteries and Taoist abbeys |
-| **Essays & Search** | 8 cultural essays, a 12-zodiac Buddha dial (marked folk custom), and instant `⌘K` search |
+| **Feature Finder** (认一尊) | Identify unfamiliar statues by attributes, crowns, mudras, or mounts (87 visual traits) |
+| **Catalog & Scroll** (图鉴 · 长卷) | 49 Buddhist, Taoist, and folk deities with annotated *baimiao* plates and 129 real photos |
+| **Altar Groups** (组合) | 11 standard seating charts (Three Buddhas, Three Pure Ones, etc.), strictly viewer's left/right |
+| **Temple Layouts** (逛寺观) | Clickable roof-ridge axis maps for typical Buddhist monasteries and Taoist abbeys |
+| **Essays & Search** (专题 · 搜索) | 8 cultural essays, a 12-zodiac Buddha dial (marked folk custom), and instant `⌘K` / `Ctrl+K` search |
 
 Built as a static site with Astro, React islands, and Tailwind CSS v4—no backend, database, or tracking.
 
