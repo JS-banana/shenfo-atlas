@@ -5,6 +5,7 @@ import HomeScroll, {
 } from "../components/home/HomeScroll.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { groupDeities, traditionNames } from "../lib/catalog";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../lib/seo";
 
 // 群像插画里人物缩得很小，长卷只展单像，完整名录留在图鉴。
 const groupPlates = new Set([
@@ -44,12 +45,28 @@ const divisions: ScrollDivision[] = groupDeities(
     ];
   }),
 }));
+const description =
+  "沿长卷欣赏佛教、道教、民间与跨教神像的白描淡彩识别插画，纵览单像辨认口诀。";
+const siteBase = Astro.site?.toString();
+const jsonLd = [
+  collectionPageJsonLd({
+    name: "神像长卷",
+    description,
+    path: "/scroll/",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "神像图鉴", path: "/deities/" },
+      { name: "神像长卷", path: "/scroll/" },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout
-  title="神像长卷"
-  description="沿长卷欣赏佛教、道教、民间与跨教神像的白描淡彩插画。"
->
+<SiteLayout title="神像长卷" description={description} jsonLd={jsonLd}>
   <HomeScroll divisions={divisions} />
   <a
     href="/deities/"

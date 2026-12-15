@@ -13,6 +13,7 @@ import type { MiniAltarMember } from "../../components/MiniAltar.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { type AltarMark, selectPrimaryMark } from "../../lib/altar-stage";
 import { requireDeity } from "../../lib/guide-entries";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const entries = new Map(
@@ -178,9 +179,40 @@ const sources = [
     ),
   ).values(),
 ];
+
+const seoDescription = `${data.hall}常见供奉组合。${data.recognition}`;
+const siteBase = Astro.site?.toString();
+const pagePath = `/groups/${Astro.params.id}/`;
+const jsonLd = [
+  articleJsonLd({
+    headline: `${data.name}排位与辨认`,
+    description: seoDescription,
+    path: pagePath,
+    keywords: [
+      data.name,
+      data.hall,
+      ...resolvedMembers.map((member) => member.name),
+    ],
+    section: "组合排位",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "组合排位", path: "/groups/" },
+      { name: data.name, path: pagePath },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title={data.name} description={data.recognition}>
+<SiteLayout
+  title={data.name}
+  description={seoDescription}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <article class="mx-auto max-w-[64rem] pb-8">
     <header class="pt-4 pb-1 lg:pt-6">
       <nav

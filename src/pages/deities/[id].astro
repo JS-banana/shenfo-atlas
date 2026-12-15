@@ -29,6 +29,11 @@ import { serializeChoices } from "../../lib/finder-url";
 import { groupsForDeity } from "../../lib/guide-entries";
 import { getPhotoAlt, photoSequence } from "../../lib/main-visual";
 import { comparisonFor, comparisonPlates } from "../../lib/plate-comparisons";
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  buildDeityDescription,
+} from "../../lib/seo";
 import { parseTopicLinks } from "../../lib/topic-links";
 
 export async function getStaticPaths() {
@@ -264,9 +269,61 @@ const chapters = [
   { id: "zhi", href: "#chapter-zhi", label: "来历与职司" },
   { id: "tiba", href: "#chapter-tiba", label: "资料出处" },
 ] as const;
+
+const seoDescription = buildDeityDescription(
+  data.summary,
+  recognition.key_tells,
+  data.aliases,
+);
+const ogIllustration = illustration
+  ? await getImage({
+      src: illustration.file,
+      width: 1080,
+      format: "jpeg",
+    })
+  : undefined;
+const siteBase = Astro.site?.toString();
+const pagePath = `/deities/${id}/`;
+const jsonLd = [
+  articleJsonLd({
+    headline: data.name,
+    description: seoDescription,
+    path: pagePath,
+    image: ogIllustration?.src,
+    keywords: [traditionName, data.category, ...data.aliases],
+    alternateNames: data.aliases,
+    section: traditionLabel,
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "神像图鉴", path: "/deities/" },
+      { name: data.name, path: pagePath },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title={data.name} description={data.summary}>
+<SiteLayout
+  title={data.name}
+  description={seoDescription}
+  ogType="article"
+  ogImage={ogIllustration
+    ? {
+        src: ogIllustration.src,
+        width: ogIllustration.attributes.width
+          ? Number(ogIllustration.attributes.width)
+          : illustration?.file.width,
+        height: ogIllustration.attributes.height
+          ? Number(ogIllustration.attributes.height)
+          : illustration?.file.height,
+        alt: `${data.name}白描淡彩识别插画`,
+      }
+    : undefined}
+  jsonLd={jsonLd}
+>
   <article class="border-t border-border pt-3">
     <nav
       aria-label="图版翻页"

@@ -4,16 +4,21 @@ import ComparePlates from "../components/home/ComparePlates.astro";
 import HomeDoors from "../components/home/HomeDoors.astro";
 import HomeTopics from "../components/home/HomeTopics.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { websiteJsonLd } from "../lib/seo";
 
 const deities = new Map(
   (await getCollection("deities")).map((entry) => [entry.id, entry]),
 );
 const crops = await getCollection("featureCrops");
+const description = `站在寺观大殿里，按冠饰、持物、手印与坐骑认出眼前的佛、菩萨、道教神仙与民间神祇。收录 ${deities.size} 尊常见造像的白描识别插画、实拍文物图、组合排位与佛寺道观导览。`;
+const siteBase = Astro.site?.toString();
 ---
 
 <SiteLayout
   title="神佛图鉴"
-  description="从冠饰、持物、手印与坐骑入手，在寺观里认出眼前的神像。"
+  fullTitle="神佛图鉴 · 中国寺观造像现场辨认图鉴"
+  description={description}
+  jsonLd={websiteJsonLd(description, siteBase)}
 >
   <script>
   // 旧版首页支持按长卷进度分享链接。

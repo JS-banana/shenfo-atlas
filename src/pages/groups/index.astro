@@ -9,6 +9,7 @@ import { layoutAltar } from "../../lib/altar-layout";
 import { firstSentence } from "../../lib/altar-stage";
 import { traditionNames } from "../../lib/catalog";
 import { requireDeity } from "../../lib/guide-entries";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/seo";
 
 const deityEntries = new Map(
   (await getCollection("deities")).map((entry) => [entry.id, entry]),
@@ -60,12 +61,27 @@ const sections = (["buddhist", "taoist"] as const).map((tradition) => ({
   label: traditionNames[tradition],
   items: groupCards.filter(({ data }) => data.tradition === tradition),
 }));
+
+const seoDescription = `收录 ${rawGroups.length} 组佛寺与道观常见造像供奉组合，按面向神像的观者视角对照左右排位与辨认要点。`;
+const siteBase = Astro.site?.toString();
+const jsonLd = [
+  collectionPageJsonLd({
+    name: "组合排位",
+    description: seoDescription,
+    path: "/groups/",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "组合排位", path: "/groups/" },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout
-  title="组合"
-  description="按观者视角看寺观造像排位，用持物、衣冠和题签认出每一尊。"
->
+<SiteLayout title="组合排位" description={seoDescription} jsonLd={jsonLd}>
   <header class="border-t border-border pt-4 pb-5 lg:pt-8 lg:pb-8">
     <h1
       class="font-serif text-title font-bold tracking-[0.08em] text-foreground lg:text-display"

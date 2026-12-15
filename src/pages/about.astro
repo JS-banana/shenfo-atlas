@@ -5,6 +5,7 @@ import { Info } from "lucide-react";
 import MiniAltar, { type MiniAltarMember } from "../components/MiniAltar.astro";
 import Seal from "../components/Seal.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { breadcrumbJsonLd } from "../lib/seo";
 
 const deities = await getCollection("deities");
 const groups = await getCollection("groups");
@@ -75,9 +76,17 @@ const sourceTiers = [
 
 const description =
   "帮游客认出寺观里的佛、菩萨、道教神仙和民间神祇。了解神佛图鉴的编写立场、AI 识别插画核对方式、来源分级与观者视角。";
+const siteBase = Astro.site?.toString();
+const jsonLd = breadcrumbJsonLd(
+  [
+    { name: "首页", path: "/" },
+    { name: "关于本站", path: "/about/" },
+  ],
+  siteBase,
+);
 ---
 
-<SiteLayout title="关于本站" description={description}>
+<SiteLayout title="关于本站" description={description} jsonLd={jsonLd}>
   <article class="mx-auto max-w-[38rem] pt-6 pb-4 md:pt-10">
     <header class="pb-2">
       <Seal size="lg" />

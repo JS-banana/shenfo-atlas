@@ -4,6 +4,7 @@ import { getCollection, getEntry } from "astro:content";
 import { buttonVariants } from "../components/ui/button";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { requireDeity } from "../lib/guide-entries";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../lib/seo";
 import {
   dialPointPercent,
   sharedAnimalsByDeity,
@@ -45,10 +46,28 @@ const pairings = rawPairings.map((item) => ({
   sharedAnimals: sharedByDeity.get(item.deityId) ?? [item.animal],
 }));
 
-const description = "民间按出生年的生肖配八尊佛菩萨，各地说法不尽相同。";
+const subtitle = "民间按出生年的生肖配八尊佛菩萨，各地说法不尽相同。";
+const seoDescription =
+  "十二生肖与八尊守护佛（本命佛）民俗对照查询圆盘，附各尊佛菩萨的白描插画、识别特征与渊源专题说明。";
+const siteBase = Astro.site?.toString();
+const jsonLd = [
+  collectionPageJsonLd({
+    name: "本命佛查询",
+    description: seoDescription,
+    path: "/benmingfo/",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "本命佛查询", path: "/benmingfo/" },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title="本命佛查询" description={description}>
+<SiteLayout title="本命佛查询" description={seoDescription} jsonLd={jsonLd}>
   <div class="pt-6 pb-8 lg:pt-10 lg:pb-12">
     <header>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -64,7 +83,7 @@ const description = "民间按出生年的生肖配八尊佛菩萨，各地说�
         </span>
       </div>
       <p class="mt-2 font-sans text-label text-muted-foreground">
-        {description}
+        {subtitle}
       </p>
     </header>
 

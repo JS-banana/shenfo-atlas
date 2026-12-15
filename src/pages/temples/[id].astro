@@ -4,6 +4,7 @@ import GuideSources from "../../components/GuideSources.astro";
 import TempleHallCard from "../../components/temples/TempleHallCard.astro";
 import TemplePlan from "../../components/temples/TemplePlan.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/seo";
 import {
   axisHallAnchorId,
   shortHallName,
@@ -42,9 +43,34 @@ const routes = [
   { id: "buddhist", name: "佛寺" },
   { id: "taoist", name: "道观" },
 ];
+const siteBase = Astro.site?.toString();
+const pagePath = `/temples/${id}/`;
+const jsonLd = [
+  articleJsonLd({
+    headline: data.name,
+    description: data.summary,
+    path: pagePath,
+    keywords: [data.name, ...axisItems.map(({ hall }) => hall.name)],
+    section: "逛寺观",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "逛寺观", path: "/temples/buddhist/" },
+      { name: data.name, path: pagePath },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title={data.name} description={data.summary}>
+<SiteLayout
+  title={data.name}
+  description={data.summary}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <h1 class="sr-only">{data.name}</h1>
   <div
     class="grid grid-cols-1 items-start border-t border-border lg:grid-cols-[minmax(0,39fr)_minmax(0,61fr)] lg:gap-12 xl:gap-16"

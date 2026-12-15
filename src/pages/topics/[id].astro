@@ -6,6 +6,7 @@ import { buttonVariants } from "../../components/ui/button";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { traditionNames } from "../../lib/catalog";
 import { requireDeity } from "../../lib/guide-entries";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/seo";
 import { addTableLabels } from "../../lib/table-labels";
 import { groupTopicSources } from "../../lib/topic-sources";
 
@@ -54,9 +55,34 @@ const templeAxis =
       : undefined;
 const isTempleTypes = topic.id === "temple-types";
 const isBenmingfo = topic.id === "benmingfo";
+const siteBase = Astro.site?.toString();
+const pagePath = `/topics/${topic.id}/`;
+const jsonLd = [
+  articleJsonLd({
+    headline: title,
+    description: summary,
+    path: pagePath,
+    keywords: [traditionNames[tradition], "寺观造像", "专题"],
+    section: `专题 · ${traditionNames[tradition]}`,
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "专题", path: "/#topics" },
+      { name: title, path: pagePath },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title={title} description={summary}>
+<SiteLayout
+  title={title}
+  description={summary}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <article
     class="mx-auto max-w-[60rem] border-t border-border pt-6 pb-8 lg:pt-10 lg:pb-12"
   >

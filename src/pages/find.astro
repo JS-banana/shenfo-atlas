@@ -9,6 +9,7 @@ import { groupDeities, traditionNames } from "../lib/catalog";
 import { validateFeatureCrops } from "../lib/feature-crops";
 import { getMainVisual, photoSequence } from "../lib/main-visual";
 import { computePinAnchor } from "../lib/plate-marks";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../lib/seo";
 
 const entries = groupDeities(await getCollection("deities")).flatMap(
   (division) => division.entries,
@@ -100,10 +101,28 @@ for (const { data } of featureCrops) {
   };
 }
 
-const description = "先选最显眼的一处，再点候选看大图。";
+const subtitle = "先选最显眼的一处，再点候选看大图。";
+const seoDescription =
+  "按冠饰、持物、手印、动物坐骑与面相特征反查寺观里的神像，支持多特征组合筛选与白描实拍快速核对。";
+const siteBase = Astro.site?.toString();
+const jsonLd = [
+  collectionPageJsonLd({
+    name: "认一尊 · 按特征反查神像",
+    description: seoDescription,
+    path: "/find/",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "认一尊", path: "/find/" },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout title="认一尊" description={description}>
+<SiteLayout title="认一尊" description={seoDescription} jsonLd={jsonLd}>
   <header class="border-t border-border pt-4 pb-5 lg:pt-8 lg:pb-4">
     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <h1
@@ -112,7 +131,7 @@ const description = "先选最显眼的一处，再点候选看大图。";
         认一尊
       </h1>
       <p class="font-sans text-caption text-muted-foreground lg:text-label">
-        {description}
+        {subtitle}
       </p>
     </div>
   </header>

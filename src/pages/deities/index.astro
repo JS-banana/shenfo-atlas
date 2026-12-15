@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import DeityCard from "../../components/DeityCard.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { catalogSequence, groupDeities } from "../../lib/catalog";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/seo";
 
 const entries = await getCollection("deities");
 const divisions = groupDeities(entries);
@@ -15,12 +16,27 @@ const divisionMarkerClass: Record<string, string> = {
   taoist: "bg-azure",
   folk: "bg-sage",
 };
+
+const seoDescription = `按佛教、道教、民间与跨教体系浏览 ${entries.length} 尊中国寺观常见神像，含白描淡彩识别插画、实拍照片与辨认口诀。`;
+const siteBase = Astro.site?.toString();
+const jsonLd = [
+  collectionPageJsonLd({
+    name: "神像图鉴",
+    description: seoDescription,
+    path: "/deities/",
+    site: siteBase,
+  }),
+  breadcrumbJsonLd(
+    [
+      { name: "首页", path: "/" },
+      { name: "神像图鉴", path: "/deities/" },
+    ],
+    siteBase,
+  ),
+];
 ---
 
-<SiteLayout
-  title="神像图鉴"
-  description="按佛教、道教、民间与跨教浏览寺观里的神像。"
->
+<SiteLayout title="神像图鉴" description={seoDescription} jsonLd={jsonLd}>
   <div class="border-t border-border pt-4 pb-8 lg:pt-8 lg:pb-12">
     <header class="flex items-center justify-between gap-3">
       <h1

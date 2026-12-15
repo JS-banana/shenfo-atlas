@@ -2,15 +2,58 @@
 import { Map as MapIcon, Search } from "lucide-react";
 import Seal from "../components/Seal.astro";
 import SiteSearch from "../components/search/SiteSearch";
+import {
+  absoluteUrl,
+  canonicalUrl,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  formatPageTitle,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  serializeJsonLd,
+} from "../lib/seo";
 import "../styles/global.css";
+
+export interface OgImageProps {
+  src: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+}
 
 interface Props {
   title: string;
+  fullTitle?: string;
   description: string;
+  ogType?: "website" | "article";
+  ogImage?: OgImageProps;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  fullTitle,
+  description,
+  ogType = "website",
+  ogImage,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const page = Astro.url.pathname;
+const siteBase = Astro.site?.toString() ?? SITE_URL;
+const pageTitle = formatPageTitle(title, fullTitle);
+const pageCanonical = canonicalUrl(page, siteBase);
+const resolvedOgImage = {
+  url: absoluteUrl(ogImage?.src ?? DEFAULT_OG_IMAGE, siteBase),
+  width: ogImage ? ogImage.width : DEFAULT_OG_IMAGE_WIDTH,
+  height: ogImage ? ogImage.height : DEFAULT_OG_IMAGE_HEIGHT,
+  alt: ogImage?.alt ?? DEFAULT_OG_IMAGE_ALT,
+};
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 const findCurrent = page === "/find/" ? "page" : undefined;
 const deitiesCurrent =
@@ -71,9 +114,44 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content={description}>
     <meta name="theme-color" content="#F4ECDE">
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow">
+    ) : (
+      <link rel="canonical" href={pageCanonical}>
+    )}
+    <link rel="sitemap" href="/sitemap.xml">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <title>{title === "神佛图鉴" ? title : `${title} · 神佛图鉴`}</title>
+    <title>{pageTitle}</title>
+
+    <meta property="og:site_name" content={SITE_NAME}>
+    <meta property="og:locale" content={SITE_LOCALE}>
+    <meta property="og:type" content={ogType}>
+    <meta property="og:title" content={pageTitle}>
+    <meta property="og:description" content={description}>
+    {!noindex && <meta property="og:url" content={pageCanonical}>}
+    <meta property="og:image" content={resolvedOgImage.url}>
+    {resolvedOgImage.width && (
+      <meta property="og:image:width" content={String(resolvedOgImage.width)}>
+    )}
+    {resolvedOgImage.height && (
+      <meta property="og:image:height" content={String(resolvedOgImage.height)}>
+    )}
+    <meta property="og:image:alt" content={resolvedOgImage.alt}>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={pageTitle}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={resolvedOgImage.url}>
+    <meta name="twitter:image:alt" content={resolvedOgImage.alt}>
+
+    {jsonLdItems.map((schema) => (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializeJsonLd(schema)}
+      />
+    ))}
   </head>
   <body>
     <a
